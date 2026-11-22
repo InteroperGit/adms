@@ -1,0 +1,23 @@
+---
+// Render a synthetic review for browser interaction checks.
+import ReviewCard from "@/components/features/reviews/ReviewCard.astro";
+import "@/styles/global.css";
+import reviews from "../content/site/lists/reviews.json";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="robots"
+      content="noindex, nofollow"
+    />
+    <title>Review card browser fixture</title>
+  </head>
+  <body>
+    <main class="site-container site-section">
+      <ReviewCard review={reviews[0]} />
+    </main>
+  </body>
+</html>

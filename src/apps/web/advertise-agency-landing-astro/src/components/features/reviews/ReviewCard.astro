@@ -3,6 +3,7 @@
 // Review metadata supplies text, attribution and portrait alternatives.
 // A fixed portrait frame avoids shifting the attribution during loading.
 
+import Card from "@/components/ui/Card.astro";
 import type { Review } from "@/types";
 
 // Caller-supplied data and presentation options for this component.
@@ -14,7 +15,10 @@ const { review } = Astro.props;
 ---
 
 {/* A fixed portrait frame avoids shifting the attribution during loading. */}
-<figure class="review-card">
+<Card
+  as="figure"
+  class="review-card"
+>
   <blockquote>
     <p>{review.text}</p>
   </blockquote>
@@ -35,7 +39,7 @@ const { review } = Astro.props;
       </p>
     </div>
   </figcaption>
-</figure>
+</Card>
 
 <style>
   /* Frame the quotation and attribution without fixed height. */
@@ -46,9 +50,8 @@ const { review } = Astro.props;
     flex-direction: column;
     gap: 1.5rem;
     padding: clamp(1rem, 2vw, 1.5rem);
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-field);
-    background: var(--color-base-100);
+    background-color: var(--color-base-100);
+    box-shadow: none;
     overflow-wrap: anywhere;
   }
 

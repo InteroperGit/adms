@@ -53,6 +53,14 @@ for (const entry of validateContentManifest(templates)) {
     if (!project) throw new Error("E2E project not found: 1");
     project.article.content.push(...overrides.projectBlocks);
   }
+  if (path === "site/sections/productionAndGuarantees.json") {
+    // Publish just two synthetic panels for browser interaction checks.
+    value.copyApproved = true;
+    value.approvalSource = "Synthetic E2E fixture";
+    value.productionOperations[0].approval = "approved";
+    value.warrantyTerms[0].approval = "approved";
+    value.warrantyTerms[0].sourceType = "agency-workmanship";
+  }
   if (path === "site/sections/pricing.json") {
     value.demoMode = true;
     const example = value.items[0];
