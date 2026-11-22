@@ -13,6 +13,10 @@ UI task 171 is archived; delivery is deferred to task 173.
 
 ## Recent completed work
 
+- [245 - Shared card interaction styles][task245]: children 246-248 accepted;
+  411 component, 73 integration and 132 browser tests passed across three
+  browsers. Card backgrounds remain unchanged on hover/focus.
+
 - [243 - Унифицировать секции главной страницы](../docs/codex/tasks/fixed/20261122/243-unify-homepage-sections.md):
   sections share the common component; mobile header behavior, service CTA,
   spacing and responsive layouts passed focused checks.
@@ -68,6 +72,9 @@ UI task 171 is archived; delivery is deferred to task 173.
   complete.
 
 ## Task index
+
+- [245 - Shared card interaction styles][task245]: complete; see handoff for
+  checks and the user-directed exclusion of offer carousel components.
 
 - [244 - Ignore public and rewrite Git history](../docs/codex/tasks/fixed/20261122/244-ignore-public-and-rewrite-history.md):
   archived at the user's request; implementation remains incomplete and no
@@ -151,3 +158,4 @@ UI task 171 is archived; delivery is deferred to task 173.
 [task236]: ../docs/codex/tasks/fixed/20261120/236-extract-shared-catalog.md
 [task238]:
   ../docs/codex/tasks/fixed/20261121/238-create-card-carousel.md
+[task245]: ../docs/codex/tasks/fixed/20261122/245-share-card-interaction-styles.md
