@@ -16,6 +16,9 @@ this archival move does not claim full acceptance.
 
 ## Recent completed work
 
+- [251a - Stage provisioned images under src/assets](../docs/codex/tasks/fixed/20261123/251a-stage-images-under-src-assets.md):
+  staging, Git exclusion, dev image endpoint and production build passed.
+
 - [250 - Responsive-изображения OffersCarousel](../docs/codex/tasks/fixed/20261123/250-optimize-offers-responsive-images.md):
   responsive art directions, configured output catalog, mobile layout and
   pointer/touch states passed focused checks and 12 Chromium scenarios.

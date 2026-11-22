@@ -20,6 +20,7 @@ if (
 ) {
   throw new Error("Site outputCatalog must be configured");
 }
+const generatedImages = resolve("src/assets/generated");
 const outputCatalog = resolve(siteSettings.outputCatalog);
 const outputCatalogRelative = relative(process.cwd(), outputCatalog);
 if (
@@ -48,7 +49,7 @@ export default defineConfig({
       alias: [
         {
           find: "@generated-output",
-          replacement: outputCatalog,
+          replacement: generatedImages,
         },
         {
           find: "@/data/content",
@@ -64,7 +65,7 @@ export default defineConfig({
           ".env.*",
           "*.{crt,pem}",
           "**/.git/**",
-          `**/${outputCatalogGlob}/!(offers-responsive-images)/**`,
+          `**/${outputCatalogGlob}/**`,
         ],
       },
       watch: {

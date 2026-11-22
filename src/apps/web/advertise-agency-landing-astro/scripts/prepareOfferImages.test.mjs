@@ -24,19 +24,12 @@ afterEach(async () => {
 test("stages JPEG assets and clears stale inputs", async () => {
   const root = await createRoot();
   const source = path.join(root, "public", "images", "offers");
-  const outputCatalog = path.join(root, "generated-assets");
-  const contentRoot = path.join(root, "content");
-  const settings = path.join(contentRoot, "site", "settings", "site.json");
-  await mkdir(source, { recursive: true });
-  await mkdir(path.dirname(settings), { recursive: true });
-  await mkdir(path.join(outputCatalog, "offers-responsive-images"), {
-    recursive: true,
-  });
-  await writeFile(
-    settings,
-    JSON.stringify({ outputCatalog: "generated-assets" }),
+  const output = path.join(
+    root,
+    "src/assets/generated/offers-responsive-images",
   );
-  const output = path.join(outputCatalog, "offers-responsive-images");
+  await mkdir(source, { recursive: true });
+  await mkdir(output, { recursive: true });
   await writeFile(path.join(source, "desktop.jpg"), "jpeg");
   await writeFile(path.join(source, "mobile.jpeg"), "jpeg");
   await writeFile(path.join(source, "ignored.svg"), "svg");
@@ -44,7 +37,6 @@ test("stages JPEG assets and clears stale inputs", async () => {
 
   const images = await prepareOfferImages({
     source,
-    contentRoot,
     projectRoot: root,
   });
 
@@ -59,18 +51,16 @@ test("stages JPEG assets and clears stale inputs", async () => {
 
 test("clears generated inputs without provisioned sources", async () => {
   const root = await createRoot();
-  const contentRoot = path.join(root, "content");
-  const settings = path.join(contentRoot, "site", "settings", "site.json");
-  const output = path.join(root, "generated", "offers-responsive-images");
-  await mkdir(path.dirname(settings), { recursive: true });
-  await writeFile(settings, JSON.stringify({ outputCatalog: "generated" }));
+  const output = path.join(
+    root,
+    "src/assets/generated/offers-responsive-images",
+  );
   await mkdir(output, { recursive: true });
   await writeFile(path.join(output, "stale.jpg"), "stale");
 
   assert.deepEqual(
     await prepareOfferImages({
       source: path.join(root, "missing"),
-      contentRoot,
       projectRoot: root,
     }),
     [],
