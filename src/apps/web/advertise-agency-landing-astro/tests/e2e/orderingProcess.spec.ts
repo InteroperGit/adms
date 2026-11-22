@@ -83,17 +83,37 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
 
   await page.setViewportSize({ width: 1280, height: 900 });
   const firstCard = items.first().locator("article");
-  const initialBackground = await firstCard.evaluate(
-    (card) => getComputedStyle(card).backgroundColor,
-  );
+  const resting = await firstCard.evaluate((card) => {
+    const { backgroundColor, borderTopColor, boxShadow } =
+      getComputedStyle(card);
+    return { backgroundColor, borderTopColor, boxShadow };
+  });
   await firstCard.hover();
   await expect(firstCard).toHaveCSS("transform", /matrix\(.*-2\)$/);
-  await expect(firstCard).toHaveCSS("background-color", initialBackground);
+  await expect(firstCard).toHaveCSS(
+    "background-color",
+    resting.backgroundColor,
+  );
   await firstCard.click();
   await expect(firstCard).toBeFocused();
   await page.mouse.move(0, 0);
-  await expect(firstCard).toHaveCSS("transform", /matrix\(.*-2\)$/);
-  await expect(firstCard).toHaveCSS("background-color", initialBackground);
+  await expect(firstCard).toBeFocused();
+  await expect(firstCard).toHaveCSS("transform", "none");
+  await expect(firstCard).toHaveCSS(
+    "background-color",
+    resting.backgroundColor,
+  );
+  await expect(firstCard).toHaveCSS("border-top-color", resting.borderTopColor);
+  await expect(firstCard).toHaveCSS("box-shadow", resting.boxShadow);
+
+  await viewport.focus();
+  await page.keyboard.press("Tab");
+  await expect(firstCard).toBeFocused();
+  await expect(firstCard).toHaveCSS("outline-style", "solid");
+  await expect(firstCard).toHaveCSS("border-top-color", resting.borderTopColor);
+  await expect(firstCard).toHaveCSS("box-shadow", resting.boxShadow);
+  await expect(firstCard).toHaveCSS("transform", "none");
+
   const controls = carousel.locator(".card-carousel-controls");
   await carousel.hover();
   await expect(controls).toHaveCount(0);

@@ -35,16 +35,9 @@ const { as: Tag = "div", class: className, ...attributes } = Astro.props;
       transform 180ms ease;
   }
 
-  /* Highlight the card when its root or any control inside receives focus. */
-  .card-surface:focus-within {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-elevated);
-    transform: var(--card-lift);
-  }
-
   /* Limit hover feedback to devices with a precise hovering pointer. */
   @media (hover: hover) and (pointer: fine) {
-    /* Match the surface feedback available to keyboard users. */
+    /* Lift and highlight the card while the pointer is over it. */
     .card-surface:hover {
       border-color: var(--color-primary);
       box-shadow: var(--shadow-elevated);

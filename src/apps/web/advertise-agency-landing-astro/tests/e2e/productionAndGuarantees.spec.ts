@@ -32,7 +32,8 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   const firstCard = cards.first();
   await firstCard.focus();
   await expect(firstCard).toBeFocused();
-  await expect(firstCard).toHaveCSS("transform", /matrix\(.*-2\)$/);
+  await expect(firstCard).toHaveCSS("outline-style", "solid");
+  await expect(firstCard).toHaveCSS("transform", "none");
   await expect(controls).toBeHidden();
   expect(
     await firstCard.evaluate((card) => {
@@ -219,7 +220,7 @@ test("outer carousel cards leave room for their keyboard outline", async ({
   }
 });
 
-test("focus highlights published evidence and warranty cards", async ({
+test("published evidence and warranty cards show a focus outline", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -229,22 +230,22 @@ test("focus highlights published evidence and warranty cards", async ({
   await expect(cards).toHaveCount(2);
 
   for (const card of await cards.all()) {
-    const border = await card.evaluate((element) => {
-      return getComputedStyle(element).borderTopColor;
+    const resting = await card.evaluate((element) => {
+      const { borderTopColor, boxShadow } = getComputedStyle(element);
+      return { borderTopColor, boxShadow };
     });
     await card.focus();
     await expect(card).toBeFocused();
     await expect(card).toHaveCSS("outline-style", "solid");
-    await expect(card).not.toHaveCSS("border-top-color", border);
-    await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+    await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
+    await expect(card).toHaveCSS("box-shadow", resting.boxShadow);
+    await expect(card).toHaveCSS("transform", "none");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(card).toHaveCSS("transform", "none");
+    await expect(card).toHaveCSS("outline-style", "solid");
     await expect(card).toHaveCSS("transition-property", "none");
-    await expect(card).not.toHaveCSS("border-top-color", border);
 
     await card.evaluate((element: HTMLElement) => element.blur());
-    await expect(card).toHaveCSS("border-top-color", border);
     await page.emulateMedia({ reducedMotion: "no-preference" });
   }
 });

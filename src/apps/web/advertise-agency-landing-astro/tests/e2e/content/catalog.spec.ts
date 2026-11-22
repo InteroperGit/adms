@@ -11,9 +11,9 @@ for (const colorScheme of ["light", "dark"] as const) {
     const card = page.locator("article.catalog-card").first();
     const link = card.getByRole("link").first();
     const resting = await card.evaluate((element) => {
-      const { backgroundColor, borderTopColor, boxShadow } =
+      const { backgroundColor, borderTopColor, boxShadow, transform } =
         getComputedStyle(element);
-      return { backgroundColor, borderTopColor, boxShadow };
+      return { backgroundColor, borderTopColor, boxShadow, transform };
     });
 
     await card.hover();
@@ -33,8 +33,10 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     await link.focus();
     await expect(link).toBeFocused();
-    await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+    await expect(card).toHaveCSS("transform", resting.transform);
     await expect(card).toHaveCSS("background-color", resting.backgroundColor);
+    await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
+    await expect(card).toHaveCSS("box-shadow", resting.boxShadow);
     await link.blur();
     await expect(card).toHaveCSS("transform", "none");
   });

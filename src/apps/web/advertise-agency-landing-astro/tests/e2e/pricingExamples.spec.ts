@@ -262,6 +262,10 @@ test("pricing carousel cards fit across breakpoints", async ({
 
   const card = cards.first();
   const inquiry = card.locator(".pricing-inquiry");
+  const resting = await card.evaluate((element) => {
+    const { borderTopColor, boxShadow } = getComputedStyle(element);
+    return { borderTopColor, boxShadow };
+  });
   await card.hover();
   await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
   await expect(card).toHaveCSS("background-color", textSurfaceColors.pricing);
@@ -275,7 +279,9 @@ test("pricing carousel cards fit across breakpoints", async ({
     await page.keyboard.press("ArrowRight");
   }
   await expect(inquiry).toBeFocused();
-  await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+  await expect(card).toHaveCSS("transform", "none");
+  await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
+  await expect(card).toHaveCSS("box-shadow", resting.boxShadow);
   await expect(card).toHaveCSS("background-color", textSurfaceColors.pricing);
   await expect
     .poll(() => inquiry.evaluate((node) => node.matches(":focus-visible")))

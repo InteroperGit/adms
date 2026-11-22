@@ -26,17 +26,20 @@
       атрибутов. Карточка получает визуальный hover без новой остановки Tab.
       [ReviewCard.astro][review]
 - [x] `ProductionEvidenceCard` — сохранить `article`, фокус и доступное имя.
-      Заменить локальные правила hover и focus для поверхности общим эффектом.
+      Заменить локальное hover-правило общим; не выделять поверхность при
+      фокусе. Видимый `:focus-visible` контур остаётся.
       [ProductionEvidenceCard.astro][evidence]
 - [x] `WarrantyCard` — сохранить `article`, фокус, заголовок и детали гарантии.
-      Заменить локальные правила hover и focus для поверхности общим эффектом.
+      Заменить локальное hover-правило общим; не выделять поверхность при
+      фокусе. Видимый `:focus-visible` контур остаётся.
       [WarrantyCard.astro][warranty]
 - [x] Удалить дубли стилей поверхности и состояний. Сверить каскад, размеры,
       отступы и видимый фокус. В colocated-тестах проверить корневой тег,
       класс `card-surface`, нужные атрибуты и содержимое.
 - [x] Запустить `pnpm test:integration` для главной и E2E
       `tests/e2e/productionAndGuarantees.spec.ts`. Добавить в существующий
-      E2E проверку вычисленных стилей при фокусе корня и reduced motion
+      E2E проверку outline и отсутствия эффекта поверхности при фокусе корня,
+      а также поведения reduced motion
       через `expect.poll` или retry-assertions.
 - [x] Прогнать colocated-тесты затронутых файлов через
       `pnpm exec vitest run`. Запустить `pnpm verify:component-tests`,
@@ -49,9 +52,9 @@
 
 - [x] У отзывов сохранены цитата, автор и вложенность `figcaption`. Hover
       работает в обеих темах, порядок Tab сохранён.
-- [x] Карточки производства и гарантий подсвечиваются при hover и фокусе
-      корня, индикатор фокуса различим. При reduced motion подсветка
-      применяется сразу и без подъёма.
+- [x] Карточки производства и гарантий подсвечиваются при hover, но не при
+      фокусе корня. Видимый индикатор фокуса различим. При reduced motion
+      hover-подсветка применяется сразу и без подъёма.
 - [x] На узком и широком экранах сохраняются сетки и перенос текста.
 
 ## Handoff
@@ -62,6 +65,10 @@ high. Review: Sol (`gpt-6.1-sol`), high. E2E проверяет ReviewCard в о
 Integration: 73/73; browser matrix: 132/132 across Chromium, Firefox and
 WebKit. Style, Astro, boundaries, component placement and formatting checks
 passed. No unresolved findings.
+
+Последующее требование пользователя удалило общее выделение `Card` при фокусе.
+Проверки отсутствия эффекта поверхности и сохранения видимого outline обновлены
+в E2E-проверках задачи 248.
 
 [master]: 245-share-card-interaction-styles.md
 [base]: 246-move-card-effects-to-ui-card.md
