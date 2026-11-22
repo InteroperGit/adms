@@ -29,8 +29,12 @@ it("filters disabled offers without reordering enabled items", async () => {
   }));
 
   const parsed = await import("./offers");
-  expect(parsed.offers.items.map(({ id }) => id)).toEqual([1, 2, 3]);
-  expect(parsed.enabledOffers.map(({ id }) => id)).toEqual([1, 3]);
+  expect(parsed.offers.items.map(({ id }) => id)).toEqual(
+    fixture.items.map(({ id }) => id),
+  );
+  expect(parsed.enabledOffers.map(({ id }) => id)).toEqual(
+    fixture.items.filter((_, index) => index !== 1).map(({ id }) => id),
+  );
 });
 
 it("rejects an invalid offer interval at the export boundary", async () => {

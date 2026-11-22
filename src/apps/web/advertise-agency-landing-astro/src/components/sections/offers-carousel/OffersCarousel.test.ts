@@ -28,8 +28,8 @@ it("renders enabled offers through the feature carousel", async () => {
   expect(
     body.querySelector('cylinder-carousel[role="region"]'),
   ).toBeInTheDocument();
-  expect(body.querySelectorAll("[data-cylinder-slide]")).toHaveLength(3);
-  expect(body.querySelectorAll(".offers-track-card")).toHaveLength(3);
+  expect(body.querySelectorAll("[data-cylinder-slide]")).toHaveLength(8);
+  expect(body.querySelectorAll(".offers-track-card")).toHaveLength(8);
   expect(body.querySelectorAll(".cylinder-arrow")).toHaveLength(2);
 });
 

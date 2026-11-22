@@ -10,12 +10,19 @@ test("mobile header hides down and returns up while scrolling", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   const header = page.locator(".site-header");
+  const rail = page.locator("[data-action-rail-host]");
   await expect(header).toHaveCSS("position", "sticky");
+  await expect(rail).toHaveAttribute("inert", "");
+  await expect(rail).toHaveCSS("visibility", "hidden");
   await page.mouse.wheel(0, 500);
   await expect.poll(() => header.getAttribute("data-hidden")).toBe("true");
+  await expect(rail).not.toHaveAttribute("inert", "");
+  await expect(rail).toHaveCSS("visibility", "visible");
 
   await page.mouse.wheel(0, -100);
   await expect.poll(() => header.getAttribute("data-hidden")).toBe("false");
+  await expect(rail).toHaveAttribute("inert", "");
+  await expect(rail).toHaveCSS("visibility", "hidden");
 });
 
 test("tablet and desktop headers stay in document flow", async ({ page }) => {
@@ -28,12 +35,23 @@ test("tablet and desktop headers stay in document flow", async ({ page }) => {
     }
 
     const header = page.locator(".site-header");
+    const rail = page.locator("[data-action-rail-host]");
     await expect(header).toHaveCSS("position", "static");
+    await expect(rail).toHaveAttribute("inert", "");
     await page.mouse.wheel(0, 600);
     await expect.poll(() => header.getAttribute("data-hidden")).toBe("false");
+    await expect
+      .poll(() => rail.getAttribute("data-header-hidden"))
+      .toBe("true");
+    await expect(rail).not.toHaveAttribute("inert", "");
+    await expect(rail).toHaveCSS("visibility", "visible");
 
-    await page.mouse.wheel(0, -120);
+    await page.mouse.wheel(0, -1000);
     await expect.poll(() => header.getAttribute("data-hidden")).toBe("false");
+    await expect
+      .poll(() => rail.getAttribute("data-header-hidden"))
+      .toBe("false");
+    await expect(rail).toHaveAttribute("inert", "");
   }
 });
 

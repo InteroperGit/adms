@@ -56,6 +56,9 @@
         "imageAlt": "TEST_IMAGEALT",
         "imageWidth": 1,
         "imageHeight": 1,
+        "mobileImage": "/mobile.png",
+        "mobileImageWidth": 1,
+        "mobileImageHeight": 1,
         "linkLabel": "TEST_LINKLABEL",
         "href": "/#order-inquiry"
       }

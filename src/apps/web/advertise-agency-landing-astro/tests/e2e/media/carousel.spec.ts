@@ -10,11 +10,157 @@ test("renders slides once and shows the first without JS", async ({
   await page.goto("/");
 
   const carousel = page.locator("#offers cylinder-carousel");
-  await expect(carousel.locator("[data-cylinder-slide]")).toHaveCount(3);
+  await expect(carousel.locator("[data-cylinder-slide]")).toHaveCount(8);
   await expect(carousel.locator("[data-cylinder-slide]").first()).toBeVisible();
   await expect(carousel.locator("[data-cylinder-slide]").nth(1)).toBeHidden();
+  await expect(
+    carousel.locator("[data-cylinder-slide]").first().locator("a"),
+  ).toHaveAttribute("href", "/#order-inquiry");
   await expect(carousel.locator(".cylinder-controls")).toBeHidden();
   await context.close();
+});
+
+test("selects and decodes artwork at each breakpoint", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 375, 767, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const carousel = page.locator("#offers cylinder-carousel");
+    const slides = carousel.locator("[data-cylinder-slide]");
+    await expect(slides).toHaveCount(8);
+    await expect(carousel).toHaveAttribute("data-ready", "true");
+    const image = slides.first().locator("img");
+    await expect(image).toHaveCSS("object-fit", "contain");
+    const currentSource = await image.evaluate((element) => {
+      const img = element as HTMLImageElement;
+      return img.currentSrc;
+    });
+    const variant = width < 768 ? "mobile" : "desktop";
+
+    expect(
+      new URL(currentSource).pathname + new URL(currentSource).search,
+    ).toBe(`/favicon.svg?${variant}=1`);
+    const decoded = await image.evaluate(async (element) => {
+      const img = element as HTMLImageElement;
+      try {
+        await img.decode();
+        return img.naturalWidth > 0 && img.naturalHeight > 0;
+      } catch {
+        return false;
+      }
+    });
+    expect(decoded).toBe(true);
+  }
+});
+
+test("keeps offer dots and caption plates visible in both themes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const theme of ["light", "dark"]) {
+    await page.goto("/");
+    await page.locator("html").evaluate((root, value) => {
+      root.setAttribute("data-theme", value);
+    }, theme);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const surfaces = await page.locator("#offers").evaluate((root) => {
+      const dot = root.querySelector<HTMLElement>(".cylinder-dot");
+      const caption = root.querySelector<HTMLElement>(".offers-track-copy p");
+      const probe = document.createElement("span");
+      probe.style.color = "var(--color-primary)";
+      root.append(probe);
+      const primaryColor = getComputedStyle(probe).color;
+      probe.remove();
+      return {
+        dotColor: dot && getComputedStyle(dot).color,
+        arrowColor: getComputedStyle(
+          root.querySelector<HTMLElement>(".cylinder-arrow")!,
+        ).color,
+        primaryColor,
+        captionColor: caption && getComputedStyle(caption).color,
+        captionBackground: caption && getComputedStyle(caption).backgroundColor,
+      };
+    });
+
+    expect(surfaces.dotColor).toBe(surfaces.primaryColor);
+    expect(surfaces.arrowColor).toBe(surfaces.primaryColor);
+    expect(surfaces.captionColor).toBe("rgb(255, 255, 255)");
+    expect(surfaces.captionBackground).not.toBe("rgba(0, 0, 0, 0)");
+    expect(surfaces.captionBackground).not.toBe("rgb(255, 255, 255)");
+  }
+});
+
+test("keeps the mobile offer action above the wrapped dots", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 375, 767]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const active = page.locator(
+      '#offers [data-cylinder-slide][data-active="true"]',
+    );
+    await expect(active.locator(".offers-track-copy p")).toHaveCSS(
+      "display",
+      "none",
+    );
+    const action = active.locator(".offers-track-link");
+    const dots = page.locator("#offers .cylinder-dots");
+    const actionBounds = await action.boundingBox();
+    const dotBounds = await dots.boundingBox();
+
+    expect(actionBounds).not.toBeNull();
+    expect(dotBounds).not.toBeNull();
+    expect(actionBounds!.y + actionBounds!.height).toBeLessThan(dotBounds!.y);
+  }
+});
+
+test("keeps large text inside short desktop frames", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const viewport of [
+    { width: 768, height: 900 },
+    { width: 1280, height: 400 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const decline = page.locator('[data-cookie-choice="declined"]');
+    if (await decline.isVisible()) {
+      await decline.click();
+    }
+    await page.locator("html").evaluate((root) => {
+      root.style.fontSize = "200%";
+    });
+    const carousel = page.locator("#offers cylinder-carousel");
+    await carousel.scrollIntoViewIfNeeded();
+    const active = carousel.locator(
+      '[data-cylinder-slide][data-active="true"]',
+    );
+    const image = active.locator("img");
+    await expect(image).toHaveCSS("object-fit", "contain");
+    const bounds = await carousel.evaluate((root) => {
+      const card = root.querySelector<HTMLElement>(
+        '[data-cylinder-slide][data-active="true"] .offers-track-card',
+      );
+      const action = card?.querySelector<HTMLElement>(".offers-track-link");
+      const dots = root.querySelector<HTMLElement>(".cylinder-dots");
+      return {
+        card: card?.getBoundingClientRect(),
+        action: action?.getBoundingClientRect(),
+        dots: dots?.getBoundingClientRect(),
+        documentWidth: document.documentElement.scrollWidth,
+      };
+    });
+
+    expect(bounds.documentWidth).toBeLessThanOrEqual(viewport.width);
+    expect(bounds.card).not.toBeUndefined();
+    expect(bounds.action).not.toBeUndefined();
+    expect(bounds.dots).not.toBeUndefined();
+    expect(bounds.action!.left).toBeGreaterThanOrEqual(bounds.card!.left);
+    expect(bounds.action!.right).toBeLessThanOrEqual(bounds.card!.right);
+    expect(bounds.action!.bottom).toBeLessThan(bounds.dots!.top);
+    expect(bounds.dots!.bottom).toBeLessThanOrEqual(bounds.card!.bottom + 1);
+  }
 });
 
 test("moves existing slides with keyboard and pointer controls", async ({
@@ -32,12 +178,12 @@ test("moves existing slides with keyboard and pointer controls", async ({
   });
 
   await expect(carousel).toHaveAttribute("data-ready", "true");
-  await expect(slides).toHaveCount(3);
+  await expect(slides).toHaveCount(8);
   await carousel.focus();
   await page.keyboard.press("ArrowRight");
   await expect(slides.nth(1)).toHaveAttribute("data-active", "true");
   await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
-  await expect(carousel.locator('[role="status"]')).toHaveText(/2.*3/);
+  await expect(carousel.locator('[role="status"]')).toHaveText(/2.*8/);
   await expect(firstSlide).toHaveAttribute("data-test-state", "preserved");
   await expect(slides.nth(0)).toHaveAttribute("aria-hidden", "true");
   await expect(slides.nth(0)).toHaveAttribute("inert", "");
@@ -48,9 +194,9 @@ test("moves existing slides with keyboard and pointer controls", async ({
     .evaluate((link: HTMLElement) => link.focus());
   await expect(slides.nth(0).locator("a")).not.toBeFocused();
 
-  await dots.nth(2).click();
-  await expect(slides.nth(2)).toHaveAttribute("data-active", "true");
-  await expect(slides.nth(2)).toHaveCSS("transition", /^none/);
+  await dots.nth(7).click();
+  await expect(slides.nth(7)).toHaveAttribute("data-active", "true");
+  await expect(slides.nth(7)).toHaveCSS("transition", /^none/);
   await expect(next).toHaveCSS("opacity", "0.5");
   const nextBounds = await next.boundingBox();
   if (!nextBounds) {
@@ -161,9 +307,9 @@ test("wraps without shifting the image inside the active card", async ({
   await expect(carousel).toHaveAttribute("data-ready", "true");
 
   await previous.click();
-  await expect(slides.nth(2)).toHaveAttribute("data-active", "true");
+  await expect(slides.nth(7)).toHaveAttribute("data-active", "true");
   await expect
-    .poll(() => slides.nth(2).getAttribute("style"))
+    .poll(() => slides.nth(7).getAttribute("style"))
     .toContain("transition: none");
 
   await next.click();

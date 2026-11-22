@@ -43,6 +43,15 @@ export const offerSchema = z
       ),
     imageWidth: z.number().int().positive(),
     imageHeight: z.number().int().positive(),
+    mobileImage: text
+      .refine(
+        (value) => safeOfferUrl(value, false),
+        "Must be a root-relative asset path or an HTTP(S) URL without " +
+          "credentials, spaces or backslashes",
+      )
+      .optional(),
+    mobileImageWidth: z.number().int().positive().optional(),
+    mobileImageHeight: z.number().int().positive().optional(),
     linkLabel: text,
     href: text.refine(
       (value) => safeOfferUrl(value, true),
@@ -50,7 +59,27 @@ export const offerSchema = z
         "without credentials, spaces or backslashes",
     ),
   })
-  .strict();
+  .strict()
+  .superRefine((offer, context) => {
+    const mobileFields = [
+      offer.mobileImage,
+      offer.mobileImageWidth,
+      offer.mobileImageHeight,
+    ];
+    const hasMobileFields = mobileFields.some((field) => field !== undefined);
+    const hasMissingMobileFields = mobileFields.some(
+      (field) => field === undefined,
+    );
+    if (hasMobileFields && hasMissingMobileFields) {
+      context.addIssue({
+        code: "custom",
+        path: ["mobileImage"],
+        message:
+          "Supply mobileImage, mobileImageWidth and mobileImageHeight " +
+          "together",
+      });
+    }
+  });
 
 export const offersSchema = z
   .object({

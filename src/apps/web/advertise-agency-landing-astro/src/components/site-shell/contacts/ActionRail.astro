@@ -121,6 +121,7 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
 <script>
   const host = document.querySelector<HTMLElement>("[data-action-rail-host]");
   const header = document.querySelector<HTMLElement>("[data-auto-hide-header]");
+  const mobileViewport = window.matchMedia("(max-width: 47.999rem)");
   const actionGroup = document.querySelector<HTMLElement>(
     "[data-action-rail] .action-rail-group",
   );
@@ -136,7 +137,13 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
 
   if (host && actionGroup && collapse && restore && scrollTop) {
     const updatePosition = () => {
-      const headerHidden = header?.dataset.hidden === "true";
+      const headerHidden = header
+        ? mobileViewport.matches
+          ? header.dataset.hidden === "true"
+          : window.scrollY >= header.offsetHeight
+        : true;
+      host.dataset.headerHidden = String(headerHidden);
+      host.inert = !headerHidden;
       host.style.setProperty(
         "--action-rail-header-offset",
         headerHidden ? "0px" : "var(--site-header-clearance, 5rem)",
@@ -169,6 +176,8 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
     });
 
     header?.addEventListener("transitionend", updatePosition);
+    window.addEventListener("scroll", updatePosition, { passive: true });
+    mobileViewport.addEventListener("change", updatePosition);
     if (header) {
       new MutationObserver(updatePosition).observe(header, {
         attributes: true,
@@ -191,8 +200,14 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
     bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
     right: max(0.75rem, env(safe-area-inset-right));
     width: 3.25rem;
+    visibility: hidden;
     pointer-events: none;
     transition: top 180ms ease;
+  }
+
+  /* Show actions after the header leaves the viewport. */
+  .action-rail-host[data-header-hidden="true"] {
+    visibility: visible;
   }
 
   /* Hide contact actions while leaving return-to-top in its fixed position. */

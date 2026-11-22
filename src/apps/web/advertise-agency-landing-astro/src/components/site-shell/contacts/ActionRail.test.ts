@@ -79,31 +79,42 @@ it("keeps rail visible across collapse and focus", async () => {
   const scrollTop = document.querySelector<HTMLButtonElement>(
     "[data-action-rail-top]",
   )!;
-  Object.defineProperty(dom.window, "scrollY", {
-    configurable: true,
-    writable: true,
-    value: 0,
-  });
+  const setScrollY = (value: number) => {
+    Object.defineProperty(dom.window, "scrollY", {
+      configurable: true,
+      writable: true,
+      value,
+    });
+  };
+  setScrollY(0);
+  const viewport = { matches: true, addEventListener: vi.fn() };
   Object.defineProperty(dom.window, "matchMedia", {
-    value: () => ({ matches: true }),
+    value: () => viewport,
   });
   dom.window.scrollTo = vi.fn();
   dom.window.eval(transpile(script, { target: 9 }));
 
   expect(host.hidden).toBe(false);
+  expect(host.inert).toBe(true);
+  expect(host.dataset.headerHidden).toBe("false");
   expect(host.style.getPropertyValue("--action-rail-header-offset")).toBe(
     "var(--site-header-clearance, 5rem)",
   );
   header.dataset.hidden = "true";
   header.dispatchEvent(new dom.window.Event("transitionend"));
+  expect(host.inert).toBe(false);
+  expect(host.dataset.headerHidden).toBe("true");
   expect(host.style.getPropertyValue("--action-rail-header-offset")).toBe(
     "0px",
   );
   header.dataset.hidden = "false";
   header.dispatchEvent(new dom.window.Event("transitionend"));
+  expect(host.inert).toBe(true);
   expect(host.style.getPropertyValue("--action-rail-header-offset")).toBe(
     "var(--site-header-clearance, 5rem)",
   );
+  header.dataset.hidden = "true";
+  header.dispatchEvent(new dom.window.Event("transitionend"));
   collapse.click();
   expect(host.dataset.collapsed).toBe("true");
   expect(actionGroup.inert).toBe(true);
@@ -127,5 +138,44 @@ it("keeps rail visible across collapse and focus", async () => {
     behavior: "instant",
   });
   expect(host.hidden).toBe(false);
+  dom.window.close();
+});
+
+it("shows the rail when a desktop header scrolls out of view", async () => {
+  if (!script) throw new Error("Action rail script was not found");
+  const body = await render(ActionRail);
+  const dom = new JSDOM(body.innerHTML, {
+    url: "https://site.example/",
+    runScripts: "outside-only",
+  });
+  const { document } = dom.window;
+  const host = document.querySelector<HTMLElement>("[data-action-rail-host]")!;
+  const header = document.createElement("header");
+  header.dataset.autoHideHeader = "";
+  header.dataset.hidden = "false";
+  const setScrollY = (value: number) => {
+    Object.defineProperty(dom.window, "scrollY", {
+      configurable: true,
+      writable: true,
+      value,
+    });
+  };
+  Object.defineProperty(header, "offsetHeight", { value: 80 });
+  document.body.append(header);
+  setScrollY(0);
+  Object.defineProperty(dom.window, "matchMedia", {
+    value: () => ({ matches: false, addEventListener: vi.fn() }),
+  });
+  dom.window.eval(transpile(script, { target: 9 }));
+
+  expect(host.inert).toBe(true);
+  setScrollY(100);
+  dom.window.dispatchEvent(new dom.window.Event("scroll"));
+  expect(host.inert).toBe(false);
+  expect(host.dataset.headerHidden).toBe("true");
+  setScrollY(0);
+  dom.window.dispatchEvent(new dom.window.Event("scroll"));
+  expect(host.inert).toBe(true);
+  expect(host.dataset.headerHidden).toBe("false");
   dom.window.close();
 });

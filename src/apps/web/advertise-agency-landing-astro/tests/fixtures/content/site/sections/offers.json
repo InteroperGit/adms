@@ -22,10 +22,13 @@
           "y": 1
         }
       },
-      "image": "/images/carousel/neon-sign.webp",
+      "image": "/favicon.svg?desktop=1",
       "imageAlt": "Synthetic neon sign preview",
       "imageWidth": 1100,
       "imageHeight": 733,
+      "mobileImage": "/favicon.svg?mobile=1",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
       "href": "/#order-inquiry"
     },
@@ -48,10 +51,13 @@
           "y": 1
         }
       },
-      "image": "/images/carousel/storefront.webp",
+      "image": "/favicon.svg?desktop=2",
       "imageAlt": "Synthetic storefront preview",
       "imageWidth": 1081,
       "imageHeight": 646,
+      "mobileImage": "/favicon.svg?mobile=2",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
       "href": "/#order-inquiry"
     },
@@ -74,10 +80,123 @@
           "y": 1
         }
       },
-      "image": "/images/carousel/vyveski-demo.png",
+      "image": "/favicon.svg?desktop=3",
       "imageAlt": "Synthetic signage preview",
       "imageWidth": 1200,
       "imageHeight": 900,
+      "mobileImage": "/favicon.svg?mobile=3",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
+      "linkLabel": "TEST_LINKLABEL",
+      "href": "/#order-inquiry"
+    },
+    {
+      "id": 4,
+      "enabled": true,
+      "description": "Synthetic offer 4",
+      "presentation": {
+        "fontSizeRem": 1,
+        "textColor": "#ffffff",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "overlay": "dark",
+        "focalPoint": { "x": 1, "y": 1 }
+      },
+      "image": "/favicon.svg?desktop=4",
+      "imageAlt": "Synthetic offer artwork 4",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "mobileImage": "/favicon.svg?mobile=4",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
+      "linkLabel": "TEST_LINKLABEL",
+      "href": "/#order-inquiry"
+    },
+    {
+      "id": 5,
+      "enabled": true,
+      "description": "Synthetic offer 5",
+      "presentation": {
+        "fontSizeRem": 1,
+        "textColor": "#ffffff",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "overlay": "dark",
+        "focalPoint": { "x": 1, "y": 1 }
+      },
+      "image": "/favicon.svg?desktop=5",
+      "imageAlt": "Synthetic offer artwork 5",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "mobileImage": "/favicon.svg?mobile=5",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
+      "linkLabel": "TEST_LINKLABEL",
+      "href": "/#order-inquiry"
+    },
+    {
+      "id": 6,
+      "enabled": true,
+      "description": "Synthetic offer 6",
+      "presentation": {
+        "fontSizeRem": 1,
+        "textColor": "#ffffff",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "overlay": "dark",
+        "focalPoint": { "x": 1, "y": 1 }
+      },
+      "image": "/favicon.svg?desktop=6",
+      "imageAlt": "Synthetic offer artwork 6",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "mobileImage": "/favicon.svg?mobile=6",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
+      "linkLabel": "TEST_LINKLABEL",
+      "href": "/#order-inquiry"
+    },
+    {
+      "id": 7,
+      "enabled": true,
+      "description": "Synthetic offer 7",
+      "presentation": {
+        "fontSizeRem": 1,
+        "textColor": "#ffffff",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "overlay": "dark",
+        "focalPoint": { "x": 1, "y": 1 }
+      },
+      "image": "/favicon.svg?desktop=7",
+      "imageAlt": "Synthetic offer artwork 7",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "mobileImage": "/favicon.svg?mobile=7",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
+      "linkLabel": "TEST_LINKLABEL",
+      "href": "/#order-inquiry"
+    },
+    {
+      "id": 8,
+      "enabled": true,
+      "description": "Synthetic offer 8",
+      "presentation": {
+        "fontSizeRem": 1,
+        "textColor": "#ffffff",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "overlay": "dark",
+        "focalPoint": { "x": 1, "y": 1 }
+      },
+      "image": "/favicon.svg?desktop=8",
+      "imageAlt": "Synthetic offer artwork 8",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "mobileImage": "/favicon.svg?mobile=8",
+      "mobileImageWidth": 512,
+      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
       "href": "/#order-inquiry"
     }

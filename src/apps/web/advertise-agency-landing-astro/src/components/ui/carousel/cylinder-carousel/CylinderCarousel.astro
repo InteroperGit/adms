@@ -292,18 +292,19 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
     justify-content: center;
   }
 
-  /* Reveal desktop arrows on hover or keyboard focus. */
-  @media (hover: hover) and (pointer: fine) {
-    :global(.cylinder-arrow) {
+  /* Reveal controls only with a desktop pointer or keyboard focus. */
+  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    /* Hide arrows until the pointer enters the carousel. */
+    .cylinder-carousel:not(:hover) :global(.cylinder-arrow) {
       opacity: 0;
-      transition: opacity 160ms ease;
     }
 
-    .cylinder-carousel:hover :global(.cylinder-arrow),
-    .cylinder-carousel:focus-within :global(.cylinder-arrow) {
-      opacity: 0.5;
+    /* Dim controls inside the carousel until an arrow is directly hovered. */
+    .cylinder-carousel:hover :global(.cylinder-arrow) {
+      opacity: 0.55;
     }
 
+    /* Keep a hovered or keyboard-focused arrow fully visible. */
     .cylinder-carousel :global(.cylinder-arrow:hover),
     .cylinder-carousel :global(.cylinder-arrow:focus-visible) {
       opacity: 1;

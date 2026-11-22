@@ -27,6 +27,7 @@ const path = direction === "previous" ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7";
 </button>
 
 <style>
+  /* Keep the arrow visible on a circular primary-colored surface. */
   .carousel-control {
     display: grid;
     place-items: center;
@@ -35,7 +36,8 @@ const path = direction === "previous" ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7";
     min-height: 44px;
     padding: 0;
     border: 0;
-    color: #fff;
+    border-radius: 0;
+    color: var(--color-primary);
     background: transparent;
     cursor: pointer;
     pointer-events: auto;
@@ -52,16 +54,45 @@ const path = direction === "previous" ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7";
     stroke-width: 1.8;
   }
 
+  /* Retain the primary surface while pointer and press states are active. */
   .carousel-control:hover,
   .carousel-control:active {
-    color: #fff;
+    color: var(--color-primary);
     background: transparent;
   }
 
+  /* Preserve the circular surface while the keyboard focus ring is shown. */
   .carousel-control:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
     background: transparent;
     box-shadow: none;
+  }
+
+  /* Use a subdued primary circle for tablet and desktop arrow controls. */
+  @media (min-width: 48rem) {
+    .carousel-control {
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      opacity: 0.55;
+      transition: opacity 180ms ease;
+    }
+
+    /* Keep white arrows on the primary surface in every active state. */
+    .carousel-control:hover,
+    .carousel-control:active,
+    .carousel-control:focus-visible {
+      color: #fff;
+      background: var(--color-primary);
+      opacity: 1;
+    }
+  }
+
+  /* Avoid animated brightness for visitors who reduce motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-control {
+      transition: none;
+    }
   }
 </style>

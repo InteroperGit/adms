@@ -93,3 +93,32 @@ it("checks CTA fragments, dimensions, contrast, IDs and strict keys", () => {
     }).success,
   ).toBe(false);
 });
+
+it("requires a complete and valid mobile image variant", () => {
+  const withoutMobile = {
+    ...offer,
+    mobileImage: undefined,
+    mobileImageWidth: undefined,
+    mobileImageHeight: undefined,
+  };
+  const mobile = {
+    mobileImage: "/mobile.jpg",
+    mobileImageWidth: 353,
+    mobileImageHeight: 476,
+  };
+  expect(offerSchema.safeParse({ ...withoutMobile, ...mobile }).success).toBe(
+    true,
+  );
+  for (const change of [
+    { mobileImage: "/mobile.jpg" },
+    { mobileImageWidth: 353 },
+    { mobileImageHeight: 476 },
+    { ...mobile, mobileImage: "//host/mobile.jpg" },
+    { ...mobile, mobileImageWidth: 0 },
+    { ...mobile, mobileImageHeight: 476.5 },
+  ]) {
+    expect(offerSchema.safeParse({ ...withoutMobile, ...change }).success).toBe(
+      false,
+    );
+  }
+});

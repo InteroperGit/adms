@@ -12,6 +12,9 @@ export interface Offer {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
+  mobileImage?: string;
+  mobileImageWidth?: number;
+  mobileImageHeight?: number;
   linkLabel: string;
   href: string;
 }

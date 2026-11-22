@@ -73,6 +73,9 @@ UI task 171 is archived; delivery is deferred to task 173.
 
 ## Task index
 
+- [249 - Баннеры OffersCarousel](../docs/codex/tasks/fixed/20261122/249-update-offers-carousel-artwork.md):
+  complete; offer artwork, mobile behavior and focused verification passed.
+
 - [245 - Shared card interaction styles][task245]: complete; see handoff for
   checks and the user-directed exclusion of offer carousel components.
 

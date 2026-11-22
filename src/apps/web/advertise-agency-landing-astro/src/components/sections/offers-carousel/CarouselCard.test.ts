@@ -45,6 +45,30 @@ it("renders the image, caption, and link as one card", async () => {
   );
 });
 
+it("selects the mobile artwork below the tablet breakpoint", async () => {
+  const body = await render(CarouselCard, {
+    item: {
+      ...item,
+      mobileImage: "/mobile.jpg",
+      mobileImageWidth: 353,
+      mobileImageHeight: 476,
+    },
+    index: 0,
+    options,
+  });
+  const picture = body.querySelector("picture");
+
+  expect(picture?.querySelector("source")).toHaveAttribute(
+    "media",
+    "(max-width: 47.999rem)",
+  );
+  expect(picture?.querySelector("source")).toHaveAttribute(
+    "srcset",
+    "/mobile.jpg",
+  );
+  expect(picture?.querySelector("img")).toHaveAttribute("src", item.image);
+});
+
 it("omits disabled copy and action options", async () => {
   const body = await render(CarouselCard, {
     item,
