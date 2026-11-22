@@ -26,6 +26,8 @@ it("renders accessible text-only content", async () => {
   });
   const heading = getByRole(article, "heading", { level: 3 });
 
+  expect(body.firstElementChild).toBe(article);
+  expect(article).toHaveClass("card-surface", "catalog-card");
   expect(heading).toHaveAttribute("id", baseProps.titleId);
   expect(heading).toHaveTextContent(baseProps.title);
   expect(article).toHaveAttribute("aria-labelledby", baseProps.titleId);

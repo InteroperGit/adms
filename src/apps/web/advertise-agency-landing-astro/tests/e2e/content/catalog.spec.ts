@@ -1,6 +1,45 @@
 // Browser contracts for catalog search, filtering and pagination.
 import { expect, test } from "../fixtures";
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`catalog card hover and focus in ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "no-preference" });
+    await page.goto("/projects/");
+    await page
+      .locator("#cookie-banner [data-cookie-choice='accepted']")
+      .click();
+    const card = page.locator("article.catalog-card").first();
+    const link = card.getByRole("link").first();
+    const resting = await card.evaluate((element) => {
+      const { backgroundColor, borderTopColor, boxShadow } =
+        getComputedStyle(element);
+      return { backgroundColor, borderTopColor, boxShadow };
+    });
+
+    await card.hover();
+    await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+    await expect(card).toHaveCSS("background-color", resting.backgroundColor);
+    await expect(card).not.toHaveCSS(
+      "border-top-color",
+      resting.borderTopColor,
+    );
+    await expect(card).not.toHaveCSS("box-shadow", resting.boxShadow);
+
+    await page.mouse.move(0, 0);
+    await expect(card).toHaveCSS("transform", "none");
+    await expect(card).toHaveCSS("background-color", resting.backgroundColor);
+    await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
+    await expect(card).toHaveCSS("box-shadow", resting.boxShadow);
+
+    await link.focus();
+    await expect(link).toBeFocused();
+    await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+    await expect(card).toHaveCSS("background-color", resting.backgroundColor);
+    await link.blur();
+    await expect(card).toHaveCSS("transform", "none");
+  });
+}
+
 test("catalog search, filter, pagination and history share URL state", async ({
   page,
 }) => {

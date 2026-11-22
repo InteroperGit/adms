@@ -3,7 +3,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 export type Props = HTMLAttributes<"div"> & {
-  as?: "div" | "article";
+  as?: "div" | "article" | "figure";
 };
 
 const { as: Tag = "div", class: className, ...attributes } = Astro.props;
@@ -19,8 +19,9 @@ const { as: Tag = "div", class: className, ...attributes } = Astro.props;
 
 <style>
   /* Define the shared surface using the active theme. */
-  .card-surface {
-    background: color-mix(
+  :where(.card-surface) {
+    --card-lift: translateY(-0.125rem);
+    background-color: color-mix(
       in srgb,
       var(--color-base-100) 90%,
       var(--color-primary)
@@ -28,5 +29,35 @@ const { as: Tag = "div", class: className, ...attributes } = Astro.props;
     border: 1px solid var(--color-base-300);
     border-radius: var(--radius-field);
     box-shadow: var(--shadow-panel);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  /* Highlight the card when its root or any control inside receives focus. */
+  .card-surface:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-elevated);
+    transform: var(--card-lift);
+  }
+
+  /* Limit hover feedback to devices with a precise hovering pointer. */
+  @media (hover: hover) and (pointer: fine) {
+    /* Match the surface feedback available to keyboard users. */
+    .card-surface:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-elevated);
+      transform: var(--card-lift);
+    }
+  }
+
+  /* Preserve immediate feedback without movement on reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Apply the border and shadow as soon as the state changes. */
+    :where(.card-surface) {
+      --card-lift: none;
+      transition: none;
+    }
   }
 </style>
