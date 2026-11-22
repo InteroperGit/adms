@@ -11,15 +11,15 @@ it("renders caller cards in an accessible scroll region", async () => {
     label: "Guarantees",
   });
   const region = body.querySelector(".card-carousel");
+  const viewport = region?.querySelector(":scope > .card-carousel-viewport");
 
   expect(region).toHaveAttribute("role", "region");
   expect(region).toHaveAttribute("aria-label", "Guarantees");
   expect(region).toHaveAttribute("aria-roledescription", "карусель");
-  expect(body.querySelector(".card-carousel-viewport")).toHaveAttribute(
-    "tabindex",
-    "0",
-  );
-  expect(body.querySelectorAll(".card-carousel-track > a")).toHaveLength(2);
+  expect(viewport).toHaveAttribute("tabindex", "0");
+  expect(
+    viewport?.querySelectorAll(":scope > .card-carousel-track > a"),
+  ).toHaveLength(2);
   expect(body.querySelector(".card-carousel-controls")).toBeNull();
 });
 

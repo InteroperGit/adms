@@ -97,6 +97,7 @@ const { items, label, ordered: isOrdered } = props;
 <style>
   /* Anchor the overlay arrows to the visible scrolling region. */
   .card-carousel {
+    display: flow-root;
     min-width: 0;
     position: relative;
   }
@@ -156,11 +157,17 @@ const { items, label, ordered: isOrdered } = props;
 
   /* Contain touch scrolling and preserve a keyboard focus destination. */
   .card-carousel-viewport {
+    --card-carousel-shadow-space: 2.25rem;
     cursor: grab;
+    margin-block: calc(-1 * var(--card-carousel-shadow-space));
+    margin-inline: calc(-1 * var(--site-gutter));
     min-width: 0;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    padding-block: var(--card-carousel-shadow-space);
+    padding-inline: var(--site-gutter);
     scroll-behavior: smooth;
+    scroll-padding-inline: var(--site-gutter);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     touch-action: pan-y pinch-zoom;
@@ -214,9 +221,21 @@ const { items, label, ordered: isOrdered } = props;
     scroll-snap-stop: always;
   }
 
-  /* Finish at the final card's right edge instead of leaving trailing space. */
+  /* Snap the final card to the original content edge. */
   .card-carousel-track :global(> :last-child) {
+    position: relative;
     scroll-snap-align: end;
+  }
+
+  /* Include the trailing paint gutter in the scrollable overflow. */
+  .card-carousel-track :global(> :last-child::after) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+    inline-size: var(--site-gutter);
+    block-size: 1px;
+    pointer-events: none;
+    content: "";
   }
 
   /* Remove programmatic and touch-scroll animation for reduced motion. */

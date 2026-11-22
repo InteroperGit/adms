@@ -4,6 +4,7 @@
 // in the content loader. Local image keys resolve through Astro assets.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import Card from "@/components/ui/Card.astro";
 import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import { formatPricingPrice } from "@/validation/policies/pricingPublication";
@@ -42,7 +43,8 @@ const referenceDate = price.asOf
   : null;
 ---
 
-<article
+<Card
+  as="article"
   class="pricing-example"
   aria-labelledby={headingId}
 >
@@ -152,18 +154,19 @@ const referenceDate = price.asOf
       )}
     </div>
   </div>
-</article>
+</Card>
 
 <style>
-  /* Divide complete scopes rather than enclosing them in decorated cards. */
+  /* Keep the scope and actions stacked at every carousel width. */
   .pricing-example {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
     padding: 1.25rem;
-    border: 1px solid var(--site-control-border);
     border-radius: var(--radius-panel);
-    background: var(--color-base-100);
+    border-color: var(--site-control-border);
+    background-color: var(--color-base-100);
+    box-shadow: none;
     overflow-wrap: anywhere;
   }
 

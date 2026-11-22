@@ -2,6 +2,7 @@
 import { blockExternalRequests, expect, test } from "./fixtures";
 
 const MOUSE_DRAG_DISTANCE_PX = 240;
+const MOUSE_START_INSET_PX = 30;
 const TOUCH_DRAG_DISTANCE_PX = 180;
 const TOUCH_START_INSET_PX = 30;
 const TOUCH_POINTER_ID = 1;
@@ -11,6 +12,7 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
   page,
   browserName,
 }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
@@ -85,8 +87,12 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
     (card) => getComputedStyle(card).backgroundColor,
   );
   await firstCard.hover();
+  await expect(firstCard).toHaveCSS("transform", /matrix\(.*-2\)$/);
   await expect(firstCard).toHaveCSS("background-color", initialBackground);
   await firstCard.click();
+  await expect(firstCard).toBeFocused();
+  await page.mouse.move(0, 0);
+  await expect(firstCard).toHaveCSS("transform", /matrix\(.*-2\)$/);
   await expect(firstCard).toHaveCSS("background-color", initialBackground);
   const controls = carousel.locator(".card-carousel-controls");
   await carousel.hover();
@@ -117,10 +123,10 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
     .poll(() =>
       items.last().evaluate((card) => {
         const bounds = card.getBoundingClientRect();
-        const scrollViewport =
-          card.parentElement!.parentElement!.parentElement!;
-        const viewportBounds = scrollViewport.getBoundingClientRect();
-        return Math.abs(bounds.right - viewportBounds.right);
+        const carouselBounds = card
+          .closest(".card-carousel")!
+          .getBoundingClientRect();
+        return Math.abs(bounds.right - carouselBounds.right);
       }),
     )
     .toBeLessThanOrEqual(GEOMETRY_TOLERANCE_PX);
@@ -201,7 +207,7 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
   if (!bounds) {
     throw new Error("Ordering carousel viewport is not visible");
   }
-  const startX = bounds.x + bounds.width / 2;
+  const startX = bounds.x + bounds.width - MOUSE_START_INSET_PX;
   const startY = bounds.y + bounds.height / 2;
   const firstItemLeft = await items
     .first()

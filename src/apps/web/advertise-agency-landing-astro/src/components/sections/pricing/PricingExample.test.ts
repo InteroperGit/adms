@@ -13,7 +13,9 @@ it("renders specs, work lists, demo context and inquiry", async () => {
   const item = example();
   item.href = "/projects/42/";
   const body = await render(PricingExample, { example: item, ...labels });
-  expect(getByRole(body, "article")).toHaveAccessibleName(item.title);
+  const article = getByRole(body, "article", { name: item.title });
+  expect(body.firstElementChild).toBe(article);
+  expect(article).toHaveClass("card-surface", "pricing-example");
   expect(getByRole(body, "heading", { level: 3 })).toHaveTextContent(
     item.title,
   );

@@ -9,7 +9,9 @@ it("renders a numbered list item with its configured heading", async () => {
   const body = await render(Component, { step, number: 1 });
   const item = body.querySelector(":scope > article")!;
 
+  expect(item).toHaveClass("card-surface", "ordering-card");
   expect(item).toHaveAttribute("tabindex", "0");
+  expect(item).toHaveAccessibleName(step.title);
   expect(item.querySelector(".ordering-step-number")).toHaveTextContent("01");
   expect(item.querySelector("h3")).toHaveTextContent(step.title);
   expect(item.querySelectorAll(".ordering-responsibilities ul")).toHaveLength(

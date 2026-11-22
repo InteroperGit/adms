@@ -13,9 +13,11 @@ test("pricing carousel cards fit across breakpoints", async ({
   page,
   browserName,
 }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
+  await page.mouse.move(0, 0);
 
   const carousel = page.locator("#pricing .card-carousel");
   const viewport = carousel.locator(".card-carousel-viewport");
@@ -33,6 +35,14 @@ test("pricing carousel cards fit across breakpoints", async ({
 
   for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
     await page.setViewportSize({ width, height: 844 });
+    await page.mouse.move(0, 0);
+    await expect
+      .poll(() =>
+        cards.evaluateAll((elements) =>
+          elements.every((card) => getComputedStyle(card).transform === "none"),
+        ),
+      )
+      .toBe(true);
     const geometry = await viewport.evaluate((node, tolerance) => {
       const bounds = node.getBoundingClientRect();
       const cardBounds = [
@@ -250,7 +260,13 @@ test("pricing carousel cards fit across breakpoints", async ({
     node.style.removeProperty("scroll-snap-type");
   });
 
-  const inquiry = cards.first().locator(".pricing-inquiry");
+  const card = cards.first();
+  const inquiry = card.locator(".pricing-inquiry");
+  await card.hover();
+  await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+  await expect(card).toHaveCSS("background-color", textSurfaceColors.pricing);
+  await page.mouse.move(0, 0);
+  await expect(card).toHaveCSS("transform", "none");
   await inquiry.focus();
   if (browserName === "firefox") {
     await page.keyboard.press("Tab");
@@ -259,6 +275,8 @@ test("pricing carousel cards fit across breakpoints", async ({
     await page.keyboard.press("ArrowRight");
   }
   await expect(inquiry).toBeFocused();
+  await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+  await expect(card).toHaveCSS("background-color", textSurfaceColors.pricing);
   await expect
     .poll(() => inquiry.evaluate((node) => node.matches(":focus-visible")))
     .toBe(true);
@@ -305,18 +323,25 @@ test("a single pricing card fills the carousel with reduced motion", async ({
   const geometry = await viewport.evaluate((node) => {
     const track = node.querySelector<HTMLElement>(".card-carousel-track")!;
     const card = node.querySelector<HTMLElement>(".pricing-example")!;
+    const carousel = node.closest(".card-carousel")!;
+    const carouselBounds = carousel.getBoundingClientRect();
+    const viewportBounds = node.getBoundingClientRect();
+    const cardBounds = card.getBoundingClientRect();
     return {
-      viewportWidth: node.clientWidth,
-      cardWidth: card.getBoundingClientRect().width,
+      cardStartOffset: cardBounds.left - carouselBounds.left,
+      cardEndOffset: carouselBounds.right - cardBounds.right,
+      paintSpaceStart: cardBounds.left - viewportBounds.left,
+      paintSpaceEnd: viewportBounds.right - cardBounds.right,
       cardBasis: getComputedStyle(card).flexBasis,
       hasOnlyChild: track.matches(":has(> :only-child)"),
       trackChildren: track.children.length,
       scrollBehavior: getComputedStyle(node).scrollBehavior,
     };
   });
-  expect(geometry.cardWidth, JSON.stringify(geometry)).toBe(
-    geometry.viewportWidth,
-  );
+  expect(geometry.cardStartOffset, JSON.stringify(geometry)).toBe(0);
+  expect(geometry.cardEndOffset, JSON.stringify(geometry)).toBe(0);
+  expect(geometry.paintSpaceStart).toBeGreaterThan(0);
+  expect(geometry.paintSpaceEnd).toBeGreaterThan(0);
   expect(geometry.scrollBehavior).toBe("auto");
 });
 

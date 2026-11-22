@@ -1,4 +1,6 @@
 ---
+// Render a focusable step and its responsibilities.
+import Card from "@/components/ui/Card.astro";
 import type { OrderingProcessStep as StepData } from "@/types/orderingProcess";
 import OrderingResponsibilities from "./OrderingResponsibilities.astro";
 
@@ -11,7 +13,8 @@ const { step, number } = Astro.props;
 const headingId = `${step.id}-heading`;
 ---
 
-<article
+<Card
+  as="article"
   class="ordering-card"
   tabindex="0"
   aria-labelledby={headingId}
@@ -33,24 +36,17 @@ const headingId = `${step.id}-heading`;
     customerProvides={step.customerProvides}
     agencyHandles={step.agencyHandles}
   />
-</article>
+</Card>
 
 <style>
-  /* Separate cards from the section surface while preserving theme tokens. */
+  /* Fill the ordered carousel item and allow long descriptions to wrap. */
   .ordering-card {
     height: 100%;
     padding: 1.25rem;
-    border: 1px solid var(--site-control-border);
     border-radius: var(--radius-panel);
-    background: var(--color-base100);
-    box-shadow: var(--shadow-panel);
+    border-color: var(--site-control-border);
+    background-color: transparent;
     overflow-wrap: anywhere;
-  }
-
-  /* Keep keyboard location distinct from the focused card surface. */
-  .ordering-card:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
   }
 
   /* Keep the number visible without changing ordered-list semantics. */

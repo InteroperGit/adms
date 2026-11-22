@@ -1,6 +1,7 @@
 ---
 // Render one business solution with its evidence and inquiry action.
 
+import Card from "@/components/ui/Card.astro";
 import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import BusinessSolutionGallery from "./media/BusinessSolutionGallery.astro";
@@ -13,7 +14,8 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<article
+<Card
+  as="article"
   class="solution-item"
   aria-labelledby={`solution-${item.id}`}
 >
@@ -65,7 +67,7 @@ const { item } = Astro.props;
   >
     {item.inquiryLabel}
   </Button>
-</article>
+</Card>
 
 <style>
   /* Use a bordered panel to separate long, content-driven examples. */
@@ -79,9 +81,10 @@ const { item } = Astro.props;
     min-width: 0;
     padding: var(--solution-card-vertical-padding) var(--solution-card-padding);
     padding-block-end: var(--solution-card-bottom-padding);
-    border: 1px solid var(--site-control-border);
     border-radius: var(--radius-box);
-    background: var(--color-base-100);
+    border-color: var(--site-control-border);
+    background-color: var(--color-base-100);
+    box-shadow: none;
     overflow: hidden;
     overflow-wrap: anywhere;
   }

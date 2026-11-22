@@ -16,10 +16,12 @@ if (!item) {
 
 it("renders the labelled solution and its inquiry action", async () => {
   const body = await render(Component, { item });
-  const article = getByRole(body, "article");
+  const article = getByRole(body, "article", { name: item.title });
   const heading = getByRole(article, "heading", { level: 3 });
   const action = article.querySelector(".solution-inquiry");
 
+  expect(body.firstElementChild).toBe(article);
+  expect(article).toHaveClass("card-surface", "solution-item");
   expect(article.firstElementChild).toHaveClass("solution-gallery");
   expect(heading).toHaveAttribute("id", `solution-${item.id}`);
   expect(article).toHaveAttribute("aria-labelledby", heading.id);

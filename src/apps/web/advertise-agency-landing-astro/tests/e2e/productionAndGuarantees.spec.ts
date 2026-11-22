@@ -3,6 +3,7 @@ import { expect, test } from "./fixtures";
 
 const GUIDANCE_CARD_COUNT = 6;
 const MOUSE_DRAG_DISTANCE_PX = 320;
+const MOUSE_START_INSET_PX = 30;
 const TOUCH_DRAG_DISTANCE_PX = 240;
 const TOUCH_START_INSET_PX = 30;
 const TOUCH_POINTER_ID = 1;
@@ -12,6 +13,7 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   page,
   browserName,
 }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
@@ -23,12 +25,14 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   await expect(cards).toHaveCount(GUIDANCE_CARD_COUNT);
   await expect(carousel).toHaveAttribute("aria-label", "Наши гарантии");
   await expect(section.locator(".production-photos")).toHaveCount(0);
-  await expect(section.locator(".warranty-group")).toHaveCount(0);
+  await expect(section.locator(".warranty-group")).toHaveCount(1);
+  await expect(section.locator(".production-group")).toHaveCount(1);
   await expect(section.locator(".maintenance-group")).toHaveCount(0);
 
   const firstCard = cards.first();
   await firstCard.focus();
   await expect(firstCard).toBeFocused();
+  await expect(firstCard).toHaveCSS("transform", /matrix\(.*-2\)$/);
   await expect(controls).toBeHidden();
   expect(
     await firstCard.evaluate((card) => {
@@ -117,7 +121,7 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   if (!mobileBounds) {
     throw new Error("Card carousel viewport is not visible");
   }
-  const dragStartX = mobileBounds.x + mobileBounds.width / 2;
+  const dragStartX = mobileBounds.x + mobileBounds.width - MOUSE_START_INSET_PX;
   const dragY = mobileBounds.y + mobileBounds.height / 2;
   await page.mouse.move(dragStartX, dragY);
   await page.mouse.down();
@@ -138,8 +142,8 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   await expect
     .poll(() =>
       cards.last().evaluate((card) => {
-        const viewport =
-          card.parentElement!.parentElement!.getBoundingClientRect();
+        const carousel = card.closest(".card-carousel")!;
+        const viewport = carousel.getBoundingClientRect();
         return Math.abs(card.getBoundingClientRect().right - viewport.right);
       }),
     )
@@ -170,5 +174,77 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
       await viewport.evaluate((node) => node.scrollWidth - node.clientWidth),
     ).toBeLessThanOrEqual(GEOMETRY_TOLERANCE_PX);
     await expect(cards).toHaveCount(GUIDANCE_CARD_COUNT);
+  }
+});
+
+test("outer carousel cards leave room for their keyboard outline", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const carousel = page.locator("#production-and-guarantees .card-carousel");
+  const viewport = carousel.locator(".card-carousel-viewport");
+  const cards = carousel.locator("article");
+  for (const side of ["left", "right"] as const) {
+    const card = side === "left" ? cards.first() : cards.last();
+    await viewport.press(side === "left" ? "Home" : "End");
+    await expect
+      .poll(() =>
+        viewport.evaluate((element, edge) => {
+          const max = element.scrollWidth - element.clientWidth;
+          const target = edge === "left" ? 0 : max;
+          return Math.abs(element.scrollLeft - target);
+        }, side),
+      )
+      .toBeLessThanOrEqual(GEOMETRY_TOLERANCE_PX);
+    await card.focus();
+    await expect(card).toHaveCSS("outline-style", "solid");
+    await expect
+      .poll(() =>
+        card.evaluate((element, edge) => {
+          const viewport = element.closest(".card-carousel-viewport")!;
+          const viewportBounds = viewport.getBoundingClientRect();
+          const cardBounds = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          const outline =
+            parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+          const paintSpace =
+            edge === "left"
+              ? cardBounds.left - viewportBounds.left
+              : viewportBounds.right - cardBounds.right;
+          return paintSpace > outline;
+        }, side),
+      )
+      .toBe(true);
+  }
+});
+
+test("focus highlights published evidence and warranty cards", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const section = page.locator("#production-and-guarantees");
+  const cards = section.locator(".production-group article, .warranty-card");
+  await expect(cards).toHaveCount(2);
+
+  for (const card of await cards.all()) {
+    const border = await card.evaluate((element) => {
+      return getComputedStyle(element).borderTopColor;
+    });
+    await card.focus();
+    await expect(card).toBeFocused();
+    await expect(card).toHaveCSS("outline-style", "solid");
+    await expect(card).not.toHaveCSS("border-top-color", border);
+    await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(card).toHaveCSS("transform", "none");
+    await expect(card).toHaveCSS("transition-property", "none");
+    await expect(card).not.toHaveCSS("border-top-color", border);
+
+    await card.evaluate((element: HTMLElement) => element.blur());
+    await expect(card).toHaveCSS("border-top-color", border);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
   }
 });
