@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import { getImageMetadata } from "@/components/ui/media/resolveImage";
 import type { CarouselItem } from "@/types/imageCarousel";
 import { carouselOptionsSchema } from "@/validation/imageCarousel";
 import CarouselCard from "./CarouselCard.astro";
@@ -67,6 +68,48 @@ it("selects the mobile artwork below the tablet breakpoint", async () => {
     "/mobile.jpg",
   );
   expect(picture?.querySelector("img")).toHaveAttribute("src", item.image);
+});
+
+it("keeps noninitial slide images lazy", async () => {
+  const body = await render(CarouselCard, {
+    item,
+    index: 1,
+    options,
+  });
+  const image = body.querySelector("img");
+
+  expect(image).toHaveAttribute("loading", "lazy");
+  expect(image).toHaveAttribute("fetchpriority", "auto");
+});
+
+it("creates candidates for both art directions without upscaling", async () => {
+  const desktop = "/src/assets/introduction/storefront-sign.webp";
+  const mobile = "/src/assets/services/vyveski-demo.png";
+  const desktopOriginal = getImageMetadata(desktop)!;
+  const mobileOriginal = getImageMetadata(mobile)!;
+  const body = await render(CarouselCard, {
+    item: {
+      ...item,
+      image: desktop,
+      imageWidth: desktopOriginal.width,
+      imageHeight: desktopOriginal.height,
+      mobileImage: mobile,
+      mobileImageWidth: mobileOriginal.width,
+      mobileImageHeight: mobileOriginal.height,
+    },
+    index: 0,
+    options,
+  });
+  const source = body.querySelector("picture source");
+  const image = body.querySelector("picture img");
+
+  expect(source?.getAttribute("srcset")).toContain("320w");
+  expect(source?.getAttribute("srcset")).toContain(`${mobileOriginal.width}w`);
+  expect(source?.getAttribute("sizes")).toBe("100vw");
+  expect(image?.getAttribute("srcset")).toContain("320w");
+  expect(image?.getAttribute("srcset")).toContain(`${desktopOriginal.width}w`);
+  expect(image).toHaveAttribute("loading", "eager");
+  expect(image).toHaveAttribute("fetchpriority", "high");
 });
 
 it("omits disabled copy and action options", async () => {

@@ -1,8 +1,9 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { CarouselItem, CarouselOptions } from "@/types/imageCarousel";
 import type { Offer } from "@/types/offer";
+import { getResponsiveWidths } from "@/components/ui/media/resolveImage";
 
 interface Props {
   item: CarouselItem &
@@ -12,22 +13,49 @@ interface Props {
 }
 
 const { item, index, options } = Astro.props;
-const originals = import.meta.glob<ImageMetadata>(
+const bundledOriginals = import.meta.glob<ImageMetadata>(
   "/src/assets/**/*.{avif,jpeg,jpg,png,webp}",
   { eager: true, import: "default" },
 );
-const original = originals[item.image];
-if (item.image.startsWith("/src/assets/") && !original) {
+const provisionedOriginals = import.meta.glob<ImageMetadata>(
+  "@generated-output/offers-responsive-images/*.{jpg,jpeg}",
+  { eager: true, import: "default" },
+);
+const originalFor = (src: string) => {
+  if (!src.startsWith("/images/offers/")) return bundledOriginals[src];
+  const filename = src.split("/").at(-1);
+  return Object.entries(provisionedOriginals).find(([path]) =>
+    path.endsWith(`/${filename}`),
+  )?.[1];
+};
+const desktopOriginal = originalFor(item.image);
+const mobileOriginal = item.mobileImage
+  ? originalFor(item.mobileImage)
+  : undefined;
+if (item.image.startsWith("/src/assets/") && !desktopOriginal) {
   throw new Error(`Carousel image missing: ${item.image}`);
 }
-const widths = original
-  ? [
-      ...new Set([
-        ...[320, 640].filter((width) => width < original.width),
-        original.width,
-      ]),
-    ]
-  : [];
+if (item.image.startsWith("/images/offers/") && !desktopOriginal) {
+  throw new Error(`Provisioned offer image missing: ${item.image}`);
+}
+if (item.mobileImage?.startsWith("/images/offers/") && !mobileOriginal) {
+  throw new Error(`Provisioned offer image missing: ${item.mobileImage}`);
+}
+const sizes = "100vw";
+const desktopImage = desktopOriginal
+  ? await getImage({
+      src: desktopOriginal,
+      widths: getResponsiveWidths(desktopOriginal.width),
+      sizes,
+    })
+  : undefined;
+const mobileImage = mobileOriginal
+  ? await getImage({
+      src: mobileOriginal,
+      widths: getResponsiveWidths(mobileOriginal.width),
+      sizes,
+    })
+  : undefined;
 const presentation = item.presentation;
 const mobileFocalPoint =
   presentation.mobileFocalPoint ?? presentation.focalPoint;
@@ -52,37 +80,29 @@ const loadEagerly = index === 0 && options.eagerFirst;
     "--offers-description-color": presentation.textColor,
   }}
 >
-  {original ? (
-    <Image
-      src={original}
+  <picture>
+    {item.mobileImage && (
+      <source
+        media="(max-width: 47.999rem)"
+        srcset={mobileImage?.srcSet.attribute ?? item.mobileImage}
+        sizes={mobileImage ? sizes : undefined}
+        width={item.mobileImageWidth}
+        height={item.mobileImageHeight}
+      />
+    )}
+    <img
+      src={desktopImage?.src ?? item.image}
+      srcset={desktopImage?.srcSet.attribute}
+      sizes={desktopImage ? sizes : undefined}
       alt={item.imageAlt}
-      widths={widths}
-      sizes="100vw"
+      width={item.imageWidth}
+      height={item.imageHeight}
       draggable="false"
       loading={loadEagerly ? "eager" : "lazy"}
+      fetchpriority={loadEagerly ? "high" : "auto"}
       decoding="async"
     />
-  ) : (
-    <picture>
-      {item.mobileImage && (
-        <source
-          media="(max-width: 47.999rem)"
-          srcset={item.mobileImage}
-          width={item.mobileImageWidth}
-          height={item.mobileImageHeight}
-        />
-      )}
-      <img
-        src={item.image}
-        alt={item.imageAlt}
-        width={item.imageWidth}
-        height={item.imageHeight}
-        draggable="false"
-        loading={loadEagerly ? "eager" : "lazy"}
-        decoding="async"
-      />
-    </picture>
-  )}
+  </picture>
   {visibleDescription || visibleLink ? (
     <div class="offers-track-copy">
       {visibleDescription && <p>{visibleDescription}</p>}
@@ -122,12 +142,14 @@ const loadEagerly = index === 0 && options.eagerFirst;
     object-position: var(--offers-focal-point);
   }
 
+  /* Keep actions and copy within the slide despite the reserved dot space. */
   .offers-track-copy {
     z-index: 1;
     display: grid;
     align-content: var(--offers-copy-align, end);
     justify-items: var(--offers-copy-justify, start);
     gap: 1rem;
+    box-sizing: border-box;
     height: 100%;
     padding: clamp(2rem, 4vw, 3rem)
       max(var(--site-gutter), calc(var(--arrow-size) + 2rem));
@@ -220,6 +242,13 @@ const loadEagerly = index === 0 && options.eagerFirst;
     .offers-track-copy {
       padding: 1.5rem;
       padding-block-end: calc(var(--dot-size, 2.75rem) + 1rem);
+    }
+  }
+
+  /* Wrap the eight 44px indicators instead of overlapping the phone action. */
+  @media (max-width: 351.999px) {
+    .offers-track-copy {
+      padding-block-end: calc(var(--dot-size, 2.75rem) * 2 + 1rem);
     }
   }
 </style>

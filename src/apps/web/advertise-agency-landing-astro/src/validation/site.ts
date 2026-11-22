@@ -25,6 +25,17 @@ const linkSchema = z
 
 export const siteSchema = z
   .object({
+    outputCatalog: z
+      .string()
+      .min(1)
+      .refine(
+        (value) =>
+          !value.startsWith("/") &&
+          !value.includes("\\") &&
+          value !== "." &&
+          !value.split("/").includes(".."),
+        "Must be a relative directory within the project",
+      ),
     title: z.string(),
     description: z.string(),
     logoText: z.string(),

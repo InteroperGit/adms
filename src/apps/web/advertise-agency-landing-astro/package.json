@@ -6,7 +6,7 @@
     "node": ">=22.22.0"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/prepareOfferImages.mjs && astro dev",
     "clean:temp": "node scripts/cleanTemp.mjs",
     "clean:temp:apply": "node scripts/cleanTemp.mjs --apply",
     "clean:temp:output": "node scripts/cleanTemp.mjs --all",
@@ -30,7 +30,7 @@
     "test:publication-policy": "node scripts/testPublicationPolicy.mjs",
     "test:clean-temp": "node --test scripts/cleanTemp.test.mjs",
     "verify:quality": "node scripts/verifyBuiltQuality.mjs",
-    "build": "astro build",
+    "build": "node scripts/prepareOfferImages.mjs && astro build",
     "verify:external": "node scripts/verifyExternalAssets.mjs",
     "verify:release": "node scripts/verifyReleaseMetadata.mjs",
     "preview": "astro preview",

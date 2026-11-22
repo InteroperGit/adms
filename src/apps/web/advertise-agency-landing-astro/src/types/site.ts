@@ -26,6 +26,7 @@ export interface YandexReviewsConfig {
 }
 
 export interface SiteConfig {
+  outputCatalog: string;
   title: string;
   description: string;
   logoText: string;

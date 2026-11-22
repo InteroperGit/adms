@@ -8,6 +8,9 @@ import { siteSchema } from "./site";
 it("enforces the site settings contract", () => {
   expectContentContract(siteSchema, fixture);
   expect(siteSchema.parse(fixture)).toEqual(fixture);
+  expect(
+    siteSchema.safeParse({ ...fixture, outputCatalog: "../outside" }),
+  ).toMatchObject({ success: false });
 });
 
 it("reports the source when nested site settings are invalid", () => {

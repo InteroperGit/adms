@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
-import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { relative, resolve, sep } from "node:path";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
@@ -10,6 +11,25 @@ const contentRoot =
   process.env.E2E_CONTENT_ROOT ??
   process.env.CI_CONTENT_ROOT ??
   "./data/content";
+const siteSettings = JSON.parse(
+  readFileSync(resolve(contentRoot, "site/settings/site.json"), "utf8"),
+);
+if (
+  typeof siteSettings.outputCatalog !== "string" ||
+  siteSettings.outputCatalog.length === 0
+) {
+  throw new Error("Site outputCatalog must be configured");
+}
+const outputCatalog = resolve(siteSettings.outputCatalog);
+const outputCatalogRelative = relative(process.cwd(), outputCatalog);
+if (
+  outputCatalogRelative === ".." ||
+  outputCatalogRelative.startsWith(`..${sep}`) ||
+  outputCatalogRelative === ""
+) {
+  throw new Error("Site outputCatalog must be a non-root project directory");
+}
+const outputCatalogGlob = outputCatalogRelative.split(sep).join("/");
 
 export default defineConfig({
   integrations: [mdx()],
@@ -27,6 +47,10 @@ export default defineConfig({
     resolve: {
       alias: [
         {
+          find: "@generated-output",
+          replacement: outputCatalog,
+        },
+        {
           find: "@/data/content",
           replacement: resolve(contentRoot),
         },
@@ -35,7 +59,13 @@ export default defineConfig({
     plugins: [tailwindcss()],
     server: {
       fs: {
-        deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/output/**"],
+        deny: [
+          ".env",
+          ".env.*",
+          "*.{crt,pem}",
+          "**/.git/**",
+          `**/${outputCatalogGlob}/!(offers-responsive-images)/**`,
+        ],
       },
       watch: {
         // Skip tooling and artifacts; keep runtime content watched.

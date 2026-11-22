@@ -20,9 +20,43 @@ test("renders slides once and shows the first without JS", async ({
   await context.close();
 });
 
+test("keeps CTA usable after artwork fails without JavaScript", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  await blockExternalRequests(context);
+  const page = await context.newPage();
+  await page.goto("/");
+  const firstSlide = page.locator("#offers [data-cylinder-slide]").first();
+  const image = firstSlide.locator("img");
+  await image.evaluate((element) => {
+    (element as HTMLImageElement).src = "/missing-offer-artwork.jpg";
+  });
+  await expect
+    .poll(() =>
+      image.evaluate((element) => (element as HTMLImageElement).complete),
+    )
+    .toBe(true);
+  await expect(image).toHaveJSProperty("naturalWidth", 0);
+  await expect(firstSlide.locator(".offers-track-link")).toHaveAttribute(
+    "href",
+    "/#order-inquiry",
+  );
+  await expect(firstSlide.locator(".offers-track-link")).toBeVisible();
+  await context.close();
+});
+
 test("selects and decodes artwork at each breakpoint", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  const mediaRequests = new Set<string>();
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/favicon.svg" && url.search) {
+      mediaRequests.add(url.pathname + url.search);
+    }
+  });
   for (const width of [320, 375, 767, 768, 1280]) {
+    mediaRequests.clear();
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const carousel = page.locator("#offers cylinder-carousel");
@@ -40,6 +74,10 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
     expect(
       new URL(currentSource).pathname + new URL(currentSource).search,
     ).toBe(`/favicon.svg?${variant}=1`);
+    expect(mediaRequests.has(`/favicon.svg?${variant}=1`)).toBe(true);
+    expect(
+      [...mediaRequests].every((source) => source.includes(`?${variant}=`)),
+    ).toBe(true);
     const decoded = await image.evaluate(async (element) => {
       const img = element as HTMLImageElement;
       try {
@@ -50,6 +88,7 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
       }
     });
     expect(decoded).toBe(true);
+    await expect(slides.first().locator(".offers-track-link")).toBeVisible();
   }
 });
 
@@ -83,7 +122,11 @@ test("keeps offer dots and caption plates visible in both themes", async ({
     });
 
     expect(surfaces.dotColor).toBe(surfaces.primaryColor);
-    expect(surfaces.arrowColor).toBe(surfaces.primaryColor);
+    expect(surfaces.arrowColor).toBe(
+      (page.viewportSize()?.width ?? 0) >= 768
+        ? "rgb(255, 255, 255)"
+        : surfaces.primaryColor,
+    );
     expect(surfaces.captionColor).toBe("rgb(255, 255, 255)");
     expect(surfaces.captionBackground).not.toBe("rgba(0, 0, 0, 0)");
     expect(surfaces.captionBackground).not.toBe("rgb(255, 255, 255)");
@@ -112,6 +155,17 @@ test("keeps the mobile offer action above the wrapped dots", async ({
     expect(actionBounds).not.toBeNull();
     expect(dotBounds).not.toBeNull();
     expect(actionBounds!.y + actionBounds!.height).toBeLessThan(dotBounds!.y);
+    const primaryColor = await page.locator("#offers").evaluate((root) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--color-primary)";
+      root.append(probe);
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    });
+    const arrow = page.locator("#offers .cylinder-arrow").first();
+    await expect(arrow).toHaveCSS("color", primaryColor);
+    await expect(arrow).toHaveCSS("border-radius", "0px");
   }
 });
 
@@ -197,7 +251,7 @@ test("moves existing slides with keyboard and pointer controls", async ({
   await dots.nth(7).click();
   await expect(slides.nth(7)).toHaveAttribute("data-active", "true");
   await expect(slides.nth(7)).toHaveCSS("transition", /^none/);
-  await expect(next).toHaveCSS("opacity", "0.5");
+  await expect(next).toHaveCSS("opacity", "0.55");
   const nextBounds = await next.boundingBox();
   if (!nextBounds) {
     throw new Error("The next carousel control should be visible");
@@ -207,11 +261,70 @@ test("moves existing slides with keyboard and pointer controls", async ({
     nextBounds.y + nextBounds.height / 2,
   );
   await expect(next).toHaveCSS("opacity", "1");
-  await expect(next).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const primaryColor = await page.locator("#offers").evaluate((root) => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--color-primary)";
+    root.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  await expect(next).toHaveCSS("background-color", primaryColor);
   await page.mouse.down();
-  await expect(next).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(next).toHaveCSS("background-color", primaryColor);
   await page.mouse.up();
   await expect(slides.nth(0)).toHaveAttribute("data-active", "true");
+});
+
+test("hides desktop arrows outside the carousel", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const carousel = page.locator("#offers cylinder-carousel");
+  const next = carousel.locator("[data-cylinder-next]");
+  await expect(carousel).toHaveAttribute("data-ready", "true");
+
+  await page.mouse.move(0, 0);
+  await expect(next).toHaveCSS("opacity", "0");
+  await carousel.hover();
+  await expect(next).toHaveCSS("opacity", "0.55");
+  await next.hover();
+  await expect(next).toHaveCSS("opacity", "1");
+  await next.focus();
+  await expect(next).toHaveCSS("opacity", "1");
+});
+
+test("touch users can advance to the next offer", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 375, height: 812 },
+    hasTouch: true,
+  });
+  await blockExternalRequests(context);
+  const page = await context.newPage();
+  await page.goto("/");
+  const carousel = page.locator("#offers cylinder-carousel");
+  const next = carousel.locator("[data-cylinder-next]");
+  const slides = carousel.locator("[data-cylinder-slide]");
+  await expect(carousel).toHaveAttribute("data-ready", "true");
+  const primaryColor = await page.locator("#offers").evaluate((root) => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--color-primary)";
+    root.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  await expect(next).toHaveCSS("color", primaryColor);
+  const bounds = await next.boundingBox();
+  if (!bounds) {
+    throw new Error("The mobile next arrow should have visible bounds");
+  }
+  await page.touchscreen.tap(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height / 2,
+  );
+  await expect(slides.nth(1)).toHaveAttribute("data-active", "true");
+  await context.close();
 });
 
 test("keeps mobile previews hidden and frame within the viewport", async ({

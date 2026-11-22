@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { preview } from "astro";
+import { prepareOfferImages } from "./prepareOfferImages.mjs";
 import {
   fixtureSourcePath,
   validateContentManifest,
@@ -136,6 +137,10 @@ await cp(
   resolve(root, "fixtures/articles"),
   { recursive: true },
 );
+await prepareOfferImages({
+  source: resolve(root, "no-provisioned-offer-images"),
+  contentRoot: root,
+});
 
 const env = {
   ...process.env,
