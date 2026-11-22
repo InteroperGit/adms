@@ -2,7 +2,12 @@
 // Astro performs encoding; this boundary owns lookup, limits and metadata.
 import { beforeEach, expect, it, vi } from "vitest";
 import { getImage } from "astro:assets";
-import { getImageMetadata, resolveImage } from "./resolveImage";
+import {
+  getImageMetadata,
+  getResponsiveWidths,
+  getVectorImageUrl,
+  resolveImage,
+} from "./resolveImage";
 
 vi.mock("astro:assets", () => ({
   getImage: vi.fn().mockResolvedValue({ src: "/optimized.webp" }),
@@ -33,7 +38,11 @@ beforeEach(() => {
 it(
   "preserves public and remote media a" + "nd rejects missing bundled assets",
   async () => {
-    for (const src of ["/image.png", "https://example.test/a.png"]) {
+    for (const src of [
+      "/image.png",
+      "https://images.unsplash.com/photo-example",
+      "https://example.test/a.png",
+    ]) {
       const image = { src, alt: "Fixture", width: 100, height: 50 };
       expect(await resolveImage(image)).toBe(image);
       expect(getImageMetadata(src)).toBeUndefined();
@@ -53,6 +62,28 @@ it(
     expect(getImage).not.toHaveBeenCalled();
   },
 );
+
+it("keeps raster candidates within their source dimensions", () => {
+  expect(getResponsiveWidths(240)).toEqual([240]);
+  expect(getResponsiveWidths(900)).toEqual([320, 640, 900]);
+  expect(getResponsiveWidths(2400)).toEqual([320, 640, 960, 1280, 1440]);
+});
+
+it("resolves bundled SVG URLs without raster optimization", async () => {
+  const src = "/src/assets/services/vyveski-demo.svg";
+  const image = { src, alt: "Fixture", width: 640, height: 480 };
+  const vectorUrl = getVectorImageUrl(src);
+
+  expect(
+    vectorUrl.startsWith("data:image/svg+xml") || vectorUrl.endsWith(".svg"),
+  ).toBe(true);
+  expect(getImageMetadata(src)).toBeUndefined();
+  expect(await resolveImage(image)).toEqual({ ...image, src: vectorUrl });
+  expect(getImage).not.toHaveBeenCalled();
+  expect(() => getVectorImageUrl("/src/assets/missing.svg")).toThrow(
+    "Image asset not found",
+  );
+});
 
 it("caps width and preserves editorial image metadata", async () => {
   const src = "/src/assets/introduction/storefront-sign.webp";

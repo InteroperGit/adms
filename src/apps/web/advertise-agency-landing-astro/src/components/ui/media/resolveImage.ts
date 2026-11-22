@@ -7,21 +7,53 @@ const originals = import.meta.glob<ImageMetadata>(
   "/src/assets/**/*.{avif,jpeg,jpg,png,webp}",
   { eager: true, import: "default" },
 );
+const vectorSources = import.meta.glob<string>("/src/assets/**/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+const RESPONSIVE_WIDTHS = [320, 640, 960, 1280];
+const MAX_RESPONSIVE_WIDTH = 1440;
+
+/** Return responsive candidates that never exceed their source dimensions. */
+export function getResponsiveWidths(sourceWidth: number) {
+  return [
+    ...new Set([
+      ...RESPONSIVE_WIDTHS.filter((candidate) => candidate < sourceWidth),
+      Math.min(sourceWidth, MAX_RESPONSIVE_WIDTH),
+    ]),
+  ].sort((left, right) => left - right);
+}
 
 /** Share asset lookup with responsive media and full-size gallery links. */
 export function getImageMetadata(src: string) {
   const original = originals[src];
   if (src.startsWith("/src/assets/") && !original) {
+    if (src.endsWith(".svg")) return undefined;
     throw new Error(`Image asset not found: ${src}`);
   }
   return original;
+}
+
+/** Resolve bundled SVGs as emitted URLs without sending them to Sharp. */
+export function getVectorImageUrl(src: string) {
+  const source = vectorSources[src];
+  if (src.startsWith("/src/assets/") && src.endsWith(".svg") && !source) {
+    throw new Error(`Image asset not found: ${src}`);
+  }
+  return source;
 }
 
 /** Remote and public images retain their URL; missing bundled media fails. */
 export async function resolveImage(image: MediaImage) {
   if (!image.src.startsWith("/src/assets/")) return image;
   const original = getImageMetadata(image.src);
-  if (!original) throw new Error(`Image asset not found: ${image.src}`);
+  if (!original) {
+    const source = getVectorImageUrl(image.src);
+    if (source) return { ...image, src: source };
+    throw new Error(`Image asset not found: ${image.src}`);
+  }
   const optimized = await getImage({
     src: original,
     width: Math.min(original.width, image.width, 1440),

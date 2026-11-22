@@ -2,7 +2,11 @@
 // Render optimized responsive media from caller-provided display data.
 import { Image } from "astro:assets";
 import type { MediaImage, ImageCrop } from "./types";
-import { getImageMetadata } from "./resolveImage";
+import {
+  getImageMetadata,
+  getResponsiveWidths,
+  getVectorImageUrl,
+} from "./resolveImage";
 
 interface Props extends MediaImage {
   crop?: ImageCrop;
@@ -23,13 +27,8 @@ const {
   sizes: requestedSizes,
 } = Astro.props;
 const original = getImageMetadata(src);
-const sourceWidth = original?.width ?? width;
-const widths = [
-  ...new Set([
-    ...[320, 640, 960, 1280].filter((candidate) => candidate < sourceWidth),
-    Math.min(sourceWidth, 1440),
-  ]),
-].sort((left, right) => left - right);
+const vectorSource = original ? undefined : getVectorImageUrl(src);
+const widths = original ? getResponsiveWidths(original.width) : undefined;
 const sizes =
   requestedSizes ??
   (crop === "cover-3:2"
@@ -74,7 +73,7 @@ const attributes = {
     />
   ) : (
     <img
-      src={src}
+      src={vectorSource ?? src}
       {...attributes}
     />
   )}

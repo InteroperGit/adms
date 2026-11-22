@@ -2,6 +2,7 @@
 // Content media exposes intrinsic dimensions and authored focal points.
 import { expect, it } from "vitest";
 import ResponsiveImage from "./ResponsiveImage.astro";
+import { getImageMetadata } from "./resolveImage";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders public media with reserved geometry and metadata", async () => {
@@ -20,7 +21,10 @@ it("renders public media with reserved geometry and metadata", async () => {
   expect(frame).toHaveStyle("--media-position: 20% 30%");
   expect(frame).toHaveClass("responsive-image-cover-3-2");
   expect(body.querySelector("img")).toHaveAttribute("alt", "Fixture");
+  expect(body.querySelector("img")).toHaveAttribute("width", "800");
+  expect(body.querySelector("img")).toHaveAttribute("height", "600");
   expect(body.querySelector("img")).toHaveAttribute("loading", "eager");
+  expect(body.querySelector("img")).toHaveAttribute("fetchpriority", "high");
 });
 
 it("shows a readable error for missing media", async () => {
@@ -36,4 +40,44 @@ it("shows a readable error for missing media", async () => {
     "status",
   );
   expect(body.querySelector("b")).toBeNull();
+});
+
+it("renders optimized responsive candidates without upscaling", async () => {
+  const src = "/src/assets/introduction/storefront-sign.webp";
+  const metadata = getImageMetadata(src)!;
+  const body = await render(ResponsiveImage, {
+    src,
+    alt: "Fixture",
+    width: 800,
+    height: 600,
+    sizes: "(min-width: 48rem) 40rem, 94vw",
+  });
+  const image = body.querySelector("img")!;
+  const candidates = image
+    .getAttribute("srcset")!
+    .split(",")
+    .map((candidate) =>
+      Number(candidate.trim().split(/\s+/).at(-1)!.slice(0, -1)),
+    );
+
+  expect(image).toHaveAttribute("sizes", "(min-width: 48rem) 40rem, 94vw");
+  expect(candidates.length).toBeGreaterThan(1);
+  expect(Math.max(...candidates)).toBeLessThanOrEqual(metadata.width);
+  expect(image).toHaveAttribute("loading", "lazy");
+});
+
+it("renders bundled SVG as a static URL with reserved dimensions", async () => {
+  const body = await render(ResponsiveImage, {
+    src: "/src/assets/services/vyveski-demo.svg",
+    alt: "Vector fixture",
+    width: 800,
+    height: 600,
+  });
+  const image = body.querySelector("img")!;
+
+  expect(image).toHaveAttribute("src");
+  expect(image.getAttribute("src")).not.toContain("/src/assets/");
+  expect(image).toHaveAttribute("width", "800");
+  expect(image).toHaveAttribute("height", "600");
+  expect(image).toHaveAttribute("loading", "lazy");
 });

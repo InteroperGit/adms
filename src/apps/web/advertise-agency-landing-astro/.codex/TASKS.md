@@ -10,6 +10,9 @@ scope and verification belong to the linked task files.
 Task 174 is implemented; verification follow-up is pending the user's explicit
 request to run the full checks.
 UI task 171 is archived; delivery is deferred to task 173.
+Task 252 moved to fixed at user request; implementation review and fixture
+baseline are recorded. Context7 for exact Astro 7.4.12 remains incomplete, so
+this archival move does not claim full acceptance.
 
 ## Recent completed work
 
@@ -73,6 +76,13 @@ UI task 171 is archived; delivery is deferred to task 173.
 
 ## Task index
 
+- [252 - Общие правила вывода адаптивных изображений][task252]:
+  moved to fixed at user request; Context7 check remains incomplete.
+  No production or post-change comparison.
+
+- [250 - Responsive-изображения OffersCarousel](../docs/codex/tasks/backlog/250-optimize-offers-responsive-images.md):
+  backlog; Astro image pipeline, responsive CTA and pointer behavior.
+
 - [249 - Баннеры OffersCarousel](../docs/codex/tasks/fixed/20261122/249-update-offers-carousel-artwork.md):
   complete; offer artwork, mobile behavior and focused verification passed.
 
@@ -90,6 +100,9 @@ UI task 171 is archived; delivery is deferred to task 173.
 - [239 - Ordering process carousel](../docs/codex/tasks/fixed/20261121/239-use-card-carousel-for-ordering-process.md):
   complete; mouse and touch drag vectors match pointer movement 1:1 in Chromium.
 - [238 — CardCarousel][task238]: implemented; focused checks passed.
+
+[task252]:
+  ../docs/codex/tasks/fixed/20261122/252-shared-responsive-image-pipeline.md
 
 - [237 — Общие компоненты каруселей](../docs/codex/tasks/fixed/20261120/237-share-carousel-controls.md):
   принята и архивирована; целевые проверки прошли.
