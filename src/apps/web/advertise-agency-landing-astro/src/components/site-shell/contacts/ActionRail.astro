@@ -137,13 +137,15 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
 
   if (host && actionGroup && collapse && restore && scrollTop) {
     const updatePosition = () => {
+      const atTop = window.scrollY === 0;
       const headerHidden = header
         ? mobileViewport.matches
           ? header.dataset.hidden === "true"
           : window.scrollY >= header.offsetHeight
         : true;
+      host.dataset.atTop = String(atTop);
       host.dataset.headerHidden = String(headerHidden);
-      host.inert = !headerHidden;
+      host.inert = atTop;
       host.style.setProperty(
         "--action-rail-header-offset",
         headerHidden ? "0px" : "var(--site-header-clearance, 5rem)",
@@ -208,6 +210,21 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
   /* Show actions after the header leaves the viewport. */
   .action-rail-host[data-header-hidden="true"] {
     visibility: visible;
+  }
+
+  /* Keep return-to-top available while the page is scrolled. */
+  .action-rail-host[data-at-top="false"] {
+    visibility: visible;
+  }
+
+  /* Hide the rail only when the document is at its initial scroll position. */
+  .action-rail-host[data-at-top="true"] {
+    visibility: hidden;
+  }
+
+  /* Hide contact actions while the header is visible during scroll-up. */
+  .action-rail-host[data-header-hidden="false"] .action-rail-group {
+    visibility: hidden;
   }
 
   /* Hide contact actions while leaving return-to-top in its fixed position. */

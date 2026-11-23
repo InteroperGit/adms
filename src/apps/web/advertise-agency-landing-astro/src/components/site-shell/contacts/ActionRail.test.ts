@@ -104,14 +104,23 @@ it("keeps rail visible across collapse and focus", async () => {
   );
   header.dataset.hidden = "true";
   header.dispatchEvent(new dom.window.Event("transitionend"));
+  expect(host.inert).toBe(true);
+  expect(host.dataset.atTop).toBe("true");
+  setScrollY(100);
+  dom.window.dispatchEvent(new dom.window.Event("scroll"));
   expect(host.inert).toBe(false);
+  expect(host.dataset.atTop).toBe("false");
   expect(host.dataset.headerHidden).toBe("true");
   expect(host.style.getPropertyValue("--action-rail-header-offset")).toBe(
     "0px",
   );
   header.dataset.hidden = "false";
   header.dispatchEvent(new dom.window.Event("transitionend"));
-  expect(host.inert).toBe(true);
+  expect(host.inert).toBe(false);
+  expect(host.dataset.headerHidden).toBe("false");
+  expect(host.querySelector("[data-action-rail-top]")).not.toHaveAttribute(
+    "inert",
+  );
   expect(host.style.getPropertyValue("--action-rail-header-offset")).toBe(
     "var(--site-header-clearance, 5rem)",
   );
@@ -177,6 +186,11 @@ it("shows the rail when a desktop header scrolls out of view", async () => {
   dom.window.dispatchEvent(new dom.window.Event("scroll"));
   expect(host.inert).toBe(false);
   expect(host.dataset.headerHidden).toBe("true");
+  setScrollY(40);
+  dom.window.dispatchEvent(new dom.window.Event("scroll"));
+  expect(host.inert).toBe(false);
+  expect(host.dataset.atTop).toBe("false");
+  expect(host.dataset.headerHidden).toBe("false");
   setScrollY(0);
   dom.window.dispatchEvent(new dom.window.Event("scroll"));
   expect(host.inert).toBe(true);
