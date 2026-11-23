@@ -55,6 +55,11 @@ it("renders optional image, category colors and metadata", async () => {
   expect(photo).toHaveAttribute("width", String(image.width));
   expect(photo).toHaveAttribute("height", String(image.height));
   expect(photo).toHaveAttribute("loading", "lazy");
+  expect(photo).toHaveAttribute(
+    "sizes",
+    "(min-width: 75rem) 363px, (min-width: 64rem) 30vw, " +
+      "(min-width: 48rem) 46vw, 94vw",
+  );
   expect(photo.parentElement).toHaveClass("responsive-image-cover-4-3");
   expect(category).toHaveTextContent("Retail");
   expect(category).toHaveStyle(
@@ -62,6 +67,19 @@ it("renders optional image, category colors and metadata", async () => {
   );
   expect(body.querySelector(".catalog-client")).toHaveTextContent(
     "Northstar, October 2026",
+  );
+});
+
+it("uses a caller-provided image slot size", async () => {
+  const body = await render(CatalogCard, {
+    ...baseProps,
+    image,
+    imageSizes: "(min-width: 75rem) 352px, 94vw",
+  });
+
+  expect(getByRole(body, "img")).toHaveAttribute(
+    "sizes",
+    "(min-width: 75rem) 352px, 94vw",
   );
 });
 

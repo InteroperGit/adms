@@ -15,6 +15,7 @@ export interface Props {
   description: string;
   href?: string;
   image?: MediaImage;
+  imageSizes?: string;
   category?: { label: string; color: string; textColor: string };
   metadata?: string;
   actionLabel?: string;
@@ -28,6 +29,8 @@ const {
   description,
   href,
   image,
+  imageSizes = "(min-width: 75rem) 363px, (min-width: 64rem) 30vw, " +
+    "(min-width: 48rem) 46vw, 94vw",
   category,
   metadata,
   actionLabel = "Подробнее",
@@ -46,7 +49,7 @@ const {
     <ResponsiveImage
       {...image}
       crop="cover-4:3"
-      sizes="(min-width: 68rem) 368px, (min-width: 42rem) 46vw, 94vw"
+      sizes={imageSizes}
     />
   )}
   <div class="catalog-copy">

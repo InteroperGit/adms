@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-11-23
+Updated: 2026-11-24
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -13,6 +13,9 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [254 - Responsive service and project images][task254]:
+  slot sizes and shared resolution passed targeted checks; one unrelated
+  Firefox inquiry check failed in the broader E2E run.
 - [259 - Nest fixed tasks by date](../docs/codex/tasks/fixed/2026/11/23/259-nest-fixed-tasks-by-date.md)
   Migrated 292 archived tasks and updated Markdown links.
 
@@ -58,6 +61,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
   ../docs/codex/tasks/fixed/2026/11/22/252-shared-responsive-image-pipeline.md
 [task253]:
   ../docs/codex/tasks/fixed/2026/11/23/253-responsive-home-section-images.md
+[task254]:
+  ../docs/codex/tasks/fixed/2026/11/24/254-responsive-catalog-images.md
 
 - [237 — Общие компоненты каруселей](../docs/codex/tasks/fixed/2026/11/20/237-share-carousel-controls.md):
   принята и архивирована; целевые проверки прошли.

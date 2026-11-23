@@ -12,6 +12,9 @@ export interface Props {
 }
 
 const { service } = Astro.props;
+const imageSizes =
+  "(min-width: 75rem) 352px, (min-width: 64rem) 30vw, " +
+  "(min-width: 42rem) 46vw, 94vw";
 const image = service.image
   ? {
       type: "image" as const,
@@ -44,5 +47,6 @@ if (
   description={service.description}
   href={service.href}
   image={image}
+  imageSizes={imageSizes}
   actionName={`Подробнее об услуге: ${service.name}`}
 />

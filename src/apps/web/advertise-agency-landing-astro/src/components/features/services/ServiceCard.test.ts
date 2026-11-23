@@ -29,6 +29,11 @@ it("labels the article and preserves its title link and copy", async () => {
   expect(image).toHaveAttribute("height", String(item.image!.height));
   expect(image).toHaveAttribute("loading", "lazy");
   expect(image).toHaveAttribute("decoding", "async");
+  expect(image).toHaveAttribute(
+    "sizes",
+    "(min-width: 75rem) 352px, (min-width: 64rem) 30vw, " +
+      "(min-width: 42rem) 46vw, 94vw",
+  );
   expect(image.parentElement).toHaveClass("responsive-image-cover-4-3");
   expect(image.parentElement?.getAttribute("style")).toContain(
     "--mobile-media-position:1% 1%",
@@ -67,7 +72,7 @@ it("builds responsive sources for a bundled image", async () => {
   const body = await render(ServiceCard, { service: item });
   const image = getByRole(body, "img");
   expect(image.getAttribute("srcset")).toContain("320w");
-  expect(image.getAttribute("sizes")).toContain("368px");
+  expect(image.getAttribute("sizes")).toContain("352px");
   expect(image).toHaveAttribute("alt", item.image!.alt);
 });
 

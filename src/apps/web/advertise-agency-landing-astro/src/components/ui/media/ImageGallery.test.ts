@@ -23,6 +23,25 @@ it("renders every image as a native link in the tile gallery", async () => {
   expect(body.querySelector("[data-gallery-dialog]")).toBeInTheDocument();
 });
 
+it("sizes a standalone detail image to its reading column", async () => {
+  const body = await render(ImageGallery, {
+    images: [
+      {
+        src: "/detail.webp",
+        alt: "Detail image",
+        width: 1200,
+        height: 900,
+      },
+    ],
+    layout: "single",
+  });
+
+  expect(body.querySelector("img")).toHaveAttribute(
+    "sizes",
+    "(min-width: 68rem) 68ch, 94vw",
+  );
+});
+
 it("renders no interactive surface for an empty gallery", async () => {
   const body = await render(ImageGallery, {
     images: [],

@@ -31,7 +31,9 @@ const { images, priority = false, layout = "tiles", crop } = Astro.props;
         {...image}
         crop={crop ?? (layout === "single" ? "contain" : "cover-3:2")}
         priority={index === 0 && priority}
-        sizes={layout === "single" ? "94vw" : undefined}
+        sizes={
+          layout === "single" ? "(min-width: 68rem) 68ch, 94vw" : undefined
+        }
       />
     </Link>
   ))}
