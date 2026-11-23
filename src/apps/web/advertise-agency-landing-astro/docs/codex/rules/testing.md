@@ -3,10 +3,47 @@
 ## Scope and placement
 
 Test changed behavior and its affected callers, failure paths and trust
-boundaries. Use focused tests during iteration, then the final gates in
-[verification](verification.md). Prefer observable outcomes over assertions
-mirroring implementation. Trivial reversible documentation/style changes need
-appropriate static checks, not new tests for the sake of coverage.
+boundaries. Use the narrowest check that covers the change while iterating, then
+the final gates in [verification](verification.md) when requested. Prefer
+observable outcomes over assertions mirroring implementation. Trivial reversible
+documentation/style changes need appropriate static checks, not new tests for
+the sake of coverage.
+
+## Selecting checks
+
+Choose checks by the behavior changed:
+
+- Pure logic or validation: run its colocated tests with `pnpm test:unit` or a
+  direct Vitest path during iteration; include type and content checks when
+  their contracts are affected.
+- Components: run matching component tests with `pnpm test:components` or a
+  direct Vitest path; include `pnpm check` for Astro markup and types.
+- Cross-module composition: run the affected integration spec with
+  `pnpm test:integration` or a direct path.
+- Browser behavior: run the affected spec in the affected browser project. Check
+  other projects when the behavior is shared across engines or responsive
+  implementations.
+- Build output, generated routes, media or metadata: run `pnpm build` before
+  `pnpm verify:quality` and the relevant browser checks.
+
+After a failure, first reproduce it with the smallest affected test or browser
+spec. Keep related scenarios in one invocation so they share setup. For example,
+if a carousel assertion fails only in Firefox, run
+`pnpm exec playwright test tests/e2e/media/carousel.spec.ts --project=firefox`;
+then run that spec in other configured projects if the fix changes shared
+behavior. Do not repeat the entire browser matrix to diagnose a browser-specific
+failure.
+
+Run the full local verification sequence and browser matrix for final acceptance
+when the user requests full verification, the task requires it, or a change
+spans shared contracts, broad rendering behavior or multiple test domains.
+Focused passes do not replace that acceptance. In CI, preserve all configured
+gates. A change to shared browser setup, fixtures or cross-browser behavior
+requires the full configured browser matrix.
+
+Reuse a passing result only while its inputs remain unchanged: rerun a check if
+later edits touch its source, test, fixture, configuration or generated output.
+An unrelated documentation-only edit does not invalidate application evidence.
 
 - Pure logic: tests beside source; run `pnpm test:unit`.
 - Every Astro component and application TypeScript source module has a colocated
@@ -58,9 +95,9 @@ rewrite runtime content. Test configuration is authoritative for browsers, ports
 and artifacts; do not duplicate scenario counts in documentation.
 
 Install browsers with `pnpm exec playwright install --with-deps`. Run
-`pnpm test:e2e`, or pass a spec and `--project=chromium` for diagnosis. Use
-`--repeat-each=2` for order/state failures. Inspect retained screenshots and
-traces under `output/playwright/results/` and the report under
+`pnpm test:e2e` for the full matrix, or pass a spec and `--project=<browser>`
+for diagnosis. Use `--repeat-each=2` for order/state failures. Inspect retained
+screenshots and traces under `output/playwright/results/` and the report under
 `output/playwright/report/` with Playwright's `show-trace` / `show-report`. Do
 not use longer timeouts, skipped tests or retries to conceal a defect.
 

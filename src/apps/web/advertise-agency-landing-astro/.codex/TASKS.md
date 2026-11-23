@@ -2,22 +2,21 @@
 
 Updated: 2026-11-23
 
-`.codex/TASKS.md` is a compact handoff, not a historical task journal. Detailed
-scope and verification belong to the linked task files.
+`.codex/TASKS.md` summarizes current state; task files hold detailed scope and
+verification.
 
 ## Active tasks
 
 Tasks 251c and 251d are complete and committed separately.
 
-Task 174 is implemented; verification follow-up is pending the user's explicit
-request to run the full checks.
-UI task 171 is archived; delivery is deferred to task 173.
-Task 252 moved to fixed at user request; implementation review and fixture
-baseline are recorded. Context7 for exact Astro 7.4.12 remains incomplete, so
-this archival move does not claim full acceptance.
+Task 174 awaits requested full verification; UI task 171 is archived and
+deferred to task 173. Task 252 was archived at user request; Context7 for Astro
+7.4.12 and the fixture baseline remain incomplete.
 
 ## Recent completed work
 
+- [257 - Prepare test speed rules](../docs/codex/tasks/fixed/20261123/257-prepare-test-speed-rules.md):
+  focused checks, browser failure diagnosis and Vitest timing guidance documented.
 - [251c - Move runtime content under data](../docs/codex/tasks/fixed/20261123/251c-move-content-under-data.md):
   runtime JSON/MDX roots moved under `data/`; CI/E2E fixtures, content checks,
   39-page production build and Chromium catalog smoke passed.
@@ -26,14 +25,11 @@ this archival move does not claim full acceptance.
   content, build and browser assertions recorded in the task handoff.
 - [253 - Responsive images in home sections][task253]: implementation and all
   verification accepted; full E2E passed 426/426 across three browsers.
-
 - [251b — Единые пути к данным сайта и статьям](../docs/codex/tasks/fixed/20261123/251b-centralize-content-paths.md):
   shared content paths, `@site-data/*`, independent roots, CI/E2E fixtures;
   focused checks, full Vitest and alternate-root build passed.
-
 - [251a - Stage provisioned images under src/assets](../docs/codex/tasks/fixed/20261123/251a-stage-images-under-src-assets.md):
   staging, Git exclusion, dev image endpoint and production build passed.
-
 - [250 - Responsive-изображения OffersCarousel](../docs/codex/tasks/fixed/20261123/250-optimize-offers-responsive-images.md):
   responsive art directions, configured output catalog, mobile layout and
   pointer/touch states passed focused checks and 12 Chromium scenarios.
@@ -42,20 +38,15 @@ this archival move does not claim full acceptance.
 
 - [253 - Responsive images in home sections][task253]: fixed; full E2E passed
   426/426 across Chromium, Firefox and WebKit.
-
 - [252 - Общие правила вывода адаптивных изображений][task252]:
   moved to fixed at user request; Context7 check remains incomplete.
   No production or post-change comparison.
-
 - [250 - Responsive-изображения OffersCarousel](../docs/codex/tasks/fixed/20261123/250-optimize-offers-responsive-images.md):
   complete; production image selection and 12 Chromium carousel scenarios passed.
-
 - [249 - Баннеры OffersCarousel](../docs/codex/tasks/fixed/20261122/249-update-offers-carousel-artwork.md):
   complete; offer artwork, mobile behavior and focused verification passed.
-
 - [245 - Shared card interaction styles][task245]: complete; see handoff for
   checks and the user-directed exclusion of offer carousel components.
-
 - [244 - Ignore public and rewrite Git history](../docs/codex/tasks/fixed/20261122/244-ignore-public-and-rewrite-history.md):
   archived at the user's request; implementation remains incomplete and no
   tests or verification were run.
@@ -70,7 +61,6 @@ this archival move does not claim full acceptance.
 
 [task252]:
   ../docs/codex/tasks/fixed/20261122/252-shared-responsive-image-pipeline.md
-
 [task253]:
   ../docs/codex/tasks/fixed/20261123/253-responsive-home-section-images.md
 

@@ -5,6 +5,13 @@ completed change. Reuse earlier application evidence when later edits affect
 only documentation. Any nonzero exit fails its gate: do not weaken assertions,
 types, coverage, accessibility or content boundaries to obtain a pass.
 
+During iteration, choose the smallest check that covers the changed behavior;
+see [testing](testing.md#selecting-checks). Run final gates once after
+implementation unless the user or task explicitly requests full verification.
+When a check fails, reproduce the affected behavior first, then run checks whose
+inputs or shared contracts the fix can affect. A focused pass is diagnostic
+evidence, not a substitute for required final acceptance.
+
 ## Final gates
 
 Run from the application root, in order:
@@ -29,6 +36,18 @@ pnpm test:e2e
 content/compiler changes also run the affected `test:content-catalog`,
 `test:content-blocks` and `test:publication-policy` scripts. Build before checks
 that consume built output. Do not change runtime content to make tests pass.
+
+Vitest's focused commands overlap: `test:unit` and `test:components` select
+subsets also included by `test`, while `test:coverage` executes the full suite
+again with instrumentation. CI currently runs the focused unit/component
+commands on pull requests, followed by `test` and `test:coverage` on every run.
+Keep this behavior until timings and CI requirements support a deliberate
+workflow change. To measure potential savings, record wall time separately for
+fixture preparation, each Vitest invocation and coverage, and reruns; compare
+like-for-like cold or warm runs and retain pass counts. Do not combine fixture
+build time with test execution or infer savings from command count alone.
+Propose any CI or tooling change as follow-up work with those measurements; do
+not remove a required gate as part of a speed measurement.
 
 For documentation-only changes check formatting, local links/anchors, stale
 paths and the final diff. Do not add application tests for prose changes. Keep
