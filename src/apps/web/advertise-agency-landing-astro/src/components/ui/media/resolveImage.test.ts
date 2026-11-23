@@ -48,6 +48,10 @@ it(
       expect(getImageMetadata(src)).toBeUndefined();
     }
     expect(getImage).not.toHaveBeenCalled();
+    expect(() => getImageMetadata("/media/site/missing.jpg")).toThrow(
+      "Image asset not found",
+    );
+    expect(getImageMetadata("/media/fixture.jpg")).toBeUndefined();
     expect(() => getImageMetadata("/src/assets/missing.png")).toThrow(
       "Image asset not found",
     );

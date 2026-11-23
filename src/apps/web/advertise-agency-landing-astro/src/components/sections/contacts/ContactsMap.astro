@@ -2,6 +2,7 @@
 // Render the configured lazy map or its local image fallback.
 
 import type { SiteConfig } from "@/types/site";
+import { resolveImage } from "@/components/ui/media/resolveImage";
 
 interface Props {
   enabled: boolean;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { enabled, src, title, fallback } = Astro.props;
+const resolvedFallback = await resolveImage(fallback);
 ---
 
 <div
@@ -31,7 +33,7 @@ const { enabled, src, title, fallback } = Astro.props;
     ></iframe>
   ) : (
     <img
-      src={fallback.src}
+      src={resolvedFallback.src}
       alt={fallback.alt}
       width={fallback.width}
       height={fallback.height}

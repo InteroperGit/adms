@@ -43,7 +43,7 @@
       и статьям перед отдельной задачей по перестройке каталогов.
 - [x] [251c](../fixed/20261123/251c-move-content-under-data.md) — перенос данных сайта
       и статей в `data/content/data/` после 251b.
-- [ ] [251d](../backlog/251d-sync-local-media.md) — общая подготовка локальных
+- [x] [251d](../fixed/20261123/251d-sync-local-media.md) — общая подготовка локальных
       изображений и подключение карусели, статей и галерей.
 - [ ] [253](253-responsive-home-section-images.md) — IntroductionPhoto, PricingExample, PhotoGrid и фотокарусели.
 - [ ] [254](254-responsive-catalog-images.md) — услуги, проекты и общие карточки каталога.

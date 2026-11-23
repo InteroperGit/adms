@@ -11,6 +11,8 @@ it("derives site and article paths from one content root", () => {
   );
   expect(paths.serviceArticles).toMatch(/articles[\\/]services$/);
   expect(paths.projectArticles).toMatch(/articles[\\/]projects$/);
+  expect(paths.siteMedia).toMatch(/content[\\/]media[\\/]site$/);
+  expect(paths.articleMedia).toMatch(/content[\\/]media[\\/]articles$/);
 });
 
 it("allows site and article roots to move independently", () => {

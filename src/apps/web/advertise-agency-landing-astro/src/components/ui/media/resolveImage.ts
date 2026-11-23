@@ -28,18 +28,31 @@ export function getResponsiveWidths(sourceWidth: number) {
 
 /** Share asset lookup with responsive media and full-size gallery links. */
 export function getImageMetadata(src: string) {
-  const original = originals[src];
-  if (src.startsWith("/src/assets/") && !original) {
+  const original = originals[resolveAssetSource(src)];
+  if (isLocalAsset(src) && !original) {
     if (src.endsWith(".svg")) return undefined;
     throw new Error(`Image asset not found: ${src}`);
   }
   return original;
 }
 
+function resolveAssetSource(src: string) {
+  if (isRuntimeMedia(src)) return `/src/assets/generated${src}`;
+  return src;
+}
+
+function isLocalAsset(src: string) {
+  return src.startsWith("/src/assets/") || isRuntimeMedia(src);
+}
+
+function isRuntimeMedia(src: string) {
+  return src.startsWith("/media/site/") || src.startsWith("/media/articles/");
+}
+
 /** Resolve bundled SVGs as emitted URLs without sending them to Sharp. */
 export function getVectorImageUrl(src: string) {
-  const source = vectorSources[src];
-  if (src.startsWith("/src/assets/") && src.endsWith(".svg") && !source) {
+  const source = vectorSources[resolveAssetSource(src)];
+  if (isLocalAsset(src) && src.endsWith(".svg") && !source) {
     throw new Error(`Image asset not found: ${src}`);
   }
   return source;
@@ -47,7 +60,7 @@ export function getVectorImageUrl(src: string) {
 
 /** Remote and public images retain their URL; missing bundled media fails. */
 export async function resolveImage(image: MediaImage) {
-  if (!image.src.startsWith("/src/assets/")) return image;
+  if (!isLocalAsset(image.src)) return image;
   const original = getImageMetadata(image.src);
   if (!original) {
     const source = getVectorImageUrl(image.src);

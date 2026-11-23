@@ -28,6 +28,10 @@ export function getContentPaths(environment = process.env, options = {}) {
     options.articlesRoot ?? environment.ARTICLE_CONTENT_ROOT,
     join(contentRoot, "data", "articles"),
   );
+  const mediaRoot = configuredRoot(
+    options.mediaRoot ?? environment.CONTENT_MEDIA_ROOT,
+    join(contentRoot, "media"),
+  );
   const catalogFixtureRoot = environment.E2E_CONTENT_ROOT
     ? join(contentRoot, "fixtures")
     : fixtureRoot;
@@ -38,6 +42,9 @@ export function getContentPaths(environment = process.env, options = {}) {
     articles: articlesRoot,
     serviceArticles: join(articlesRoot, "services"),
     projectArticles: join(articlesRoot, "projects"),
+    media: mediaRoot,
+    siteMedia: join(mediaRoot, "site"),
+    articleMedia: join(mediaRoot, "articles"),
     fixtureRoot,
     catalogFixtureRoot,
     articleFixtures: environment.E2E_CONTENT_ROOT

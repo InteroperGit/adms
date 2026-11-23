@@ -8,7 +8,7 @@
 
 Подзадача [251](../../todo/251-responsive-images-master.md).
 Зависит от [251b](251b-centralize-content-paths.md).
-Следующий этап — [251d](../../backlog/251d-sync-local-media.md).
+Следующий этап — [251d](251d-sync-local-media.md).
 
 ## Scope
 

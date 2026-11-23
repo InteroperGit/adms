@@ -7,7 +7,7 @@ scope and verification belong to the linked task files.
 
 ## Active tasks
 
-Task 251c is complete and committed. Task 251d is next in backlog.
+Tasks 251c and 251d are complete and committed separately.
 
 Task 174 is implemented; verification follow-up is pending the user's explicit
 request to run the full checks.
@@ -21,6 +21,9 @@ this archival move does not claim full acceptance.
 - [251c - Move runtime content under data](../docs/codex/tasks/fixed/20261123/251c-move-content-under-data.md):
   runtime JSON/MDX roots moved under `data/`; CI/E2E fixtures, content checks,
   39-page production build and Chromium catalog smoke passed.
+- [251d - Sync local media](../docs/codex/tasks/fixed/20261123/251d-sync-local-media.md):
+  local raster sources staged under generated Astro assets; media pipeline,
+  content, build and browser assertions recorded in the task handoff.
 
 - [251b — Единые пути к данным сайта и статьям](../docs/codex/tasks/fixed/20261123/251b-centralize-content-paths.md):
   shared content paths, `@site-data/*`, independent roots, CI/E2E fixtures;
