@@ -10,7 +10,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
   const fields = form.querySelector<HTMLFieldSetElement>("fieldset");
   const button = form.querySelector<HTMLButtonElement>('[type="submit"]');
   const status = form.querySelector<HTMLElement>('[role="status"]');
-  if (!fields || !button || !status) return;
+  if (!fields || !button || !status) {
+    return;
+  }
   // Lettering forms require email only for the selected contact channel.
   // Keep this beside validation so every caller gets the same constraints.
   const method = form.elements.namedItem("contactMethod");
@@ -61,7 +63,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
     const error = form.querySelector<HTMLElement>(`#${control.id}-error`);
     let message = "";
     if (control instanceof HTMLInputElement && control.type === "checkbox") {
-      if (control.required && !control.checked) message = feedback.required;
+      if (control.required && !control.checked) {
+        message = feedback.required;
+      }
     } else if (control.required && !control.value.trim()) {
       message = feedback.required;
     } else if (
@@ -104,7 +108,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
   // Cancel native submission even when delivery is unavailable.
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending) return;
+    if (sending) {
+      return;
+    }
     if (!enabled) {
       status.textContent = feedback.unavailable;
       focusStatus();
@@ -156,7 +162,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
         credentials: "omit",
         redirect: "error",
       });
-      if (!response.ok) throw new Error("Delivery rejected");
+      if (!response.ok) {
+        throw new Error("Delivery rejected");
+      }
       const result: unknown = await response.json();
       if (
         !result ||
@@ -166,8 +174,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
         !("receiptId" in result) ||
         typeof result.receiptId !== "string" ||
         !result.receiptId.trim()
-      )
+      ) {
         throw new Error("Acceptance not confirmed");
+      }
       form.reset();
       previousPayload = "";
       requestId = "";
@@ -188,7 +197,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
 
   controls.forEach((control) =>
     control.addEventListener("input", () => {
-      if (control.getAttribute("aria-invalid") === "true") showError(control);
+      if (control.getAttribute("aria-invalid") === "true") {
+        showError(control);
+      }
     }),
   );
   if (captchaRequired) {
@@ -230,5 +241,7 @@ export function initializeInquiry(form: HTMLFormElement): void {
   // Enhance only after the protective submit handler is registered.
   form.noValidate = true;
   fields.disabled = false;
-  if (!captchaRequired) button.disabled = !enabled;
+  if (!captchaRequired) {
+    button.disabled = !enabled;
+  }
 }

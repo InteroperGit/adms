@@ -40,7 +40,9 @@ const items = await Promise.all(
       throw new Error(`Service article id mismatch: ${record.id}`);
     }
     const entry = articleById.get(record.article.entry);
-    if (!entry) throw new Error(`Missing service article: ${record.id}`);
+    if (!entry) {
+      throw new Error(`Missing service article: ${record.id}`);
+    }
     const { remarkPluginFrontmatter } = await render(entry);
     const article = parseContent(
       serviceArticleSchema,

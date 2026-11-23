@@ -60,7 +60,9 @@ for (const entry of validateContentManifest(templates)) {
   }
   if (path === "site/lists/projects.json") {
     const project = value.find((item) => item.id === 1);
-    if (!project) throw new Error("E2E project not found: 1");
+    if (!project) {
+      throw new Error("E2E project not found: 1");
+    }
     project.article.content.push(...overrides.projectBlocks);
   }
   if (path === "site/sections/productionAndGuarantees.json") {
@@ -168,8 +170,11 @@ function run(args) {
     });
     child.once("error", reject);
     child.once("exit", (code) => {
-      if (code === 0) accept();
-      else reject(new Error(`Astro exited with ${code}`));
+      if (code === 0) {
+        accept();
+      } else {
+        reject(new Error(`Astro exited with ${code}`));
+      }
     });
   });
 }

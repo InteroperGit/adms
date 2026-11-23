@@ -25,11 +25,21 @@ it("requires every card approval and permits explicit preview", () => {
   for (const gate of ["section", "confirmed", "copy", "image", "missing"]) {
     const content = approvedContent();
     const service = content.items[0];
-    if (gate === "section") content.copyApproved = false;
-    if (gate === "confirmed") service.confirmed = false;
-    if (gate === "copy") service.copyApproved = false;
-    if (gate === "image") service.image!.approved = false;
-    if (gate === "missing") service.image = null;
+    if (gate === "section") {
+      content.copyApproved = false;
+    }
+    if (gate === "confirmed") {
+      service.confirmed = false;
+    }
+    if (gate === "copy") {
+      service.copyApproved = false;
+    }
+    if (gate === "image") {
+      service.image!.approved = false;
+    }
+    if (gate === "missing") {
+      service.image = null;
+    }
     expect(isServicePublished(content, service)).toBe(false);
     expect(getVisibleServices(content)).toEqual([]);
     expect(getPublishedServicePaths(content)).toEqual([]);

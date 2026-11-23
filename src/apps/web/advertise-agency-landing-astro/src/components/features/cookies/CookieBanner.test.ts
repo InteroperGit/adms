@@ -37,7 +37,9 @@ async function setup(
   observerAvailable = true,
   configureStorage?: (storage: Storage) => void,
 ) {
-  if (!script) throw new Error("CookieBanner script was not found");
+  if (!script) {
+    throw new Error("CookieBanner script was not found");
+  }
   const body = await render(Component);
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
@@ -51,7 +53,9 @@ async function setup(
   let height = 72;
   banner.getBoundingClientRect = () =>
     ({ height, bottom: dom.window.innerHeight - 16 }) as DOMRect;
-  if (consent) dom.window.localStorage.setItem("cookieConsent", consent);
+  if (consent) {
+    dom.window.localStorage.setItem("cookieConsent", consent);
+  }
   configureStorage?.(dom.window.localStorage);
   Object.defineProperty(dom.window, "ResizeObserver", {
     value: observerAvailable ? ResizeObserverMock : undefined,

@@ -10,7 +10,9 @@ const windows: JSDOM[] = [];
 async function inlineScript() {
   const body = await render(Component);
   const script = body.ownerDocument.querySelector("script")?.textContent;
-  if (!script) throw new Error("Rendered theme script was not found");
+  if (!script) {
+    throw new Error("Rendered theme script was not found");
+  }
   return script;
 }
 

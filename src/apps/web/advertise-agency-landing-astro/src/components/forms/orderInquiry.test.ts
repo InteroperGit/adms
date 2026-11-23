@@ -115,9 +115,14 @@ it.each([
     const form = setup();
     const input = form.elements.namedItem(name) as HTMLInputElement;
     // Email becomes required when the caller selects email contact.
-    if (name === "email") input.required = true;
-    if (name === "consent") input.checked = false;
-    else input.value = value;
+    if (name === "email") {
+      input.required = true;
+    }
+    if (name === "consent") {
+      input.checked = false;
+    } else {
+      input.value = value;
+    }
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
     fireEvent.submit(form);
@@ -363,8 +368,12 @@ it.each(["http", "network", "json", "abort", "uuid"])(
     message.value = "Keep my draft";
     const reset = vi.spyOn(form, "reset");
     const fetch = vi.fn().mockImplementation(async () => {
-      if (kind === "network") throw new TypeError("Offline");
-      if (kind === "abort") throw new DOMException("Aborted", "AbortError");
+      if (kind === "network") {
+        throw new TypeError("Offline");
+      }
+      if (kind === "abort") {
+        throw new DOMException("Aborted", "AbortError");
+      }
       return {
         ok: kind !== "http",
         json: async () => {

@@ -8,8 +8,11 @@ async function htmlFiles(directory) {
   const files = [];
   for (const entry of entries) {
     const path = `${directory}/${entry.name}`;
-    if (entry.isDirectory()) files.push(...(await htmlFiles(path)));
-    else if (entry.name.endsWith(".html")) files.push(path);
+    if (entry.isDirectory()) {
+      files.push(...(await htmlFiles(path)));
+    } else if (entry.name.endsWith(".html")) {
+      files.push(path);
+    }
   }
   return files;
 }
@@ -74,7 +77,9 @@ for (const file of files) {
     /\b(href|src)="([^"<>]+)"/g,
   )) {
     const url = new URL(raw.replaceAll("&amp;", "&"), "https://local.invalid");
-    if (url.origin !== "https://local.invalid") continue;
+    if (url.origin !== "https://local.invalid") {
+      continue;
+    }
     const target = raw.startsWith("#")
       ? resolve(file)
       : resolve(
@@ -147,7 +152,9 @@ for (const file of files) {
     if (srcset) {
       for (const candidate of srcset.split(",")) {
         const url = candidate.trim().split(/\s+/)[0];
-        if (!url.startsWith("/_astro/")) continue;
+        if (!url.startsWith("/_astro/")) {
+          continue;
+        }
         try {
           await access(resolve(root, `.${url}`));
         } catch {

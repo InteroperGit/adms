@@ -233,7 +233,9 @@ import Link from "@/components/ui/Link.astro";
         sizeObserver = new ResizeObserver(reserveSpace);
       }
       sizeObserver?.observe(banner);
-      if (footer) sizeObserver?.observe(footer);
+      if (footer) {
+        sizeObserver?.observe(footer);
+      }
     };
     if (!banner.hidden) {
       observeBanner();

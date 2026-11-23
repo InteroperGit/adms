@@ -32,16 +32,21 @@ export function paragraphLinks(text: string): ParagraphSegment[] {
         url.password ||
         // eslint-disable-next-line no-control-regex
         /[\u0000-\u001f\u007f]/u.test(candidate)
-      )
+      ) {
         continue;
+      }
     } catch {
       continue;
     }
     const start = match.index;
-    if (start > cursor) segments.push({ text: text.slice(cursor, start) });
+    if (start > cursor) {
+      segments.push({ text: text.slice(cursor, start) });
+    }
     segments.push({ text: candidate, href: candidate });
     cursor = start + candidate.length;
   }
-  if (cursor < text.length) segments.push({ text: text.slice(cursor) });
+  if (cursor < text.length) {
+    segments.push({ text: text.slice(cursor) });
+  }
   return segments;
 }

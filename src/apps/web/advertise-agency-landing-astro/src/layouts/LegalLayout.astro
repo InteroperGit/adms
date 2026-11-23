@@ -88,9 +88,12 @@ const { document, title, showMobileBackLink = false } = Astro.props;
         event.metaKey ||
         event.shiftKey ||
         event.altKey
-      )
+      ) {
         return;
-      if (!document.referrer || window.history.length < 2) return;
+      }
+      if (!document.referrer || window.history.length < 2) {
+        return;
+      }
       try {
         if (new URL(document.referrer).origin !== window.location.origin) {
           return;

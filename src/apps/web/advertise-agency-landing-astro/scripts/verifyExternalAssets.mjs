@@ -38,8 +38,11 @@ async function filesIn(directory) {
   const files = [];
   for (const entry of entries) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...(await filesIn(path)));
-    else files.push(path);
+    if (entry.isDirectory()) {
+      files.push(...(await filesIn(path)));
+    } else {
+      files.push(path);
+    }
   }
   return files;
 }
@@ -79,7 +82,9 @@ const built = await Promise.all(builtFiles.map((path) => readText(path)));
 const urls = new Set([...sources, ...built].flatMap(urlsIn));
 const internalOrigins = new Set();
 for (const [index, path] of builtFiles.entries()) {
-  if (!path.endsWith("sitemap.xml")) continue;
+  if (!path.endsWith("sitemap.xml")) {
+    continue;
+  }
   for (const url of urlsIn(built[index])) {
     internalOrigins.add(new URL(url).origin);
   }
@@ -90,9 +95,13 @@ for (const url of urls) {
   if (hostname === "www.w3.org" || hostname === "www.sitemaps.org") {
     urls.delete(url);
   }
-  if (internalOrigins.has(new URL(url).origin)) urls.delete(url);
+  if (internalOrigins.has(new URL(url).origin)) {
+    urls.delete(url);
+  }
   // The layout builds the CDN stylesheet URL from this base prefix.
-  if (url === "https://cdnjs.cloudflare.com/ajax/libs/") urls.delete(url);
+  if (url === "https://cdnjs.cloudflare.com/ajax/libs/") {
+    urls.delete(url);
+  }
 }
 const results = [];
 

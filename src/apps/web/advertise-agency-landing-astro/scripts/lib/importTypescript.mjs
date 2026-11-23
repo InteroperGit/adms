@@ -7,7 +7,9 @@ import { contentPaths } from "../../src/content/contentPaths.mjs";
 const modules = new Map();
 export async function moduleURL(path) {
   const absolute = resolve(path);
-  if (modules.has(absolute)) return modules.get(absolute);
+  if (modules.has(absolute)) {
+    return modules.get(absolute);
+  }
   const source = await readFile(absolute, "utf8");
   if (absolute.endsWith(".json")) {
     const code = `export default ${JSON.stringify(JSON.parse(source))};`;

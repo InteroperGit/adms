@@ -266,8 +266,12 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
       }
 
       const nextDirection = Math.sign(delta);
-      if (!nextDirection) return;
-      if (nextDirection !== direction) distance = 0;
+      if (!nextDirection) {
+        return;
+      }
+      if (nextDirection !== direction) {
+        distance = 0;
+      }
       direction = nextDirection;
       distance += Math.abs(delta);
       const threshold = nextDirection > 0 ? hideThreshold : revealThreshold;
@@ -293,7 +297,9 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     window.addEventListener("pageshow", reveal);
     // Opening a drawer or settings panel overrides scroll-driven hiding.
     new MutationObserver(() => {
-      if (hasOpenOverlay()) reveal();
+      if (hasOpenOverlay()) {
+        reveal();
+      }
     }).observe(header, {
       attributes: true,
       attributeFilter: [

@@ -56,7 +56,9 @@ it("renders labeled chat, phone, collapse, and return actions", async () => {
 });
 
 it("keeps rail visible across collapse and focus", async () => {
-  if (!script) throw new Error("Action rail script was not found");
+  if (!script) {
+    throw new Error("Action rail script was not found");
+  }
   const body = await render(ActionRail);
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
@@ -142,7 +144,9 @@ it("keeps rail visible across collapse and focus", async () => {
 });
 
 it("shows the rail when a desktop header scrolls out of view", async () => {
-  if (!script) throw new Error("Action rail script was not found");
+  if (!script) {
+    throw new Error("Action rail script was not found");
+  }
   const body = await render(ActionRail);
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",

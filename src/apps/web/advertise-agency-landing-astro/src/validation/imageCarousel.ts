@@ -17,11 +17,18 @@ export function safeCarouselUrl(
     // Whitespace and control characters can change URL interpretation.
     // eslint-disable-next-line no-control-regex
     /[\u0000-\u0020\u007f\\]/.test(value)
-  )
+  ) {
     return false;
-  if (value.startsWith("/") && !value.startsWith("//")) return true;
-  if (allowFragment && value.startsWith("#") && value.length > 1) return true;
-  if (!/^https?:\/\//i.test(value)) return false;
+  }
+  if (value.startsWith("/") && !value.startsWith("//")) {
+    return true;
+  }
+  if (allowFragment && value.startsWith("#") && value.length > 1) {
+    return true;
+  }
+  if (!/^https?:\/\//i.test(value)) {
+    return false;
+  }
   try {
     const url = new URL(value);
     return (

@@ -33,7 +33,9 @@ const expectedOrigin = origin.href;
 const errors = [];
 
 function meta(html, pattern, label, route) {
-  if (!pattern.test(html)) errors.push(`${route}: missing ${label}`);
+  if (!pattern.test(html)) {
+    errors.push(`${route}: missing ${label}`);
+  }
 }
 
 for (const route of routes) {
@@ -61,7 +63,9 @@ if (!robots.includes(`Sitemap: ${new URL("sitemap.xml", origin).href}`)) {
   errors.push("robots.txt: missing production sitemap");
 }
 const sitemap = await readFile(new URL("dist/sitemap.xml", root), "utf8");
-if (!sitemap.includes(expectedOrigin)) errors.push("sitemap.xml: wrong origin");
+if (!sitemap.includes(expectedOrigin)) {
+  errors.push("sitemap.xml: wrong origin");
+}
 
 if (errors.length) {
   console.error(errors.join("\n"));

@@ -32,8 +32,12 @@ let apiPromise: Promise<SmartCaptchaApi> | undefined;
 let loadSequence = 0;
 
 function loadApi(): Promise<SmartCaptchaApi> {
-  if (window.smartCaptcha) return Promise.resolve(window.smartCaptcha);
-  if (apiPromise) return apiPromise;
+  if (window.smartCaptcha) {
+    return Promise.resolve(window.smartCaptcha);
+  }
+  if (apiPromise) {
+    return apiPromise;
+  }
 
   apiPromise = new Promise((resolve, reject) => {
     loadSequence += 1;
@@ -43,11 +47,14 @@ function loadApi(): Promise<SmartCaptchaApi> {
     let settled = false;
 
     const finish = (api?: SmartCaptchaApi) => {
-      if (settled) return;
+      if (settled) {
+        return;
+      }
       settled = true;
       delete host[callbackName];
-      if (api) resolve(api);
-      else {
+      if (api) {
+        resolve(api);
+      } else {
         apiPromise = undefined;
         reject(new Error("Yandex SmartCaptcha did not initialize"));
       }

@@ -142,17 +142,26 @@ function writeState(
   params.delete("category");
   params.delete("page");
   const query = elements.input.value.trim();
-  if (query) params.set("q", query);
-  if (elements.category.value) params.set("category", elements.category.value);
+  if (query) {
+    params.set("q", query);
+  }
+  if (elements.category.value) {
+    params.set("category", elements.category.value);
+  }
   const path =
     page > 1 ? `${elements.basePath}page/${page}/` : elements.basePath;
   const suffix = params.toString();
   const hash = window.location.hash;
   const url = `${path}${suffix ? `?${suffix}` : ""}${hash}`;
   const current = `${window.location.pathname}${window.location.search}${hash}`;
-  if (url === current) return;
-  if (mode === "push") window.history.pushState(null, "", url);
-  else window.history.replaceState(null, "", url);
+  if (url === current) {
+    return;
+  }
+  if (mode === "push") {
+    window.history.pushState(null, "", url);
+  } else {
+    window.history.replaceState(null, "", url);
+  }
 }
 
 function renderPagination(
@@ -162,7 +171,9 @@ function renderPagination(
 ): void {
   elements.pages.replaceChildren();
   elements.pagination.hidden = total <= 1;
-  if (total <= 1) return;
+  if (total <= 1) {
+    return;
+  }
   const add = (
     label: string,
     page: number,
@@ -181,7 +192,9 @@ function renderPagination(
     if (page === current && !disabled) {
       link.setAttribute("aria-current", "page");
     }
-    if (disabled) link.tabIndex = -1;
+    if (disabled) {
+      link.tabIndex = -1;
+    }
     link.addEventListener("click", (event) => {
       if (disabled) {
         event.preventDefault();
@@ -195,8 +208,9 @@ function renderPagination(
         event.ctrlKey ||
         event.shiftKey ||
         event.altKey
-      )
+      ) {
         return;
+      }
       event.preventDefault();
       update(elements, page, true, true);
     });
@@ -225,8 +239,12 @@ function pageUrl(elements: CatalogElements, page: number): string {
   params.delete("category");
   params.delete("page");
   const query = elements.input.value.trim();
-  if (query) params.set("q", query);
-  if (elements.category.value) params.set("category", elements.category.value);
+  if (query) {
+    params.set("q", query);
+  }
+  if (elements.category.value) {
+    params.set("category", elements.category.value);
+  }
   const path =
     page > 1 ? `${elements.basePath}page/${page}/` : elements.basePath;
   const suffix = params.toString();
@@ -279,7 +297,9 @@ function update(
 /** Install progressive enhancement without changing the no-JS HTML. */
 function initializeCatalog(): void {
   const elements = getElements();
-  if (!elements) return;
+  if (!elements) {
+    return;
+  }
   elements.form.hidden = false;
   const state = readState(elements.basePath);
   elements.input.value = state.query;
@@ -318,4 +338,6 @@ function initializeCatalog(): void {
   }
 }
 
-if (typeof document !== "undefined") initializeCatalog();
+if (typeof document !== "undefined") {
+  initializeCatalog();
+}

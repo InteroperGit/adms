@@ -20,16 +20,18 @@ async function collectImages(source, relative = "") {
       withFileTypes: true,
     });
   } catch (error) {
-    if (error.code === "ENOENT") return [];
+    if (error.code === "ENOENT") {
+      return [];
+    }
     throw error;
   }
 
   const images = [];
   for (const entry of entries) {
     const child = path.join(relative, entry.name);
-    if (entry.isDirectory())
+    if (entry.isDirectory()) {
       images.push(...(await collectImages(source, child)));
-    else if (
+    } else if (
       entry.isFile() &&
       supportedImages.has(path.extname(entry.name).toLowerCase())
     ) {

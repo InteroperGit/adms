@@ -95,8 +95,12 @@ describe("catalog browser state", () => {
       const record = fixture.records[index % fixture.records.length];
       const card = document.createElement("article");
       card.setAttribute("data-catalog-item", "");
-      if (record.category) card.dataset.category = record.category;
-      if (record.searchText) card.dataset.search = record.searchText;
+      if (record.category) {
+        card.dataset.category = record.category;
+      }
+      if (record.searchText) {
+        card.dataset.search = record.searchText;
+      }
       const link = document.createElement("a");
       link.href = `/projects/${index + 1}/`;
       // Nested targets verify delegated clicks from card contents.

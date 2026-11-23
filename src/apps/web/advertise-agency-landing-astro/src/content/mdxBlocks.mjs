@@ -17,7 +17,9 @@ export const blockComponentTypes = Object.freeze({
 
 /** Plain text preserves soft line breaks as spaces, without dropping markup. */
 function plainText(node) {
-  if (node.type === "text") return node.value.replace(/\s*\n\s*/g, " ");
+  if (node.type === "text") {
+    return node.value.replace(/\s*\n\s*/g, " ");
+  }
   if (node.type !== "paragraph" && node.type !== "heading") {
     throw new Error(`Unsupported inline Markdown: ${node.type}`);
   }
@@ -28,7 +30,9 @@ function plainText(node) {
 export function collectMdxBlocks(tree) {
   const blocks = [];
   for (const node of tree.children) {
-    if (node.type === "yaml") continue;
+    if (node.type === "yaml") {
+      continue;
+    }
     if (node.type === "heading") {
       if (blocks.at(-1)?.type === "heading") {
         throw new Error("Headings must be followed by content");

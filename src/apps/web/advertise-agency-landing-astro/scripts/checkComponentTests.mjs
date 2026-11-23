@@ -11,14 +11,19 @@ async function walk(directory) {
   try {
     entries = await readdir(directory, { withFileTypes: true });
   } catch (error) {
-    if (error?.code === "ENOENT") return;
+    if (error?.code === "ENOENT") {
+      return;
+    }
     throw error;
   }
 
   for (const entry of entries) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) await walk(path);
-    else if (testPattern.test(entry.name)) violations.push(relative(".", path));
+    if (entry.isDirectory()) {
+      await walk(path);
+    } else if (testPattern.test(entry.name)) {
+      violations.push(relative(".", path));
+    }
   }
 }
 

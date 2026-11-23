@@ -10,7 +10,9 @@ function isApproved(approval: FaqApproval) {
 
 /** Gate section copy as well as answers; an empty result omits the section. */
 export function getPublishedFaqItems(content: FaqContent) {
-  if (!isApproved(content.approval)) return [];
+  if (!isApproved(content.approval)) {
+    return [];
+  }
   return content.items.filter((item) => isApproved(item.approval));
 }
 

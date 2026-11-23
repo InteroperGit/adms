@@ -87,7 +87,9 @@ const approval = z
   })
   .strict()
   .superRefine((value, context) => {
-    if (!(value.specifications || value.copy || value.price)) return;
+    if (!(value.specifications || value.copy || value.price)) {
+      return;
+    }
     for (const field of ["reference", "verifiedAt"] as const) {
       if (!value[field]) {
         context.addIssue({
@@ -121,7 +123,9 @@ const example = z
   })
   .strict()
   .superRefine((value, context) => {
-    if (value.price.context !== "demo") return;
+    if (value.price.context !== "demo") {
+      return;
+    }
     if (value.href) {
       context.addIssue({
         code: "custom",

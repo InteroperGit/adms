@@ -37,7 +37,9 @@ export function getOrderFormRegistration(
   category: ProjectCategory | string | null | undefined,
   formId?: string | null,
 ): OrderFormRegistration | undefined {
-  if (!category) return undefined;
+  if (!category) {
+    return undefined;
+  }
 
   return registrations.find(
     (registration) =>
@@ -58,6 +60,8 @@ export function isValidOrderFormTuple(
   category: string | undefined,
   formId: string,
 ): boolean {
-  if (formId === GENERAL_ORDER_FORM_ID) return true;
+  if (formId === GENERAL_ORDER_FORM_ID) {
+    return true;
+  }
   return Boolean(getOrderFormRegistration(context, category, formId));
 }

@@ -144,7 +144,9 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
     .locator(".service-reading .responsive-image-frame")
     .first();
   const failedBox = await failedFrame.boundingBox();
-  if (!failedBox) throw new Error("Failed image has no layout box");
+  if (!failedBox) {
+    throw new Error("Failed image has no layout box");
+  }
   expect(failedBox.width).toBeGreaterThan(0);
   expect(failedBox.height).toBeGreaterThan(0);
   expect(failedBox.x).toBeGreaterThanOrEqual(-1);
@@ -172,7 +174,9 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
     .locator(".service-reading .responsive-image-frame")
     .first();
   const cleanBox = await cleanFrame.boundingBox();
-  if (!cleanBox) throw new Error("Loaded image has no layout box");
+  if (!cleanBox) {
+    throw new Error("Loaded image has no layout box");
+  }
   expect(cleanBox.width).toBeGreaterThan(0);
   expect(cleanBox.height).toBeGreaterThan(0);
   expect(failedBox.width).toBeCloseTo(cleanBox.width, 0);

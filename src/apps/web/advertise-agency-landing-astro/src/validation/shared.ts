@@ -5,7 +5,9 @@ export const text = z
   .refine((value) => value.trim().length > 0, "Must not be blank");
 export const id = z.number().int().positive();
 export const mediaSource = text.refine((value) => {
-  if (value.startsWith("/") && !value.startsWith("//")) return true;
+  if (value.startsWith("/") && !value.startsWith("//")) {
+    return true;
+  }
   try {
     const url = new URL(value);
     return url.protocol === "https:" || url.protocol === "http:";

@@ -94,9 +94,13 @@ const entries = validateContentManifest(manifest);
 
 for (const entry of entries) {
   const source = await readFile(join(templateRoot, entry.path), "utf8");
-  if (entry.kind === "json") JSON.parse(source);
+  if (entry.kind === "json") {
+    JSON.parse(source);
+  }
   for (const pattern of forbidden) {
-    if (pattern.test(source)) fail(`forbidden template value: ${entry.path}`);
+    if (pattern.test(source)) {
+      fail(`forbidden template value: ${entry.path}`);
+    }
   }
 }
 

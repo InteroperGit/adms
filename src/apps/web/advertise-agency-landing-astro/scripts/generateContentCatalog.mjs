@@ -63,7 +63,9 @@ function validateRelativePath(value, label) {
 
 function scanForbidden(value, source) {
   for (const pattern of FORBIDDEN) {
-    if (pattern.test(value)) fail(`forbidden value in ${source}`);
+    if (pattern.test(value)) {
+      fail(`forbidden value in ${source}`);
+    }
   }
 }
 
@@ -84,9 +86,12 @@ function normalizeJson(value, key) {
       ? normalizeMedia(value)
       : value;
   }
-  if (Array.isArray(value))
+  if (Array.isArray(value)) {
     return value.map((item) => normalizeJson(item, key));
-  if (!value || typeof value !== "object") return value;
+  }
+  if (!value || typeof value !== "object") {
+    return value;
+  }
   return Object.fromEntries(
     Object.entries(value).map(([childKey, child]) => [
       childKey,
@@ -124,8 +129,12 @@ async function readManifest(sourceRoot) {
         entry.output ?? entry.path,
         `files[${index}].output`,
       );
-      if (seen.has(path)) fail(`duplicate manifest path: ${path}`);
-      if (outputs.has(output)) fail(`duplicate manifest output: ${output}`);
+      if (seen.has(path)) {
+        fail(`duplicate manifest path: ${path}`);
+      }
+      if (outputs.has(output)) {
+        fail(`duplicate manifest output: ${output}`);
+      }
       if (output === "manifest.json") {
         fail("manifest output may not replace generated manifest.json");
       }
@@ -148,7 +157,9 @@ async function readEntry(sourceRoot, entry) {
   } catch (error) {
     fail(`missing ${entry.path}: ${error.code ?? error.message}`);
   }
-  if (!raw.trim()) fail(`empty file: ${entry.path}`);
+  if (!raw.trim()) {
+    fail(`empty file: ${entry.path}`);
+  }
   if (entry.kind === "json") {
     scanForbidden(raw, entry.path);
     let parsed;
@@ -179,7 +190,9 @@ export async function generateContentCatalog(source, output, options = {}) {
         fail(`output is not empty: ${output}; use --force intentionally`);
       }
     } catch (error) {
-      if (error.code !== "ENOENT") throw error;
+      if (error.code !== "ENOENT") {
+        throw error;
+      }
     }
   }
   await access(sourceRoot).catch(() =>
@@ -188,8 +201,9 @@ export async function generateContentCatalog(source, output, options = {}) {
   const manifestInput = await readManifest(sourceRoot);
   const entries = manifestInput.entries;
   const files = new Map();
-  for (const entry of entries)
+  for (const entry of entries) {
     files.set(entry.output, await readEntry(sourceRoot, entry));
+  }
   const tempRoot = `${outputRoot}.tmp-${process.pid}`;
   await rm(tempRoot, { recursive: true, force: true });
   await mkdir(tempRoot, { recursive: true });
@@ -218,15 +232,21 @@ export async function generateContentCatalog(source, output, options = {}) {
     await rename(outputRoot, backupRoot);
     movedExisting = true;
   } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+    if (error.code !== "ENOENT") {
+      throw error;
+    }
   }
   try {
     await rename(tempRoot, outputRoot);
   } catch (error) {
-    if (movedExisting) await rename(backupRoot, outputRoot);
+    if (movedExisting) {
+      await rename(backupRoot, outputRoot);
+    }
     throw error;
   }
-  if (movedExisting) await rm(backupRoot, { recursive: true, force: true });
+  if (movedExisting) {
+    await rm(backupRoot, { recursive: true, force: true });
+  }
   return manifest;
 }
 
@@ -248,4 +268,6 @@ async function main() {
   console.log(`Generated ${manifest.files.length} content files.`);
 }
 
-if (fileURLToPath(import.meta.url) === resolve(process.argv[1])) await main();
+if (fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  await main();
+}

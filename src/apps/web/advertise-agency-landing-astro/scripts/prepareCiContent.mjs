@@ -27,7 +27,9 @@ export async function prepareCiContent({
       throw new Error(`CI content destination is not empty: ${target}`);
     }
   } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+    if (error.code !== "ENOENT") {
+      throw error;
+    }
   }
 
   const manifest = JSON.parse(
@@ -35,7 +37,9 @@ export async function prepareCiContent({
   );
   const files = validateContentManifest(manifest);
   await access(target).catch((error) => {
-    if (error.code !== "ENOENT") throw error;
+    if (error.code !== "ENOENT") {
+      throw error;
+    }
   });
   await mkdir(target, { recursive: true });
 
@@ -55,4 +59,6 @@ async function main() {
   console.log(`Prepared CI content at ${await prepareCiContent()}.`);
 }
 
-if (fileURLToPath(import.meta.url) === resolve(process.argv[1])) await main();
+if (fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  await main();
+}

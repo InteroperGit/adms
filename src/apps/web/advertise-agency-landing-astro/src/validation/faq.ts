@@ -11,7 +11,9 @@ const approval = z
   })
   .strict()
   .superRefine((value, context) => {
-    if (value.state !== "approved") return;
+    if (value.state !== "approved") {
+      return;
+    }
     for (const field of ["source", "approvedBy"] as const) {
       if (!value[field]) {
         context.addIssue({

@@ -36,6 +36,8 @@ export function getPublishedServicePaths(content: ServicesContent) {
 
 /** Demonstration visibility does not change any agency approval flags. */
 export function getVisibleServices(content: ServicesContent) {
-  if (content.demoMode) return content.items;
+  if (content.demoMode) {
+    return content.items;
+  }
   return content.items.filter((item) => isServicePublished(content, item));
 }

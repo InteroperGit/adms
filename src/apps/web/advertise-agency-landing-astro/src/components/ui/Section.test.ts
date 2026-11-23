@@ -71,7 +71,10 @@ it.each([
   const body = await render(Section, { background, title: "", subtitle: "" });
   const section = body.querySelector("section");
   expect(section).toHaveClass("site-section");
-  if (css) expect(section).toHaveClass(css);
-  else expect(section).toHaveAttribute("class", "site-section");
+  if (css) {
+    expect(section).toHaveClass(css);
+  } else {
+    expect(section).toHaveAttribute("class", "site-section");
+  }
   expect(body.querySelector("h2, p")).toBeNull();
 });

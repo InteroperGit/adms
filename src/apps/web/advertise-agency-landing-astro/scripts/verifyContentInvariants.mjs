@@ -46,7 +46,9 @@ function visit(value, path) {
     value.forEach((item, index) => visit(item, `${path}[${index}]`));
     return;
   }
-  if (!value || typeof value !== "object") return;
+  if (!value || typeof value !== "object") {
+    return;
+  }
   for (const [key, child] of Object.entries(value)) {
     const childPath = `${path}.${key}`;
     if (urlFields.has(key) && typeof child === "string" && child) {

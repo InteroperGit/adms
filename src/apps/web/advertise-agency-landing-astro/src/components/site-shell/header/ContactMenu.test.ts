@@ -57,7 +57,9 @@ async function setup() {
     callbackDialog.dispatchEvent(new dom.window.Event("close"));
   });
   dom.window.matchMedia = vi.fn(() => ({ matches: false }) as MediaQueryList);
-  if (!script) throw new Error("Contact menu script was not found");
+  if (!script) {
+    throw new Error("Contact menu script was not found");
+  }
   dom.window.eval(transpile(script));
   return { dom, dialog, callbackDialog, openers };
 }

@@ -19,7 +19,9 @@ const paragraph: ContentBlock = { type: "paragraph", paragraphs: ["Copy"] };
 
 it("removes nested drafts, empty galleries and dangling note chains", () => {
   const gallery = buildContentBlocks().find((b) => b.type === "image-gallery")!;
-  if (gallery.type !== "image-gallery") throw new Error("Missing gallery");
+  if (gallery.type !== "image-gallery") {
+    throw new Error("Missing gallery");
+  }
   gallery.images[0].status = "draft";
   const blocks: ContentBlock[] = [
     { ...paragraph, id: "hidden", status: "draft" },
@@ -60,7 +62,9 @@ it("detects visible demo metadata, video kind and nested media kind", () => {
   const gallery = buildContentBlocks().find(
     (block) => block.type === "image-gallery",
   );
-  if (gallery?.type !== "image-gallery") throw new Error("Missing gallery");
+  if (gallery?.type !== "image-gallery") {
+    throw new Error("Missing gallery");
+  }
   gallery.images[0].status = "demo";
   expect(hasDemoBlocks([gallery])).toBe(true);
 });
@@ -149,7 +153,9 @@ it("checks video rights for each publication trigger and skips drafts", () => {
 
 it("requires individual media approvals and rights with source indexes", () => {
   const gallery = buildContentBlocks().find((b) => b.type === "image-gallery")!;
-  if (gallery.type !== "image-gallery") throw new Error("Missing gallery");
+  if (gallery.type !== "image-gallery") {
+    throw new Error("Missing gallery");
+  }
   gallery.status = "published";
   gallery.provenance = approved;
   gallery.images[0].status = "draft";

@@ -148,8 +148,12 @@ function initializeGallery(gallery: HTMLElement): void {
   };
 
   // The static image count determines whether directional controls are useful.
-  if (previousButton) previousButton.hidden = items.length < 2;
-  if (nextButton) nextButton.hidden = items.length < 2;
+  if (previousButton) {
+    previousButton.hidden = items.length < 2;
+  }
+  if (nextButton) {
+    nextButton.hidden = items.length < 2;
+  }
   tiles.forEach((tile, index) => {
     tile.addEventListener("click", (event) => {
       event.preventDefault();
@@ -165,7 +169,9 @@ function initializeGallery(gallery: HTMLElement): void {
 
   // Pointer activation must not leave a sticky focus highlight on controls.
   [closeButton, previousButton, nextButton].forEach((button) => {
-    if (!button) return;
+    if (!button) {
+      return;
+    }
     button.addEventListener("pointerup", () => button.blur());
   });
 

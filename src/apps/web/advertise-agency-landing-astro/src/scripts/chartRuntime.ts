@@ -27,7 +27,9 @@ interface ChartData {
 echarts.use([GridComponent, LegendComponent, TooltipComponent, CanvasRenderer]);
 
 export async function renderChart(element: HTMLElement): Promise<void> {
-  if (!element.isConnected || echarts.getInstanceByDom(element)) return;
+  if (!element.isConnected || echarts.getInstanceByDom(element)) {
+    return;
+  }
   const data: ChartData = JSON.parse(element.dataset.chart ?? "{}");
   switch (data.chartType) {
     case "bar":
@@ -127,7 +129,9 @@ export async function renderChart(element: HTMLElement): Promise<void> {
   observer.observe(element);
   window.addEventListener("pagehide", (event) => {
     // Back/Forward cache restores the same canvas and observer together.
-    if (event.persisted) return;
+    if (event.persisted) {
+      return;
+    }
     observer.disconnect();
     chart.dispose();
   });

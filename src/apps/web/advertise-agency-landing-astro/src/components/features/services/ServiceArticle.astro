@@ -21,7 +21,9 @@ export interface Props {
 const service = services.items.find(
   (item) => item.id === Astro.props.serviceId,
 );
-if (!service) throw new Error(`Unknown service: ${Astro.props.serviceId}`);
+if (!service) {
+  throw new Error(`Unknown service: ${Astro.props.serviceId}`);
+}
 const { article } = service;
 // Index only when category, copy, image and article approvals all permit it.
 const demo = !isServiceArticlePublished(services, service);

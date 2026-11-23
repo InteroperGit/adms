@@ -27,7 +27,8 @@ export function getArticleFormRegistration(
     block.status === "demo" ||
     block.context !== owner.kind ||
     block.category !== owner.category
-  )
+  ) {
     return undefined;
+  }
   return getOrderFormRegistration(owner.kind, owner.category, block.formId);
 }

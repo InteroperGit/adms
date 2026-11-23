@@ -35,7 +35,9 @@ beforeEach(() => {
 });
 
 async function fixture(hash = "", mobile = true) {
-  if (!script) throw new Error("Header script was not found");
+  if (!script) {
+    throw new Error("Header script was not found");
+  }
   const body = await render(Component);
   const dom = new JSDOM(body.innerHTML, {
     url: `https://site.example/${hash}`,

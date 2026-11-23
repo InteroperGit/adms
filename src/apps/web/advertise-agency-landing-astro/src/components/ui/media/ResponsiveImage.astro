@@ -155,7 +155,9 @@ const attributes = {
 
   frames.forEach((frame) => {
     const image = frame.querySelector("img");
-    if (!image) return;
+    if (!image) {
+      return;
+    }
     const update = () => {
       frame.dataset.imageState = image.naturalWidth > 0 ? "loaded" : "error";
     };
@@ -167,6 +169,8 @@ const attributes = {
       },
       { once: true },
     );
-    if (image.complete) update();
+    if (image.complete) {
+      update();
+    }
   });
 </script>

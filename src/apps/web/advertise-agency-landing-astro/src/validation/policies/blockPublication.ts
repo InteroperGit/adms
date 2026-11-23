@@ -13,16 +13,24 @@ export interface PublicationIssue {
 }
 
 function mediaItems(block: ContentBlock): ContentImage[] {
-  if (block.type === "image") return [block];
-  if (block.type === "image-gallery") return block.images;
+  if (block.type === "image") {
+    return [block];
+  }
+  if (block.type === "image-gallery") {
+    return block.images;
+  }
   return [];
 }
 
 /** Hide nested drafts too; suppress empty galleries and dangling footnotes. */
 export function getVisibleBlocks(blocks: ContentBlock[]): ContentBlock[] {
   const visible = blocks.flatMap((block): ContentBlock[] => {
-    if (block.status === "draft") return [];
-    if (block.type !== "image-gallery") return [block];
+    if (block.status === "draft") {
+      return [];
+    }
+    if (block.type !== "image-gallery") {
+      return [block];
+    }
     const images = block.images.filter((image) => image.status !== "draft");
     return images.length ? [{ ...block, images }] : [];
   });
@@ -35,7 +43,9 @@ export function getVisibleBlocks(blocks: ContentBlock[]): ContentBlock[] {
       (block) =>
         block.type !== "footnote" || !block.targetId || ids.has(block.targetId),
     );
-    if (next.length === result.length) return next;
+    if (next.length === result.length) {
+      return next;
+    }
     result = next;
   }
 }
@@ -67,7 +77,9 @@ export function getPublicationIssues(
     const issue = (message: string) => issues.push({ block: index, message });
     const check = (value: ContentBlockMeta, label: string) => {
       if (value.status === "draft") {
-        if (pageStatus === "published") issue(`${label} is draft`);
+        if (pageStatus === "published") {
+          issue(`${label} is draft`);
+        }
         return;
       }
       const needsApproval =
@@ -82,7 +94,9 @@ export function getPublicationIssues(
       }
     };
     check(block, "Block");
-    if (block.status === "draft") return;
+    if (block.status === "draft") {
+      return;
+    }
     if (block.type === "video") {
       const needsRights =
         block.status === "published" ||
@@ -95,7 +109,9 @@ export function getPublicationIssues(
     }
     mediaItems(block).forEach((image, imageIndex) => {
       const label = `Media ${imageIndex + 1}`;
-      if (block.type === "image-gallery") check(image, label);
+      if (block.type === "image-gallery") {
+        check(image, label);
+      }
       const needsRights =
         image.status === "published" ||
         image.status === "demo" ||
@@ -106,8 +122,9 @@ export function getPublicationIssues(
         image.status !== "draft" &&
         needsRights &&
         !image.provenance?.rights?.trim()
-      )
+      ) {
         issue(`${label} needs rights`);
+      }
       // A gallery approval never substitutes for the individual media review.
       if (
         image.status !== "draft" &&
@@ -129,7 +146,9 @@ export function assertPublicationPolicy(
   source: string,
 ) {
   const issues = getPublicationIssues(blocks, pageStatus);
-  if (!issues.length) return;
+  if (!issues.length) {
+    return;
+  }
   throw new Error(
     [
       `Publication policy failed in ${source}:`,

@@ -30,14 +30,18 @@ export function getResponsiveWidths(sourceWidth: number) {
 export function getImageMetadata(src: string) {
   const original = originals[resolveAssetPath(src)];
   if (isLocalAsset(src) && !original) {
-    if (src.endsWith(".svg")) return undefined;
+    if (src.endsWith(".svg")) {
+      return undefined;
+    }
     throw new Error(`Image asset not found: ${src}`);
   }
   return original;
 }
 
 export function resolveAssetPath(src: string) {
-  if (isRuntimeMedia(src)) return `/src/assets/generated${src}`;
+  if (isRuntimeMedia(src)) {
+    return `/src/assets/generated${src}`;
+  }
   return src;
 }
 
@@ -60,11 +64,15 @@ export function getVectorImageUrl(src: string) {
 
 /** Remote and public images retain their URL; missing bundled media fails. */
 export async function resolveImage(image: MediaImage) {
-  if (!isLocalAsset(image.src)) return image;
+  if (!isLocalAsset(image.src)) {
+    return image;
+  }
   const original = getImageMetadata(image.src);
   if (!original) {
     const source = getVectorImageUrl(image.src);
-    if (source) return { ...image, src: source };
+    if (source) {
+      return { ...image, src: source };
+    }
     throw new Error(`Image asset not found: ${image.src}`);
   }
   const optimized = await getImage({

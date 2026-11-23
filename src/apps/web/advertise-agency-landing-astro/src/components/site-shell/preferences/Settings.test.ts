@@ -16,7 +16,9 @@ const sourcePath = join(
 async function runSettingsScript(dom: JSDOM) {
   const source = await readFile(sourcePath, "utf8");
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
-  if (!script) throw new Error("Settings script was not found");
+  if (!script) {
+    throw new Error("Settings script was not found");
+  }
   const code = ts.transpile(script, { target: ts.ScriptTarget.ES2022 });
   dom.window.eval(code);
 }

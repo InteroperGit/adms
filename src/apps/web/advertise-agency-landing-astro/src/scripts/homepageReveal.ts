@@ -54,26 +54,42 @@ export function initializeHomepageReveal(): void {
 
   // Navigation and focus bypass the fade so targets are immediately usable.
   const reveal = (section: HTMLElement, immediate = false): void => {
-    if (immediate) section.removeAttribute("data-reveal-state");
-    if (!pending.delete(section)) return;
-    if (!immediate) section.dataset.revealState = "revealed";
+    if (immediate) {
+      section.removeAttribute("data-reveal-state");
+    }
+    if (!pending.delete(section)) {
+      return;
+    }
+    if (!immediate) {
+      section.dataset.revealState = "revealed";
+    }
     observer.unobserve(section);
-    if (!pending.size) cleanup();
+    if (!pending.size) {
+      cleanup();
+    }
   };
 
   // Find the owning top-level section without modifying nested sections.
   const revealTarget = (target: EventTarget | null): void => {
-    if (!(target instanceof Node)) return;
+    if (!(target instanceof Node)) {
+      return;
+    }
     const section = sections.find((item) => item.contains(target));
-    if (section) reveal(section, true);
+    if (section) {
+      reveal(section, true);
+    }
   };
 
   const onHash = (): void => revealTarget(hashTarget(window.location.hash));
   const onFocus = (event: FocusEvent): void => revealTarget(event.target);
   const onClick = (event: MouseEvent): void => {
-    if (!(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element)) {
+      return;
+    }
     const link = event.target.closest<HTMLAnchorElement>("a[href]");
-    if (!link) return;
+    if (!link) {
+      return;
+    }
     const url = new URL(link.href, window.location.href);
     if (
       url.origin === window.location.origin &&
@@ -86,15 +102,21 @@ export function initializeHomepageReveal(): void {
 
   const onPageShow = (): void => {
     for (const section of pending) {
-      if (inViewport(section)) reveal(section, true);
+      if (inViewport(section)) {
+        reveal(section, true);
+      }
     }
   };
 
   // A tab may become visible after layout changed while it was hidden.
   const onVisibility = (): void => {
-    if (document.hidden) return;
+    if (document.hidden) {
+      return;
+    }
     for (const section of pending) {
-      if (inViewport(section)) reveal(section, true);
+      if (inViewport(section)) {
+        reveal(section, true);
+      }
     }
   };
 
@@ -102,15 +124,21 @@ export function initializeHomepageReveal(): void {
   const onPageHide = (): void => cleanup();
 
   const onMotion = (): void => {
-    if (!motion.matches) return;
-    for (const section of pending) reveal(section, true);
+    if (!motion.matches) {
+      return;
+    }
+    for (const section of pending) {
+      reveal(section, true);
+    }
   };
 
   // Reveal just before entry, then stop watching each section.
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) reveal(entry.target as HTMLElement);
+        if (entry.isIntersecting) {
+          reveal(entry.target as HTMLElement);
+        }
       }
     },
     { threshold: 0, rootMargin: "0px 0px 80px 0px" },
@@ -123,8 +151,9 @@ export function initializeHomepageReveal(): void {
       inViewport(section) ||
       (initialTarget && section.contains(initialTarget)) ||
       section.contains(document.activeElement)
-    )
+    ) {
       continue;
+    }
     pending.add(section);
     section.dataset.revealState = "pending";
     observer.observe(section);

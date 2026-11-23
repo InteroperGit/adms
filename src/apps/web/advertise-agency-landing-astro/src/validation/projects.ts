@@ -93,7 +93,9 @@ export function createProjectSchemas(categorySlugs: ProjectCategory[]) {
         });
       }
       project.content.forEach((block, index) => {
-        if (block.type !== "order-form") return;
+        if (block.type !== "order-form") {
+          return;
+        }
         if (
           block.context !== "project" ||
           (block.category && block.category !== project.category)

@@ -54,7 +54,9 @@ async function setup(openerPresent = true, menuPresent = true) {
       menu.dispatchEvent(new dom.window.Event("close"));
     });
   }
-  if (!script) throw new Error("Mobile menu script was not found");
+  if (!script) {
+    throw new Error("Mobile menu script was not found");
+  }
   dom.window.eval(transpile(script));
   return { dom, document, menu, opener };
 }
@@ -182,6 +184,10 @@ it.each([
   [false, false],
 ])("ignores missing elements (opener %s, menu %s)", async (opener, menu) => {
   const result = await setup(opener, menu);
-  if (result.opener) fireEvent.click(result.opener);
-  if (result.menu) expect(result.menu.show).not.toHaveBeenCalled();
+  if (result.opener) {
+    fireEvent.click(result.opener);
+  }
+  if (result.menu) {
+    expect(result.menu.show).not.toHaveBeenCalled();
+  }
 });

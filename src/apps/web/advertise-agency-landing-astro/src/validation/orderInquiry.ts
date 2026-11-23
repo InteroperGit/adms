@@ -14,11 +14,17 @@ const field = z
 
 // Allow only explicit local paths or credential-free HTTPS delivery URLs.
 function safeEndpoint(value: string): boolean {
-  if (/^[/]($|\/)/.test(value)) return false;
+  if (/^[/]($|\/)/.test(value)) {
+    return false;
+  }
   // Reject control characters in authored input intentionally.
   // eslint-disable-next-line no-control-regex
-  if (/[\u0000-\u0020\u007f\\#]/.test(value)) return false;
-  if (value.startsWith("/")) return true;
+  if (/[\u0000-\u0020\u007f\\#]/.test(value)) {
+    return false;
+  }
+  if (value.startsWith("/")) {
+    return true;
+  }
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;

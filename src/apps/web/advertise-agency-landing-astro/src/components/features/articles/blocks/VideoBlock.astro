@@ -132,7 +132,9 @@ const mime =
     .querySelectorAll<HTMLElement>("[data-video-state]")
     .forEach((figure) => {
       const video = figure.querySelector("video");
-      if (!video) return;
+      if (!video) {
+        return;
+      }
       const markError = () => {
         figure.dataset.videoState = "error";
       };

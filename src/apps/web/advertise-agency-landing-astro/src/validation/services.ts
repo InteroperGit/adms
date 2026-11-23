@@ -82,7 +82,9 @@ export function createServicesSchema(publishedPaths: readonly string[]) {
             }),
         );
         item.article.content.forEach((block, blockIndex) => {
-          if (block.type !== "order-form") return;
+          if (block.type !== "order-form") {
+            return;
+          }
           if (
             block.context !== "service" ||
             (block.category && block.category !== item.id)
@@ -138,7 +140,9 @@ function createCatalogSchema<
     })
     .strict()
     .superRefine((content, context) => {
-      if (!content.demoMode) return;
+      if (!content.demoMode) {
+        return;
+      }
       content.items.forEach((item, index) => {
         for (const field of ["image", "href"] as const) {
           if (!item[field]) {

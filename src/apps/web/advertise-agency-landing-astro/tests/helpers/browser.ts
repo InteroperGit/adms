@@ -125,7 +125,9 @@ export function installBrowserMocks(
 
 /** Clear browser state between tests that use storage or DOM globals. */
 export function resetBrowserState() {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
   if (typeof window.localStorage?.clear === "function") {
     window.localStorage.clear();
   }

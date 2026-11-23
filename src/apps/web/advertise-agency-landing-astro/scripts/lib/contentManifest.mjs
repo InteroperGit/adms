@@ -72,9 +72,15 @@ export function validateContentManifest(manifest) {
       fail(`files[${index}].kind must be json or mdx`);
     }
 
-    if (paths.has(entry.path)) fail(`duplicate path: ${entry.path}`);
-    if (outputs.has(entry.output)) fail(`duplicate output: ${entry.output}`);
-    if (domains.has(domain)) fail(`duplicate content domain: ${domain}`);
+    if (paths.has(entry.path)) {
+      fail(`duplicate path: ${entry.path}`);
+    }
+    if (outputs.has(entry.output)) {
+      fail(`duplicate output: ${entry.output}`);
+    }
+    if (domains.has(domain)) {
+      fail(`duplicate content domain: ${domain}`);
+    }
     paths.add(entry.path);
     outputs.add(entry.output);
     domains.add(domain);
@@ -93,6 +99,8 @@ export function validateContentManifest(manifest) {
 }
 
 export function fixtureSourcePath(entry) {
-  if (entry.path.startsWith("articles/")) return `site/${entry.path}`;
+  if (entry.path.startsWith("articles/")) {
+    return `site/${entry.path}`;
+  }
   return entry.path;
 }

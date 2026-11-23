@@ -115,11 +115,19 @@ export function validateInquiryPayload(
   const required =
     kind === "homepage" ? ["name", "email", "message"] : ["name", "phone"];
   for (const field of required) {
-    if (!fields[field]) errors.add(field);
+    if (!fields[field]) {
+      errors.add(field);
+    }
   }
-  if (fields.consent !== "on") errors.add("consent");
-  if (!uuid.test(fields.requestId ?? "")) errors.add("requestId");
-  if (fields.email && !email.test(fields.email)) errors.add("email");
+  if (fields.consent !== "on") {
+    errors.add("consent");
+  }
+  if (!uuid.test(fields.requestId ?? "")) {
+    errors.add("requestId");
+  }
+  if (fields.email && !email.test(fields.email)) {
+    errors.add("email");
+  }
   if (
     fields.phone &&
     (!/^\+?[\d\s().-]+$/.test(fields.phone) ||
@@ -128,7 +136,9 @@ export function validateInquiryPayload(
     errors.add("phone");
   }
   if (kind === "lettering") {
-    if (fields.serviceId !== "svetovye-bukvy") errors.add("serviceId");
+    if (fields.serviceId !== "svetovye-bukvy") {
+      errors.add("serviceId");
+    }
     if (fields.projectId && !options.projectIds.includes(fields.projectId)) {
       errors.add("projectId");
     }
@@ -139,9 +149,13 @@ export function validateInquiryPayload(
       contactMethod: ["phone", "email"],
     };
     for (const [field, values] of Object.entries(choices)) {
-      if (!values.includes(fields[field] ?? "")) errors.add(field);
+      if (!values.includes(fields[field] ?? "")) {
+        errors.add(field);
+      }
     }
-    if (fields.contactMethod === "email" && !fields.email) errors.add("email");
+    if (fields.contactMethod === "email" && !fields.email) {
+      errors.add("email");
+    }
     for (const field of ["widthCm", "letterHeightCm", "budget"]) {
       const value = fields[field];
       // HTML number controls allow exponent notation and fractional values.
@@ -164,8 +178,9 @@ export function validateInquiryPayload(
           !["https:", "http:"].includes(url.protocol) ||
           url.username ||
           url.password
-        )
+        ) {
           errors.add("fileLink");
+        }
       } catch {
         errors.add("fileLink");
       }

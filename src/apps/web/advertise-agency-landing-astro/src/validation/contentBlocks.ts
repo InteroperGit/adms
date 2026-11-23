@@ -277,7 +277,9 @@ export const contentBlocksSchema = z
     const ids = new Set<string>();
     const knownIds = new Set<string>();
     blocks.forEach((block, index) => {
-      if (!block.id) return;
+      if (!block.id) {
+        return;
+      }
       if (ids.has(block.id)) {
         context.addIssue({
           code: "custom",
@@ -289,7 +291,9 @@ export const contentBlocksSchema = z
       knownIds.add(block.id);
     });
     blocks.forEach((block, index) => {
-      if (block.type !== "footnote" || !block.targetId) return;
+      if (block.type !== "footnote" || !block.targetId) {
+        return;
+      }
       if (!knownIds.has(block.targetId)) {
         context.addIssue({
           code: "custom",
