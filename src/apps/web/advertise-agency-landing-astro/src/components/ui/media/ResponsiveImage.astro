@@ -1,6 +1,7 @@
 ---
 // Render optimized responsive media from caller-provided display data.
 import { Image } from "astro:assets";
+import ImageSkeleton from "./ImageSkeleton.astro";
 import type { MediaImage, ImageCrop } from "./types";
 import {
   getImageMetadata,
@@ -59,12 +60,14 @@ const attributes = {
     },
   ]}
   data-image-state="loading"
+  data-image-loading={priority ? "eager" : "lazy"}
   style={{
     "--media-ratio": `${width} / ${height}`,
     "--media-position": `${focal.x}% ${focal.y}%`,
     "--mobile-media-position": `${mobile.x}% ${mobile.y}%`,
   }}
 >
+  {!priority && <ImageSkeleton />}
   {original ? (
     <Image
       src={original}
@@ -111,6 +114,12 @@ const attributes = {
 
   /* Show the fallback only after the image reports a failed request. */
   .responsive-image-frame[data-image-state="error"] .responsive-image-error {
+    display: block;
+  }
+
+  /* Show a placeholder only while a lazy image is still loading. */
+  .responsive-image-frame[data-image-state="loading"]
+    :global([data-image-skeleton]) {
     display: block;
   }
 

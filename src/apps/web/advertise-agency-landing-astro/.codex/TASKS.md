@@ -15,6 +15,10 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [258 - Responsive image skeleton](
+  ../docs/codex/tasks/fixed/20261123/258-responsive-image-skeleton.md):
+  delayed lazy-image placeholder, eager/error fallback and reduced-motion
+  browser checks passed.
 - [257 - Prepare test speed rules](../docs/codex/tasks/fixed/20261123/257-prepare-test-speed-rules.md):
   focused checks, browser failure diagnosis and Vitest timing guidance documented.
 - [251c - Move runtime content under data](../docs/codex/tasks/fixed/20261123/251c-move-content-under-data.md):

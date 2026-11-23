@@ -1,0 +1,49 @@
+<!-- Decorative placeholder shown while a lazy image is loading. -->
+<div
+  class="image-skeleton"
+  data-image-skeleton
+  aria-hidden="true"
+></div>
+
+<style>
+  /* Keep the placeholder over the image without capturing pointer input. */
+  .image-skeleton {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    background-color: var(--color-base-200);
+    background-image: linear-gradient(
+      100deg,
+      var(--color-base-200) 20%,
+      var(--color-base-100) 45%,
+      var(--color-base-200) 70%
+    );
+    background-size: 200% 100%;
+    opacity: 0;
+    pointer-events: none;
+    animation: image-skeleton-shimmer 1.25s linear 200ms infinite;
+  }
+
+  /* Move the highlight after the initial loading delay. */
+  @keyframes image-skeleton-shimmer {
+    from {
+      opacity: 1;
+      background-position: 100% 0;
+    }
+
+    to {
+      opacity: 1;
+      background-position: -100% 0;
+    }
+  }
+
+  /* Keep a static placeholder for users who reduce motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .image-skeleton {
+      background-image: none;
+      opacity: 1;
+      animation: none;
+    }
+  }
+</style>

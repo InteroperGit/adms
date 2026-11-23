@@ -18,8 +18,10 @@ it("renders public media with reserved geometry and metadata", async () => {
   });
   const frame = body.querySelector(".responsive-image-frame");
   expect(frame).toHaveAttribute("data-image-state", "loading");
+  expect(frame).toHaveAttribute("data-image-loading", "eager");
   expect(frame).toHaveStyle("--media-position: 20% 30%");
   expect(frame).toHaveClass("responsive-image-cover-3-2");
+  expect(body.querySelector("[data-image-skeleton]")).toBeNull();
   expect(body.querySelector("img")).toHaveAttribute("alt", "Fixture");
   expect(body.querySelector("img")).toHaveAttribute("width", "800");
   expect(body.querySelector("img")).toHaveAttribute("height", "600");
@@ -34,6 +36,14 @@ it("shows a readable error for missing media", async () => {
     width: 320,
     height: 180,
   });
+  expect(body.querySelector(".responsive-image-frame")).toHaveAttribute(
+    "data-image-loading",
+    "lazy",
+  );
+  expect(body.querySelector("[data-image-skeleton]")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
   expect(body.querySelector("img")).toHaveAttribute("src", "/missing.webp");
   expect(body.querySelector(".responsive-image-error")).toHaveAttribute(
     "role",
