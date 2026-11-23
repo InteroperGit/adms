@@ -3,7 +3,7 @@
 Date: 2026-10-12. Status: fixed. Completed: 2026-10-13.
 
 Task 079 completed on 2026-10-13:
-[service MDX migration](../fixed/20261013/079-service-content-migration.md).
+[service MDX migration](../fixed/2026/10/13/079-service-content-migration.md).
 Service/project migrations, shared pages, quality/publication and final browser
 acceptance are complete in tasks 078–082. Reproduction and controlled-test
 limitations are recorded in the linked acceptance report below.
@@ -85,16 +85,16 @@ Astro island только для `chart` блока. Данные остаютс
 ## Dependencies and order
 
 Task 080 completed on 2026-10-13:
-[shared article pages](../fixed/20261013/080-universal-article-pages.md). All 27
-projects now use MDX; projects and services share ContentBlocks/media/forms. The
-gallery block is named `image-gallery` following the user's instruction.
+[shared article pages](../fixed/2026/10/13/080-universal-article-pages.md). All
+27 projects now use MDX; projects and services share ContentBlocks/media/forms.
+The gallery block is named `image-gallery` following the user's instruction.
 
 The sequence is `075` -> `076` -> `076a` -> `077` -> (`078`, `079`) -> `080` ->
 `081` -> `082`. Task `075a` follows `075` and is a prerequisite for `078` and
 `080`. Tasks 078 and 079 may proceed independently after their earlier
 prerequisites. No task depends on work assigned to a later task. Task 082
 completed on 2026-10-13:
-[browser acceptance](../fixed/20261013/082-content-blocks-playwright-acceptance.md).
+[browser acceptance](../fixed/2026/10/13/082-content-blocks-playwright-acceptance.md).
 All browser scenarios pass; controlled test limits and local artifacts are in
 [the acceptance report](../../../site/content-block-acceptance.md).
 

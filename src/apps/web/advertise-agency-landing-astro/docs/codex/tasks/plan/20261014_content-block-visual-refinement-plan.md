@@ -60,18 +60,18 @@ motion и отсутствие layout shift.
 
 ## Task-файлы
 
-- [VCB-01](../fixed/20261014/20261014-vcb-01-tokens-section-shell.md)
-- [VCB-02](../fixed/20261014/20261014-vcb-02-visual-fixture-matrix.md)
-- [VCB-03](../fixed/20261014/20261014-vcb-03-paragraph-block.md)
-- [VCB-04](../fixed/20261014/20261014-vcb-04-list-block.md) — completed
-- [VCB-05](../fixed/20261014/20261014-vcb-05-table-block.md) — completed
-- [VCB-06](../todo/20261014-vcb-06-quote-footnote-blocks.md)
-- [VCB-07](../todo/20261014-vcb-07-image-block-content-image.md)
-- [VCB-08](../todo/20261014-vcb-08-image-gallery-block.md)
-- [VCB-09](../todo/20261014-vcb-09-chart-block.md)
-- [VCB-10](../todo/20261014-vcb-10-video-contract-media-policy.md)
-- [VCB-11](../todo/20261014-vcb-11-video-renderer-fallback.md)
-- [VCB-12](../todo/20261014-vcb-12-video-browser-acceptance.md)
-- [VCB-13](../todo/20261014-vcb-13-order-form-block.md)
-- [VCB-14](../todo/20261014-vcb-14-content-blocks-integration.md)
-- [VCB-15](../todo/20261014-vcb-15-final-checks-documentation.md)
+- [VCB-01](../fixed/2026/10/14/20261014-vcb-01-tokens-section-shell.md)
+- [VCB-02](../fixed/2026/10/14/20261014-vcb-02-visual-fixture-matrix.md)
+- [VCB-03](../fixed/2026/10/14/20261014-vcb-03-paragraph-block.md)
+- [VCB-04](../fixed/2026/10/14/20261014-vcb-04-list-block.md) — completed
+- [VCB-05](../fixed/2026/10/14/20261014-vcb-05-table-block.md) — completed
+- [VCB-06](../fixed/2026/10/14/20261014-vcb-06-quote-footnote-blocks.md)
+- [VCB-07](../fixed/2026/10/14/20261014-vcb-07-image-block-content-image.md)
+- [VCB-08](../fixed/2026/10/14/20261014-vcb-08-image-gallery-block.md)
+- [VCB-09](../fixed/2026/10/15/20261014-vcb-09-chart-block.md)
+- [VCB-10](../fixed/2026/10/15/20261014-vcb-10-video-contract-media-policy.md)
+- [VCB-11](../fixed/2026/10/15/20261014-vcb-11-video-renderer-fallback.md)
+- [VCB-12](../fixed/2026/10/15/20261014-vcb-12-video-browser-acceptance.md)
+- [VCB-13](../fixed/2026/10/15/20261014-vcb-13-order-form-block.md)
+- [VCB-14](../fixed/2026/10/15/20261014-vcb-14-content-blocks-integration.md)
+- [VCB-15](../fixed/2026/10/15/20261014-vcb-15-final-checks-documentation.md)

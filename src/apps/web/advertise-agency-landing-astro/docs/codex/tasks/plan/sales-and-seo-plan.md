@@ -398,43 +398,46 @@ relying only on visits.
   https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 [faq-guidance]:
   https://developers.google.com/search/blog/2023/08/howto-faq-changes
-[intro-content]: ../fixed/20261006/024-introduction-content-and-photo.md
-[intro-section]: ../fixed/20261006/025-introduction-section.md
-[intro-verification]: ../fixed/20261006/026-introduction-verification.md
-[services-content]: ../fixed/20261007/027-services-content-and-images.md
-[services-section]: ../fixed/20261007/028-services-section.md
-[services-demo]: ../fixed/20261007/028a-services-demo-content-and-pages.md
-[services-verification]: ../fixed/20261007/029-services-verification.md
-[pricing-content]: ../fixed/20261007/032-pricing-content-and-examples.md
-[pricing-section]: ../fixed/20261007/033-pricing-examples-section.md
-[pricing-verification]: ../fixed/20261007/034-pricing-examples-verification.md
-[case-study-content]: ../fixed/20261007/035-case-study-content-and-evidence.md
-[case-study-pages]: ../fixed/20261007/036-expanded-case-study-pages.md
+[intro-content]: ../fixed/2026/10/06/024-introduction-content-and-photo.md
+[intro-section]: ../fixed/2026/10/06/025-introduction-section.md
+[intro-verification]: ../fixed/2026/10/06/026-introduction-verification.md
+[services-content]: ../fixed/2026/10/07/027-services-content-and-images.md
+[services-section]: ../fixed/2026/10/07/028-services-section.md
+[services-demo]: ../fixed/2026/10/07/028a-services-demo-content-and-pages.md
+[services-verification]: ../fixed/2026/10/07/029-services-verification.md
+[pricing-content]: ../fixed/2026/10/07/032-pricing-content-and-examples.md
+[pricing-section]: ../fixed/2026/10/07/033-pricing-examples-section.md
+[pricing-verification]: ../fixed/2026/10/07/034-pricing-examples-verification.md
+[case-study-content]: ../fixed/2026/10/07/035-case-study-content-and-evidence.md
+[case-study-pages]: ../fixed/2026/10/07/036-expanded-case-study-pages.md
 [case-study-process]:
-  ../fixed/20261007/036a-case-study-manufacturing-and-installation.md
-[service-order-forms]: ../fixed/20261007/036b-service-specific-order-forms.md
-[case-study-verification]: ../fixed/20261007/037-case-study-verification.md
-[ordering-content]: ../fixed/20261009/038-ordering-process-content.md
-[ordering-section]: ../fixed/20261009/039-ordering-process-section.md
-[ordering-verification]: ../fixed/20261009/040-ordering-process-verification.md
-[production-content]: ../fixed/20261009/041-production-and-guarantees-content.md
-[production-section]: ../fixed/20261009/042-production-and-guarantees-section.md
+  ../fixed/2026/10/07/036a-case-study-manufacturing-and-installation.md
+[service-order-forms]: ../fixed/2026/10/07/036b-service-specific-order-forms.md
+[case-study-verification]: ../fixed/2026/10/07/037-case-study-verification.md
+[ordering-content]: ../fixed/2026/10/09/038-ordering-process-content.md
+[ordering-section]: ../fixed/2026/10/09/039-ordering-process-section.md
+[ordering-verification]:
+  ../fixed/2026/10/09/040-ordering-process-verification.md
+[production-content]:
+  ../fixed/2026/10/09/041-production-and-guarantees-content.md
+[production-section]:
+  ../fixed/2026/10/09/042-production-and-guarantees-section.md
 [guarantees-presentation]:
-  ../fixed/20261009/042a-customer-guarantees-presentation.md
+  ../fixed/2026/10/09/042a-customer-guarantees-presentation.md
 [production-verification]:
-  ../fixed/20261009/043-production-and-guarantees-verification.md
-[faq-content]: ../fixed/20261009/044-faq-content.md
-[faq-section]: ../fixed/20261009/045-faq-section.md
-[faq-verification]: ../fixed/20261009/046-faq-verification.md
+  ../fixed/2026/10/09/043-production-and-guarantees-verification.md
+[faq-content]: ../fixed/2026/10/09/044-faq-content.md
+[faq-section]: ../fixed/2026/10/09/045-faq-section.md
+[faq-verification]: ../fixed/2026/10/09/046-faq-verification.md
 [business-solutions-content]:
-  ../fixed/20261009/047-business-type-solutions-content.md
+  ../fixed/2026/10/09/047-business-type-solutions-content.md
 [business-solutions-section]:
-  ../fixed/20261009/048-business-type-solutions-section.md
+  ../fixed/2026/10/09/048-business-type-solutions-section.md
 [business-solutions-verification]:
-  ../fixed/20261009/049-business-type-solutions-verification.md
+  ../fixed/2026/10/09/049-business-type-solutions-verification.md
 [production-inputs]:
-  ../fixed/20261009/050-confirm-production-business-and-legal-inputs.md
-[live-delivery]: ../fixed/20261009/051-enable-and-verify-inquiry-delivery.md
+  ../fixed/2026/10/09/050-confirm-production-business-and-legal-inputs.md
+[live-delivery]: ../fixed/2026/10/09/051-enable-and-verify-inquiry-delivery.md
 [real-offers]: ../backlog/052-replace-test-offers-with-agency-content.md
 [approved-catalog]: ../backlog/053-publish-approved-introduction-and-services.md
 [real-cases]: ../backlog/054-publish-verified-case-studies.md

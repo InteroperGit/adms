@@ -94,7 +94,8 @@ Desktop, OneDrive or another synchronized folder.
 - Once all execution and acceptance items are resolved, required checks pass and
   review findings are addressed, move the task to `fixed` without separate
   confirmation. Keep unfinished or blocked tasks in `todo` with remaining work
-  recorded. Use the completion date in Europe/Moscow for the `fixed` directory.
+  recorded. Archive tasks at `docs/codex/tasks/fixed/YYYY/MM/DD/<filename>.md`.
+  Use the completion date in Europe/Moscow for the year, month and day.
 - On every move, preserve the numbered filename and update status, relative
   links, plan references and `.codex/TASKS.md`.
 - Optional phases: `harness/build/phase-01-name.md`; context:

@@ -303,7 +303,7 @@ pnpm test:integration
 - [106 — Astro forms][task-106] — completed 2026-10-18;
 - [107 — homepage sections][task-107] — completed 2026-10-18;
 - [108 — article/contact sections][task-108] — completed 2026-10-18;
-- `../fixed/20261018/109-project-catalog-components.md` — catalog components;
+- `../fixed/2026/10/18/109-project-catalog-components.md` — catalog components;
 - [110 — catalog browser script][task-110] — completed 2026-10-18;
 - [111 — global components][task-111] — completed 2026-10-18;
 - `112-layouts-and-pages.md` — layouts и route pages;
@@ -314,19 +314,19 @@ pnpm test:integration
 работы и критерии готовности, чтобы реализация не требовала чтения всего плана в
 одном контексте.
 
-[task-095]: ../fixed/20261016/095-validation-commerce-and-catalog.md
-[task-110]: ../fixed/20261018/110-project-catalog-script.md
-[task-111]: ../fixed/20261018/111-global-components.md
-[task-113]: ../fixed/20261018/113-route-and-type-contracts.md
-[task-096]: ../fixed/20261016/096-content-publication-logic.md
-[task-097]: ../fixed/20261016/097-inquiry-payload-tests.md
-[task-098]: ../fixed/20261016/098-image-and-chart-utils.md
-[task-099]: ../fixed/20261016/099-inquiry-browser-module.md
-[task-101]: ../fixed/20261017/101-ui-primitives-tests.md
-[task-102]: ../fixed/20261017/102-theme-and-navigation-components.md
-[task-103]: ../fixed/20261018/103-card-components-tests.md
-[task-104]: ../fixed/20261018/104-basic-content-block-components.md
-[task-105]: ../fixed/20261018/105-media-and-form-block-components.md
-[task-106]: ../fixed/20261018/106-form-components.md
-[task-107]: ../fixed/20261018/107-home-sections.md
-[task-108]: ../fixed/20261018/108-article-and-contact-sections.md
+[task-095]: ../fixed/2026/10/16/095-validation-commerce-and-catalog.md
+[task-110]: ../fixed/2026/10/18/110-project-catalog-script.md
+[task-111]: ../fixed/2026/10/18/111-global-components.md
+[task-113]: ../fixed/2026/10/18/113-route-and-type-contracts.md
+[task-096]: ../fixed/2026/10/16/096-content-publication-logic.md
+[task-097]: ../fixed/2026/10/16/097-inquiry-payload-tests.md
+[task-098]: ../fixed/2026/10/16/098-image-and-chart-utils.md
+[task-099]: ../fixed/2026/10/16/099-inquiry-browser-module.md
+[task-101]: ../fixed/2026/10/17/101-ui-primitives-tests.md
+[task-102]: ../fixed/2026/10/17/102-theme-and-navigation-components.md
+[task-103]: ../fixed/2026/10/18/103-card-components-tests.md
+[task-104]: ../fixed/2026/10/18/104-basic-content-block-components.md
+[task-105]: ../fixed/2026/10/18/105-media-and-form-block-components.md
+[task-106]: ../fixed/2026/10/18/106-form-components.md
+[task-107]: ../fixed/2026/10/18/107-home-sections.md
+[task-108]: ../fixed/2026/10/18/108-article-and-contact-sections.md

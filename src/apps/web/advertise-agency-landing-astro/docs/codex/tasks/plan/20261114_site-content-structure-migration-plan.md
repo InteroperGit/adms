@@ -3,7 +3,7 @@
 Date: 2026-11-14. Updated: 2026-11-17. Status: complete.
 
 Мастер автоматической серии:
-[204](../fixed/20261117/204-automate-content-migration-161-170.md).
+[204](../fixed/2026/11/17/204-automate-content-migration-161-170.md).
 Создание мастера не запускает миграцию.
 
 ## Цель
@@ -81,20 +81,20 @@ configuration, даже если внутри есть `items` (например
 ## Последовательность задач
 
 Серия запущена через задачу
-[204](../fixed/20261117/204-automate-content-migration-161-170.md).
+[204](../fixed/2026/11/17/204-automate-content-migration-161-170.md).
 Задачи 161–170 приняты; серия завершена.
 
-- [161 — Исходное состояние миграции](../fixed/20261117/161-content-migration-baseline.md)
+- [161 — Исходное состояние миграции](../fixed/2026/11/17/161-content-migration-baseline.md)
   — MIG-000.
-- [162 — Подготовка tooling и полных шаблонов](../fixed/20261117/162-content-migration-tooling.md) — MIG-001.
-- [163 — Перенос общих настроек](../fixed/20261117/163-content-migration-settings.md) — MIG-002.
-- [164 — Перенос базовых секций](../fixed/20261117/164-content-migration-primary-sections.md) — MIG-003.
-- [165 — Перенос остальных секций главной](../fixed/20261117/165-content-migration-home-sections.md) — MIG-004.
-- [166 — Перенос цен и гарантий](../fixed/20261117/166-content-migration-commercial-sections.md) — MIG-005.
-- [167 — Перенос каталогов услуг и проектов](../fixed/20261117/167-content-migration-primary-lists.md) — MIG-006.
-- [168 — Перенос отзывов и категорий](../fixed/20261117/168-content-migration-supporting-lists.md) — MIG-007.
-- [169 — Перенос данных страниц и формы](../fixed/20261117/169-content-migration-pages.md) — MIG-008.
-- [170 — Удаление config и итоговая приёмка](../fixed/20261117/170-content-migration-remove-config.md) — MIG-009.
+- [162 — Подготовка tooling и полных шаблонов](../fixed/2026/11/17/162-content-migration-tooling.md) — MIG-001.
+- [163 — Перенос общих настроек](../fixed/2026/11/17/163-content-migration-settings.md) — MIG-002.
+- [164 — Перенос базовых секций](../fixed/2026/11/17/164-content-migration-primary-sections.md) — MIG-003.
+- [165 — Перенос остальных секций главной](../fixed/2026/11/17/165-content-migration-home-sections.md) — MIG-004.
+- [166 — Перенос цен и гарантий](../fixed/2026/11/17/166-content-migration-commercial-sections.md) — MIG-005.
+- [167 — Перенос каталогов услуг и проектов](../fixed/2026/11/17/167-content-migration-primary-lists.md) — MIG-006.
+- [168 — Перенос отзывов и категорий](../fixed/2026/11/17/168-content-migration-supporting-lists.md) — MIG-007.
+- [169 — Перенос данных страниц и формы](../fixed/2026/11/17/169-content-migration-pages.md) — MIG-008.
+- [170 — Удаление config и итоговая приёмка](../fixed/2026/11/17/170-content-migration-remove-config.md) — MIG-009.
 
 Выполнять строго по порядку. Каждая задача должна заканчиваться отдельным
 коммитом/результатом, чтобы при остановке оставалась рабочая смешанная схема.
