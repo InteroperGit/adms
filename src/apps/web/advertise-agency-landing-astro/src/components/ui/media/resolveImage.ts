@@ -28,7 +28,7 @@ export function getResponsiveWidths(sourceWidth: number) {
 
 /** Share asset lookup with responsive media and full-size gallery links. */
 export function getImageMetadata(src: string) {
-  const original = originals[resolveAssetSource(src)];
+  const original = originals[resolveAssetPath(src)];
   if (isLocalAsset(src) && !original) {
     if (src.endsWith(".svg")) return undefined;
     throw new Error(`Image asset not found: ${src}`);
@@ -36,7 +36,7 @@ export function getImageMetadata(src: string) {
   return original;
 }
 
-function resolveAssetSource(src: string) {
+export function resolveAssetPath(src: string) {
   if (isRuntimeMedia(src)) return `/src/assets/generated${src}`;
   return src;
 }
@@ -51,7 +51,7 @@ function isRuntimeMedia(src: string) {
 
 /** Resolve bundled SVGs as emitted URLs without sending them to Sharp. */
 export function getVectorImageUrl(src: string) {
-  const source = vectorSources[resolveAssetSource(src)];
+  const source = vectorSources[resolveAssetPath(src)];
   if (isLocalAsset(src) && src.endsWith(".svg") && !source) {
     throw new Error(`Image asset not found: ${src}`);
   }

@@ -5,6 +5,7 @@ import { getImage } from "astro:assets";
 import {
   getImageMetadata,
   getResponsiveWidths,
+  resolveAssetPath,
   getVectorImageUrl,
   resolveImage,
 } from "./resolveImage";
@@ -71,6 +72,15 @@ it("keeps raster candidates within their source dimensions", () => {
   expect(getResponsiveWidths(240)).toEqual([240]);
   expect(getResponsiveWidths(900)).toEqual([320, 640, 900]);
   expect(getResponsiveWidths(2400)).toEqual([320, 640, 960, 1280, 1440]);
+});
+
+it("maps runtime media URLs to their generated Astro asset paths", () => {
+  expect(resolveAssetPath("/media/site/carousel/neon-demo.png")).toBe(
+    "/src/assets/generated/media/site/carousel/neon-demo.png",
+  );
+  expect(resolveAssetPath("/media/articles/projects/gallery.webp")).toBe(
+    "/src/assets/generated/media/articles/projects/gallery.webp",
+  );
 });
 
 it("resolves bundled SVG URLs without raster optimization", async () => {

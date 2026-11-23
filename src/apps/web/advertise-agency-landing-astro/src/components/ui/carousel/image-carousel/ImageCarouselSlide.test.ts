@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import ImageCarouselSlide from "./ImageCarouselSlide.astro";
+import { getImageMetadata } from "@/components/ui/media/resolveImage";
 import { render } from "../../../../../tests/helpers/render";
 
 const item = {
@@ -104,6 +105,26 @@ it("uses desktop focal point when there is no mobile override", async () => {
     "--focal-point": "62% 38%",
     "--mobile-focal-point": "62% 38%",
   });
+});
+
+it("uses the shared asset pipeline for bundled slide media", async () => {
+  const src = "/src/assets/services/neon-demo.png";
+  const original = getImageMetadata(src)!;
+  const body = await render(ImageCarouselSlide, {
+    id: "slide-local-image",
+    item: {
+      ...item,
+      image: src,
+      imageWidth: original.width,
+      imageHeight: original.height,
+    },
+    index: 0,
+    total: 1,
+    itemLabel: "Image",
+    options,
+  });
+
+  expect(body.querySelector("img")).toHaveAttribute("srcset");
 });
 
 it("omits the call to action when no link is supplied", async () => {

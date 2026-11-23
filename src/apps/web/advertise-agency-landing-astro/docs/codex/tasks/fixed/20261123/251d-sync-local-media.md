@@ -90,3 +90,10 @@ Verification:
 
 Astro 7.4.12 `glob()`/`getImage()` behavior was checked with Context7. No model
 escalation or delegation was needed.
+
+Follow-up after the task commit: browser-reported 404s from the about carousel
+were traced to `ImageCarouselSlide` bypassing the shared media resolver. The
+slide now uses `getImageMetadata`; resolver path mapping and optimized carousel
+output have regression tests. Dev HTML contains Astro `/_image` candidates for
+the three runtime carousel images, and a `neon-demo` WebP candidate returned
+HTTP 200.
