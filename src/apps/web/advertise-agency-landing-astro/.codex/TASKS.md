@@ -24,6 +24,8 @@ this archival move does not claim full acceptance.
 - [251d - Sync local media](../docs/codex/tasks/fixed/20261123/251d-sync-local-media.md):
   local raster sources staged under generated Astro assets; media pipeline,
   content, build and browser assertions recorded in the task handoff.
+- [253 - Responsive images in home sections][task253]: implementation and all
+  verification accepted; full E2E passed 426/426 across three browsers.
 
 - [251b — Единые пути к данным сайта и статьям](../docs/codex/tasks/fixed/20261123/251b-centralize-content-paths.md):
   shared content paths, `@site-data/*`, independent roots, CI/E2E fixtures;
@@ -37,6 +39,9 @@ this archival move does not claim full acceptance.
   pointer/touch states passed focused checks and 12 Chromium scenarios.
 
 ## Task index
+
+- [253 - Responsive images in home sections][task253]: fixed; full E2E passed
+  426/426 across Chromium, Firefox and WebKit.
 
 - [252 - Общие правила вывода адаптивных изображений][task252]:
   moved to fixed at user request; Context7 check remains incomplete.
@@ -66,6 +71,9 @@ this archival move does not claim full acceptance.
 [task252]:
   ../docs/codex/tasks/fixed/20261122/252-shared-responsive-image-pipeline.md
 
+[task253]:
+  ../docs/codex/tasks/fixed/20261123/253-responsive-home-section-images.md
+
 - [237 — Общие компоненты каруселей](../docs/codex/tasks/fixed/20261120/237-share-carousel-controls.md):
   принята и архивирована; целевые проверки прошли.
 
@@ -75,34 +83,7 @@ this archival move does not claim full acceptance.
 
 - [236 — Общий каталог и пагинация][task236] завершена и перенесена в `fixed`;
   полный verification прошёл.
-- [195 - Integration test automation](../docs/codex/tasks/fixed/20261116/195-automate-integration-test-improvements.md):
-  complete; children 196-203 accepted and committed separately. Integration:
-  73/73 passed; focused static gates passed. Timing and full-verification
-  limits are recorded in parent 195. Remaining roles used Luna High.
-
-- [188 - E2E refactor automation](../docs/codex/tasks/fixed/20261116/188-automate-e2e-refactor.md):
-  complete; all E2E refactor tasks 189-194 passed acceptance. Final run:
-  309/309 across Chromium, Firefox and WebKit; baseline contracts preserved.
-
-- [172 - Action rail and persistent chat](../docs/codex/tasks/fixed/20261116/172-action-rail-visibility-and-chat.md):
-  archived; see task handoff for acceptance and limitations.
-- [173](../docs/codex/tasks/backlog/173-enable-callback-delivery.md): backlog;
-  awaiting owner decisions; keep delivery disabled.
-- [174 - Link component and anchor migration](../docs/codex/tasks/fixed/20261116/174-create-link-component-and-migrate-anchors.md):
-  archived; E2E follow-up records one WebKit video fallback failure.
-- Test backlog 175-186 covers missing colocated Astro component suites,
-  gallery runtime behavior, content exports, async aggregates, route handlers
-  and shared type contracts. Start with 175-179 for component/runtime work,
-  then 180-186 for TypeScript, content boundaries and smoke-test refactors.
-- [187 - Orchestrate test backlog 175-186](../docs/codex/tasks/fixed/20261116/187-automate-test-backlog-175-186.md):
-  complete; tasks 175-186 and all final verification gates passed.
-- [204 - Content migration automation](../docs/codex/tasks/fixed/20261117/204-automate-content-migration-161-170.md):
-  complete; tasks 161-170 have separate commits. Full Vitest: 881/881;
-  build: 39 pages; Chromium E2E: 22/22. Full verification was not requested.
 - Active tasks: `docs/codex/tasks/todo/`
 - Deferred tasks: `docs/codex/tasks/backlog/`
 - Completed tasks: `docs/codex/tasks/fixed/yyyyMMdd/`
 - Project rules: `AGENTS.md` and `docs/codex/rules/workflow.md`
-
-- Test backlog 175-186 and orchestration task 187 are complete; details are
-  archived under `docs/codex/tasks/fixed/20261116/`.

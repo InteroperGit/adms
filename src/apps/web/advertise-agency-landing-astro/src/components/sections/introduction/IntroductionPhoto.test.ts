@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import photo from "../../../assets/offers/storefront.webp";
 import type { IntroductionPhoto as PhotoData } from "@/types/introduction";
 import Component from "./IntroductionPhoto.astro";
 import { render } from "../../../../tests/helpers/render";
@@ -18,7 +17,7 @@ const photoData: PhotoData = {
   mobileFocalPoint: { x: 62, y: 36 },
 };
 
-it("renders a public photo URL and both focal points", async () => {
+it("renders a public photo with its approved focal points", async () => {
   const body = await render(Component, {
     photo: photoData,
   });
@@ -29,20 +28,27 @@ it("renders a public photo URL and both focal points", async () => {
   expect(image).toHaveAttribute("alt", photoData.alt);
   expect(image).toHaveAttribute("width", String(photoData.width));
   expect(image).toHaveAttribute("height", String(photoData.height));
-  expect(frame).toHaveStyle({
-    "--desktop-focal-point": "45% 40%",
-    "--mobile-focal-point": "62% 36%",
+  expect(image).toHaveAttribute("loading", "eager");
+  expect(image).toHaveAttribute("fetchpriority", "high");
+  expect(frame?.querySelector(".responsive-image-frame")).toHaveStyle({
+    "--media-position": "45% 40%",
+    "--mobile-media-position": "62% 36%",
   });
 });
 
-it("renders bundled media through Astro Image", async () => {
+it("renders bundled media through the responsive image pipeline", async () => {
+  const bundledPhoto = {
+    ...photoData,
+    src: "/src/assets/offers/storefront.webp",
+  };
   const body = await render(Component, {
-    photo: photoData,
-    original: photo,
+    photo: bundledPhoto,
   });
   const image = body.querySelector(".introduction-photo img");
 
-  expect(image).toHaveAttribute("alt", photoData.alt);
+  expect(image).toHaveAttribute("alt", bundledPhoto.alt);
   expect(image).toHaveAttribute("srcset");
   expect(image).toHaveAttribute("sizes", "(min-width: 64rem) 46vw, 100vw");
+  expect(image).toHaveAttribute("loading", "eager");
+  expect(image).toHaveAttribute("fetchpriority", "high");
 });

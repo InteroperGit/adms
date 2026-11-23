@@ -1,5 +1,6 @@
 ---
 // Render captioned photos with intrinsic dimensions and lazy loading.
+import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 
 interface Props {
   photos: readonly {
@@ -22,13 +23,11 @@ const { photos, class: className, ...attributes } = Astro.props;
   >
     {photos.map((photo) => (
       <figure class="photo-grid-item">
-        <img
+        <ResponsiveImage
           src={photo.src}
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          loading="lazy"
-          decoding="async"
         />
         {photo.caption !== undefined && (
           <figcaption>{photo.caption}</figcaption>
@@ -51,11 +50,10 @@ const { photos, class: className, ...attributes } = Astro.props;
     margin: 0;
   }
 
-  /* Prevent images from exceeding their layout column. */
-  .photo-grid-item img {
+  /* Keep responsive media within its photo grid column. */
+  .photo-grid-item :global(.responsive-image-frame) {
     display: block;
     width: 100%;
-    height: auto;
     border-radius: var(--radius-panel);
   }
 

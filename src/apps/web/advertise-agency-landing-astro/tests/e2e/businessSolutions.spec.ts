@@ -253,6 +253,40 @@ test("nested photo controls stay within the current solution", async ({
   );
 });
 
+test("zooms inactive gallery artwork and settles the active crop", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto("/");
+
+  const gallery = page.locator("#business-solutions .solution-gallery").first();
+  const carousel = gallery.locator(".image-carousel");
+  const slides = carousel.locator(".carousel-slide");
+  const firstImage = slides.first().locator(".responsive-image");
+  const secondImage = slides.nth(1).locator(".responsive-image");
+  await carousel.scrollIntoViewIfNeeded();
+
+  await expect(carousel).toHaveAttribute("data-ready", "true");
+  await carousel.evaluate((root) =>
+    root.setAttribute("data-animation", "true"),
+  );
+  await expect
+    .poll(() =>
+      firstImage.evaluate(
+        (image) => new DOMMatrixReadOnly(getComputedStyle(image).transform).a,
+      ),
+    )
+    .toBeCloseTo(1, 3);
+  await expect
+    .poll(() =>
+      secondImage.evaluate(
+        (image) => new DOMMatrixReadOnly(getComputedStyle(image).transform).a,
+      ),
+    )
+    .toBeCloseTo(1.035, 3);
+});
+
 test("business gallery captions stay accessible and images are taller", async ({
   page,
 }) => {

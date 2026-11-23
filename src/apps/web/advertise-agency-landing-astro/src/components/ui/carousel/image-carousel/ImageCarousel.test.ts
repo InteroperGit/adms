@@ -91,7 +91,7 @@ it("uses the default slide prefix and omits one-slide controls", async () => {
   });
   expect(body.querySelector("#single-slide-1")).toBeInTheDocument();
   expect(body.querySelector(".carousel-controls")).toBeNull();
-  expect(body.querySelector('[role="status"]')).toBeNull();
+  expect(body.querySelector("#single > [role='status']")).toBeNull();
 });
 
 it("renders runtime options and independent control settings", async () => {

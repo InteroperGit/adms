@@ -1,10 +1,9 @@
 ---
 // Render one validated slide, including optimized images and optional copy.
 // The parent carousel owns item order, controls, and enhancement state.
-import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
+import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 import type { CarouselItem, CarouselOptions } from "@/types/imageCarousel";
-import { getImageMetadata } from "@/components/ui/media/resolveImage";
 
 interface Props {
   // This leaf receives validated items/options from ImageCarousel only.
@@ -24,19 +23,7 @@ const mobile = presentation.mobileFocalPoint ?? focalPoint;
 // Omit the overlay entirely when both optional content features are absent.
 const description = options.descriptions ? item.description?.trim() : null;
 const button = options.buttons && item.href && item.linkLabel;
-// Bundled originals generate responsive variants without remote downloads.
-// A missing local asset is a build failure, never a broken published URL.
-const original = getImageMetadata(item.image);
-// Include the original width once and avoid upscaling smaller source images.
-const widths = original
-  ? [
-      ...new Set([
-        ...[320, 640, 960].filter((width) => width < original.width),
-        original.width,
-      ]),
-    ]
-  : [];
-const loading = index === 0 && options.eagerFirst ? "eager" : "lazy";
+const priority = index === 0 && options.eagerFirst;
 const sizes =
   options.layout === "panel" ? "(min-width: 64rem) 40vw, 92vw" : "100vw";
 ---
@@ -53,33 +40,19 @@ const sizes =
   style={{
     "--description-size": `${presentation.fontSizeRem}rem`,
     "--description-color": presentation.textColor,
-    "--focal-point": `${focalPoint.x}% ${focalPoint.y}%`,
-    "--mobile-focal-point": `${mobile.x}% ${mobile.y}%`,
   }}
 >
-  {original ? (
-    <Image
-      src={original}
-      alt={item.imageAlt}
-      widths={widths}
-      sizes={sizes}
-      width={item.imageWidth}
-      height={item.imageHeight}
-      loading={loading}
-      decoding="async"
-      class="carousel-background"
-    />
-  ) : (
-    <img
-      src={item.image}
-      alt={item.imageAlt}
-      width={item.imageWidth}
-      height={item.imageHeight}
-      loading={loading}
-      decoding="async"
-      class="carousel-background"
-    />
-  )}
+  <ResponsiveImage
+    src={item.image}
+    alt={item.imageAlt}
+    width={item.imageWidth}
+    height={item.imageHeight}
+    focalPoint={focalPoint}
+    mobileFocalPoint={mobile}
+    crop="cover-4:3"
+    sizes={sizes}
+    priority={priority}
+  />
   {/* Disabled text/buttons omit the entire content stage. */}
   {(description || button) && (
     <div
@@ -143,19 +116,26 @@ const sizes =
     }
 
     /* Zoom only artwork; the slide clips it without moving text or controls. */
-    :global(.image-carousel[data-ready][data-animation="true"])
-      .carousel-background {
+    :global(
+      .image-carousel[data-ready][data-animation="true"]
+        .carousel-slide
+        .responsive-image
+    ) {
       transform: scale(1.035);
       transition: transform 1200ms cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
     /* Selected and outgoing artwork settle at their natural crop. */
-    :global(.image-carousel[data-ready][data-animation="true"])
-      .carousel-slide:not([aria-hidden])
-      .carousel-background,
-    :global(.image-carousel[data-ready][data-animation="true"])
-      .carousel-slide[data-exiting]
-      .carousel-background {
+    :global(
+      .image-carousel[data-ready][data-animation="true"]
+        .carousel-slide:not([aria-hidden])
+        .responsive-image
+    ),
+    :global(
+      .image-carousel[data-ready][data-animation="true"]
+        .carousel-slide[data-exiting]
+        .responsive-image
+    ) {
       transform: scale(1);
     }
   }
@@ -180,14 +160,20 @@ const sizes =
   }
 
   /* Cover the slide with the configured image crop. */
-  .carousel-background {
+  :global(.carousel-slide .responsive-image-frame) {
     position: absolute;
     inset: 0;
     z-index: -2;
     width: 100%;
     height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  /* Match each image to the carousel's configured fit and focal point. */
+  :global(.carousel-slide .responsive-image) {
     object-fit: cover;
-    object-position: var(--focal-point);
+    object-position: var(--media-position);
   }
 
   /* Align content to site gutters with breathing room around copy. */
@@ -319,8 +305,8 @@ const sizes =
     }
 
     /* Apply the mobile focal-point override to the image. */
-    .carousel-background {
-      object-position: var(--mobile-focal-point);
+    :global(.carousel-slide .responsive-image) {
+      object-position: var(--mobile-media-position);
     }
 
     /* Use the available content width on mobile. */
@@ -344,8 +330,8 @@ const sizes =
       min-height: min(clamp(33.734rem, 52.8vw, 49.866rem), calc(100svh - 7rem));
     }
   }
-  /* Fit can preserve the full artwork or crop to a caller's focal point. */
-  :global(.image-carousel) .carousel-background {
+  /* Fit can preserve artwork or crop to its configured focal point. */
+  :global(.image-carousel) .responsive-image {
     object-fit: var(--image-fit);
   }
 

@@ -43,6 +43,11 @@ it("renders specs, work lists, demo context and inquiry", async () => {
   expect(image).toHaveAttribute("height", String(item.image!.height));
   expect(image).toHaveAttribute("loading", "lazy");
   expect(image).toHaveAttribute("decoding", "async");
+  expect(image).toHaveAttribute("fetchpriority", "auto");
+  expect(image).toHaveAttribute("sizes");
+  expect(image.closest(".responsive-image-frame")).toHaveClass(
+    "responsive-image-cover-4-3",
+  );
 });
 
 it.each([
@@ -94,15 +99,18 @@ it("renders bundled photos responsively with focal points", async () => {
   const image = getByRole(body, "img");
   expect(image.getAttribute("srcset")).toContain("320w");
   expect(image.getAttribute("sizes")).toContain("34vw");
-  expect(image.parentElement?.getAttribute("style")).toContain(
-    "--desktop-focal-point:1% 1%",
-  );
+  expect(
+    image.closest(".responsive-image-frame")?.getAttribute("style"),
+  ).toContain("--media-position:1% 1%");
+  expect(
+    image.closest(".responsive-image-frame")?.getAttribute("style"),
+  ).toContain("--mobile-media-position:1% 1%");
 });
 
-it("rejects a missing bundled image with example context", async () => {
+it("rejects a missing bundled image", async () => {
   const item = example();
   item.image!.src = "/src/assets/missing.webp";
   await expect(
     render(PricingExample, { example: item, ...labels }),
-  ).rejects.toThrow(`Pricing image missing (${item.id})`);
+  ).rejects.toThrow("Image asset not found: /src/assets/missing.webp");
 });

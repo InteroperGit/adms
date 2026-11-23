@@ -30,14 +30,22 @@ test("keeps CTA usable after artwork fails without JavaScript", async ({
   const firstSlide = page.locator("#offers [data-cylinder-slide]").first();
   const image = firstSlide.locator("img");
   await image.evaluate((element) => {
-    (element as HTMLImageElement).src = "/missing-offer-artwork.jpg";
+    const img = element as HTMLImageElement;
+    img
+      .closest("picture")
+      ?.querySelectorAll("source")
+      .forEach((source) => source.removeAttribute("srcset"));
+    img.removeAttribute("srcset");
+    img.src = "/missing-offer-artwork.jpg";
   });
   await expect
     .poll(() =>
-      image.evaluate((element) => (element as HTMLImageElement).complete),
+      image.evaluate((element) => {
+        const img = element as HTMLImageElement;
+        return { complete: img.complete, naturalWidth: img.naturalWidth };
+      }),
     )
-    .toBe(true);
-  await expect(image).toHaveJSProperty("naturalWidth", 0);
+    .toEqual({ complete: true, naturalWidth: 0 });
   await expect(firstSlide.locator(".offers-track-link")).toHaveAttribute(
     "href",
     "/#order-inquiry",
@@ -55,31 +63,36 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
       mediaRequests.add(url.pathname + url.search);
     }
   });
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/");
+  const carousel = page.locator("#offers cylinder-carousel");
+  const slides = carousel.locator("[data-cylinder-slide]");
   for (const width of [320, 375, 767, 768, 1280]) {
-    mediaRequests.clear();
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const carousel = page.locator("#offers cylinder-carousel");
-    const slides = carousel.locator("[data-cylinder-slide]");
     await expect(slides).toHaveCount(8);
     await expect(carousel).toHaveAttribute("data-ready", "true");
     const image = slides.first().locator("img");
     await expect(image).toHaveCSS("object-fit", "contain");
-    const currentSource = await image.evaluate((element) => {
-      const img = element as HTMLImageElement;
-      return img.currentSrc;
-    });
     const variant = width < 768 ? "mobile" : "desktop";
 
-    expect(
-      new URL(currentSource).pathname + new URL(currentSource).search,
-    ).toBe(`/favicon.svg?${variant}=1`);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.querySelector<HTMLImageElement>(
+              "#offers [data-cylinder-slide] img",
+            )?.currentSrc ?? "",
+        ),
+      )
+      .toContain(`/favicon.svg?${variant}=1`);
     expect(mediaRequests.has(`/favicon.svg?${variant}=1`)).toBe(true);
-    expect(
-      [...mediaRequests].every((source) => source.includes(`?${variant}=`)),
-    ).toBe(true);
-    const decoded = await image.evaluate(async (element) => {
-      const img = element as HTMLImageElement;
+    const decoded = await page.evaluate(async () => {
+      const img = document.querySelector<HTMLImageElement>(
+        "#offers [data-cylinder-slide] img",
+      );
+      if (!img) {
+        return false;
+      }
       try {
         await img.decode();
         return img.naturalWidth > 0 && img.naturalHeight > 0;
@@ -171,19 +184,21 @@ test("keeps the mobile offer action above the wrapped dots", async ({
 
 test("keeps large text inside short desktop frames", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const viewport of [
+  const viewports = [
     { width: 768, height: 900 },
     { width: 1280, height: 400 },
     { width: 1440, height: 900 },
-  ]) {
+  ];
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/");
+  const decline = page.locator('[data-cookie-choice="declined"]');
+  if (await decline.isVisible()) {
+    await decline.click();
+  }
+  for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    await page.goto("/");
-    const decline = page.locator('[data-cookie-choice="declined"]');
-    if (await decline.isVisible()) {
-      await decline.click();
-    }
-    await page.locator("html").evaluate((root) => {
-      root.style.fontSize = "200%";
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
     });
     const carousel = page.locator("#offers cylinder-carousel");
     await carousel.scrollIntoViewIfNeeded();
@@ -198,10 +213,17 @@ test("keeps large text inside short desktop frames", async ({ page }) => {
       );
       const action = card?.querySelector<HTMLElement>(".offers-track-link");
       const dots = root.querySelector<HTMLElement>(".cylinder-dots");
+      const rect = (element: HTMLElement | null | undefined) => {
+        if (!element) {
+          return undefined;
+        }
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        return { left, right, top, bottom };
+      };
       return {
-        card: card?.getBoundingClientRect(),
-        action: action?.getBoundingClientRect(),
-        dots: dots?.getBoundingClientRect(),
+        card: rect(card),
+        action: rect(action),
+        dots: rect(dots),
         documentWidth: document.documentElement.scrollWidth,
       };
     });

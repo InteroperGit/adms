@@ -28,6 +28,11 @@ it("keeps photo alternatives, dimensions and captions together", async () => {
   expect(image).toHaveAttribute("height", "480");
   expect(image).toHaveAttribute("loading", "lazy");
   expect(image).toHaveAttribute("decoding", "async");
+  expect(image).toHaveAttribute("fetchpriority", "auto");
+  expect(image.closest(".responsive-image-frame")).toHaveAttribute(
+    "data-image-state",
+    "loading",
+  );
   expect(body.querySelectorAll("img")[1]).toHaveAttribute(
     "alt",
     "Second photo",
@@ -41,4 +46,25 @@ it("keeps photo alternatives, dimensions and captions together", async () => {
 it("omits the grid when there are no photos", async () => {
   const body = await render(Component, { photos: [] });
   expect(body.firstElementChild).toBeNull();
+});
+
+it("renders bundled photos responsively", async () => {
+  const body = await render(Component, {
+    photos: [
+      {
+        src: "/src/assets/offers/storefront.webp",
+        alt: "Bundled workshop image",
+        caption: "Bundled photo caption",
+        width: 640,
+        height: 480,
+      },
+    ],
+  });
+  const image = body.querySelector("img");
+
+  expect(image).toHaveAttribute("srcset");
+  expect(image).toHaveAttribute("loading", "lazy");
+  expect(body.querySelector("figcaption")).toHaveTextContent(
+    "Bundled photo caption",
+  );
 });

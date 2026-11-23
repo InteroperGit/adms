@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import ImageCarouselSlide from "./ImageCarouselSlide.astro";
-import { getImageMetadata } from "@/components/ui/media/resolveImage";
 import { render } from "../../../../../tests/helpers/render";
 
 const item = {
@@ -53,11 +52,16 @@ it("renders image loading, focal crops and enabled copy", async () => {
   const image = body.querySelector("img");
 
   expect(slide).toHaveAttribute("id", "slide-7");
-  expect(slide).toHaveStyle({
-    "--focal-point": "62% 38%",
-    "--mobile-focal-point": "48% 70%",
+  expect(image?.closest(".responsive-image-frame")).toHaveStyle({
+    "--media-position": "62% 38%",
+    "--mobile-media-position": "48% 70%",
   });
   expect(image).toHaveAttribute("loading", "eager");
+  expect(image).toHaveAttribute("fetchpriority", "high");
+  expect(image).toHaveAttribute("sizes", "(min-width: 64rem) 40vw, 92vw");
+  expect(image?.closest(".responsive-image-frame")).toHaveClass(
+    "responsive-image-cover-4-3",
+  );
   expect(image).toHaveAttribute("alt", "Shop sign");
   expect(body.querySelector(".carousel-stage")).toHaveAttribute(
     "data-horizontal",
@@ -101,22 +105,21 @@ it("uses desktop focal point when there is no mobile override", async () => {
     options: { ...options, eagerFirst: false },
   });
   expect(body.querySelector("img")).toHaveAttribute("loading", "lazy");
-  expect(body.querySelector("article")).toHaveStyle({
-    "--focal-point": "62% 38%",
-    "--mobile-focal-point": "62% 38%",
+  expect(body.querySelector(".responsive-image-frame")).toHaveStyle({
+    "--media-position": "62% 38%",
+    "--mobile-media-position": "62% 38%",
   });
 });
 
 it("uses the shared asset pipeline for bundled slide media", async () => {
   const src = "/src/assets/services/neon-demo.png";
-  const original = getImageMetadata(src)!;
   const body = await render(ImageCarouselSlide, {
     id: "slide-local-image",
     item: {
       ...item,
       image: src,
-      imageWidth: original.width,
-      imageHeight: original.height,
+      imageWidth: 1200,
+      imageHeight: 800,
     },
     index: 0,
     total: 1,
@@ -125,6 +128,23 @@ it("uses the shared asset pipeline for bundled slide media", async () => {
   });
 
   expect(body.querySelector("img")).toHaveAttribute("srcset");
+});
+
+it("keeps the first slide eager and later slides lazy", async () => {
+  const laterSlide = await render(ImageCarouselSlide, {
+    id: "slide-later",
+    item,
+    index: 1,
+    total: 2,
+    itemLabel: "Image",
+    options,
+  });
+
+  expect(laterSlide.querySelector("img")).toHaveAttribute("loading", "lazy");
+  expect(laterSlide.querySelector("img")).toHaveAttribute(
+    "fetchpriority",
+    "auto",
+  );
 });
 
 it("omits the call to action when no link is supplied", async () => {

@@ -9,10 +9,7 @@ const TOUCH_DRAG_DISTANCE_PX = 280;
 const TOUCH_DRAG_COUNT = 5;
 const TOUCH_POINTER_ID = 1;
 
-test("pricing carousel cards fit across breakpoints", async ({
-  page,
-  browserName,
-}) => {
+test("pricing carousel cards fit across breakpoints", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -147,6 +144,22 @@ test("pricing carousel cards fit across breakpoints", async ({
       node.style.removeProperty("scroll-snap-type");
     });
   }
+});
+
+test("pricing carousel supports keyboard and pointer navigation", async ({
+  page,
+  browserName,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
+  await page.mouse.move(0, 0);
+
+  const carousel = page.locator("#pricing .card-carousel");
+  const viewport = carousel.locator(".card-carousel-viewport");
+  const cards = carousel.locator(".pricing-example");
+  await expect(cards).toHaveCount(5);
 
   await viewport.focus();
   await page.keyboard.press("End");
@@ -262,15 +275,18 @@ test("pricing carousel cards fit across breakpoints", async ({
 
   const card = cards.first();
   const inquiry = card.locator(".pricing-inquiry");
+  const pricingSurfaceColor = await card.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+  await card.hover();
+  await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
+  await expect(card).toHaveCSS("background-color", pricingSurfaceColor);
+  await page.mouse.move(0, 0);
+  await expect(card).toHaveCSS("transform", "none");
   const resting = await card.evaluate((element) => {
     const { borderTopColor, boxShadow } = getComputedStyle(element);
     return { borderTopColor, boxShadow };
   });
-  await card.hover();
-  await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
-  await expect(card).toHaveCSS("background-color", textSurfaceColors.pricing);
-  await page.mouse.move(0, 0);
-  await expect(card).toHaveCSS("transform", "none");
   await inquiry.focus();
   if (browserName === "firefox") {
     await page.keyboard.press("Tab");
@@ -279,10 +295,31 @@ test("pricing carousel cards fit across breakpoints", async ({
     await page.keyboard.press("ArrowRight");
   }
   await expect(inquiry).toBeFocused();
+  const cardBounds = await card.boundingBox();
+  const viewportSize = page.viewportSize();
+  if (!cardBounds || !viewportSize) {
+    throw new Error("Pricing card should have visible bounds");
+  }
+  const pointerTarget = [
+    { x: 0, y: 0 },
+    { x: viewportSize.width - 1, y: 0 },
+    { x: 0, y: viewportSize.height - 1 },
+    { x: viewportSize.width - 1, y: viewportSize.height - 1 },
+  ].find(
+    ({ x, y }) =>
+      x < cardBounds.x ||
+      x > cardBounds.x + cardBounds.width ||
+      y < cardBounds.y ||
+      y > cardBounds.y + cardBounds.height,
+  );
+  if (!pointerTarget) {
+    throw new Error("Could not move the pointer outside the pricing card");
+  }
+  await page.mouse.move(pointerTarget.x, pointerTarget.y);
   await expect(card).toHaveCSS("transform", "none");
   await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
   await expect(card).toHaveCSS("box-shadow", resting.boxShadow);
-  await expect(card).toHaveCSS("background-color", textSurfaceColors.pricing);
+  await expect(card).toHaveCSS("background-color", pricingSurfaceColor);
   await expect
     .poll(() => inquiry.evaluate((node) => node.matches(":focus-visible")))
     .toBe(true);

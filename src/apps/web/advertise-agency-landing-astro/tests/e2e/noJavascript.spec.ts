@@ -16,7 +16,7 @@ test.describe("without JavaScript", () => {
     await expect(activeSlide).toBeVisible();
     await expect(activeSlide.locator(".offers-track-copy")).toBeVisible();
     await expect(carousel.locator(".cylinder-controls")).toBeHidden();
-    await expect(carousel.locator("[data-cylinder-slide]")).toHaveCount(3);
+    await expect(carousel.locator("[data-cylinder-slide]")).toHaveCount(8);
   });
 
   for (const theme of ["light", "dark"] as const) {
