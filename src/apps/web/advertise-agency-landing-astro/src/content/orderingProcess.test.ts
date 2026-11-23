@@ -32,7 +32,7 @@ it("rejects a step missing required description", async () => {
   }));
 
   await expect(import("./orderingProcess")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/orderingProcess.json",
+    "Invalid content in data/content/data/site/sections/orderingProcess.json",
   );
 });
 
@@ -46,6 +46,6 @@ it("rejects a malformed step ID at the export boundary", async () => {
   }));
 
   await expect(import("./orderingProcess")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/orderingProcess.json",
+    "Invalid content in data/content/data/site/sections/orderingProcess.json",
   );
 });

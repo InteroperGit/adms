@@ -23,7 +23,7 @@ const servicePaths = data.items.flatMap((item) =>
 const records = parseContent(
   createServiceRecordsSchema(servicePaths),
   data,
-  "data/content/site/lists/services.json",
+  "data/content/data/site/lists/services.json",
 );
 const entries = await getCollection("serviceArticles");
 const articleById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -57,7 +57,7 @@ const items = await Promise.all(
 export const services = parseContent(
   createServicesSchema(servicePaths),
   { ...records, items },
-  "data/content/site/lists/services.json",
+  "data/content/data/site/lists/services.json",
 );
 services.items.forEach((service) =>
   assertPublicationPolicy(

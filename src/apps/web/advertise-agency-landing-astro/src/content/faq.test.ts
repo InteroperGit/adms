@@ -23,6 +23,6 @@ it("rejects an empty FAQ list at the export boundary", async () => {
   }));
 
   await expect(import("./faq")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/faq.json",
+    "Invalid content in data/content/data/site/sections/faq.json",
   );
 });

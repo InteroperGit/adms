@@ -21,7 +21,7 @@ it("rejects a review missing required text", async () => {
   }));
 
   await expect(import("./reviews")).rejects.toThrow(
-    "Invalid content in data/content/site/lists/reviews.json",
+    "Invalid content in data/content/data/site/lists/reviews.json",
   );
 });
 
@@ -32,6 +32,6 @@ it("rejects malformed review dimensions at the export boundary", async () => {
   }));
 
   await expect(import("./reviews")).rejects.toThrow(
-    "Invalid content in data/content/site/lists/reviews.json",
+    "Invalid content in data/content/data/site/lists/reviews.json",
   );
 });

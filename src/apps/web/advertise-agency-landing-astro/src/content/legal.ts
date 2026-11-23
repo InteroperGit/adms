@@ -8,10 +8,10 @@ import { legalDocumentSchema } from "@/validation/legal";
 export const privacyPolicy: LegalDocument = parseContent(
   legalDocumentSchema,
   privacyData,
-  "data/content/site/pages/legal/privacyPolicy.json",
+  "data/content/data/site/pages/legal/privacyPolicy.json",
 );
 export const termsOfUse: LegalDocument = parseContent(
   legalDocumentSchema,
   termsData,
-  "data/content/site/pages/legal/termsOfUse.json",
+  "data/content/data/site/pages/legal/termsOfUse.json",
 );

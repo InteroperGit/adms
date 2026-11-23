@@ -8,5 +8,5 @@ import { productionAndGuaranteesSchema } from
 export const productionAndGuarantees = parseContent(
   productionAndGuaranteesSchema,
   data,
-  "data/content/site/sections/productionAndGuarantees.json",
+  "data/content/data/site/sections/productionAndGuarantees.json",
 );

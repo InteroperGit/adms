@@ -46,7 +46,7 @@ it("rejects a warranty missing required content", async () => {
   }));
 
   await expect(import("./productionAndGuarantees")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/" +
+    "Invalid content in data/content/data/site/sections/" +
       "productionAndGuarantees.json",
   );
 });
@@ -61,7 +61,7 @@ it("rejects an unsupported warranty source type", async () => {
   }));
 
   await expect(import("./productionAndGuarantees")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/" +
+    "Invalid content in data/content/data/site/sections/" +
       "productionAndGuarantees.json",
   );
 });

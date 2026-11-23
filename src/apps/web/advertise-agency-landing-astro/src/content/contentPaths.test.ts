@@ -5,8 +5,10 @@ import { getContentPaths, resolveContentPath } from "./contentPaths.mjs";
 it("derives site and article paths from one content root", () => {
   const paths = getContentPaths({}, { contentRoot: "temporary/content" });
 
-  expect(paths.site).toMatch(/temporary[\\/]content[\\/]site$/);
-  expect(paths.articles).toMatch(/temporary[\\/]content[\\/]articles$/);
+  expect(paths.site).toMatch(/temporary[\\/]content[\\/]data[\\/]site$/);
+  expect(paths.articles).toMatch(
+    /temporary[\\/]content[\\/]data[\\/]articles$/,
+  );
   expect(paths.serviceArticles).toMatch(/articles[\\/]services$/);
   expect(paths.projectArticles).toMatch(/articles[\\/]projects$/);
 });

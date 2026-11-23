@@ -8,7 +8,7 @@ import { visibleServices } from "./services";
 const validatedSite = parseContent(
   siteSchema,
   siteData,
-  "data/content/site/settings/site.json",
+  "data/content/data/site/settings/site.json",
 );
 
 // Экспортируем типизированный объект конфигурации

@@ -29,6 +29,6 @@ it("rejects malformed solution data at the export boundary", async () => {
   }));
 
   await expect(import("./businessSolutions")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/businessSolutions.json",
+    "Invalid content in data/content/data/site/sections/businessSolutions.json",
   );
 });

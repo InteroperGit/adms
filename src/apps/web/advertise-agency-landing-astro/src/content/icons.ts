@@ -7,5 +7,5 @@ import { iconsSchema } from "@/validation/icons";
 export const icons: Icons = parseContent(
   iconsSchema,
   iconsData,
-  "data/content/site/settings/icons.json",
+  "data/content/data/site/settings/icons.json",
 );

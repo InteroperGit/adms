@@ -6,5 +6,5 @@ import { parseContent } from "@/validation/parseContent";
 export const aboutCarousel = parseContent(
   carouselContentSchema,
   data,
-  "data/content/site/sections/aboutCarousel.json",
+  "data/content/data/site/sections/aboutCarousel.json",
 );

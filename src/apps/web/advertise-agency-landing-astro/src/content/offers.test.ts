@@ -44,6 +44,6 @@ it("rejects an invalid offer interval at the export boundary", async () => {
   }));
 
   await expect(import("./offers")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/offers.json",
+    "Invalid content in data/content/data/site/sections/offers.json",
   );
 });

@@ -19,7 +19,7 @@ const projectSchemas = createProjectSchemas(
 const records = parseContent(
   projectSchemas.projectRecordsSchema,
   data,
-  "data/content/site/lists/projects.json",
+  "data/content/data/site/lists/projects.json",
 );
 const entries = await getCollection("projectArticles");
 const articleById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -45,7 +45,7 @@ const resolved = await Promise.all(
 export const projectRecords = parseContent(
   projectSchemas.projectsSchema,
   resolved,
-  "data/content/site/lists/projects.json",
+  "data/content/data/site/lists/projects.json",
 );
 projectRecords.forEach((project) =>
   assertPublicationPolicy(

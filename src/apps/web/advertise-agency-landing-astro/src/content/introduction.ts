@@ -5,5 +5,5 @@ import { parseContent } from "../validation/parseContent";
 export const introduction = parseContent(
   introductionSchema,
   data,
-  "data/content/site/sections/introduction.json",
+  "data/content/data/site/sections/introduction.json",
 );

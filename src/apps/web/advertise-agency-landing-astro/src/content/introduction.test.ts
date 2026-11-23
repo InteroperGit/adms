@@ -35,6 +35,6 @@ it("rejects an unsupported action at the export boundary", async () => {
   }));
 
   await expect(import("./introduction")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/introduction.json",
+    "Invalid content in data/content/data/site/sections/introduction.json",
   );
 });

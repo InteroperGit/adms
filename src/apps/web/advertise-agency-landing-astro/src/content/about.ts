@@ -7,5 +7,5 @@ import { aboutSchema } from "@/validation/about";
 export const about: AboutContent = parseContent(
   aboutSchema,
   aboutData,
-  "data/content/site/sections/about.json",
+  "data/content/data/site/sections/about.json",
 );

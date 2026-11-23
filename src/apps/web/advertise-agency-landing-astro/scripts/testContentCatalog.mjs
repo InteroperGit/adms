@@ -204,10 +204,15 @@ try {
   const ciOutput = join(workspace, "ci-content");
   await prepareCiContent({ templateRoot, fixtureRoot, outputRoot: ciOutput });
   assert.equal(
-    await readFile(join(ciOutput, "site/settings/site.json"), "utf8"),
+    await readFile(join(ciOutput, "data/site/settings/site.json"), "utf8"),
     await readFile(migratedSettingsFixture, "utf8"),
   );
-  await expectAbsent(join(ciOutput, "site/site/settings/site.json"));
+  assert.equal(
+    await readFile(join(ciOutput, "data/articles/projects/1.mdx"), "utf8"),
+    await readFile(join(fixtureRoot, "site/articles/projects/1.mdx"), "utf8"),
+  );
+  await expectAbsent(join(ciOutput, "site/settings/site.json"));
+  await expectAbsent(join(ciOutput, "articles/projects/1.mdx"));
   assert.equal(
     await readFile(join(ciOutput, "type-contracts/about.ts")).catch(() => null),
     null,

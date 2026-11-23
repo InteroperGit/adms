@@ -18,10 +18,10 @@ it("reports the source when nested site settings are invalid", () => {
     parseContent(
       siteSchema,
       { ...fixture, mapFallback: { ...fixture.mapFallback, width: "wide" } },
-      "data/content/site/settings/site.json",
+      "data/content/data/site/settings/site.json",
     );
   expect(invalid).toThrow(
-    /Invalid content in data\/content\/site\/settings\/site\.json/,
+    /Invalid content in data\/content\/data\/site\/settings\/site\.json/,
   );
   expect(invalid).toThrow(/mapFallback\.width/);
 });

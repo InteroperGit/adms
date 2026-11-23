@@ -34,23 +34,25 @@ describe("parseContent", () => {
       parseContent(
         schema,
         { title: "", count: 0 },
-        "data/content/site/settings/example.json",
+        "data/content/data/site/settings/example.json",
       ),
     ).toThrow(
-      /Invalid content in data\/content\/site\/settings\/example\.json:\n/,
+      new RegExp(
+        "Invalid content in data/content/data/site/settings/example.json:\\n",
+      ),
     );
     expect(() =>
       parseContent(
         schema,
         { title: "", count: 0 },
-        "data/content/site/settings/example.json",
+        "data/content/data/site/settings/example.json",
       ),
     ).toThrow(/title:/);
     expect(() =>
       parseContent(
         schema,
         { title: "", count: 0 },
-        "data/content/site/settings/example.json",
+        "data/content/data/site/settings/example.json",
       ),
     ).toThrow(/count:/);
   });

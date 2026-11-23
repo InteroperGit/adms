@@ -5,7 +5,7 @@ import { parseContent } from "../validation/parseContent";
 export const offers = parseContent(
   offersSchema,
   data,
-  "data/content/site/sections/offers.json",
+  "data/content/data/site/sections/offers.json",
 );
 
 /** Preserve editorial order; consumers filter enabled items separately. */

@@ -6,5 +6,5 @@ import { parseContent } from "../validation/parseContent";
 export const faq = parseContent(
   faqSchema,
   data,
-  "data/content/site/sections/faq.json",
+  "data/content/data/site/sections/faq.json",
 );

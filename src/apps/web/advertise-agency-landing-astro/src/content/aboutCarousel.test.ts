@@ -33,6 +33,6 @@ it("rejects malformed carousel data at the export boundary", async () => {
   }));
 
   await expect(import("./aboutCarousel")).rejects.toThrow(
-    "Invalid content in data/content/site/sections/aboutCarousel.json",
+    "Invalid content in data/content/data/site/sections/aboutCarousel.json",
   );
 });

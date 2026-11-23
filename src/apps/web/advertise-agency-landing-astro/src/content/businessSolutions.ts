@@ -6,5 +6,5 @@ import { businessSolutionsSchema } from "../validation/businessSolutions";
 export const businessSolutions = parseContent(
   businessSolutionsSchema,
   data,
-  "data/content/site/sections/businessSolutions.json",
+  "data/content/data/site/sections/businessSolutions.json",
 );

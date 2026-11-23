@@ -6,5 +6,5 @@ import { parseContent } from "../validation/parseContent";
 export const orderingProcess = parseContent(
   orderingProcessSchema,
   data,
-  "data/content/site/sections/orderingProcess.json",
+  "data/content/data/site/sections/orderingProcess.json",
 );

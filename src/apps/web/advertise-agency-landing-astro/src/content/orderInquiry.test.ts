@@ -24,7 +24,7 @@ it("rejects missing required inquiry copy at the export boundary", async () => {
   }));
 
   await expect(import("./orderInquiry")).rejects.toThrow(
-    "Invalid content in data/content/site/pages/orderInquiry.json",
+    "Invalid content in data/content/data/site/pages/orderInquiry.json",
   );
 });
 
@@ -38,6 +38,6 @@ it("rejects a malformed delivery endpoint at the export boundary", async () => {
   }));
 
   await expect(import("./orderInquiry")).rejects.toThrow(
-    "Invalid content in data/content/site/pages/orderInquiry.json",
+    "Invalid content in data/content/data/site/pages/orderInquiry.json",
   );
 });

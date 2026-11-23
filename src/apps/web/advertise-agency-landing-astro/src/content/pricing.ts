@@ -16,7 +16,7 @@ export const pricing = parseContent(
       .map((project) => `/projects/${project.id}`),
   ),
   data,
-  "data/content/site/sections/pricing.json",
+  "data/content/data/site/sections/pricing.json",
 );
 
 export const publishedPricingExamples = getPublishedPricingExamples(pricing);

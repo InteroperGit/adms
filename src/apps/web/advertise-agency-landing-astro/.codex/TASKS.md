@@ -7,7 +7,7 @@ scope and verification belong to the linked task files.
 
 ## Active tasks
 
-No active task was changed by this implementation.
+Task 251c is complete and committed. Task 251d is next in backlog.
 
 Task 174 is implemented; verification follow-up is pending the user's explicit
 request to run the full checks.
@@ -17,6 +17,10 @@ baseline are recorded. Context7 for exact Astro 7.4.12 remains incomplete, so
 this archival move does not claim full acceptance.
 
 ## Recent completed work
+
+- [251c - Move runtime content under data](../docs/codex/tasks/fixed/20261123/251c-move-content-under-data.md):
+  runtime JSON/MDX roots moved under `data/`; CI/E2E fixtures, content checks,
+  39-page production build and Chromium catalog smoke passed.
 
 - [251b — Единые пути к данным сайта и статьям](../docs/codex/tasks/fixed/20261123/251b-centralize-content-paths.md):
   shared content paths, `@site-data/*`, independent roots, CI/E2E fixtures;

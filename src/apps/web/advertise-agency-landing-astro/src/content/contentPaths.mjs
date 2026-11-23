@@ -22,11 +22,11 @@ export function getContentPaths(environment = process.env, options = {}) {
   );
   const siteRoot = configuredRoot(
     options.siteRoot ?? environment.SITE_CONTENT_ROOT,
-    join(contentRoot, "site"),
+    join(contentRoot, "data", "site"),
   );
   const articlesRoot = configuredRoot(
     options.articlesRoot ?? environment.ARTICLE_CONTENT_ROOT,
-    join(contentRoot, "articles"),
+    join(contentRoot, "data", "articles"),
   );
   const catalogFixtureRoot = environment.E2E_CONTENT_ROOT
     ? join(contentRoot, "fixtures")

@@ -6,5 +6,5 @@ import { projectCatalogSchema } from "@/validation/projectCatalog";
 export const projectCatalogSettings = parseContent(
   projectCatalogSchema,
   data,
-  "data/content/site/pages/projects.json",
+  "data/content/data/site/pages/projects.json",
 );
