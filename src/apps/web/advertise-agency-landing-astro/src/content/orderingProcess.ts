@@ -1,4 +1,4 @@
-import data from "@/data/content/site/sections/orderingProcess.json";
+import data from "@site-data/site/sections/orderingProcess.json";
 import { orderingProcessSchema } from "../validation/orderingProcess";
 import { parseContent } from "../validation/parseContent";
 

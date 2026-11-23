@@ -1,5 +1,5 @@
 // src/content/about.ts
-import aboutData from "@/data/content/site/sections/about.json";
+import aboutData from "@site-data/site/sections/about.json";
 import type { AboutContent } from "@/types";
 import { parseContent } from "@/validation/parseContent";
 import { aboutSchema } from "@/validation/about";

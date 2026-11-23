@@ -1,6 +1,6 @@
 // src/content/legal.ts
-import privacyData from "@/data/content/site/pages/legal/privacyPolicy.json";
-import termsData from "@/data/content/site/pages/legal/termsOfUse.json";
+import privacyData from "@site-data/site/pages/legal/privacyPolicy.json";
+import termsData from "@site-data/site/pages/legal/termsOfUse.json";
 import type { LegalDocument } from "@/types";
 import { parseContent } from "@/validation/parseContent";
 import { legalDocumentSchema } from "@/validation/legal";

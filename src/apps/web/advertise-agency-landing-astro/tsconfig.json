@@ -5,8 +5,8 @@
     "moduleResolution": "bundler",
     "paths": {
       "@/*": ["./src/*"],
-      "@/data/content/site/*": ["./tests/fixtures/content/site/*"],
-      "@/data/*": ["./data/*"]
+      "@site-data/site/*": ["./tests/fixtures/content/site/*"],
+      "@site-data/*": ["./tests/fixtures/content/*"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],

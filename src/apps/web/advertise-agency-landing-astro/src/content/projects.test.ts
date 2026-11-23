@@ -5,7 +5,7 @@ import { projectCategories } from "./projectCategories";
 
 afterEach(() => {
   vi.doUnmock("astro:content");
-  vi.doUnmock("@/data/content/site/lists/projects.json");
+  vi.doUnmock("@site-data/site/lists/projects.json");
   vi.resetModules();
 });
 
@@ -31,7 +31,7 @@ function load(records: unknown[], entries: unknown[] = []) {
       content: [{ type: "paragraph", paragraphs: ["Rendered MDX"] }],
     },
   }));
-  vi.doMock("@/data/content/site/lists/projects.json", () => ({
+  vi.doMock("@site-data/site/lists/projects.json", () => ({
     default: records,
   }));
   vi.doMock("astro:content", () => ({

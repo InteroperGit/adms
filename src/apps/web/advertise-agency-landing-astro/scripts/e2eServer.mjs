@@ -8,8 +8,17 @@ import {
   fixtureSourcePath,
   validateContentManifest,
 } from "./lib/contentManifest.mjs";
+import {
+  getContentPaths,
+  resolveContentPath,
+} from "../src/content/contentPaths.mjs";
 
 const root = resolve("output/playwright/content");
+const sourcePaths = getContentPaths();
+const fixturePaths = getContentPaths(
+  { ...process.env, E2E_CONTENT_ROOT: root },
+  { contentRoot: root },
+);
 const templates = JSON.parse(
   await readFile("data/templates/manifest.json", "utf8"),
 );
@@ -19,17 +28,17 @@ const overrides = JSON.parse(
 for (const entry of validateContentManifest(templates)) {
   const path = entry.output ?? entry.path;
   if (entry.kind === "mdx") {
-    const target = resolve(root, path);
+    const target = resolveContentPath(path, fixturePaths);
     await mkdir(dirname(target), { recursive: true });
     await cp(
-      resolve("tests/fixtures/content", fixtureSourcePath(entry)),
+      resolve(sourcePaths.catalogFixtureRoot, fixtureSourcePath(entry)),
       target,
     );
     continue;
   }
   const value = JSON.parse(
     await readFile(
-      resolve("tests/fixtures/content", fixtureSourcePath(entry)),
+      resolve(sourcePaths.catalogFixtureRoot, fixtureSourcePath(entry)),
       "utf8",
     ),
   );
@@ -127,16 +136,14 @@ for (const entry of validateContentManifest(templates)) {
       return solution;
     });
   }
-  const target = resolve(root, path);
+  const target = resolveContentPath(path, fixturePaths);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, JSON.stringify(value, null, 2));
 }
-await mkdir(resolve(root, "fixtures/articles"), { recursive: true });
-await cp(
-  "tests/fixtures/content/articles",
-  resolve(root, "fixtures/articles"),
-  { recursive: true },
-);
+await mkdir(fixturePaths.articleFixtures, { recursive: true });
+await cp(sourcePaths.articleFixtures, fixturePaths.articleFixtures, {
+  recursive: true,
+});
 await prepareOfferImages({
   source: resolve(root, "no-provisioned-offer-images"),
   contentRoot: root,

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import fixture from "@/data/content/site/pages/legal/privacyPolicy.json";
+import fixture from "@site-data/site/pages/legal/privacyPolicy.json";
 import { expectContentContract } from "../../tests/helpers/contentContract";
 import { legalDocumentSchema } from "./legal";
 

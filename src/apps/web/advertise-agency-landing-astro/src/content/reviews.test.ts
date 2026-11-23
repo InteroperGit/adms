@@ -4,7 +4,7 @@ import fixture from "../../tests/fixtures/content/site/lists/reviews.json";
 import { reviews } from "./reviews";
 
 afterEach(() => {
-  vi.doUnmock("@/data/content/site/lists/reviews.json");
+  vi.doUnmock("@site-data/site/lists/reviews.json");
   vi.resetModules();
 });
 
@@ -16,7 +16,7 @@ it("exports review IDs and authored copy in source order", () => {
 it("rejects a review missing required text", async () => {
   const { text: _text, ...missingText } = fixture[0];
   vi.resetModules();
-  vi.doMock("@/data/content/site/lists/reviews.json", () => ({
+  vi.doMock("@site-data/site/lists/reviews.json", () => ({
     default: [missingText],
   }));
 
@@ -27,7 +27,7 @@ it("rejects a review missing required text", async () => {
 
 it("rejects malformed review dimensions at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@/data/content/site/lists/reviews.json", () => ({
+  vi.doMock("@site-data/site/lists/reviews.json", () => ({
     default: [{ ...fixture[0], avatarWidth: 0 }],
   }));
 

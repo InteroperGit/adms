@@ -1,4 +1,4 @@
-import data from "@/data/content/site/lists/projects.json";
+import data from "@site-data/site/lists/projects.json";
 import { getCollection, render } from "astro:content";
 import { createProjectSchemas } from "../validation/projects";
 import { projectCategories } from "./projectCategories";

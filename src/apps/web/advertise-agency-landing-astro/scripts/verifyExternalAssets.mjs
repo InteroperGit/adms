@@ -2,16 +2,15 @@
 // This check confirms availability and type; legal ownership needs review.
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-
-const root = new URL("..", import.meta.url);
+import { contentPaths } from "../src/content/contentPaths.mjs";
 const timeoutMs = 10_000;
 const sourceFiles = [
-  "data/content/site/sections/aboutCarousel.json",
-  "data/content/site/sections/introduction.json",
-  "data/content/site/lists/projects.json",
-  "data/content/site/lists/reviews.json",
-  "data/content/site/settings/site.json",
-  "data/content/site/sections/offers.json",
+  join(contentPaths.site, "sections/aboutCarousel.json"),
+  join(contentPaths.site, "sections/introduction.json"),
+  join(contentPaths.site, "lists/projects.json"),
+  join(contentPaths.site, "lists/reviews.json"),
+  join(contentPaths.site, "settings/site.json"),
+  join(contentPaths.site, "sections/offers.json"),
   "src/layouts/Layout.astro",
 ];
 const expectedTypes = [
@@ -23,7 +22,7 @@ const expectedTypes = [
 ];
 
 async function readText(path) {
-  return readFile(new URL(path, root), "utf8");
+  return readFile(path, "utf8");
 }
 
 function urlsIn(text) {
@@ -33,7 +32,7 @@ function urlsIn(text) {
 }
 
 async function filesIn(directory) {
-  const entries = await readdir(new URL(directory, root), {
+  const entries = await readdir(directory, {
     withFileTypes: true,
   });
   const files = [];

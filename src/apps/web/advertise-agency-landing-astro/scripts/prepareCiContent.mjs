@@ -6,13 +6,21 @@ import {
   fixtureSourcePath,
   validateContentManifest,
 } from "./lib/contentManifest.mjs";
+import {
+  contentPaths,
+  getContentPaths,
+  resolveContentPath,
+} from "../src/content/contentPaths.mjs";
 
 export async function prepareCiContent({
   templateRoot = "data/templates",
-  fixtureRoot = "tests/fixtures/content",
-  outputRoot = process.env.CI_CONTENT_ROOT ?? "output/ci-content",
+  fixtureRoot = contentPaths.catalogFixtureRoot,
+  outputRoot = process.env.CI_CONTENT_ROOT ?? contentPaths.root,
 } = {}) {
   const target = resolve(outputRoot);
+  const outputPaths = getContentPaths(process.env, {
+    contentRoot: target,
+  });
   try {
     const entries = await readdir(target, { recursive: true });
     if (entries.length) {
@@ -33,7 +41,7 @@ export async function prepareCiContent({
 
   for (const entry of files) {
     const source = resolve(fixtureRoot, fixtureSourcePath(entry));
-    const destination = resolve(target, entry.output);
+    const destination = resolveContentPath(entry.output, outputPaths);
     await mkdir(dirname(destination), { recursive: true });
     await cp(source, destination);
   }

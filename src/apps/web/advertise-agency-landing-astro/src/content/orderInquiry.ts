@@ -1,4 +1,4 @@
-import data from "@/data/content/site/pages/orderInquiry.json";
+import data from "@site-data/site/pages/orderInquiry.json";
 import { orderInquirySchema } from "../validation/orderInquiry";
 import { parseContent } from "../validation/parseContent";
 

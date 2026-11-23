@@ -1,10 +1,10 @@
 // Preserve joined business copy and item order.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@/data/content/site/sections/businessSolutions.json";
+import fixture from "@site-data/site/sections/businessSolutions.json";
 import { businessSolutions } from "./businessSolutions";
 
 afterEach(() => {
-  vi.doUnmock("@/data/content/site/sections/businessSolutions.json");
+  vi.doUnmock("@site-data/site/sections/businessSolutions.json");
   vi.resetModules();
 });
 
@@ -24,7 +24,7 @@ it("exports normalized solution copy in authored order", () => {
 
 it("rejects malformed solution data at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@/data/content/site/sections/businessSolutions.json", () => ({
+  vi.doMock("@site-data/site/sections/businessSolutions.json", () => ({
     default: { ...fixture, items: fixture.items.slice(0, 3) },
   }));
 

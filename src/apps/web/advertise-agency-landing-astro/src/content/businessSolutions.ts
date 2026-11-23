@@ -1,4 +1,4 @@
-import data from "@/data/content/site/sections/businessSolutions.json";
+import data from "@site-data/site/sections/businessSolutions.json";
 import { parseContent } from "../validation/parseContent";
 import { businessSolutionsSchema } from "../validation/businessSolutions";
 

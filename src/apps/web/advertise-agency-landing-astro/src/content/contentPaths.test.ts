@@ -1,0 +1,43 @@
+// Content path tests keep runtime, CI, E2E, and fixture roots independent.
+import { expect, it } from "vitest";
+import { getContentPaths, resolveContentPath } from "./contentPaths.mjs";
+
+it("derives site and article paths from one content root", () => {
+  const paths = getContentPaths({}, { contentRoot: "temporary/content" });
+
+  expect(paths.site).toMatch(/temporary[\\/]content[\\/]site$/);
+  expect(paths.articles).toMatch(/temporary[\\/]content[\\/]articles$/);
+  expect(paths.serviceArticles).toMatch(/articles[\\/]services$/);
+  expect(paths.projectArticles).toMatch(/articles[\\/]projects$/);
+});
+
+it("allows site and article roots to move independently", () => {
+  const paths = getContentPaths(
+    {},
+    {
+      contentRoot: "temporary/content",
+      siteRoot: "temporary/site-data",
+      articlesRoot: "temporary/article-data",
+    },
+  );
+
+  expect(paths.site).toMatch(/temporary[\\/]site-data$/);
+  expect(paths.articles).toMatch(/temporary[\\/]article-data$/);
+});
+
+it("maps manifest paths to their configured roots", () => {
+  const paths = getContentPaths(
+    {},
+    {
+      siteRoot: "temporary/site-data",
+      articlesRoot: "temporary/article-data",
+    },
+  );
+
+  expect(resolveContentPath("site/settings/site.json", paths)).toMatch(
+    /site-data[\\/]settings[\\/]site\.json$/,
+  );
+  expect(resolveContentPath("articles/projects/1.mdx", paths)).toMatch(
+    /article-data[\\/]projects[\\/]1\.mdx$/,
+  );
+});

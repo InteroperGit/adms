@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL } from "./lib/importTypescript.mjs";
 import { compileMdx } from "./lib/compileMdx.mjs";
+import { contentPaths } from "../src/content/contentPaths.mjs";
 
 const policy = await import(
   await moduleURL("src/validation/policies/blockPublication.ts")
@@ -47,7 +48,7 @@ const approved = base.map((block) => ({
     : {}),
 }));
 const records = JSON.parse(
-  await readFile("data/content/site/lists/projects.json", "utf8"),
+  await readFile(`${contentPaths.site}/lists/projects.json`, "utf8"),
 );
 const { article: _source, ...metadata } = records[0];
 const project = { ...metadata, status: "published", content: approved };
@@ -227,7 +228,7 @@ assert.deepEqual(
 );
 
 const catalog = JSON.parse(
-  await readFile("data/content/site/lists/services.json", "utf8"),
+  await readFile(`${contentPaths.site}/lists/services.json`, "utf8"),
 );
 const paths = catalog.items.map((item) => item.href);
 const service = {

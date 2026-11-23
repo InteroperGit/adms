@@ -13,15 +13,15 @@ vi.mock("astro:content", () => ({
 }));
 
 afterEach(() => {
-  vi.doUnmock("@/data/content/site/lists/services.json");
+  vi.doUnmock("@site-data/site/lists/services.json");
   vi.resetModules();
 });
 
 function load(data: unknown, entries: unknown[] = []) {
   vi.resetModules();
-  vi.doUnmock("@/data/content/site/lists/services.json");
+  vi.doUnmock("@site-data/site/lists/services.json");
   collection.entries = entries;
-  vi.doMock("@/data/content/site/lists/services.json", () => ({
+  vi.doMock("@site-data/site/lists/services.json", () => ({
     default: data,
   }));
   return { result: import("./services") };

@@ -1,4 +1,4 @@
-import data from "@/data/content/site/sections/productionAndGuarantees.json";
+import data from "@site-data/site/sections/productionAndGuarantees.json";
 import { parseContent } from "../validation/parseContent";
 // prettier-ignore
 import { productionAndGuaranteesSchema } from

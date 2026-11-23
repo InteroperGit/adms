@@ -1,10 +1,10 @@
 // Preserve editorial steps without approval claims.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@/data/content/site/sections/orderingProcess.json";
+import fixture from "@site-data/site/sections/orderingProcess.json";
 import { orderingProcess } from "./orderingProcess";
 
 afterEach(() => {
-  vi.doUnmock("@/data/content/site/sections/orderingProcess.json");
+  vi.doUnmock("@site-data/site/sections/orderingProcess.json");
   vi.resetModules();
 });
 
@@ -27,7 +27,7 @@ it("rejects a step missing required description", async () => {
     return missingDescription;
   });
   vi.resetModules();
-  vi.doMock("@/data/content/site/sections/orderingProcess.json", () => ({
+  vi.doMock("@site-data/site/sections/orderingProcess.json", () => ({
     default: { ...fixture, steps },
   }));
 
@@ -41,7 +41,7 @@ it("rejects a malformed step ID at the export boundary", async () => {
     index === 0 ? { ...step, id: "INVALID ID" } : step,
   );
   vi.resetModules();
-  vi.doMock("@/data/content/site/sections/orderingProcess.json", () => ({
+  vi.doMock("@site-data/site/sections/orderingProcess.json", () => ({
     default: { ...fixture, steps },
   }));
 

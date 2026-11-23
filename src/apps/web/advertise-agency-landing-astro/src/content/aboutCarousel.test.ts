@@ -1,10 +1,10 @@
 // Preserve carousel IDs and schema defaults.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@/data/content/site/sections/aboutCarousel.json";
+import fixture from "@site-data/site/sections/aboutCarousel.json";
 import { aboutCarousel } from "./aboutCarousel";
 
 afterEach(() => {
-  vi.doUnmock("@/data/content/site/sections/aboutCarousel.json");
+  vi.doUnmock("@site-data/site/sections/aboutCarousel.json");
   vi.resetModules();
 });
 
@@ -25,7 +25,7 @@ it("exports authored carousel items with normalized presentation", () => {
 
 it("rejects malformed carousel data at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@/data/content/site/sections/aboutCarousel.json", () => ({
+  vi.doMock("@site-data/site/sections/aboutCarousel.json", () => ({
     default: {
       ...fixture,
       items: [{ ...fixture.items[0], href: "/incomplete-link" }],

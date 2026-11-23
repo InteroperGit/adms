@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import ts from "typescript";
+import { contentPaths } from "../../src/content/contentPaths.mjs";
 
 const modules = new Map();
 export async function moduleURL(path) {
@@ -26,13 +27,15 @@ export async function moduleURL(path) {
   for (const match of imports) {
     const specifier = match[1];
     // Match the application aliases; JSON modules expose the actual fixture.
-    const localPath = specifier.startsWith("@/data/")
-      ? resolve("data", specifier.slice("@/data/".length))
-      : specifier.startsWith("@/")
-        ? resolve("src", specifier.slice(2))
-        : specifier.startsWith(".")
-          ? resolve(dirname(absolute), specifier)
-          : undefined;
+    const localPath = specifier.startsWith("@site-data/site/")
+      ? resolve(contentPaths.site, specifier.slice("@site-data/site/".length))
+      : specifier.startsWith("@site-data/")
+        ? resolve(contentPaths.root, specifier.slice("@site-data/".length))
+        : specifier.startsWith("@/")
+          ? resolve("src", specifier.slice(2))
+          : specifier.startsWith(".")
+            ? resolve(dirname(absolute), specifier)
+            : undefined;
     const url = localPath
       ? await moduleURL(
           localPath.endsWith(".json") ? localPath : `${localPath}.ts`,

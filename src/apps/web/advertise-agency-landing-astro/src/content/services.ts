@@ -1,4 +1,4 @@
-import data from "@/data/content/site/lists/services.json";
+import data from "@site-data/site/lists/services.json";
 import { getCollection, render } from "astro:content";
 import {
   createServiceRecordsSchema,

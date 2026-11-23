@@ -1,4 +1,4 @@
-import data from "@/data/content/site/sections/pricing.json";
+import data from "@site-data/site/sections/pricing.json";
 import { projects } from "./projects";
 import { createPricingSchema } from "../validation/pricing";
 import { parseContent } from "../validation/parseContent";

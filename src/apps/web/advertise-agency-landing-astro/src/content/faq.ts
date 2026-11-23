@@ -1,4 +1,4 @@
-import data from "@/data/content/site/sections/faq.json";
+import data from "@site-data/site/sections/faq.json";
 import { faqSchema } from "../validation/faq";
 import { parseContent } from "../validation/parseContent";
 

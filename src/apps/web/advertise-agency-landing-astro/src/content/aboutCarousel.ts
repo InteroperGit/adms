@@ -1,5 +1,5 @@
 // About owns its image list and per-instance feature configuration.
-import data from "@/data/content/site/sections/aboutCarousel.json";
+import data from "@site-data/site/sections/aboutCarousel.json";
 import { carouselContentSchema } from "@/validation/imageCarousel";
 import { parseContent } from "@/validation/parseContent";
 

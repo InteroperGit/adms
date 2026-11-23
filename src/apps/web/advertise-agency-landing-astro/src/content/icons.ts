@@ -1,5 +1,5 @@
 // src/content/icons.ts
-import iconsData from "@/data/content/site/settings/icons.json";
+import iconsData from "@site-data/site/settings/icons.json";
 import type { Icons } from "@/types";
 import { parseContent } from "@/validation/parseContent";
 import { iconsSchema } from "@/validation/icons";

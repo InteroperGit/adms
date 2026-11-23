@@ -7,6 +7,8 @@ scope and verification belong to the linked task files.
 
 ## Active tasks
 
+No active task was changed by this implementation.
+
 Task 174 is implemented; verification follow-up is pending the user's explicit
 request to run the full checks.
 UI task 171 is archived; delivery is deferred to task 173.
@@ -15,6 +17,10 @@ baseline are recorded. Context7 for exact Astro 7.4.12 remains incomplete, so
 this archival move does not claim full acceptance.
 
 ## Recent completed work
+
+- [251b — Единые пути к данным сайта и статьям](../docs/codex/tasks/fixed/20261123/251b-centralize-content-paths.md):
+  shared content paths, `@site-data/*`, independent roots, CI/E2E fixtures;
+  focused checks, full Vitest and alternate-root build passed.
 
 - [251a - Stage provisioned images under src/assets](../docs/codex/tasks/fixed/20261123/251a-stage-images-under-src-assets.md):
   staging, Git exclusion, dev image endpoint and production build passed.

@@ -5,14 +5,11 @@ import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import remarkContentBlocks from "./src/content/mdxBlocks.mjs";
+import { contentPaths } from "./src/content/contentPaths.mjs";
 
 const productionUrl = process.env.PUBLIC_SITE_URL?.trim();
-const contentRoot =
-  process.env.E2E_CONTENT_ROOT ??
-  process.env.CI_CONTENT_ROOT ??
-  "./data/content";
 const siteSettings = JSON.parse(
-  readFileSync(resolve(contentRoot, "site/settings/site.json"), "utf8"),
+  readFileSync(resolve(contentPaths.site, "settings/site.json"), "utf8"),
 );
 if (
   typeof siteSettings.outputCatalog !== "string" ||
@@ -48,12 +45,16 @@ export default defineConfig({
     resolve: {
       alias: [
         {
+          find: "@site-data/site",
+          replacement: contentPaths.site,
+        },
+        {
           find: "@generated-output",
           replacement: generatedImages,
         },
         {
-          find: "@/data/content",
-          replacement: resolve(contentRoot),
+          find: "@site-data",
+          replacement: contentPaths.root,
         },
       ],
     },

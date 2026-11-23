@@ -1,10 +1,10 @@
 // The FAQ export joins answer lines while preserving authored question order.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@/data/content/site/sections/faq.json";
+import fixture from "@site-data/site/sections/faq.json";
 import { faq } from "./faq";
 
 afterEach(() => {
-  vi.doUnmock("@/data/content/site/sections/faq.json");
+  vi.doUnmock("@site-data/site/sections/faq.json");
   vi.resetModules();
 });
 
@@ -18,7 +18,7 @@ it("exports normalized FAQ copy in authored order", () => {
 
 it("rejects an empty FAQ list at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@/data/content/site/sections/faq.json", () => ({
+  vi.doMock("@site-data/site/sections/faq.json", () => ({
     default: { ...fixture, items: [] },
   }));
 

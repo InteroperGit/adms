@@ -7,10 +7,8 @@
     "noUnusedParameters": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@/data/content/site/settings/*": [
-        "./tests/fixtures/content/site/settings/*"
-      ],
-      "@/data/content/site/*": ["./tests/fixtures/content/site/*"]
+      "@site-data/site/*": ["./tests/fixtures/content/site/*"],
+      "@site-data/*": ["./tests/fixtures/content/*"]
     }
   },
   "include": ["tests/fixtures/content/type-contracts/**/*.ts"],

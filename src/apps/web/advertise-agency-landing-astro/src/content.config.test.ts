@@ -1,6 +1,8 @@
 // Collection registration keeps metadata validation and E2E fixtures isolated.
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
+import { pathToFileURL } from "node:url";
+import { getContentPaths } from "./content/contentPaths.mjs";
 
 vi.mock("astro:content", () => ({
   defineCollection: (options: unknown) => options,
@@ -85,17 +87,17 @@ it("registers article collections with their metadata schemas", async () => {
   expect(option(collections.serviceArticles, "loader")).toMatchObject({
     kind: "glob",
     pattern: "**/*.mdx",
-    base: "./data/content/articles/services",
+    base: pathToFileURL(getContentPaths().serviceArticles).href,
   });
   expect(option(collections.projectArticles, "loader")).toMatchObject({
     kind: "glob",
     pattern: "**/*.mdx",
-    base: "./data/content/articles/projects",
+    base: pathToFileURL(getContentPaths().projectArticles).href,
   });
   expect(option(collections.articleFixtures, "loader")).toMatchObject({
     kind: "glob",
     pattern: "**/*.mdx",
-    base: "./tests/fixtures/content/articles",
+    base: pathToFileURL(getContentPaths().articleFixtures).href,
   });
 });
 
@@ -105,12 +107,12 @@ it("uses the E2E content root for synthetic fixture articles", async () => {
   const { collections } = await import("./content.config");
 
   expect(option(collections.serviceArticles, "loader")).toMatchObject({
-    base: "./output/e2e/content/articles/services",
+    base: pathToFileURL(getContentPaths().serviceArticles).href,
   });
   expect(option(collections.projectArticles, "loader")).toMatchObject({
-    base: "./output/e2e/content/articles/projects",
+    base: pathToFileURL(getContentPaths().projectArticles).href,
   });
   expect(option(collections.articleFixtures, "loader")).toMatchObject({
-    base: "./output/e2e/content/fixtures/articles",
+    base: pathToFileURL(getContentPaths().articleFixtures).href,
   });
 });

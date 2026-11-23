@@ -1,4 +1,4 @@
-import data from "@/data/content/site/pages/projects.json";
+import data from "@site-data/site/pages/projects.json";
 import { parseContent } from "@/validation/parseContent";
 import { projectCatalogSchema } from "@/validation/projectCatalog";
 

@@ -5,14 +5,12 @@ import { fileURLToPath } from "node:url";
 
 export default getViteConfig({
   resolve: {
-    // Category registries are imported by project types and validators.
-    // Resolve their JSON to versioned data even on a clean CI checkout.
     alias: {
-      "@/data/content/config": fileURLToPath(
-        new URL("./tests/fixtures/content/site/config", import.meta.url),
-      ),
-      "@/data/content/site": fileURLToPath(
+      "@site-data/site": fileURLToPath(
         new URL("./tests/fixtures/content/site", import.meta.url),
+      ),
+      "@site-data": fileURLToPath(
+        new URL("./tests/fixtures/content", import.meta.url),
       ),
     },
   },
