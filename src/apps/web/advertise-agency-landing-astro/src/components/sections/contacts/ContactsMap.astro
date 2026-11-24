@@ -2,7 +2,7 @@
 // Render the configured lazy map or its local image fallback.
 
 import type { SiteConfig } from "@/types/site";
-import { resolveImage } from "@/components/ui/media/resolveImage";
+import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 
 interface Props {
   enabled: boolean;
@@ -12,7 +12,6 @@ interface Props {
 }
 
 const { enabled, src, title, fallback } = Astro.props;
-const resolvedFallback = await resolveImage(fallback);
 ---
 
 <div
@@ -32,14 +31,9 @@ const resolvedFallback = await resolveImage(fallback);
       loading="lazy"
     ></iframe>
   ) : (
-    <img
-      src={resolvedFallback.src}
-      alt={fallback.alt}
-      width={fallback.width}
-      height={fallback.height}
-      class="w-full h-full object-cover"
-      loading="lazy"
-      decoding="async"
+    <ResponsiveImage
+      {...fallback}
+      sizes="(min-width: 80rem) 832px, (min-width: 64rem) 66vw, 94vw"
     />
   )}
 </div>
@@ -53,10 +47,21 @@ const resolvedFallback = await resolveImage(fallback);
 
   /* Fill the reserved map frame for either configured media variant. */
   .contact-map iframe,
-  .contact-map img {
+  .contact-map > :global(.responsive-image-frame) {
     display: block;
     width: 100%;
     height: 100%;
     min-height: 18rem;
+  }
+
+  /* Keep the map fallback filling the same reserved frame as the iframe. */
+  .contact-map > :global(.responsive-image-frame) {
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  /* Crop the map to the responsive frame without distorting its contents. */
+  .contact-map > :global(.responsive-image-frame) :global(img) {
+    object-fit: cover;
   }
 </style>

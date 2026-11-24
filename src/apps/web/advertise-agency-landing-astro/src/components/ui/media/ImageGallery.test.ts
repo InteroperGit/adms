@@ -38,7 +38,7 @@ it("sizes a standalone detail image to its reading column", async () => {
 
   expect(body.querySelector("img")).toHaveAttribute(
     "sizes",
-    "(min-width: 68rem) 68ch, 94vw",
+    "(min-width: 47.5rem) 68ch, 94vw",
   );
 });
 

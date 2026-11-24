@@ -3,13 +3,29 @@
 import type { VideoBlock as VideoContent } from "@/types/contentBlocks";
 import Disclosure from "@/components/ui/Disclosure.astro";
 import Link from "@/components/ui/Link.astro";
+import { resolveImage } from "@/components/ui/media/resolveImage";
 
 interface Props {
   block: VideoContent;
 }
 
 const { block } = Astro.props as Props;
-const extension = block.src.split("?")[0].split("#")[0].split(".").pop();
+const poster = block.poster
+  ? (
+      await resolveImage({
+        src: block.poster,
+        alt: block.alt,
+        width: block.width,
+        height: block.height,
+      })
+    ).src
+  : undefined;
+const extension = block.src
+  .split("?")[0]
+  .split("#")[0]
+  .split(".")
+  .pop()
+  ?.toLowerCase();
 const mime =
   extension === "webm"
     ? "video/webm"
@@ -27,7 +43,7 @@ const mime =
   <video
     controls
     preload="metadata"
-    poster={block.poster}
+    poster={poster}
     aria-label={block.alt}
   >
     <source

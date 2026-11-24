@@ -46,3 +46,35 @@ it("selects webm MIME metadata, poster and native fallback links", async () => {
   expect(body.querySelector("b")).toBeNull();
   expect(body.querySelector(".video-transcript")).toBeNull();
 });
+
+it("normalizes video extensions before selecting the MIME type", async () => {
+  const body = await render(VideoBlock, {
+    block: {
+      type: "video",
+      src: "/fixture.WEBM?preview=1",
+      alt: "Fixture video",
+      width: 16,
+      height: 9,
+    },
+  });
+
+  expect(body.querySelector("source")).toHaveAttribute("type", "video/webm");
+});
+
+it("optimizes bundled video posters through Astro assets", async () => {
+  const body = await render(VideoBlock, {
+    block: {
+      type: "video",
+      src: "/fixture.mp4",
+      poster: "/src/assets/services/neon-demo.png",
+      alt: "Fixture video",
+      width: 1280,
+      height: 720,
+    },
+  });
+  const poster = body.querySelector("video")?.getAttribute("poster");
+
+  expect(poster).toContain("/_image?");
+  expect(poster).toContain("f=webp");
+  expect(poster).not.toBe("/src/assets/services/neon-demo.png");
+});

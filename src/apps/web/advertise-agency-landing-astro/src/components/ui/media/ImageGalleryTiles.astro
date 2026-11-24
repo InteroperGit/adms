@@ -13,6 +13,10 @@ interface Props {
 }
 
 const { images, priority = false, layout = "tiles", crop } = Astro.props;
+const singleImageSizes = "(min-width: 47.5rem) 68ch, 94vw";
+const leadTileSizes =
+  "(min-width: 47.5rem) 44ch, (min-width: 30rem) 47vw, 94vw";
+const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 ---
 
 {/* Native links preserve access to each full-size image without JavaScript. */}
@@ -32,7 +36,11 @@ const { images, priority = false, layout = "tiles", crop } = Astro.props;
         crop={crop ?? (layout === "single" ? "contain" : "cover-3:2")}
         priority={index === 0 && priority}
         sizes={
-          layout === "single" ? "(min-width: 68rem) 68ch, 94vw" : undefined
+          layout === "single"
+            ? singleImageSizes
+            : index === 0
+              ? leadTileSizes
+              : tileSizes
         }
       />
     </Link>

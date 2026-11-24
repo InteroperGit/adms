@@ -37,5 +37,12 @@ it("renders the sized image fallback when the map is disabled", async () => {
   expect(image).toHaveAttribute("alt", site.mapFallback.alt);
   expect(image).toHaveAttribute("width", String(site.mapFallback.width));
   expect(image).toHaveAttribute("height", String(site.mapFallback.height));
+  expect(image).toHaveAttribute(
+    "sizes",
+    "(min-width: 80rem) 832px, (min-width: 64rem) 66vw, 94vw",
+  );
+  expect(image).toHaveAttribute("loading", "lazy");
+  expect(image).toHaveAttribute("decoding", "async");
+  expect(image?.closest(".responsive-image-frame")).not.toBeNull();
   expect(body.querySelector("iframe")).toBeNull();
 });
