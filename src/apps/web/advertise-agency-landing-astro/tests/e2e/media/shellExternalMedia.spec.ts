@@ -1,0 +1,35 @@
+// Check local shell media while the shared fixture blocks external hosts.
+import { expect, test } from "../fixtures";
+
+test("keeps local shell fallbacks available", async ({ page }) => {
+  await page.goto("/");
+
+  const logo = page.locator("header .brand-logo");
+  await expect(logo).toHaveAttribute("width", "64");
+  await expect(logo).toHaveAttribute("height", "64");
+  await expect(logo).not.toHaveAttribute("loading", "lazy");
+  await expect
+    .poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+
+  const map = page.locator(".contact-map .responsive-image-frame img");
+  await expect(map).toHaveAttribute("src", "/favicon.svg");
+  await expect(map).toHaveAttribute("loading", "lazy");
+  await map.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => map.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(page.locator(".contact-map iframe")).toHaveCount(0);
+
+  const reviews = page.locator(".yandex-reviews");
+  await expect(reviews.locator("iframe")).toHaveCount(0);
+  await expect(reviews.locator("img")).toHaveAttribute("src", "/favicon.svg");
+  await expect(reviews.locator("img")).toHaveAttribute(
+    "alt",
+    "Synthetic review placeholder",
+  );
+  await expect(reviews.locator("a")).toHaveAttribute(
+    "href",
+    "https://example.test/reviews",
+  );
+});

@@ -20,3 +20,25 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expect(review).toHaveCSS("background-color", resting);
   });
 }
+
+test("keeps review attribution when its external portrait is blocked", async ({
+  page,
+}) => {
+  await page.goto("/__e2e/review/");
+  const review = page.locator("figure.review-card");
+  const portrait = review.locator("figcaption img");
+
+  await portrait.scrollIntoViewIfNeeded();
+  await expect(portrait).toHaveCSS("width", "48px");
+  await expect(portrait).toHaveCSS("height", "48px");
+  await expect(review.locator("blockquote")).toBeVisible();
+  await expect(review.locator("figcaption")).toContainText("TEST_COMPANY");
+  await expect
+    .poll(() => portrait.evaluate((image: HTMLImageElement) => image.complete))
+    .toBe(true);
+  await expect
+    .poll(() =>
+      portrait.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBe(0);
+});

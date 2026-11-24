@@ -7,7 +7,6 @@ verification.
 
 ## Active tasks
 
-- [256 - Responsive shell and external images](../docs/codex/tasks/todo/256-responsive-shell-and-external-images.md): implementation in progress.
 Task 174 awaits requested full verification; UI task 171 is archived and
 deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 7.4.12 and the fixture baseline remain incomplete.
@@ -19,6 +18,9 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [256 - Responsive shell and external images](../docs/codex/tasks/fixed/2026/11/24/256-responsive-shell-and-external-images.md):
+  task-scoped checks and gates passed. Full E2E had three unrelated header
+  scroll failures; details are in the task handoff.
 - [254 - Responsive service and project images][task254]:
   slot sizes and shared resolution passed targeted checks; one unrelated
   Firefox inquiry check failed in the broader E2E run.
