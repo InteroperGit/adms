@@ -91,3 +91,21 @@ it("renders bundled SVG as a static URL with reserved dimensions", async () => {
   expect(image).toHaveAttribute("height", "600");
   expect(image).toHaveAttribute("loading", "lazy");
 });
+
+it("keeps SVG sources available to the client loading state", async () => {
+  const body = await render(ResponsiveImage, {
+    src: "/src/assets/services/vyveski-demo.svg",
+    alt: "Vector fixture",
+    width: 800,
+    height: 600,
+  });
+
+  expect(body.querySelector(".responsive-image-frame")).toHaveAttribute(
+    "data-image-state",
+    "idle",
+  );
+  expect(body.querySelector(".responsive-image-error")).toHaveAttribute(
+    "role",
+    "status",
+  );
+});

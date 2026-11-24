@@ -160,23 +160,49 @@ const attributes = {
 
 <script>
   // Reflect native load failures with a visible text fallback.
-  const frames = document.querySelectorAll<HTMLElement>("[data-image-state]");
+  const initializedFrames = new WeakSet<HTMLElement>();
 
-  frames.forEach((frame) => {
+  const initializeFrame = (frame: HTMLElement) => {
+    if (initializedFrames.has(frame)) {
+      return;
+    }
+    initializedFrames.add(frame);
     const image = frame.querySelector("img");
     if (!image) {
       return;
     }
-    image.addEventListener("load", () => {
-      frame.dataset.imageState = "loaded";
-    });
-    image.addEventListener("error", () => {
-      frame.dataset.imageState = "error";
-    });
+    image.addEventListener(
+      "load",
+      () => {
+        frame.dataset.imageState = "loaded";
+      },
+      { once: true },
+    );
+    image.addEventListener(
+      "error",
+      () => {
+        frame.dataset.imageState = "error";
+        initializedFrames.delete(frame);
+        initializeFrame(frame);
+      },
+      { once: true },
+    );
     if (image.complete) {
-      frame.dataset.imageState = image.naturalWidth > 0 ? "loaded" : "error";
+      const isSvg =
+        image.currentSrc.endsWith(".svg") || image.src.endsWith(".svg");
+      frame.dataset.imageState =
+        image.naturalWidth > 0 || isSvg ? "loaded" : "error";
     } else {
       frame.dataset.imageState = "loading";
     }
-  });
+  };
+
+  const initializeFrames = () => {
+    document
+      .querySelectorAll<HTMLElement>("[data-image-state]")
+      .forEach(initializeFrame);
+  };
+
+  initializeFrames();
+  document.addEventListener("astro:page-load", initializeFrames);
 </script>
