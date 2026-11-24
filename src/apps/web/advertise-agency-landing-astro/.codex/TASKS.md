@@ -13,6 +13,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
+- [262 - Localize project article images](../docs/codex/tasks/fixed/2026/11/24/262-localize-project-images.md): 61 project images localized; build and content checks passed.
+- [263 - Localize service article images](../docs/codex/tasks/backlog/263-localize-service-images.md): copy service-owned media and use it in articles and home cards.
 - [260 - Fix ResponsiveImage loading and error states](../docs/codex/tasks/backlog/260-fix-responsive-image-loading-state.md): loading, error, SVG and live-region corrections.
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
