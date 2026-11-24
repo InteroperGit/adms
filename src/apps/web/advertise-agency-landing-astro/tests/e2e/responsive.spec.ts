@@ -183,3 +183,75 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
   expect(failedBox.height).toBeCloseTo(cleanBox.height, 0);
   await cleanPage.close();
 });
+
+test("image state follows source failures and recovery", async ({ page }) => {
+  await page.goto("/services/neon/");
+  const frame = page
+    .locator(".service-reading .responsive-image-frame")
+    .first();
+  const image = frame.locator("img");
+  await expect(frame).toHaveAttribute("data-image-state", "loaded");
+  await image.evaluate((element: HTMLImageElement) => {
+    element.removeAttribute("srcset");
+    element.src = "/missing-image-for-test.webp";
+  });
+  await expect(frame).toHaveAttribute("data-image-state", "error");
+  await image.evaluate((element: HTMLImageElement) => {
+    element.src = "/favicon.svg";
+  });
+  await expect(frame).toHaveAttribute("data-image-state", "loaded");
+});
+
+test.describe("responsive images without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("lazy images remain visible", async ({ page }) => {
+    const imageResponse = page.waitForResponse((response) =>
+      response.url().endsWith("/favicon.svg"),
+    );
+    await page.goto("/services/neon/");
+    const frame = page
+      .locator(".service-reading .responsive-image-frame")
+      .first();
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame).toHaveAttribute("data-image-state", "idle");
+    await expect(frame.locator("[data-image-skeleton]")).toBeHidden();
+    expect((await imageResponse).ok()).toBe(true);
+    await expect(frame.locator("img")).toBeVisible();
+  });
+});
+
+test.describe("pricing images at high pixel density", () => {
+  test.use({ deviceScaleFactor: 2 });
+
+  for (const width of [768, 1440]) {
+    test(`chooses a suitable candidate at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const image = page.locator(".pricing-photo img[srcset]").first();
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate((item: HTMLImageElement) => item.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      const result = await image.evaluate((item: HTMLImageElement) => {
+        const candidates = item.srcset.split(",").map((candidate) => {
+          const [url, descriptor] = candidate.trim().split(/\s+/);
+          return { url, width: Number(descriptor!.slice(0, -1)) };
+        });
+        const selected = candidates.find((candidate) =>
+          item.currentSrc.endsWith(candidate.url!),
+        );
+        return {
+          slot: item.getBoundingClientRect().width,
+          selected: selected?.width,
+          widths: candidates.map((candidate) => candidate.width),
+        };
+      });
+      const needed = result.slot * 2;
+      const suitable = result.widths.find((candidate) => candidate >= needed);
+      expect(result.selected).toBe(suitable ?? result.widths.at(-1));
+    });
+  }
+});

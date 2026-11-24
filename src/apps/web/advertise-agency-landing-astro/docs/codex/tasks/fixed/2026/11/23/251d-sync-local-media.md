@@ -6,7 +6,7 @@
 
 Статус — fixed. Завершено 2026-11-23.
 
-Подзадача [251](../../../../todo/251-responsive-images-master.md). Выполнить после
+Подзадача [251](../24/251-responsive-images-master.md). Выполнить после
 [251b](251b-centralize-content-paths.md) и
 [251c](251c-move-content-under-data.md).
 

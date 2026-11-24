@@ -18,6 +18,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [251 - Responsive images](../docs/codex/tasks/fixed/2026/11/24/251-responsive-images-master.md):
+  archived at user request; slot audit and full E2E failures remain open.
 - [256 - Responsive shell and external images](../docs/codex/tasks/fixed/2026/11/24/256-responsive-shell-and-external-images.md):
   task-scoped checks and gates passed. Full E2E had three unrelated header
   scroll failures; details are in the task handoff.

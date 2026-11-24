@@ -17,7 +17,7 @@ it("renders public media with reserved geometry and metadata", async () => {
     priority: true,
   });
   const frame = body.querySelector(".responsive-image-frame");
-  expect(frame).toHaveAttribute("data-image-state", "loading");
+  expect(frame).toHaveAttribute("data-image-state", "idle");
   expect(frame).toHaveAttribute("data-image-loading", "eager");
   expect(frame).toHaveStyle("--media-position: 20% 30%");
   expect(frame).toHaveClass("responsive-image-cover-3-2");

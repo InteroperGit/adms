@@ -6,7 +6,7 @@
 
 Статус — fixed. Создано 2026-11-22; завершено 2026-11-23.
 
-Входит в [мастер-задачу 251](../../../../todo/251-responsive-images-master.md).
+Входит в [мастер-задачу 251](../24/251-responsive-images-master.md).
 Зависимость выполнена:
 [задача 252](../22/252-shared-responsive-image-pipeline.md).
 

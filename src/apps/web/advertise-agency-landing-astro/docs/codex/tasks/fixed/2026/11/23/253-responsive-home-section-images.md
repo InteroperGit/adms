@@ -6,7 +6,7 @@
 
 Status - fixed. Started and completed 2026-11-23.
 
-Parent: [251 - Responsive images master](../../../../todo/251-responsive-images-master.md).
+Parent: [251 - Responsive images master](../24/251-responsive-images-master.md).
 
 ## Scope
 

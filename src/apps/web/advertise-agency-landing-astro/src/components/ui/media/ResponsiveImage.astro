@@ -59,7 +59,7 @@ const attributes = {
       "responsive-image-cover-4-3": crop === "cover-4:3",
     },
   ]}
-  data-image-state="loading"
+  data-image-state="idle"
   data-image-loading={priority ? "eager" : "lazy"}
   style={{
     "--media-ratio": `${width} / ${height}`,
@@ -167,19 +167,16 @@ const attributes = {
     if (!image) {
       return;
     }
-    const update = () => {
-      frame.dataset.imageState = image.naturalWidth > 0 ? "loaded" : "error";
-    };
-    image.addEventListener("load", update, { once: true });
-    image.addEventListener(
-      "error",
-      () => {
-        frame.dataset.imageState = "error";
-      },
-      { once: true },
-    );
+    image.addEventListener("load", () => {
+      frame.dataset.imageState = "loaded";
+    });
+    image.addEventListener("error", () => {
+      frame.dataset.imageState = "error";
+    });
     if (image.complete) {
-      update();
+      frame.dataset.imageState = image.naturalWidth > 0 ? "loaded" : "error";
+    } else {
+      frame.dataset.imageState = "loading";
     }
   });
 </script>

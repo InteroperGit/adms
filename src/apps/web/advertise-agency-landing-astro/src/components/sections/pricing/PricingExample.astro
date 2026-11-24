@@ -19,7 +19,8 @@ const { example, demoPriceLabel, inquiryLabel } = Astro.props;
 const { image, price } = example;
 const headingId = `pricing-${example.id}`;
 // Match image requests to one card in the responsive carousel.
-const sizes = "(min-width: 75rem) 34vw, (min-width: 48rem) 44vw, 80vw";
+const sizes =
+  "auto, (min-width: 75rem) 34vw, " + "(min-width: 48rem) 44vw, 80vw";
 // Genuine prices keep their reference date and context next to the amount.
 const priceContext =
   price.context === "historical"

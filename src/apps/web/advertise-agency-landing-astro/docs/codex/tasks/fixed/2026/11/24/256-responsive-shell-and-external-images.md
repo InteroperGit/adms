@@ -8,7 +8,7 @@
 принято 2026-11-24.
 
 Общие требования и порядок работ описаны в [мастер-задаче
-251](../../../../todo/251-responsive-images-master.md).
+251](251-responsive-images-master.md).
 
 ## Scope
 

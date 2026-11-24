@@ -77,4 +77,4 @@ task-specific browser checks completed successfully.
 No delegation. The primary Codex agent performed implementation, testing and
 review; the runtime did not expose the active model ID. No commit was created.
 
-[task251]: ../../../../todo/251-responsive-images-master.md
+[task251]: 251-responsive-images-master.md

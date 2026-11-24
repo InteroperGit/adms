@@ -31,7 +31,7 @@ it("keeps photo alternatives, dimensions and captions together", async () => {
   expect(image).toHaveAttribute("fetchpriority", "auto");
   expect(image.closest(".responsive-image-frame")).toHaveAttribute(
     "data-image-state",
-    "loading",
+    "idle",
   );
   expect(body.querySelectorAll("img")[1]).toHaveAttribute(
     "alt",

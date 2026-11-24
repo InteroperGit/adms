@@ -60,7 +60,7 @@ it("selects a visible image after drafts and empty galleries", async () => {
   expect(photo).toHaveAttribute("height", "600");
   expect(photo).toHaveAttribute("loading", "lazy");
   expect(photo.parentElement).toHaveClass("responsive-image-cover-4-3");
-  expect(photo.parentElement).toHaveAttribute("data-image-state", "loading");
+  expect(photo.parentElement).toHaveAttribute("data-image-state", "idle");
   expect(body.querySelectorAll("img")).toHaveLength(1);
   expect(body.querySelector(".catalog-category")).toBeNull();
   expect(body.querySelector(".catalog-client")).toHaveTextContent(

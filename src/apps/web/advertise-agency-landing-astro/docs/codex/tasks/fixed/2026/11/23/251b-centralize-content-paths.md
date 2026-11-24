@@ -6,7 +6,7 @@
 
 Статус — fixed. Создано 2026-11-23. Принято 2026-11-23.
 
-Подзадача [251](../../../../todo/251-responsive-images-master.md).
+Подзадача [251](../24/251-responsive-images-master.md).
 Следующий этап — [251c](251c-move-content-under-data.md).
 
 ## Scope
