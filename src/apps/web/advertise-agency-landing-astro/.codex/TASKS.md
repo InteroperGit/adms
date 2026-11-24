@@ -14,7 +14,7 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 ## Deferred tasks
 
 - [260 - Fix ResponsiveImage loading and error states](../docs/codex/tasks/backlog/260-fix-responsive-image-loading-state.md): loading, error, SVG and live-region corrections.
-- [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/backlog/261-review-responsive-image-sizes.md): layout audit and responsive-width boundary tests, after task 260.
+- [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
 

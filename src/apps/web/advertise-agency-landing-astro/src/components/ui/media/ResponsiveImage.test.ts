@@ -109,3 +109,18 @@ it("keeps SVG sources available to the client loading state", async () => {
     "status",
   );
 });
+
+it("omits sizes for plain public and SVG images", async () => {
+  for (const src of [
+    "/fixture.webp",
+    "/src/assets/services/vyveski-demo.svg",
+  ]) {
+    const body = await render(ResponsiveImage, {
+      src,
+      alt: "Fixture",
+      width: 800,
+      height: 600,
+    });
+    expect(body.querySelector("img")).not.toHaveAttribute("sizes");
+  }
+});

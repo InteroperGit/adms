@@ -41,13 +41,13 @@ const attributes = {
   alt,
   width,
   height,
-  sizes,
   loading: priority ? ("eager" as const) : ("lazy" as const),
   fetchpriority: priority ? ("high" as const) : ("auto" as const),
   decoding: "async" as const,
   class: "responsive-image",
   "data-caption": caption,
 };
+const optimizedAttributes = { ...attributes, sizes };
 ---
 
 {/* Reserve image geometry and apply the selected neutral crop mode. */}
@@ -72,7 +72,7 @@ const attributes = {
     <Image
       src={original}
       widths={widths}
-      {...attributes}
+      {...optimizedAttributes}
     />
   ) : (
     <img

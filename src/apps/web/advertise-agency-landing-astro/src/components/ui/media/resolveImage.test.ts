@@ -68,11 +68,19 @@ it(
   },
 );
 
-it("keeps raster candidates within their source dimensions", () => {
-  expect(getResponsiveWidths(240)).toEqual([240]);
-  expect(getResponsiveWidths(900)).toEqual([320, 640, 900]);
-  expect(getResponsiveWidths(2400)).toEqual([320, 640, 960, 1280, 1440]);
-});
+it.each([
+  [319, [319]],
+  [320, [320]],
+  [639, [320, 639]],
+  [1300, [320, 640, 960, 1280, 1300]],
+  [1440, [320, 640, 960, 1280, 1440]],
+  [1600, [320, 640, 960, 1280, 1440]],
+])(
+  "keeps the responsive width ladder bounded at %dpx",
+  (sourceWidth, expected) => {
+    expect(getResponsiveWidths(sourceWidth)).toEqual(expected);
+  },
+);
 
 it("maps runtime media URLs to their generated Astro asset paths", () => {
   expect(resolveAssetPath("/media/site/carousel/neon-demo.png")).toBe(
