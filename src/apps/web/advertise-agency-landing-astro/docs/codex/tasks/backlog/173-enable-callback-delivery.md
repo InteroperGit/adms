@@ -10,7 +10,6 @@ approved receiver contract. Delivery remains disabled.
 
 **Цель:** согласовать и проверить контракт приема заявок на обратный звонок,
 затем подключить форму и реальные адреса соцсетей из
-[задачи 171](../fixed/20261115/171-header-navigation-and-contact-menu.md).
 
 ## Ограничения
 
