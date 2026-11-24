@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-11-24
+Updated: 2026-11-17
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -13,6 +13,11 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
+- [264 - Define and implement site data responsibility layout](../docs/codex/tasks/backlog/264-regroup-site-data.md)
+- [265 - Regroup site templates, fixtures, manifests, and provisioning](../docs/codex/tasks/backlog/265-regroup-site-templates-and-fixtures.md)
+- [266 - Centralize site operating mode](../docs/codex/tasks/backlog/266-centralize-site-mode.md)
+- [267 - Apply operating mode to integrations and forms](../docs/codex/tasks/backlog/267-apply-site-mode-integrations.md)
+- [268 - Accept regrouped site data and operating mode](../docs/codex/tasks/backlog/268-accept-regrouped-site-data-and-mode.md)
 - [262 - Localize project article images](../docs/codex/tasks/fixed/2026/11/24/262-localize-project-images.md): 61 project images localized; build and content checks passed.
 - [263 - Localize service article images](../docs/codex/tasks/fixed/2026/11/25/263-localize-service-images.md): archived at user request; verification remains open.
 - [260 - Fix ResponsiveImage loading and error states](../docs/codex/tasks/backlog/260-fix-responsive-image-loading-state.md): loading, error, SVG and live-region corrections.
@@ -76,8 +81,30 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 [task254]:
   ../docs/codex/tasks/fixed/2026/11/24/254-responsive-catalog-images.md
 
-- [237 — Общие компоненты каруселей](../docs/codex/tasks/fixed/2026/11/20/237-share-carousel-controls.md):
-  принята и архивирована; целевые проверки прошли.
+- [172 - Action rail and persistent chat](../docs/codex/tasks/todo/172-action-rail-visibility-and-chat.md):
+  implemented by Luna; await user decision before improvements.
+- [173](../docs/codex/tasks/backlog/173-enable-callback-delivery.md): backlog;
+  awaiting owner decisions; keep delivery disabled.
+- [174 - Link component and anchor migration](../docs/codex/tasks/fixed/20261116/174-create-link-component-and-migrate-anchors.md):
+  archived; E2E follow-up records one WebKit video fallback failure.
+- Test backlog 175-186 covers missing colocated Astro component suites,
+  gallery runtime behavior, content exports, async aggregates, route handlers
+  and shared type contracts. Start with 175-179 for component/runtime work,
+  then 180-186 for TypeScript, content boundaries and smoke-test refactors.
+- [187 - Orchestrate test backlog 175-186](../docs/codex/tasks/fixed/20261116/187-automate-test-backlog-175-186.md):
+  complete; tasks 175-186 and all final verification gates passed.
+- [204](../docs/codex/tasks/todo/204-automate-content-migration-161-170.md):
+  active; 161-163 accepted and archived separately; next is task 164.
+- Content migration: 163 settings moved with six SHA-256 matches; focused
+  content, type, integration, build and Chromium E2E checks passed.
+  Skip external asset reachability checks per the user's regional-access note.
+  [Migration plan](../docs/codex/tasks/plan/20261114_site-content-structure-migration-plan.md)
+- Plans and UI decisions:
+  [component review](../docs/codex/tasks/plan/20261022-ui-components-review.md)
+- Active tasks: `docs/codex/tasks/todo/`
+- Deferred tasks: `docs/codex/tasks/backlog/`
+- Completed tasks: `docs/codex/tasks/fixed/yyyyMMdd/`
+- Project rules: `AGENTS.md` and `docs/codex/rules/workflow.md`
 
 - [213 — Mobile bottom navigation](../docs/codex/tasks/fixed/2026/11/20/213-mobile-bottom-navigation.md)
   and
