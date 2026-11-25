@@ -11,7 +11,7 @@ export const value = {
   steps: [
     {
       id: "step-0",
-      icon: "/images/guarantees/production.svg",
+      icon: "/icons/guarantees/production.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -19,7 +19,7 @@ export const value = {
     },
     {
       id: "step-1",
-      icon: "/images/guarantees/production.svg",
+      icon: "/icons/guarantees/production.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -27,7 +27,7 @@ export const value = {
     },
     {
       id: "step-2",
-      icon: "/images/guarantees/production.svg",
+      icon: "/icons/guarantees/production.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -35,7 +35,7 @@ export const value = {
     },
     {
       id: "step-3",
-      icon: "/images/guarantees/production.svg",
+      icon: "/icons/guarantees/production.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -43,7 +43,7 @@ export const value = {
     },
     {
       id: "step-4",
-      icon: "/images/guarantees/production.svg",
+      icon: "/icons/guarantees/production.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],

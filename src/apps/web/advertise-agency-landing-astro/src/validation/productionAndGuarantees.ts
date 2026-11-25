@@ -6,6 +6,14 @@ import { mediaSource, text, uniqueValues } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 
 const approval = z.enum(["draft", "approved"]);
+const guaranteeIconPath = "/icons/guarantees/";
+const guaranteeIcons = [
+  `${guaranteeIconPath}design-approval.svg`,
+  `${guaranteeIconPath}inquiry.svg`,
+  `${guaranteeIconPath}installation.svg`,
+  `${guaranteeIconPath}measurements.svg`,
+  `${guaranteeIconPath}production.svg`,
+] as const;
 const item = z
   .object({
     id: text.regex(/^[a-z0-9-]+$/),
@@ -79,13 +87,7 @@ export const productionAndGuaranteesSchema = z
           .object({
             title: text,
             description: text,
-            icon: z.enum([
-              "/images/guarantees/design-approval.svg",
-              "/images/guarantees/inquiry.svg",
-              "/images/guarantees/installation.svg",
-              "/images/guarantees/measurements.svg",
-              "/images/guarantees/production.svg",
-            ]),
+            icon: z.enum(guaranteeIcons),
           })
           .strict(),
       )

@@ -41,10 +41,5 @@ data/content-runtime/
 release-export/
 .codex/config.toml
 
-# Keep only public assets permitted by the repository policy.
+# Static assets are supplied externally and kept out of Git.
 public/*
-!public/favicon.ico
-!public/favicon.svg
-!public/images/
-public/images/*
-!public/images/social/

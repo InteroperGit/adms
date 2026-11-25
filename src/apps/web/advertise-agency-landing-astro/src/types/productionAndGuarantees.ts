@@ -1,11 +1,11 @@
 /** Draft-safe content for production evidence, warranties and maintenance. */
 export type ProductionApproval = "draft" | "approved";
 export type ProductionGuidanceIcon =
-  | "/images/guarantees/design-approval.svg"
-  | "/images/guarantees/inquiry.svg"
-  | "/images/guarantees/installation.svg"
-  | "/images/guarantees/measurements.svg"
-  | "/images/guarantees/production.svg";
+  | "/icons/guarantees/design-approval.svg"
+  | "/icons/guarantees/inquiry.svg"
+  | "/icons/guarantees/installation.svg"
+  | "/icons/guarantees/measurements.svg"
+  | "/icons/guarantees/production.svg";
 
 export interface ProductionPhoto {
   src: string;

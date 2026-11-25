@@ -9,7 +9,7 @@ export const value = {
     {
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
-      icon: "/images/guarantees/production.svg",
+      icon: "/icons/guarantees/production.svg",
     },
   ],
   copyApproved: false,
