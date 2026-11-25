@@ -6,7 +6,7 @@ import { expectContentContract } from "../../tests/helpers/contentContract";
 import { introductionSchema } from "./introduction";
 
 it("enforces the introduction root contract", () => {
-  expectContentContract(introductionSchema, fixture.introduction, ["demoMode"]);
+  expectContentContract(introductionSchema, fixture.introduction);
 });
 
 it("parses the versioned introduction fixture", () => {
@@ -15,9 +15,9 @@ it("parses the versioned introduction fixture", () => {
   );
 });
 
-it("defaults demoMode and accepts a missing photo", () => {
-  const value = { ...fixture.introduction, demoMode: undefined, photo: null };
-  expect(introductionSchema.parse(value).demoMode).toBe(false);
+it("accepts a missing photo", () => {
+  const value = { ...fixture.introduction, photo: null };
+  expect(introductionSchema.parse(value).photo).toBeNull();
 });
 
 it("rejects invalid action, geometry, media and unknown keys", () => {

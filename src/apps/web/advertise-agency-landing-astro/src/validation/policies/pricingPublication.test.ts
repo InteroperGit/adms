@@ -22,7 +22,7 @@ it("requires every section, item and image approval for real prices", () => {
   expect(getPublishedPricingExamples(content)).toEqual([]);
   content.copyApproved = true;
   expect(getPublishedPricingExamples(content)).toEqual([item]);
-  expect(getVisiblePricingExamples(content)).toEqual([item]);
+  expect(getVisiblePricingExamples(content, "live")).toEqual([item]);
   for (const key of ["copy", "price", "specifications"] as const) {
     item.approval[key] = false;
     expect(getPublishedPricingExamples(content)).toEqual([]);
@@ -33,21 +33,21 @@ it("requires every section, item and image approval for real prices", () => {
   item.image = null;
   expect(getPublishedPricingExamples(content)).toEqual([]);
   content.items = [];
-  expect(getVisiblePricingExamples(content)).toEqual([]);
+  expect(getVisiblePricingExamples(content, "live")).toEqual([]);
 });
 
 it("previews only demo entries with images, retaining false approvals", () => {
   const content = pricingSchema.parse(buildContract("pricing"));
   const item = content.items[0];
   content.copyApproved = true;
-  content.demoMode = true;
+
   content.items = [
     item,
     { ...item, image: null },
     { ...item, price: { ...item.price, context: "historical" } },
   ];
   expect(getPublishedPricingExamples(content)).toEqual([]);
-  expect(getVisiblePricingExamples(content)).toEqual([item]);
+  expect(getVisiblePricingExamples(content, "setup")).toEqual([item]);
   expect(item.approval.copy).toBe(false);
 });
 

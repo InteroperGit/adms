@@ -3,6 +3,7 @@
 import type { APIRoute } from "astro";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
+import { siteMode } from "@/content/siteMode";
 // prettier-ignore
 import {
   getPublishedServicePaths,
@@ -18,7 +19,7 @@ const paths = [
   "/privacy-policy/",
   "/terms-of-use/",
   ...getPublishedProjectPaths(projects),
-  ...getPublishedServicePaths(services),
+  ...getPublishedServicePaths(services, siteMode),
 ];
 
 function escapeXml(value: string): string {

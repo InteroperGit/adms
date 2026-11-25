@@ -1,3 +1,4 @@
+import type { SiteMode } from "../../types/site";
 import type { FaqApproval, FaqContent } from "../../types/faq";
 
 function isApproved(approval: FaqApproval) {
@@ -17,6 +18,6 @@ export function getPublishedFaqItems(content: FaqContent) {
 }
 
 /** Explicit preview visibility preserves the separate agency approvals. */
-export function getVisibleFaqItems(content: FaqContent) {
-  return content.demoMode ? content.items : getPublishedFaqItems(content);
+export function getVisibleFaqItems(content: FaqContent, mode: SiteMode) {
+  return mode === "setup" ? content.items : getPublishedFaqItems(content);
 }

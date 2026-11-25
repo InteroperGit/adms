@@ -40,7 +40,6 @@ const item = z
 
 export const faqSchema = z
   .object({
-    demoMode: z.boolean(),
     demoNotice: text,
     heading: text,
     inquiryLabel: text,

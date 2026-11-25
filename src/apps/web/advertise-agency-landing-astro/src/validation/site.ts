@@ -1,4 +1,6 @@
 import { z } from "astro/zod";
+import type { SiteMode } from "../types/site";
+import type { AssertContract, SameContract } from "./shared";
 
 const imageSchema = z
   .object({
@@ -25,6 +27,7 @@ const linkSchema = z
 
 export const siteSchema = z
   .object({
+    mode: z.enum(["setup", "live"]).default("live"),
     outputCatalog: z
       .string()
       .min(1)
@@ -73,3 +76,7 @@ export const siteSchema = z
       .strict(),
   })
   .strict();
+
+export type SiteModeSchemaContract = AssertContract<
+  SameContract<z.output<typeof siteSchema>["mode"], SiteMode>
+>;

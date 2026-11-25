@@ -21,7 +21,6 @@ export interface IntroductionContent {
   summary: string;
   location: string;
   copyApproved: boolean;
-  demoMode: boolean;
   action: {
     label: string;
     href: "/#order-inquiry";

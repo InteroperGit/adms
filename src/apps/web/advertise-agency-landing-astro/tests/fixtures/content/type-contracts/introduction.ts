@@ -6,7 +6,6 @@ export const value = {
   summary: "TEST_SUMMARY",
   location: "TEST_LOCATION",
   copyApproved: false,
-  demoMode: false,
   action: {
     label: "TEST_LABEL",
     href: "/#order-inquiry",

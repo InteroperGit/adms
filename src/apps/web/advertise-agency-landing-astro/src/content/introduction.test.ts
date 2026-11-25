@@ -14,14 +14,13 @@ it("exports authored introduction copy and photo values", () => {
   expect(introduction.photo).toEqual(fixture.photo);
 });
 
-it("defaults demo mode and accepts an absent photo", async () => {
+it("accepts an absent photo", async () => {
   vi.resetModules();
   vi.doMock("@site-data/site/content/introduction.json", () => ({
-    default: { ...fixture, demoMode: undefined, photo: null },
+    default: { ...fixture, photo: null },
   }));
 
   const parsed = await import("./introduction");
-  expect(parsed.introduction.demoMode).toBe(false);
   expect(parsed.introduction.photo).toBeNull();
 });
 

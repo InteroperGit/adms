@@ -9,7 +9,6 @@ export interface OrderingProcessStep {
 }
 
 export interface OrderingProcessContent {
-  demoMode: boolean;
   demoNotice: string;
   heading: string;
   introduction: string;

@@ -2,7 +2,6 @@
 import type * as Domain from "@/types/faq";
 
 export const value = {
-  demoMode: false,
   demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
   inquiryLabel: "TEST_INQUIRYLABEL",

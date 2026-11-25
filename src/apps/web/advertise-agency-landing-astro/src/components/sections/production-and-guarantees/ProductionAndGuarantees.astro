@@ -8,12 +8,13 @@ import Section from "@/components/ui/Section.astro";
 import { productionAndGuarantees as content } from
   "@/content/productionAndGuarantees";
 import type { ProductionItem } from "@/types/productionAndGuarantees";
+import { siteMode } from "@/content/siteMode";
 import ProductionGuidance from "./ProductionGuidance.astro";
 import ProductionEvidenceGroup from "./evidence/ProductionEvidenceGroup.astro";
 import WarrantyTerms from "./warranty/WarrantyTerms.astro";
 import MaintenanceDetails from "./MaintenanceDetails.astro";
 
-const agencyCopyReady = content.copyApproved && !content.demoMode;
+const agencyCopyReady = content.copyApproved && siteMode === "live";
 const approvedItems = (items: ProductionItem[]) =>
   agencyCopyReady ? items.filter((item) => item.approval === "approved") : [];
 const groups = [

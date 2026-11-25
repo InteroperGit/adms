@@ -13,7 +13,13 @@ export type {
   OfferPresentation,
   OfferFocalPoint,
 } from "./offer";
-export type { MenuItem, LegalItem, SectionContent, SiteConfig } from "./site";
+export type {
+  MenuItem,
+  LegalItem,
+  SectionContent,
+  SiteConfig,
+  SiteMode,
+} from "./site";
 export { type LegalSection, type LegalDocument } from "./legal";
 export type { AboutContent } from "./about";
 export type { Stat } from "./stat";

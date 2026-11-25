@@ -39,13 +39,10 @@ it("omits the section when the supplied collection is empty", async () => {
   expect(body.querySelector("section#services")).toBeNull();
 });
 
-it("uses default services without a test copy badge", async () => {
+it("withholds unapproved default services in live mode", async () => {
   const body = await render(Component, {});
 
-  expect(body.querySelectorAll(".catalog-card").length).toBeGreaterThan(0);
+  expect(body.querySelectorAll(".catalog-card")).toHaveLength(0);
   expect(body.querySelector(".services-demo")).toBeNull();
-  expect(body.querySelector("#services")).toHaveAttribute(
-    "aria-labelledby",
-    "services-heading",
-  );
+  expect(body.querySelector("#services")).toBeNull();
 });

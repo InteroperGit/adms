@@ -5,6 +5,7 @@
 
 import Button from "@/components/ui/Button.astro";
 import { introduction as content } from "@/content/introduction";
+import { siteMode } from "@/content/siteMode";
 import IntroductionPhoto from "./IntroductionPhoto.astro";
 // prettier-ignore
 import { getVisibleIntroductionPhoto } from
@@ -12,7 +13,7 @@ import { getVisibleIntroductionPhoto } from
 
 // Explicit demo mode restores the configured illustration at user request.
 // Otherwise, display media only after copy and photo rights are approved.
-const photo = getVisibleIntroductionPhoto(content);
+const photo = getVisibleIntroductionPhoto(content, siteMode);
 ---
 
 <section

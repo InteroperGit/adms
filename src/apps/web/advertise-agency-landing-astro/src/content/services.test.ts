@@ -35,7 +35,7 @@ function mdxData(entry = fixture.items[0].id) {
 }
 
 it("normalizes JSON and gates unapproved cards", async () => {
-  const parsed = await load({ ...fixture, demoMode: false }).result;
+  const parsed = await load(fixture).result;
   expect(parsed.services.items.map(({ id }) => id)).toEqual(
     fixture.items.map(({ id }) => id),
   );
@@ -44,8 +44,6 @@ it("normalizes JSON and gates unapproved cards", async () => {
   );
   expect(parsed.publishedServices).toEqual([]);
   expect(parsed.visibleServices).toEqual([]);
-  const preview = await load(fixture).result;
-  expect(preview.visibleServices).toEqual(preview.services.items);
 }, 15_000);
 
 it("renders MDX metadata and blocks", async () => {

@@ -1,3 +1,4 @@
+import type { SiteMode } from "../types/site";
 import { z } from "astro/zod";
 import type { PricingContent, PricingExample } from "../types/pricing";
 import { mediaSource, text, uniqueValues } from "./shared";
@@ -148,10 +149,12 @@ const example = z
   });
 
 /** Callers supply only generated, approved agency project destinations. */
-export function createPricingSchema(projectPaths: readonly string[]) {
+export function createPricingSchema(
+  projectPaths: readonly string[],
+  mode: SiteMode = "live",
+) {
   return z
     .object({
-      demoMode: z.boolean(),
       demoNotice: text,
       demoPriceLabel: text,
       heading: text,
@@ -188,7 +191,7 @@ export function createPricingSchema(projectPaths: readonly string[]) {
         if (item.href && !projectPaths.includes(item.href)) {
           report("href", "Requires a generated approved agency project route");
         }
-        if (content.demoMode && item.price.context === "demo") {
+        if (mode === "setup" && item.price.context === "demo") {
           if (!item.image) {
             report("image", "Visible demo examples require a local test image");
           } else if (!item.image.src.startsWith("/src/assets/")) {

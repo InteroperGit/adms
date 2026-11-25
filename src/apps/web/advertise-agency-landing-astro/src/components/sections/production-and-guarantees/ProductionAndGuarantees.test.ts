@@ -22,7 +22,6 @@ vi.mock("@/content/productionAndGuarantees", async (importOriginal) => {
 
       return {
         ...content,
-        demoMode: false,
         copyApproved: approval.enabled,
         productionOperations: content.productionOperations.map(approve),
         materials: content.materials.map(approve),

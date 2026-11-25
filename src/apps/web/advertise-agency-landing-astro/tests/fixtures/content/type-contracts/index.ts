@@ -28,6 +28,9 @@ export type OfferFocalPoint = AssertContract<
   SameContract<Public.OfferFocalPoint, offer.OfferFocalPoint>
 >;
 import type * as site from "@/types/site";
+export type SiteModeParity = AssertContract<
+  SameContract<Public.SiteMode, site.SiteMode>
+>;
 export type MenuItem = AssertContract<
   SameContract<Public.MenuItem, site.MenuItem>
 >;

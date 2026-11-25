@@ -4,8 +4,14 @@ import Component from "./Faq.astro";
 import { render } from "../../../../tests/helpers/render";
 
 const visibility = vi.hoisted(() => ({
-  demoMode: false,
+  mode: "live" as "setup" | "live",
   approved: false,
+}));
+
+vi.mock("@/content/siteMode", () => ({
+  get siteMode() {
+    return visibility.mode;
+  },
 }));
 
 vi.mock("@/content/faq", async (importOriginal) => {
@@ -20,7 +26,6 @@ vi.mock("@/content/faq", async (importOriginal) => {
     get faq() {
       return {
         ...faq,
-        demoMode: visibility.demoMode,
         approval: visibility.approved ? approval : faq.approval,
         items: visibility.approved
           ? [...faq.items, { ...faq.items[0], id: "approved", approval }]
@@ -31,7 +36,7 @@ vi.mock("@/content/faq", async (importOriginal) => {
 });
 
 afterEach(() => {
-  visibility.demoMode = false;
+  visibility.mode = "live";
   visibility.approved = false;
 });
 
@@ -55,7 +60,7 @@ it("keeps anchors and filters draft answers in production", async () => {
 });
 
 it("shows draft answers and the notice in explicit demo mode", async () => {
-  visibility.demoMode = true;
+  visibility.mode = "setup";
   const body = await render(Component);
 
   expect(body.querySelector("details#faq-sample")).toBeInTheDocument();

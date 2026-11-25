@@ -27,11 +27,10 @@ it("requires approved section and answers with nonblank evidence", () => {
     ].map((value) => ({ ...item, approval: value })),
   ];
   expect(getPublishedFaqItems(content)).toEqual([item]);
-  expect(getVisibleFaqItems(content)).toEqual([item]);
-  content.demoMode = true;
-  expect(getVisibleFaqItems(content)).toBe(content.items);
+  expect(getVisibleFaqItems(content, "live")).toEqual([item]);
+  expect(getVisibleFaqItems(content, "setup")).toBe(content.items);
   expect(content.items[1].approval.state).toBe("draft");
   content.items = [];
   expect(getPublishedFaqItems(content)).toEqual([]);
-  expect(getVisibleFaqItems(content)).toEqual([]);
+  expect(getVisibleFaqItems(content, "live")).toEqual([]);
 });

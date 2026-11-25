@@ -46,7 +46,6 @@ for (const entry of validateContentManifest(templates)) {
     value.submission.enabled = true;
   }
   if (path === "site/content/services.json") {
-    value.demoMode = overrides.services.demoMode;
     value.copyApproved = overrides.services.copyApproved;
     const itemOverride = overrides.services.item;
     const service = value.items.find((item) => item.id === itemOverride.id);
@@ -74,8 +73,19 @@ for (const entry of validateContentManifest(templates)) {
     value.warrantyTerms[0].sourceType = "agency-workmanship";
   }
   if (path === "site/content/pricing.json") {
-    value.demoMode = true;
     const example = value.items[0];
+    value.copyApproved = true;
+    value.approvalSource = "Synthetic E2E fixture";
+    example.price.context = "current";
+    example.price.asOf = "2026-01-01";
+    example.approval = {
+      specifications: true,
+      copy: true,
+      price: true,
+      reference: "Synthetic E2E fixture",
+      verifiedAt: "2026-01-01",
+    };
+    example.image.approved = true;
     example.image.src = "/src/assets/introduction/storefront-sign.webp";
     value.items.push(
       ...Array.from({ length: 4 }, (_, index) => ({

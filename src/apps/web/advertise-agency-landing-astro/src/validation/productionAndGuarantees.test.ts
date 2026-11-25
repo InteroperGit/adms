@@ -24,13 +24,12 @@ it("accepts draft and fully approved section settings", () => {
   ).toBe(true);
 });
 
-it.each([
-  { copyApproved: true },
-  { pendingInputs: [] },
-  { copyApproved: true, approvalSource: "Evidence", demoMode: true },
-])("rejects inconsistent section state %j", (change) => {
-  expect(schema.safeParse({ ...source, ...change }).success).toBe(false);
-});
+it.each([{ copyApproved: true }, { pendingInputs: [] }])(
+  "rejects inconsistent section state %j",
+  (change) => {
+    expect(schema.safeParse({ ...source, ...change }).success).toBe(false);
+  },
+);
 
 it("requires identified warranty sources for approvals", () => {
   const warranty = source.warrantyTerms[0];

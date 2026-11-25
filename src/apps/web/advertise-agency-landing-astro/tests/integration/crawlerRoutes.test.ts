@@ -132,7 +132,6 @@ describe("sitemap.xml", () => {
     };
     content.services = {
       ...cloneFixture(services),
-      demoMode: false,
       copyApproved: true,
       items: [
         { ...approved, href: "/services/approved/" },

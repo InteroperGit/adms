@@ -35,7 +35,6 @@ export interface Service {
 }
 
 export interface ServicesContent {
-  demoMode: boolean;
   demoNotice: string;
   heading: string;
   introduction: string;

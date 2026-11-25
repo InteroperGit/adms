@@ -4,7 +4,6 @@
     "summary": "TEST_SUMMARY",
     "location": "TEST_LOCATION",
     "copyApproved": false,
-    "demoMode": false,
     "action": {
       "label": "TEST_LABEL",
       "href": "/#order-inquiry"
@@ -122,7 +121,6 @@
     }
   },
   "ordering-process": {
-    "demoMode": false,
     "demoNotice": "TEST_DEMONOTICE",
     "heading": "TEST_HEADING",
     "introduction": "TEST_INTRODUCTION",
@@ -173,7 +171,6 @@
     ]
   },
   "pricing": {
-    "demoMode": false,
     "demoNotice": "TEST_DEMONOTICE",
     "demoPriceLabel": "TEST_DEMOPRICELABEL",
     "heading": "TEST_HEADING",
@@ -236,7 +233,6 @@
     ]
   },
   "production-and-guarantees": {
-    "demoMode": false,
     "demoNotice": "TEST_DEMONOTICE",
     "heading": "TEST_HEADING",
     "introduction": "TEST_INTRODUCTION",
@@ -600,7 +596,6 @@
         }
       }
     ],
-    "demoMode": false,
     "demoNotice": "TEST_DEMONOTICE"
   },
   "reviews": [
@@ -617,7 +612,6 @@
     }
   ],
   "faq": {
-    "demoMode": false,
     "demoNotice": "TEST_DEMONOTICE",
     "heading": "TEST_HEADING",
     "inquiryLabel": "TEST_INQUIRYLABEL",

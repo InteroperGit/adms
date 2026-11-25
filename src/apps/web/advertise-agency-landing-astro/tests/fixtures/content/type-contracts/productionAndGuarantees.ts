@@ -2,7 +2,6 @@
 import type * as Domain from "@/types/productionAndGuarantees";
 
 export const value = {
-  demoMode: false,
   demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",

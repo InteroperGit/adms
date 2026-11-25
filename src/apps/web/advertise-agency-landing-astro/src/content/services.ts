@@ -1,5 +1,6 @@
 import dataContent from "@site-data/site/content/services.json";
 import dataMeta from "@site-data/site/data/services.json";
+import { siteMode } from "./siteMode";
 const data = { ...dataMeta, ...dataContent };
 import { getCollection, render } from "astro:content";
 import {
@@ -23,7 +24,7 @@ const servicePaths = data.items.flatMap((item) =>
   typeof item.href === "string" ? [item.href] : [],
 );
 const records = parseContent(
-  createServiceRecordsSchema(servicePaths),
+  createServiceRecordsSchema(servicePaths, siteMode),
   data,
   "data/content/data/site/content/services.json",
 );
@@ -59,14 +60,14 @@ const items = await Promise.all(
 );
 
 export const services = parseContent(
-  createServicesSchema(servicePaths),
+  createServicesSchema(servicePaths, siteMode),
   { ...records, items },
   "data/content/data/site/content/services.json",
 );
 services.items.forEach((service) =>
   assertPublicationPolicy(
     service.article.content,
-    !services.demoMode &&
+    siteMode === "live" &&
       isServicePublished(services, service) &&
       service.article.approved
       ? "published"
@@ -80,4 +81,4 @@ export const publishedServices = services.items.filter((item) =>
   isServicePublished(services, item),
 );
 
-export const visibleServices = getVisibleServices(services);
+export const visibleServices = getVisibleServices(services, siteMode);

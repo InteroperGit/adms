@@ -1,3 +1,4 @@
+import type { SiteMode } from "../../types/site";
 import type { Service, ServicesContent } from "../../types/services";
 import { getVisibleBlocks, hasDemoBlocks } from "./blockPublication";
 
@@ -15,9 +16,10 @@ export function isServicePublished(content: ServicesContent, service: Service) {
 export function isServiceArticlePublished(
   content: ServicesContent,
   service: Service,
+  mode: SiteMode,
 ) {
   return (
-    !content.demoMode &&
+    mode === "live" &&
     isServicePublished(content, service) &&
     service.article.approved &&
     getVisibleBlocks(service.article.content).length > 0 &&
@@ -26,17 +28,21 @@ export function isServiceArticlePublished(
 }
 
 /** Advertise only existing, approved article routes to search engines. */
-export function getPublishedServicePaths(content: ServicesContent) {
+export function getPublishedServicePaths(
+  content: ServicesContent,
+  mode: SiteMode,
+) {
   return content.items
     .filter(
-      (service) => service.href && isServiceArticlePublished(content, service),
+      (service) =>
+        service.href && isServiceArticlePublished(content, service, mode),
     )
     .map((service) => service.href!);
 }
 
 /** Demonstration visibility does not change any agency approval flags. */
-export function getVisibleServices(content: ServicesContent) {
-  if (content.demoMode) {
+export function getVisibleServices(content: ServicesContent, mode: SiteMode) {
+  if (mode === "setup") {
     return content.items;
   }
   return content.items.filter((item) => isServicePublished(content, item));

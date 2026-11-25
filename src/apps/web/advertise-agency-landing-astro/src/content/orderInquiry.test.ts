@@ -1,17 +1,19 @@
 // Keep export validation separate from browser submission.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/content/orderInquiry.json";
+import integrations from "@site-data/site/settings/integrations.json";
 import { orderInquiry } from "./orderInquiry";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/content/orderInquiry.json");
+  vi.doUnmock("@site-data/site/settings/integrations.json");
   vi.resetModules();
 });
 
 it("exports authored copy, field settings and disabled delivery", () => {
   expect(orderInquiry.title).toBe(fixture.title);
   expect(orderInquiry.submitLabel).toBe(fixture.submitLabel);
-  expect(orderInquiry.submission).toEqual(fixture.submission);
+  expect(orderInquiry.submission).toEqual(integrations.submission);
   expect(orderInquiry.fields.phone).toEqual(fixture.fields.phone);
   expect(orderInquiry.consent).toEqual(fixture.consent);
 });
@@ -30,10 +32,13 @@ it("rejects missing required inquiry copy at the export boundary", async () => {
 
 it("rejects a malformed delivery endpoint at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/content/orderInquiry.json", () => ({
+  vi.doMock("@site-data/site/settings/integrations.json", () => ({
     default: {
-      ...fixture,
-      submission: { ...fixture.submission, endpoint: "http://invalid.test" },
+      ...integrations,
+      submission: {
+        ...integrations.submission,
+        endpoint: "http://invalid.test",
+      },
     },
   }));
 

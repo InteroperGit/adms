@@ -41,40 +41,42 @@ it("requires every card approval and permits explicit preview", () => {
       service.image = null;
     }
     expect(isServicePublished(content, service)).toBe(false);
-    expect(getVisibleServices(content)).toEqual([]);
-    expect(getPublishedServicePaths(content)).toEqual([]);
-    content.demoMode = true;
-    expect(getVisibleServices(content)).toBe(content.items);
+    expect(getVisibleServices(content, "live")).toEqual([]);
+    expect(getPublishedServicePaths(content, "live")).toEqual([]);
+    expect(getVisibleServices(content, "setup")).toBe(content.items);
   }
 });
 
 it("requires approved article content and an existing route", () => {
   const content = approvedContent();
   const service = content.items[0];
-  expect(isServiceArticlePublished(content, service)).toBe(true);
-  expect(getVisibleServices(content)).toEqual([service]);
-  expect(getPublishedServicePaths(content)).toEqual([service.href]);
+  expect(isServiceArticlePublished(content, service, "live")).toBe(true);
+  expect(getVisibleServices(content, "live")).toEqual([service]);
+  expect(getPublishedServicePaths(content, "live")).toEqual([service.href]);
+  const snapshot = structuredClone(content);
+  expect(getVisibleServices(content, "setup")).toEqual([service]);
+  expect(getPublishedServicePaths(content, "setup")).toEqual([]);
+  expect(content).toEqual(snapshot);
   service.href = undefined;
-  expect(getVisibleServices(content)).toEqual([service]);
-  expect(getPublishedServicePaths(content)).toEqual([]);
+  expect(getVisibleServices(content, "live")).toEqual([service]);
+  expect(getPublishedServicePaths(content, "live")).toEqual([]);
   service.href = "/services/sample/";
   service.article.approved = false;
-  expect(isServiceArticlePublished(content, service)).toBe(false);
-  expect(getVisibleServices(content)).toEqual([service]);
-  expect(getPublishedServicePaths(content)).toEqual([]);
+  expect(isServiceArticlePublished(content, service, "live")).toBe(false);
+  expect(getVisibleServices(content, "live")).toEqual([service]);
+  expect(getPublishedServicePaths(content, "live")).toEqual([]);
   service.article.approved = true;
   service.article.content = [];
-  expect(isServiceArticlePublished(content, service)).toBe(false);
+  expect(isServiceArticlePublished(content, service, "live")).toBe(false);
   service.article.content = [
     { type: "paragraph", paragraphs: ["Hidden"], status: "draft" },
   ];
-  expect(isServiceArticlePublished(content, service)).toBe(false);
+  expect(isServiceArticlePublished(content, service, "live")).toBe(false);
   service.article.content[0].status = "demo";
-  expect(isServiceArticlePublished(content, service)).toBe(false);
+  expect(isServiceArticlePublished(content, service, "live")).toBe(false);
   service.article.content[0].status = "published";
-  content.demoMode = true;
-  expect(isServiceArticlePublished(content, service)).toBe(false);
+  expect(isServiceArticlePublished(content, service, "setup")).toBe(false);
   content.items = [];
-  expect(getPublishedServicePaths(content)).toEqual([]);
-  expect(getVisibleServices(content)).toEqual([]);
+  expect(getPublishedServicePaths(content, "live")).toEqual([]);
+  expect(getVisibleServices(content, "live")).toEqual([]);
 });

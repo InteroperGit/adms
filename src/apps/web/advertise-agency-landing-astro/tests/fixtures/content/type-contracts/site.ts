@@ -2,6 +2,7 @@
 import type * as Domain from "@/types/site";
 
 export const value = {
+  mode: "live",
   outputCatalog: "output",
   title: "TEST_TITLE",
   description: "TEST_DESCRIPTION",

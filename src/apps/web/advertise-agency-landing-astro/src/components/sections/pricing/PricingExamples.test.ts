@@ -6,7 +6,6 @@ import { render } from "../../../../tests/helpers/render";
 
 vi.mock("@/content/pricing", () => ({
   pricing: {
-    demoMode: true,
     demoNotice: "Demo prices",
     demoPriceLabel: "Demo amount",
     heading: "Pricing",

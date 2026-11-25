@@ -16,7 +16,6 @@ const step = z
 
 export const orderingProcessSchema = z
   .object({
-    demoMode: z.boolean(),
     demoNotice: text,
     heading: text,
     introduction: text,

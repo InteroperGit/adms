@@ -1,4 +1,5 @@
 {
+  "mode": "setup",
   "outputCatalog": "output",
   "title": "TEST_TITLE",
   "description": "TEST_DESCRIPTION"

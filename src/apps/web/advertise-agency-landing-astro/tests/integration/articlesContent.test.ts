@@ -60,7 +60,7 @@ vi.mock("@/content/services", async (importOriginal) => {
       return overrides.services ?? actual.services;
     },
     get visibleServices() {
-      return getVisibleServices(overrides.services ?? actual.services);
+      return getVisibleServices(overrides.services ?? actual.services, "live");
     },
   };
 });
@@ -211,7 +211,6 @@ it("generates service routes from catalog IDs and passes typed props", () => {
 
 function approvedServices() {
   const content = cloneFixture(services);
-  content.demoMode = false;
   content.copyApproved = true;
   for (const service of content.items) {
     service.name = `Route service ${service.id}`;

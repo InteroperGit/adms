@@ -49,7 +49,6 @@ export interface MaintenanceContent {
 }
 
 export interface ProductionAndGuaranteesContent {
-  demoMode: boolean;
   demoNotice: string;
   heading: string;
   introduction: string;

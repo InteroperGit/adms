@@ -13,7 +13,6 @@ export interface FaqItem {
 }
 
 export interface FaqContent {
-  demoMode: boolean;
   demoNotice: string;
   heading: string;
   inquiryLabel: string;

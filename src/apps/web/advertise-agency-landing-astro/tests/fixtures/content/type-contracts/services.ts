@@ -45,7 +45,6 @@ export const value = {
       },
     },
   ],
-  demoMode: false,
   demoNotice: "TEST_DEMONOTICE",
 } satisfies Domain.ServicesContent;
 

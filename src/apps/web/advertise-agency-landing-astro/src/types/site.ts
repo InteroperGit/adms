@@ -1,3 +1,5 @@
+export type SiteMode = "setup" | "live";
+
 export interface MenuItem {
   label: string;
   href: string;
@@ -26,6 +28,7 @@ export interface YandexReviewsConfig {
 }
 
 export interface SiteConfig {
+  mode: SiteMode;
   outputCatalog: string;
   title: string;
   description: string;

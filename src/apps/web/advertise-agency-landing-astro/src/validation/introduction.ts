@@ -35,7 +35,6 @@ export const introductionSchema = z
     summary: text,
     location: text,
     copyApproved: z.boolean(),
-    demoMode: z.boolean().default(false),
     action: z
       .object({
         label: text,

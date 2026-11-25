@@ -7,15 +7,19 @@ verification.
 
 ## Active tasks
 
+
+
 Task 174 awaits requested full verification; UI task 171 is archived and
 deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 7.4.12 and the fixture baseline remain incomplete.
 
 ## Deferred tasks
 
+- [269 - Restore verification baseline](../docs/codex/tasks/backlog/269-restore-verification-baseline.md): unrelated failures found during 266.
+
 - [264 - Define and implement site data responsibility layout](../docs/codex/tasks/fixed/2026/11/25/264-regroup-site-data.md): runtime ownership layout completed; focused checks passed.
 - [265 - Regroup site templates, fixtures, manifests, and provisioning](../docs/codex/tasks/fixed/2026/11/25/265-regroup-site-templates-and-fixtures.md): template and fixture paths regrouped; focused checks passed.
-- [266 - Centralize site operating mode](../docs/codex/tasks/backlog/266-centralize-site-mode.md)
+
 - [267 - Apply operating mode to integrations and forms](../docs/codex/tasks/backlog/267-apply-site-mode-integrations.md)
 - [268 - Accept regrouped site data and operating mode](../docs/codex/tasks/backlog/268-accept-regrouped-site-data-and-mode.md)
 - [262 - Localize project article images](../docs/codex/tasks/fixed/2026/11/24/262-localize-project-images.md): 61 project images localized; build and content checks passed.
@@ -24,6 +28,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [266 - Centralize site operating mode](../docs/codex/tasks/fixed/2026/11/25/266-centralize-site-mode.md): complete; unrelated failures are tracked in 269.
 
 - [251 - Responsive images](../docs/codex/tasks/fixed/2026/11/24/251-responsive-images-master.md):
   archived at user request; slot audit and full E2E failures remain open.

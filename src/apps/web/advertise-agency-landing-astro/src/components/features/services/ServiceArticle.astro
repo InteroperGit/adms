@@ -8,6 +8,7 @@ import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import { services, visibleServices } from "@/content/services";
+import { siteMode } from "@/content/siteMode";
 // prettier-ignore
 import {
   isServiceArticlePublished,
@@ -26,7 +27,7 @@ if (!service) {
 }
 const { article } = service;
 // Index only when category, copy, image and article approvals all permit it.
-const demo = !isServiceArticlePublished(services, service);
+const demo = !isServiceArticlePublished(services, service, siteMode);
 // A withheld catalog has no homepage anchor, so return to the homepage.
 const catalogHref = visibleServices.length ? "/#services" : "/";
 const catalogLabel = visibleServices.length ? "Все услуги" : "На главную";

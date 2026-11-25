@@ -70,7 +70,6 @@ const maintenance = z
 
 export const productionAndGuaranteesSchema = z
   .object({
-    demoMode: z.boolean(),
     demoNotice: text,
     heading: text,
     introduction: text,
@@ -128,13 +127,6 @@ export const productionAndGuaranteesSchema = z
         code: "custom",
         path: ["approvalSource"],
         message: "Approved copy requires an evidence reference",
-      });
-    }
-    if (value.copyApproved && value.demoMode) {
-      context.addIssue({
-        code: "custom",
-        path: ["demoMode"],
-        message: "Approved copy cannot remain in demo mode",
       });
     }
     if (!value.copyApproved && value.pendingInputs.length === 0) {

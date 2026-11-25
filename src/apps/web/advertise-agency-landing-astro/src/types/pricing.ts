@@ -37,7 +37,6 @@ export interface PricingExample {
 }
 
 export interface PricingContent {
-  demoMode: boolean;
   demoNotice: string;
   demoPriceLabel: string;
   heading: string;

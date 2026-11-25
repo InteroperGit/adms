@@ -2,7 +2,6 @@
 import type * as Domain from "@/types/pricing";
 
 export const value = {
-  demoMode: false,
   demoNotice: "TEST_DEMONOTICE",
   demoPriceLabel: "TEST_DEMOPRICELABEL",
   heading: "TEST_HEADING",
@@ -90,6 +89,6 @@ export const PricingApproval = value.items[0]
 
 export const invalid = {
   ...value,
-  // @ts-expect-error demoMode must retain its domain type.
+  // @ts-expect-error the obsolete per-content switch is not supported.
   demoMode: "yes",
 } satisfies Domain.PricingContent;

@@ -15,6 +15,9 @@ const withItem = (change: object) => ({
 
 it("enforces the pricing root contract", () => {
   expectContentContract(pricingSchema, source);
+  expect(pricingSchema.safeParse({ ...source, demoMode: true }).success).toBe(
+    false,
+  );
 });
 
 it("accepts exact, range and empty catalogs", () => {
@@ -106,18 +109,17 @@ it("rejects demo approvals and links independently", () => {
 });
 
 it("requires local originals for visible demos", () => {
+  const setup = createPricingSchema(["/projects/1"], "setup");
   for (const image of [null, item.image]) {
     expect(
-      schema.safeParse({
+      setup.safeParse({
         ...withItem({ image }),
-        demoMode: true,
       }).success,
     ).toBe(false);
   }
   expect(
-    schema.safeParse({
+    setup.safeParse({
       ...withItem({ image: { ...item.image, src: "/src/assets/demo.png" } }),
-      demoMode: true,
     }).success,
   ).toBe(true);
 });

@@ -24,6 +24,7 @@ const approval = {
 
 it("enforces the service root contract", () => {
   expectContentContract(schema, source);
+  expect(schema.safeParse({ ...source, demoMode: true }).success).toBe(false);
 });
 
 it("parses resolved and source catalogs with MDX or JSON articles", () => {
@@ -63,11 +64,10 @@ it("requires each service link to use its own catalog ID", () => {
 });
 
 it("requires demo images and detail links but permits text-only drafts", () => {
-  expect(schema.safeParse({ ...source, demoMode: true }).success).toBe(true);
+  const setup = createServicesSchema(["/services/sample/"], "setup");
+  expect(setup.safeParse(source).success).toBe(true);
   for (const change of [{ image: null }, { href: undefined }]) {
-    expect(
-      schema.safeParse({ ...withItem(change), demoMode: true }).success,
-    ).toBe(false);
+    expect(setup.safeParse(withItem(change)).success).toBe(false);
     expect(schema.safeParse(withItem(change)).success).toBe(true);
   }
 });

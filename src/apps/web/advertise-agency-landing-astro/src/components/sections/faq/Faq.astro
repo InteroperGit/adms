@@ -7,10 +7,11 @@ import Section from "@/components/ui/Section.astro";
 import Button from "@/components/ui/Button.astro";
 import Disclosure from "@/components/ui/Disclosure.astro";
 import { faq } from "@/content/faq";
+import { siteMode } from "@/content/siteMode";
 import { getVisibleFaqItems } from "@/validation/policies/faqPublication";
 
 // Outside demo mode, only approved section copy and answers are displayed.
-const items = getVisibleFaqItems(faq);
+const items = getVisibleFaqItems(faq, siteMode);
 ---
 
 {/* Omit empty sections; identify preliminary copy in explicit demo mode. */}
@@ -22,7 +23,7 @@ const items = getVisibleFaqItems(faq);
   >
     <div class="faq-content">
       {/* Explain that these answers remain subject to order-specific terms. */}
-      {faq.demoMode && <p class="faq-notice">{faq.demoNotice}</p>}
+      {siteMode === "setup" && <p class="faq-notice">{faq.demoNotice}</p>}
       {/* Native disclosures keep every full answer after its question. */}
       <div class="faq-list">
         {items.map((item) => (

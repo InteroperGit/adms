@@ -23,6 +23,10 @@ export default mergeConfig(config, {
     resolve: {
       alias: [
         {
+          find: "@site-data/site",
+          replacement: resolve("output/playwright/content/data/site"),
+        },
+        {
           find: "@site-data",
           replacement: resolve("output/playwright/content"),
         },

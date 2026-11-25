@@ -2,6 +2,7 @@
 import siteSettings from "@site-data/site/settings/site.json";
 import contacts from "@site-data/site/data/contacts.json";
 import company from "@site-data/site/data/company.json";
+const { stats: _stats, ...siteCompany } = company;
 import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 const { yandexMap, yandexReviews, submission: _submission } = integrations;
@@ -13,7 +14,15 @@ const yandex = {
 };
 import footer from "@site-data/site/content/footer.json";
 import sections from "@site-data/site/content/home.json";
-const siteData = { ...siteSettings, ...contacts, ...company, ...navigation, ...yandex, ...footer, ...sections };
+const siteData = {
+  ...siteSettings,
+  ...contacts,
+  ...siteCompany,
+  ...navigation,
+  ...yandex,
+  ...footer,
+  ...sections,
+};
 import type { SiteConfig } from "@/types/site";
 import { parseContent } from "@/validation/parseContent";
 import { siteSchema } from "@/validation/site";

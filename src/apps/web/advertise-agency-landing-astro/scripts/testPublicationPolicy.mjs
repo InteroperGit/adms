@@ -48,7 +48,7 @@ const approved = base.map((block) => ({
     : {}),
 }));
 const records = JSON.parse(
-  await readFile(`${contentPaths.site}/lists/projects.json`, "utf8"),
+  await readFile(`${contentPaths.site}/data/projects.json`, "utf8"),
 );
 const { article: _source, ...metadata } = records[0];
 const project = { ...metadata, status: "published", content: approved };
@@ -228,7 +228,7 @@ assert.deepEqual(
 );
 
 const catalog = JSON.parse(
-  await readFile(`${contentPaths.site}/lists/services.json`, "utf8"),
+  await readFile(`${contentPaths.site}/content/services.json`, "utf8"),
 );
 const paths = catalog.items.map((item) => item.href);
 const service = {
@@ -244,17 +244,23 @@ const service = {
   },
 };
 const serviceCatalog = {
+  ...JSON.parse(
+    await readFile(`${contentPaths.site}/data/services.json`, "utf8"),
+  ),
   ...catalog,
-  demoMode: false,
   copyApproved: true,
   items: [service],
 };
 services.createServicesSchema(paths).parse(serviceCatalog);
-assert.deepEqual(servicePolicy.getPublishedServicePaths(serviceCatalog), [
-  service.href,
-]);
+assert.deepEqual(
+  servicePolicy.getPublishedServicePaths(serviceCatalog, "live"),
+  [service.href],
+);
 service.article.content[0] = { ...paragraph, status: "demo" };
-assert.deepEqual(servicePolicy.getPublishedServicePaths(serviceCatalog), []);
+assert.deepEqual(
+  servicePolicy.getPublishedServicePaths(serviceCatalog, "live"),
+  [],
+);
 service.article.content[0] = { ...paragraph, status: "draft" };
 assert.equal(
   services.createServicesSchema(paths).safeParse(serviceCatalog).success,
