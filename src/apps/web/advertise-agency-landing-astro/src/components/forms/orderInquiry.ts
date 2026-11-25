@@ -202,7 +202,7 @@ export function initializeInquiry(form: HTMLFormElement): void {
       }
     }),
   );
-  if (captchaRequired) {
+  if (captchaRequired && enabled) {
     button.disabled = true;
     if (!captchaSiteKey || !captchaContainer) {
       status.textContent = enabled

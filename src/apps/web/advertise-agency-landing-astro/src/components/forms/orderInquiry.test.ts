@@ -164,6 +164,24 @@ it("disables unavailable delivery and tolerates incomplete markup", () => {
   );
 });
 
+it("does not load a challenge or send when delivery is unavailable", () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const form = setup(false, false, (form) => {
+    const captcha = document.createElement("div");
+    captcha.dataset.smartcaptcha = "";
+    captcha.dataset.sitekey = "public-test-key";
+    form.append(captcha);
+  });
+  const name = form.elements.namedItem("name") as HTMLInputElement;
+  name.value = "Saved";
+  fireEvent.submit(form);
+  expect(fetch).not.toHaveBeenCalled();
+  expect(document.querySelector('script[src*="yandex"]')).toBeNull();
+  expect(name).toHaveValue("Saved");
+  expect(form.querySelector('[role="status"]')).toHaveFocus();
+});
+
 it(
   "updates conditional email validatio" + "n and its label through reset",
   async () => {

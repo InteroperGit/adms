@@ -25,9 +25,10 @@ secrets and irreversible operations as explicit boundaries. Finish with
 [verification](verification.md); use [release](release.md) only when publishing
 or changing deployment behavior.
 
-Run only focused checks directly related to the change while implementing. Run
-the full verification gates in `verification.md` only when the user explicitly
-asks to run the tests or full verification after implementation.
+While implementing, run only focused checks for the affected behavior. Run the
+applicable final gates in `verification.md` once after implementation and
+review, when the task, change scope or user requires them. Reuse passing
+evidence until relevant inputs change; diagnose failures with focused checks.
 
 When exact or version-sensitive information about a library or framework is
 needed, use the configured Context7 MCP tools. Resolve the library with

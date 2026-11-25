@@ -20,7 +20,7 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [264 - Define and implement site data responsibility layout](../docs/codex/tasks/fixed/2026/11/25/264-regroup-site-data.md): runtime ownership layout completed; focused checks passed.
 - [265 - Regroup site templates, fixtures, manifests, and provisioning](../docs/codex/tasks/fixed/2026/11/25/265-regroup-site-templates-and-fixtures.md): template and fixture paths regrouped; focused checks passed.
 
-- [267 - Apply operating mode to integrations and forms](../docs/codex/tasks/backlog/267-apply-site-mode-integrations.md)
+- [267 - Apply operating mode to integrations and forms](../docs/codex/tasks/fixed/2026/11/25/267-apply-site-mode-integrations.md)
 - [268 - Accept regrouped site data and operating mode](../docs/codex/tasks/backlog/268-accept-regrouped-site-data-and-mode.md)
 - [262 - Localize project article images](../docs/codex/tasks/fixed/2026/11/24/262-localize-project-images.md): 61 project images localized; build and content checks passed.
 - [263 - Localize service article images](../docs/codex/tasks/fixed/2026/11/25/263-localize-service-images.md): archived at user request; verification remains open.

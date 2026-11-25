@@ -27,6 +27,7 @@ import type { SiteConfig } from "@/types/site";
 import { parseContent } from "@/validation/parseContent";
 import { siteSchema } from "@/validation/site";
 import { visibleServices } from "./services";
+import { siteMode } from "./siteMode";
 
 const validatedSite = parseContent(
   siteSchema,
@@ -37,6 +38,11 @@ const validatedSite = parseContent(
 // Экспортируем типизированный объект конфигурации
 export const site: SiteConfig = {
   ...validatedSite,
+  mapEnabled: siteMode === "live" && validatedSite.mapEnabled,
+  yandexReviews: {
+    ...validatedSite.yandexReviews,
+    enabled: siteMode === "live" && validatedSite.yandexReviews.enabled,
+  },
   menu: validatedSite.menu.filter(
     (item) => item.href !== "/#services" || visibleServices.length > 0,
   ),

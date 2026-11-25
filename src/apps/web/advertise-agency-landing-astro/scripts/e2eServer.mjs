@@ -44,6 +44,16 @@ for (const entry of validateContentManifest(templates)) {
   );
   if (path === "site/settings/integrations.json") {
     value.submission.enabled = true;
+    if (process.env.E2E_SETUP_MODE === "1") {
+      value.yandexMap.enabled = true;
+      value.yandexReviews.enabled = true;
+    }
+  }
+  if (
+    path === "site/settings/site.json" &&
+    process.env.E2E_SETUP_MODE === "1"
+  ) {
+    value.mode = "setup";
   }
   if (path === "site/content/services.json") {
     value.copyApproved = overrides.services.copyApproved;

@@ -4,7 +4,7 @@
 
 Test changed behavior and its affected callers, failure paths and trust
 boundaries. Use the narrowest check that covers the change while iterating, then
-the final gates in [verification](verification.md) when requested. Prefer
+the final gates in [verification](verification.md) when required. Prefer
 observable outcomes over assertions mirroring implementation. Trivial reversible
 documentation/style changes need appropriate static checks, not new tests for
 the sake of coverage.
@@ -26,8 +26,9 @@ Choose checks by the behavior changed:
 - Build output, generated routes, media or metadata: run `pnpm build` before
   `pnpm verify:quality` and the relevant browser checks.
 
-After a failure, first reproduce it with the smallest affected test or browser
-spec. Keep related scenarios in one invocation so they share setup. For example,
+During implementation, do not run a complete suite merely because a focused test
+passed. Batch related focused scenarios in one invocation. After a failure,
+first reproduce it with the smallest affected test or browser spec. For example,
 if a carousel assertion fails only in Firefox, run
 `pnpm exec playwright test tests/e2e/media/carousel.spec.ts --project=firefox`;
 then run that spec in other configured projects if the fix changes shared
@@ -45,7 +46,7 @@ Reuse a passing result only while its inputs remain unchanged: rerun a check if
 later edits touch its source, test, fixture, configuration or generated output.
 An unrelated documentation-only edit does not invalidate application evidence.
 
-- Pure logic: tests beside source; run `pnpm test:unit`.
+- Pure logic: tests beside source; run the affected test files.
 - Every Astro component and application TypeScript source module has a colocated
   unit-test file in the same directory. For camelCase TypeScript modules, name
   it `<source-basename>.test.ts`; for PascalCase Astro components, retain the
@@ -53,7 +54,7 @@ An unrelated documentation-only edit does not invalidate application evidence.
   source change and keep assertions synchronized with its public behavior and
   failure cases. This rule excludes test files, declaration files and generated
   files.
-- Components: matching-basename colocated tests; `pnpm test:components`.
+- Components: matching-basename colocated tests; run the affected test files.
   `pnpm verify:component-tests` prevents tests returning to `tests/components`.
 - Integration: `tests/integration/`, for composition and cross-module contracts.
 - Browser: `tests/e2e/`, excluded from Vitest, for actual user interactions.

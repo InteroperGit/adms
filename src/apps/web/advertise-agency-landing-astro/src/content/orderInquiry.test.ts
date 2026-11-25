@@ -7,8 +7,27 @@ import { orderInquiry } from "./orderInquiry";
 afterEach(() => {
   vi.doUnmock("@site-data/site/content/orderInquiry.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
+  vi.doUnmock("./siteMode");
   vi.resetModules();
 });
+
+it.each(["setup", "live"] as const)(
+  "applies %s mode to the delivery flag",
+  async (mode) => {
+    for (const enabled of [false, true]) {
+      vi.resetModules();
+      vi.doMock("./siteMode", () => ({ siteMode: mode }));
+      vi.doMock("@site-data/site/settings/integrations.json", () => ({
+        default: {
+          ...integrations,
+          submission: { ...integrations.submission, enabled },
+        },
+      }));
+      const { orderInquiry } = await import("./orderInquiry");
+      expect(orderInquiry.submission.enabled).toBe(mode === "live" && enabled);
+    }
+  },
+);
 
 it("exports authored copy, field settings and disabled delivery", () => {
   expect(orderInquiry.title).toBe(fixture.title);

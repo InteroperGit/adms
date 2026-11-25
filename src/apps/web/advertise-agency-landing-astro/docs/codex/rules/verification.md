@@ -1,16 +1,17 @@
 # Verification
 
-Use focused checks while editing; run the required final gates once for the
-completed change. Reuse earlier application evidence when later edits affect
-only documentation. Any nonzero exit fails its gate: do not weaken assertions,
-types, coverage, accessibility or content boundaries to obtain a pass.
+Use focused checks while editing; run the required final gates once after the
+implementation and review are complete. Reuse earlier evidence when later edits
+affect only documentation. Any nonzero exit fails its gate: do not weaken
+assertions, types, coverage, accessibility or content boundaries to obtain a
+pass.
 
 During iteration, choose the smallest check that covers the changed behavior;
-see [testing](testing.md#selecting-checks). Run final gates once after
-implementation unless the user or task explicitly requests full verification.
-When a check fails, reproduce the affected behavior first, then run checks whose
-inputs or shared contracts the fix can affect. A focused pass is diagnostic
-evidence, not a substitute for required final acceptance.
+see [testing](testing.md#selecting-checks). Run the full sequence only when
+required by the user, task or change scope. When a check fails, reproduce the
+affected behavior with the smallest relevant check, then rerun only gates whose
+inputs or shared contracts the fix can affect. A focused pass does not replace a
+required final gate.
 
 ## Final gates
 
@@ -24,7 +25,6 @@ pnpm verify:content
 pnpm check
 pnpm test:types
 pnpm verify:component-tests
-pnpm test
 pnpm test:coverage
 pnpm verify:coverage
 pnpm build
@@ -37,17 +37,11 @@ content/compiler changes also run the affected `test:content-catalog`,
 `test:content-blocks` and `test:publication-policy` scripts. Build before checks
 that consume built output. Do not change runtime content to make tests pass.
 
-Vitest's focused commands overlap: `test:unit` and `test:components` select
-subsets also included by `test`, while `test:coverage` executes the full suite
-again with instrumentation. CI currently runs the focused unit/component
-commands on pull requests, followed by `test` and `test:coverage` on every run.
-Keep this behavior until timings and CI requirements support a deliberate
-workflow change. To measure potential savings, record wall time separately for
-fixture preparation, each Vitest invocation and coverage, and reruns; compare
-like-for-like cold or warm runs and retain pass counts. Do not combine fixture
-build time with test execution or infer savings from command count alone.
-Propose any CI or tooling change as follow-up work with those measurements; do
-not remove a required gate as part of a speed measurement.
+Locally, `test:coverage` executes the full Vitest suite with instrumentation; do
+not also run `pnpm test` in the same final sequence unless a failure needs
+diagnosis without coverage or the commands select different tests. Keep CI's
+configured gates unchanged. Record failures honestly, including a missing
+coverage report if the suite fails.
 
 For documentation-only changes check formatting, local links/anchors, stale
 paths and the final diff. Do not add application tests for prose changes. Keep
