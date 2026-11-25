@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/sections/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/businessSolutions";
 import Component from "./BusinessSolutionGallery.astro";
 import { render } from "../../../../../tests/helpers/render";

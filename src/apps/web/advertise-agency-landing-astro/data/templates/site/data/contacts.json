@@ -1,0 +1,7 @@
+{
+  "phone": "TEST_PHONE",
+  "email": "test@example.com",
+  "address": "TEST_ADDRESS",
+  "workHours": "TEST_WORKHOURS",
+  "workHoursWeekend": "TEST_WORKHOURSWEEKEND"
+}

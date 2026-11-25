@@ -42,10 +42,10 @@ for (const entry of validateContentManifest(templates)) {
       "utf8",
     ),
   );
-  if (path === "site/pages/orderInquiry.json") {
+  if (path === "site/settings/integrations.json") {
     value.submission.enabled = true;
   }
-  if (path === "site/lists/services.json") {
+  if (path === "site/content/services.json") {
     value.demoMode = overrides.services.demoMode;
     value.copyApproved = overrides.services.copyApproved;
     const itemOverride = overrides.services.item;
@@ -58,14 +58,14 @@ for (const entry of validateContentManifest(templates)) {
     service.image = { ...service.image, ...itemOverride.image };
     service.article = { ...service.article, ...itemOverride.article };
   }
-  if (path === "site/lists/projects.json") {
+  if (path === "site/data/projects.json") {
     const project = value.find((item) => item.id === 1);
     if (!project) {
       throw new Error("E2E project not found: 1");
     }
     project.article.content.push(...overrides.projectBlocks);
   }
-  if (path === "site/sections/productionAndGuarantees.json") {
+  if (path === "site/content/productionAndGuarantees.json") {
     // Publish just two synthetic panels for browser interaction checks.
     value.copyApproved = true;
     value.approvalSource = "Synthetic E2E fixture";
@@ -73,7 +73,7 @@ for (const entry of validateContentManifest(templates)) {
     value.warrantyTerms[0].approval = "approved";
     value.warrantyTerms[0].sourceType = "agency-workmanship";
   }
-  if (path === "site/sections/pricing.json") {
+  if (path === "site/content/pricing.json") {
     value.demoMode = true;
     const example = value.items[0];
     example.image.src = "/src/assets/introduction/storefront-sign.webp";
@@ -95,7 +95,7 @@ for (const entry of validateContentManifest(templates)) {
       })),
     );
   }
-  if (path === "site/sections/businessSolutions.json") {
+  if (path === "site/content/businessSolutions.json") {
     const fixture = overrides.businessSolutions;
     const item = value.items[0];
     value.items = Array.from({ length: fixture.solutionCount }, (_, index) => {

@@ -19,9 +19,9 @@ const manifest = {
       output: "site/settings/site.json",
     },
     {
-      path: "site/sections/about.json",
+      path: "site/content/about.json",
       kind: "json",
-      output: "site/sections/about.json",
+      output: "site/content/about.json",
     },
     {
       path: "articles/service.mdx",
@@ -33,7 +33,8 @@ const manifest = {
 
 async function createSource(root, files) {
   await mkdir(join(root, "site/settings"), { recursive: true });
-  await mkdir(join(root, "site/sections"), { recursive: true });
+  await mkdir(join(root, "site/content"), { recursive: true });
+  await mkdir(join(root, "site/data"), { recursive: true });
   await mkdir(join(root, "articles"), { recursive: true });
   await writeFile(
     join(root, "manifest.json"),
@@ -63,7 +64,7 @@ try {
       title: "PLACEHOLDER_TITLE",
       image: "media/example.webp",
     }),
-    "site/sections/about.json": JSON.stringify({ title: "ABOUT_TITLE" }),
+    "site/content/about.json": JSON.stringify({ title: "ABOUT_TITLE" }),
     "articles/service.mdx": "export const unsafe = true;\n",
   });
   const output = join(workspace, "output");
@@ -79,11 +80,11 @@ try {
     "export const unsafe = true;\n",
   );
   assert.equal(
-    await readFile(join(output, "site/sections/about.json"), "utf8"),
+    await readFile(join(output, "site/content/about.json"), "utf8"),
     '{\n  "title": "ABOUT_TITLE"\n}\n',
   );
   assert.equal(
-    await readFile(join(output, "site/site/sections/about.json")).catch(
+    await readFile(join(output, "site/site/content/about.json")).catch(
       () => null,
     ),
     null,
@@ -133,7 +134,7 @@ try {
   const forbidden = join(workspace, "forbidden");
   await createSource(forbidden, {
     "site/settings/site.json": JSON.stringify({ apiKey: "DO_NOT_COMMIT" }),
-    "site/sections/about.json": JSON.stringify({ title: "ABOUT_TITLE" }),
+    "site/content/about.json": JSON.stringify({ title: "ABOUT_TITLE" }),
     "articles/service.mdx": "# TEST_ARTICLE",
   });
   await expectFailure(
@@ -166,7 +167,7 @@ try {
 
   const hyphenatedManifest = structuredClone(productionManifest);
   const renamedEntry = hyphenatedManifest.files.find(
-    (entry) => entry.path === "site/pages/projects.json",
+    (entry) => entry.path === "site/content/projectCatalog.json",
   );
   renamedEntry.path = "site/pages/project-catalog.json";
   renamedEntry.output = renamedEntry.path;
@@ -177,9 +178,9 @@ try {
 
   const duplicatePath = structuredClone(productionManifest);
   duplicatePath.files.push({
-    path: "site/sections/about.json",
+    path: "site/content/about.json",
     kind: "json",
-    output: "site/sections/about.json",
+    output: "site/content/about.json",
   });
   assert.throws(() => validateContentManifest(duplicatePath), /duplicate path/);
 
@@ -198,13 +199,16 @@ try {
     recursive: true,
   });
   const settingsPath = "site/settings/site.json";
-  const migratedSettingsFixture = join(fixtureRoot, settingsPath);
+  const migratedSettingsFixture = join(
+    fixtureRoot,
+    "site/settings/contacts.json",
+  );
   await mkdir(join(templateRoot, "site/settings"), { recursive: true });
   await mkdir(join(fixtureRoot, "site/settings"), { recursive: true });
   const ciOutput = join(workspace, "ci-content");
   await prepareCiContent({ templateRoot, fixtureRoot, outputRoot: ciOutput });
   assert.equal(
-    await readFile(join(ciOutput, "data/site/settings/site.json"), "utf8"),
+    await readFile(join(ciOutput, "data/site/settings/contacts.json"), "utf8"),
     await readFile(migratedSettingsFixture, "utf8"),
   );
   assert.equal(

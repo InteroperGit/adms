@@ -5,53 +5,44 @@
   "privacyLabel": "TEST_PRIVACYLABEL",
   "submitLabel": "TEST_SUBMITLABEL",
   "consent": {
-    "approved": true,
+    "approved": false,
     "label": "TEST_LABEL"
-  },
-  "submission": {
-    "enabled": false,
-    "endpoint": "/__fixture/inquiry",
-    "timeoutMs": 1000
   },
   "fields": {
     "name": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
-      "required": true,
-      "maxLength": 100
+      "required": false,
+      "maxLength": 1
     },
     "email": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
-      "required": true,
-      "maxLength": 100
+      "required": false,
+      "maxLength": 1
     },
     "phone": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
       "required": false,
-      "maxLength": 40
+      "maxLength": 1
     },
     "message": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
-      "required": true,
-      "maxLength": 100
+      "required": false,
+      "maxLength": 1
     }
   },
   "feedback": {
     "unavailable": "TEST_UNAVAILABLE",
-    "noJavaScript": "Enable JavaScript for inquiry",
+    "noJavaScript": "TEST_NOJAVASCRIPT",
     "invalid": "TEST_INVALID",
     "sending": "TEST_SENDING",
     "success": "TEST_SUCCESS",
     "failure": "TEST_FAILURE",
     "required": "TEST_REQUIRED",
     "email": "test@example.com",
-    "tooLong": "TEST_TOOLONG",
-    "captchaLoading": "TEST_CAPTCHA_LOADING",
-    "captchaUnavailable": "TEST_CAPTCHA_UNAVAILABLE",
-    "captchaRequired": "TEST_CAPTCHA_REQUIRED",
-    "captchaExpired": "TEST_CAPTCHA_EXPIRED"
+    "tooLong": "TEST_TOOLONG"
   }
 }

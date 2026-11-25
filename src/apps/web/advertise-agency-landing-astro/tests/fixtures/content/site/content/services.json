@@ -1,7 +1,6 @@
 {
-  "heading": "TEST_HEADING",
-  "introduction": "TEST_INTRODUCTION",
-  "copyApproved": false,
+  "demoMode": true,
+  "demoNotice": "TEST_DEMONOTICE",
   "items": [
     {
       "id": "montazh",
@@ -238,7 +237,5 @@
         "reason": "Synthetic browser fixture"
       }
     }
-  ],
-  "demoMode": true,
-  "demoNotice": "TEST_DEMONOTICE"
+  ]
 }

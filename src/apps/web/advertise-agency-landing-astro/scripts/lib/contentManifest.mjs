@@ -1,25 +1,32 @@
 const jsonPaths = new Map(
   [
-    "site/sections/aboutCarousel.json",
-    "site/sections/about.json",
-    "site/sections/actionRail.json",
-    "site/sections/businessSolutions.json",
-    "site/sections/faq.json",
-    "site/sections/introduction.json",
-    "site/sections/offers.json",
-    "site/sections/orderingProcess.json",
-    "site/sections/pricing.json",
-    "site/sections/productionAndGuarantees.json",
+    "site/content/aboutMedia.json",
+    "site/content/about.json",
+    "site/content/businessSolutions.json",
+    "site/content/faq.json",
+    "site/content/footer.json",
+    "site/content/home.json",
+    "site/content/introduction.json",
+    "site/content/legal/privacyPolicy.json",
+    "site/content/legal/termsOfUse.json",
+    "site/content/offers.json",
+    "site/content/orderInquiry.json",
+    "site/content/orderingProcess.json",
+    "site/content/pricing.json",
+    "site/content/productionAndGuarantees.json",
+    "site/content/services.json",
+    "site/data/company.json",
+    "site/data/contacts.json",
+    "site/data/projectCategories.json",
+    "site/data/projects.json",
+    "site/data/reviews.json",
+    "site/data/services.json",
+    "site/settings/contacts.json",
     "site/settings/icons.json",
+    "site/settings/navigation.json",
+    "site/settings/integrations.json",
+    "site/content/projectCatalog.json",
     "site/settings/site.json",
-    "site/pages/legal/privacyPolicy.json",
-    "site/pages/legal/termsOfUse.json",
-    "site/pages/orderInquiry.json",
-    "site/pages/projects.json",
-    "site/lists/projectCategories.json",
-    "site/lists/projects.json",
-    "site/lists/reviews.json",
-    "site/lists/services.json",
   ].map((path) => [path, path]),
 );
 const mdxPaths = new Set([
@@ -92,8 +99,8 @@ export function validateContentManifest(manifest) {
   const mdxCount = manifest.files.filter(
     (entry) => entry.kind === "mdx",
   ).length;
-  if (jsonCount !== 20 || mdxCount !== 2) {
-    fail("manifest must contain 20 JSON files and 2 MDX starters");
+  if (jsonCount !== 27 || mdxCount !== 2) {
+    fail("manifest must contain 27 JSON files and 2 MDX starters");
   }
   return manifest.files;
 }

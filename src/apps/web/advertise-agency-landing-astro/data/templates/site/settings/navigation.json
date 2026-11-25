@@ -1,0 +1,14 @@
+{
+  "menu": [
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-destination"
+    }
+  ],
+  "legal": [
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-destination"
+    }
+  ]
+}

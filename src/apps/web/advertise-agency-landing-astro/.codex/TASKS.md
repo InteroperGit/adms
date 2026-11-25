@@ -13,8 +13,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
-- [264 - Define and implement site data responsibility layout](../docs/codex/tasks/backlog/264-regroup-site-data.md)
-- [265 - Regroup site templates, fixtures, manifests, and provisioning](../docs/codex/tasks/backlog/265-regroup-site-templates-and-fixtures.md)
+- [264 - Define and implement site data responsibility layout](../docs/codex/tasks/fixed/2026/11/25/264-regroup-site-data.md): runtime ownership layout completed; focused checks passed.
+- [265 - Regroup site templates, fixtures, manifests, and provisioning](../docs/codex/tasks/fixed/2026/11/25/265-regroup-site-templates-and-fixtures.md): template and fixture paths regrouped; focused checks passed.
 - [266 - Centralize site operating mode](../docs/codex/tasks/backlog/266-centralize-site-mode.md)
 - [267 - Apply operating mode to integrations and forms](../docs/codex/tasks/backlog/267-apply-site-mode-integrations.md)
 - [268 - Accept regrouped site data and operating mode](../docs/codex/tasks/backlog/268-accept-regrouped-site-data-and-mode.md)
@@ -117,3 +117,4 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [Deferred tasks](../docs/codex/tasks/backlog/)
 - [Completed tasks](../docs/codex/tasks/fixed/) use `YYYY/MM/DD/`.
 - [Project rules](../AGENTS.md) and [workflow](../docs/codex/rules/workflow.md)
+

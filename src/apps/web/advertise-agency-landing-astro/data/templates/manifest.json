@@ -12,29 +12,114 @@
       "output": "articles/services/starter-service.mdx"
     },
     {
-      "path": "site/sections/aboutCarousel.json",
+      "path": "site/content/aboutMedia.json",
       "kind": "json",
-      "output": "site/sections/aboutCarousel.json"
+      "output": "site/content/aboutMedia.json"
     },
     {
-      "path": "site/sections/about.json",
+      "path": "site/content/about.json",
       "kind": "json",
-      "output": "site/sections/about.json"
+      "output": "site/content/about.json"
     },
     {
-      "path": "site/sections/actionRail.json",
+      "path": "site/content/businessSolutions.json",
       "kind": "json",
-      "output": "site/sections/actionRail.json"
+      "output": "site/content/businessSolutions.json"
     },
     {
-      "path": "site/sections/businessSolutions.json",
+      "path": "site/content/faq.json",
       "kind": "json",
-      "output": "site/sections/businessSolutions.json"
+      "output": "site/content/faq.json"
     },
     {
-      "path": "site/sections/faq.json",
+      "path": "site/content/footer.json",
       "kind": "json",
-      "output": "site/sections/faq.json"
+      "output": "site/content/footer.json"
+    },
+    {
+      "path": "site/content/home.json",
+      "kind": "json",
+      "output": "site/content/home.json"
+    },
+    {
+      "path": "site/content/introduction.json",
+      "kind": "json",
+      "output": "site/content/introduction.json"
+    },
+    {
+      "path": "site/content/legal/privacyPolicy.json",
+      "kind": "json",
+      "output": "site/content/legal/privacyPolicy.json"
+    },
+    {
+      "path": "site/content/legal/termsOfUse.json",
+      "kind": "json",
+      "output": "site/content/legal/termsOfUse.json"
+    },
+    {
+      "path": "site/content/offers.json",
+      "kind": "json",
+      "output": "site/content/offers.json"
+    },
+    {
+      "path": "site/content/orderInquiry.json",
+      "kind": "json",
+      "output": "site/content/orderInquiry.json"
+    },
+    {
+      "path": "site/content/orderingProcess.json",
+      "kind": "json",
+      "output": "site/content/orderingProcess.json"
+    },
+    {
+      "path": "site/content/pricing.json",
+      "kind": "json",
+      "output": "site/content/pricing.json"
+    },
+    {
+      "path": "site/content/productionAndGuarantees.json",
+      "kind": "json",
+      "output": "site/content/productionAndGuarantees.json"
+    },
+    {
+      "path": "site/content/services.json",
+      "kind": "json",
+      "output": "site/content/services.json"
+    },
+    {
+      "path": "site/data/company.json",
+      "kind": "json",
+      "output": "site/data/company.json"
+    },
+    {
+      "path": "site/data/contacts.json",
+      "kind": "json",
+      "output": "site/data/contacts.json"
+    },
+    {
+      "path": "site/data/projectCategories.json",
+      "kind": "json",
+      "output": "site/data/projectCategories.json"
+    },
+    {
+      "path": "site/data/projects.json",
+      "kind": "json",
+      "output": "site/data/projects.json"
+    },
+    {
+      "path": "site/data/reviews.json",
+      "kind": "json",
+      "output": "site/data/reviews.json"
+    },
+    {
+      "path": "site/data/services.json",
+      "kind": "json",
+      "output": "site/data/services.json"
+    },
+    {
+      "path": "site/settings/contacts.json",
+      "kind": "json",
+      "output": "site/settings/contacts.json"
     },
     {
       "path": "site/settings/icons.json",
@@ -42,69 +127,19 @@
       "output": "site/settings/icons.json"
     },
     {
-      "path": "site/sections/introduction.json",
+      "path": "site/settings/navigation.json",
       "kind": "json",
-      "output": "site/sections/introduction.json"
+      "output": "site/settings/navigation.json"
     },
     {
-      "path": "site/pages/legal/privacyPolicy.json",
+      "path": "site/settings/integrations.json",
       "kind": "json",
-      "output": "site/pages/legal/privacyPolicy.json"
+      "output": "site/settings/integrations.json"
     },
     {
-      "path": "site/pages/legal/termsOfUse.json",
+      "path": "site/content/projectCatalog.json",
       "kind": "json",
-      "output": "site/pages/legal/termsOfUse.json"
-    },
-    {
-      "path": "site/sections/offers.json",
-      "kind": "json",
-      "output": "site/sections/offers.json"
-    },
-    {
-      "path": "site/pages/orderInquiry.json",
-      "kind": "json",
-      "output": "site/pages/orderInquiry.json"
-    },
-    {
-      "path": "site/sections/orderingProcess.json",
-      "kind": "json",
-      "output": "site/sections/orderingProcess.json"
-    },
-    {
-      "path": "site/sections/pricing.json",
-      "kind": "json",
-      "output": "site/sections/pricing.json"
-    },
-    {
-      "path": "site/sections/productionAndGuarantees.json",
-      "kind": "json",
-      "output": "site/sections/productionAndGuarantees.json"
-    },
-    {
-      "path": "site/pages/projects.json",
-      "kind": "json",
-      "output": "site/pages/projects.json"
-    },
-    {
-      "path": "site/lists/projectCategories.json",
-      "kind": "json",
-      "output": "site/lists/projectCategories.json"
-    },
-    {
-      "path": "site/lists/projects.json",
-      "kind": "json",
-      "output": "site/lists/projects.json"
-    },
-    {
-      "path": "site/lists/reviews.json",
-      "kind": "json",
-      "output": "site/lists/reviews.json"
-    },
-    {
-      "path": "site/lists/services.json",
-      "kind": "json",
-      "output": "site/lists/services.json"
+      "output": "site/content/projectCatalog.json"
     },
     {
       "path": "site/settings/site.json",

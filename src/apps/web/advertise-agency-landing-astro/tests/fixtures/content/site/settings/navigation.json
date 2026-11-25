@@ -1,0 +1,26 @@
+{
+  "menu": [
+    {
+      "label": "Projects",
+      "href": "/projects/"
+    },
+    {
+      "label": "Inquiry",
+      "href": "/#order-inquiry"
+    },
+    {
+      "label": "Contacts",
+      "href": "/#contacts"
+    }
+  ],
+  "legal": [
+    {
+      "label": "Privacy",
+      "href": "/privacy-policy"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms-of-use"
+    }
+  ]
+}

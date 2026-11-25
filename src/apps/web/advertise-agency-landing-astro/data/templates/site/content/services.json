@@ -1,7 +1,6 @@
 {
-  "heading": "TEST_HEADING",
-  "introduction": "TEST_INTRODUCTION",
-  "copyApproved": false,
+  "demoMode": false,
+  "demoNotice": "TEST_DEMONOTICE",
   "items": [
     {
       "id": "TEST_ID",
@@ -34,7 +33,5 @@
         "entry": "TEST_ENTRY"
       }
     }
-  ],
-  "demoMode": false,
-  "demoNotice": "TEST_DEMONOTICE"
+  ]
 }

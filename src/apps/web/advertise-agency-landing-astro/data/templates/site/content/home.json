@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "about": {
+      "title": "TEST_TITLE"
+    },
+    "projects": {
+      "title": "TEST_TITLE",
+      "subtitle": "TEST_SUBTITLE"
+    },
+    "reviews": {
+      "title": "TEST_TITLE",
+      "subtitle": "TEST_SUBTITLE"
+    },
+    "contacts": {
+      "panelTitle": "TEST_PANELTITLE",
+      "title": "TEST_TITLE",
+      "subtitle": "TEST_SUBTITLE"
+    }
+  }
+}

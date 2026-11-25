@@ -1,0 +1,28 @@
+{
+  "yandexMap": {
+    "enabled": false,
+    "fallback": {
+      "src": "/favicon.svg",
+      "alt": "TEST_ALT",
+      "width": 1,
+      "height": 1
+    },
+    "src": "https://example.test/test-asset"
+  },
+  "yandexReviews": {
+    "enabled": false,
+    "organizationId": "1",
+    "reviewsUrl": "https://example.test/reviews",
+    "placeholder": {
+      "src": "/favicon.svg",
+      "alt": "Synthetic review placeholder",
+      "width": 760,
+      "height": 700
+    }
+  },
+  "submission": {
+    "enabled": false,
+    "endpoint": "/__fixture/inquiry",
+    "timeoutMs": 1000
+  }
+}

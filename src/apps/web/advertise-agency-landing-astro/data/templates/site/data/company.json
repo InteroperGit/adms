@@ -1,0 +1,9 @@
+{
+  "stats": [
+    {
+      "value": "TEST_VALUE",
+      "label": "TEST_LABEL"
+    }
+  ],
+  "logoText": "TEST_LOGOTEXT"
+}

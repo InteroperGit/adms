@@ -100,7 +100,10 @@
         "horizontal": "left",
         "vertical": "bottom",
         "overlay": "dark",
-        "focalPoint": { "x": 1, "y": 1 }
+        "focalPoint": {
+          "x": 1,
+          "y": 1
+        }
       },
       "image": "/favicon.svg?desktop=4",
       "imageAlt": "Synthetic offer artwork 4",
@@ -122,7 +125,10 @@
         "horizontal": "left",
         "vertical": "bottom",
         "overlay": "dark",
-        "focalPoint": { "x": 1, "y": 1 }
+        "focalPoint": {
+          "x": 1,
+          "y": 1
+        }
       },
       "image": "/favicon.svg?desktop=5",
       "imageAlt": "Synthetic offer artwork 5",
@@ -144,7 +150,10 @@
         "horizontal": "left",
         "vertical": "bottom",
         "overlay": "dark",
-        "focalPoint": { "x": 1, "y": 1 }
+        "focalPoint": {
+          "x": 1,
+          "y": 1
+        }
       },
       "image": "/favicon.svg?desktop=6",
       "imageAlt": "Synthetic offer artwork 6",
@@ -166,7 +175,10 @@
         "horizontal": "left",
         "vertical": "bottom",
         "overlay": "dark",
-        "focalPoint": { "x": 1, "y": 1 }
+        "focalPoint": {
+          "x": 1,
+          "y": 1
+        }
       },
       "image": "/favicon.svg?desktop=7",
       "imageAlt": "Synthetic offer artwork 7",
@@ -188,7 +200,10 @@
         "horizontal": "left",
         "vertical": "bottom",
         "overlay": "dark",
-        "focalPoint": { "x": 1, "y": 1 }
+        "focalPoint": {
+          "x": 1,
+          "y": 1
+        }
       },
       "image": "/favicon.svg?desktop=8",
       "imageAlt": "Synthetic offer artwork 8",
