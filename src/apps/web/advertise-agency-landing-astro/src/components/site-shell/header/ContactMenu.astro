@@ -1,6 +1,6 @@
 ---
 // Keep contact choices separate from the unavailable callback request.
-import { site } from "@/content/site";
+import { homeContent } from "@/content/home";
 import { orderInquiry } from "@/content/orderInquiry";
 import { MessageCircle, PhoneCall, Phone, X } from "@lucide/astro";
 import Link from "@/components/ui/Link.astro";
@@ -23,7 +23,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
     type="button"
     class="contact-menu-opener contact-menu-opener-desktop"
     data-contact-menu-opener
-    aria-label={site.sections.contacts.panelTitle}
+    aria-label={homeContent.sections.contacts.panelTitle}
     aria-controls="contact-menu"
     aria-expanded="false"
   >
@@ -56,7 +56,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
   </button>
   <dialog
     id="contact-menu"
-    aria-label={site.sections.contacts.panelTitle}
+    aria-label={homeContent.sections.contacts.panelTitle}
   >
     <button
       type="button"
@@ -65,7 +65,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       aria-label="Свернуть меню"
     ></button>
     <section data-contact-options>
-      <h2>{site.sections.contacts.panelTitle}</h2>
+      <h2>{homeContent.sections.contacts.panelTitle}</h2>
       <Link
         underline={false}
         href={phoneHref}

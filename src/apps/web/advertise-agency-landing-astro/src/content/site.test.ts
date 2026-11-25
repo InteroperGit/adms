@@ -41,8 +41,12 @@ it.each(["setup", "live"] as const)(
         },
       }));
       const { site } = await import("./site");
-      expect(site.mapEnabled).toBe(mode === "live" && enabled);
-      expect(site.yandexReviews.enabled).toBe(mode === "live" && !enabled);
+      expect(site.integrations.yandexMap.enabled).toBe(
+        mode === "live" && enabled,
+      );
+      expect(site.integrations.yandexReviews.enabled).toBe(
+        mode === "live" && !enabled,
+      );
     }
   },
 );

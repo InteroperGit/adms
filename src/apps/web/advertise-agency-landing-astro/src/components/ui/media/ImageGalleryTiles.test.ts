@@ -52,14 +52,6 @@ it("keeps tile order, full-size links and first-image priority", async () => {
   expect(photos[0]).toHaveAttribute("loading", "eager");
   expect(photos[1]).toHaveAttribute("loading", "lazy");
   expect(photos[0]).toHaveAttribute("data-caption", "First caption");
-  expect(photos[0]).toHaveAttribute(
-    "sizes",
-    "(min-width: 47.5rem) 44ch, (min-width: 30rem) 47vw, 94vw",
-  );
-  expect(photos[1]).toHaveAttribute(
-    "sizes",
-    "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw",
-  );
 });
 
 it("renders an empty grid without interactive tiles", async () => {

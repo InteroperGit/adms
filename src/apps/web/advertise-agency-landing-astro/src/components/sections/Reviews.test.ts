@@ -13,9 +13,12 @@ vi.mock("@/content/site", async (importOriginal) => {
     get site() {
       return {
         ...actual.site,
-        yandexReviews: {
-          ...actual.site.yandexReviews,
-          enabled: widget.enabled,
+        integrations: {
+          ...actual.site.integrations,
+          yandexReviews: {
+            ...actual.site.integrations.yandexReviews,
+            enabled: widget.enabled,
+          },
         },
       };
     },

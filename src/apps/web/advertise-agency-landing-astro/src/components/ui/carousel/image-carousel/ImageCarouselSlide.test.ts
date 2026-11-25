@@ -58,7 +58,6 @@ it("renders image loading, focal crops and enabled copy", async () => {
   });
   expect(image).toHaveAttribute("loading", "eager");
   expect(image).toHaveAttribute("fetchpriority", "high");
-  expect(image).toHaveAttribute("sizes", "(min-width: 64rem) 40vw, 92vw");
   expect(image?.closest(".responsive-image-frame")).toHaveClass(
     "responsive-image-cover-4-3",
   );

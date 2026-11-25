@@ -8,7 +8,7 @@ interface Props {
   enabled: boolean;
   src: string;
   title: string;
-  fallback: SiteConfig["mapFallback"];
+  fallback: SiteConfig["integrations"]["yandexMap"]["fallback"];
 }
 
 const { enabled, src, title, fallback } = Astro.props;

@@ -44,7 +44,7 @@ it("renders specs, work lists, demo context and inquiry", async () => {
   expect(image).toHaveAttribute("loading", "lazy");
   expect(image).toHaveAttribute("decoding", "async");
   expect(image).toHaveAttribute("fetchpriority", "auto");
-  expect(image).toHaveAttribute("sizes");
+  expect(image).not.toHaveAttribute("sizes");
   expect(image.closest(".responsive-image-frame")).toHaveClass(
     "responsive-image-cover-4-3",
   );

@@ -43,7 +43,10 @@ it("renders labeled chat, phone, collapse, and return actions", async () => {
   expect(chat).toHaveAttribute("data-tooltip", "Чат");
   const call = getByRole(body, "link", { name: "Позвонить нам" });
   expect(call).toHaveClass("action-rail-button-call");
-  expect(call).toHaveAttribute("href", `tel:${site.phone.replace(/\s/g, "")}`);
+  expect(call).toHaveAttribute(
+    "href",
+    `tel:${site.contacts.phone.replace(/\s/g, "")}`,
+  );
   const collapse = getByRole(body, "button", {
     name: "Свернуть панель действий",
   });

@@ -29,14 +29,14 @@ it("renders the configured footer content", async () => {
     links.map((link) => [link.textContent?.trim(), link.getAttribute("href")]),
   ).toContainEqual([site.legal[1]?.label, site.legal[1]?.href]);
   expect(links.map((link) => link.getAttribute("href"))).toContain(
-    `tel:${site.phone.replace(/\s/g, "")}`,
+    `tel:${site.contacts.phone.replace(/\s/g, "")}`,
   );
   expect(links.map((link) => link.getAttribute("href"))).toContain(
-    `mailto:${site.email}`,
+    `mailto:${site.contacts.email}`,
   );
-  expect(footer?.textContent).toContain(site.address);
-  expect(footer?.textContent).toContain(site.workHours);
-  expect(footer?.textContent).toContain(site.workHoursWeekend);
+  expect(footer?.textContent).toContain(site.contacts.address);
+  expect(footer?.textContent).toContain(site.contacts.workHours);
+  expect(footer?.textContent).toContain(site.contacts.workHoursWeekend);
   const socialLinks = [...footer!.querySelectorAll(".footer-socials a")];
   expect(
     socialLinks.map((link) => [
@@ -50,14 +50,21 @@ it("renders the configured footer content", async () => {
     ["MAX", "https://max.ru/", "/icons/social/max.svg", "lazy"],
     ["Telegram", "https://t.me/", "/icons/social/telegram.svg", "lazy"],
   ]);
-  expect(footer?.querySelector('a[href="/#services"]')).toHaveTextContent(
-    "Все услуги",
-  );
+  const servicesLink = footer?.querySelector('a[href="/#services"]');
+  if (visibleServices.length > 0) {
+    expect(servicesLink).not.toBeNull();
+  } else {
+    expect(servicesLink).toBeNull();
+  }
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Услуги"] a')].map((link) =>
       link.getAttribute("href"),
     ),
-  ).toEqual([...visibleServices.map((service) => service.href), "/#services"]);
+  ).toEqual(
+    visibleServices
+      .map((service) => service.href)
+      .concat(visibleServices.length > 0 ? ["/#services"] : []),
+  );
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Агентство"] a')].map((link) =>
       link.getAttribute("href"),

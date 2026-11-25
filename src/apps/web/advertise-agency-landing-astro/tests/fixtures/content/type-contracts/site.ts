@@ -7,19 +7,36 @@ export const value = {
   title: "TEST_TITLE",
   description: "TEST_DESCRIPTION",
   logoText: "TEST_LOGOTEXT",
-  phone: "TEST_PHONE",
-  email: "test@example.com",
-  address: "TEST_ADDRESS",
-  workHours: "TEST_WORKHOURS",
-  workHoursWeekend: "TEST_WORKHOURSWEEKEND",
-  mapEnabled: false,
-  mapFallback: {
-    src: "/favicon.svg",
-    alt: "TEST_ALT",
-    width: 1,
-    height: 1,
+  contacts: {
+    phone: "TEST_PHONE",
+    email: "test@example.com",
+    address: "TEST_ADDRESS",
+    workHours: "TEST_WORKHOURS",
+    workHoursWeekend: "TEST_WORKHOURSWEEKEND",
   },
-  mapSrc: "https://example.test/test-asset",
+  integrations: {
+    yandexMap: {
+      enabled: false,
+      src: "https://example.test/test-asset",
+      fallback: {
+        src: "/favicon.svg",
+        alt: "TEST_ALT",
+        width: 1,
+        height: 1,
+      },
+    },
+    yandexReviews: {
+      enabled: false,
+      organizationId: "1",
+      reviewsUrl: "https://example.test/reviews",
+      placeholder: {
+        src: "/favicon.svg",
+        alt: "Synthetic review placeholder",
+        width: 760,
+        height: 700,
+      },
+    },
+  },
   menu: [
     {
       label: "Projects",
@@ -48,46 +65,21 @@ export const value = {
     description: "TEST_DESCRIPTION",
     copyright: "TEST_COPYRIGHT",
   },
-  sections: {
-    about: {
-      title: "TEST_TITLE",
-    },
-    projects: {
-      title: "TEST_TITLE",
-      subtitle: "TEST_SUBTITLE",
-    },
-    reviews: {
-      title: "TEST_TITLE",
-      subtitle: "TEST_SUBTITLE",
-    },
-    contacts: {
-      panelTitle: "TEST_PANELTITLE",
-      title: "TEST_TITLE",
-      subtitle: "TEST_SUBTITLE",
-    },
-  },
-  yandexReviews: {
-    enabled: false,
-    organizationId: "1",
-    reviewsUrl: "https://example.test/reviews",
-    placeholder: {
-      src: "/favicon.svg",
-      alt: "Synthetic review placeholder",
-      width: 760,
-      height: 700,
-    },
-  },
 } satisfies Domain.SiteConfig;
 
 export const MenuItem = value.menu[0] satisfies Domain.MenuItem;
 export const LegalItem = value.legal[0] satisfies Domain.LegalItem;
-export const SectionContent = value.sections
-  .about satisfies Domain.SectionContent;
-export const YandexReviewsConfig =
-  value.yandexReviews satisfies Domain.YandexReviewsConfig;
+export const YandexReviewsConfig = value.integrations
+  .yandexReviews satisfies Domain.YandexReviewsConfig;
 
 export const invalid = {
   ...value,
-  // @ts-expect-error mapEnabled must retain its domain type.
-  mapEnabled: "yes",
+  integrations: {
+    ...value.integrations,
+    yandexMap: {
+      ...value.integrations.yandexMap,
+      // @ts-expect-error map enabled must retain its domain type.
+      enabled: "yes",
+    },
+  },
 } satisfies Domain.SiteConfig;

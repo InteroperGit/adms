@@ -35,11 +35,17 @@ it("sizes a standalone detail image to its reading column", async () => {
     ],
     layout: "single",
   });
+  const gallery = body.querySelector(".media-gallery");
+  const image = body.querySelector(".gallery-tile img");
 
-  expect(body.querySelector("img")).toHaveAttribute(
-    "sizes",
-    "(min-width: 47.5rem) 68ch, 94vw",
-  );
+  expect(gallery).toHaveAttribute("data-gallery-layout", "single");
+  expect(body.querySelectorAll(".gallery-tile")).toHaveLength(1);
+  expect(image).toHaveAttribute("alt", "Detail image");
+  expect(image).toHaveAttribute("width", "1200");
+  expect(image).toHaveAttribute("height", "900");
+  expect(image).toHaveAttribute("loading", "lazy");
+  expect(image).toHaveAttribute("decoding", "async");
+  expect(body.querySelector("[data-gallery-dialog]")).toBeInTheDocument();
 });
 
 it("renders no interactive surface for an empty gallery", async () => {

@@ -7,7 +7,7 @@ import type { AssertContract, SameContract } from "@/validation/shared";
 import type { aboutSchema } from "@/validation/about";
 import type { iconsSchema } from "@/validation/icons";
 import type { legalDocumentSchema } from "@/validation/legal";
-import type { siteSchema } from "@/validation/site";
+import type { siteConfigSchema } from "@/validation/site";
 
 export type AboutSchemaOutput = AssertContract<
   SameContract<z.output<typeof aboutSchema>, AboutContent>
@@ -19,5 +19,11 @@ export type LegalSchemaOutput = AssertContract<
   SameContract<z.output<typeof legalDocumentSchema>, LegalDocument>
 >;
 export type SiteSchemaOutput = AssertContract<
-  SameContract<z.output<typeof siteSchema>, SiteConfig>
+  SameContract<z.output<typeof siteConfigSchema>, SiteConfig>
+>;
+
+import type { homeSchema } from "@/validation/site";
+import type { HomeContent } from "@/types/site";
+export type HomeSchemaOutput = AssertContract<
+  SameContract<z.output<typeof homeSchema>, HomeContent>
 >;

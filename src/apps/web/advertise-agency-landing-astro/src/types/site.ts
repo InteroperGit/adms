@@ -26,6 +26,37 @@ export interface YandexReviewsConfig {
     height: number;
   };
 }
+export interface YandexMapConfig {
+  enabled: boolean;
+  src: string;
+  fallback: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+export interface ContactSectionContent extends SectionContent {
+  panelTitle: string;
+}
+
+export interface ContactConfig {
+  phone: string;
+  email: string;
+  address: string;
+  workHours: string;
+  workHoursWeekend: string;
+}
+
+export interface HomeContent {
+  sections: {
+    about: SectionContent;
+    projects: SectionContent;
+    reviews: SectionContent;
+    contacts: ContactSectionContent;
+  };
+}
 
 export interface SiteConfig {
   mode: SiteMode;
@@ -33,28 +64,13 @@ export interface SiteConfig {
   title: string;
   description: string;
   logoText: string;
-  phone: string;
-  email: string;
-  address: string;
-  workHours: string;
-  workHoursWeekend: string;
-  mapSrc: string;
-  mapEnabled: boolean;
-  mapFallback: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
+  contacts: ContactConfig;
+  integrations: {
+    yandexMap: YandexMapConfig;
+    yandexReviews: YandexReviewsConfig;
   };
-  yandexReviews: YandexReviewsConfig;
   menu: MenuItem[];
   legal: LegalItem[];
-  sections: {
-    about: SectionContent;
-    projects: SectionContent;
-    reviews: SectionContent;
-    contacts: SectionContent & { panelTitle: string };
-  };
   footer: {
     description: string;
     copyright: string;

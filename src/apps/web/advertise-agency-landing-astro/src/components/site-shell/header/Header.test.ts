@@ -106,14 +106,14 @@ it("composes navigation, settings, menu, and brand children", async () => {
   expect(navs).toHaveLength(2);
   expect(navs[0]?.classList.contains("desktop-navigation")).toBe(true);
   expect(header?.querySelector(".header-address")).toHaveTextContent(
-    site.address,
+    site.contacts.address,
   );
   expect(
     header?.querySelector(".header-address .lucide-map-pin"),
   ).not.toBeNull();
   expect(header?.querySelector(".header-call")).toHaveAttribute(
     "href",
-    `tel:${site.phone.replace(/\s/g, "")}`,
+    `tel:${site.contacts.phone.replace(/\s/g, "")}`,
   );
   expect(header?.querySelector(".header-call .lucide-phone")).not.toBeNull();
   expect(header?.querySelector(".mobile-header-contacts")).toBeNull();

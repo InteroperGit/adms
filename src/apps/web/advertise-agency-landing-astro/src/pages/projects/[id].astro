@@ -10,7 +10,7 @@ import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import ProjectArticleActions from
   '@/components/features/projects/ProjectArticleActions.astro';
 import { projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { homeContent } from "@/content/home";
 import type { Project } from "@/types/project";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 
@@ -38,7 +38,7 @@ const published = isProjectPublished(project);
       items={[
         { label: "Главная", href: "/" },
         {
-          label: site.sections.projects.title,
+          label: homeContent.sections.projects.title,
           href: projectsHref,
           attributes: projectsLinkAttributes,
         },
@@ -56,7 +56,9 @@ const published = isProjectPublished(project);
         published,
       }}
     />
-    <ProjectArticleActions contactLabel={site.sections.contacts.panelTitle} />
+    <ProjectArticleActions
+      contactLabel={homeContent.sections.contacts.panelTitle}
+    />
   </article>
 </Layout>
 

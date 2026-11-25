@@ -169,11 +169,11 @@ const agencyLinks = site.menu.filter((item) => item.href !== "/#services");
           <h2 class="text-base font-semibold mb-3">Контакты</h2>
           {/* Keep shared contact markup on the footer surface. */}
           <ContactInfo
-            phone={site.phone}
-            email={site.email}
-            address={site.address}
-            workHours={site.workHours}
-            workHoursWeekend={site.workHoursWeekend}
+            phone={site.contacts.phone}
+            email={site.contacts.email}
+            address={site.contacts.address}
+            workHours={site.contacts.workHours}
+            workHoursWeekend={site.contacts.workHoursWeekend}
             class="text-sm footer-contact-info"
           />
         </div>

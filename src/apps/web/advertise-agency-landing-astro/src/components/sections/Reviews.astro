@@ -5,17 +5,18 @@
 import Section from "@/components/ui/Section.astro";
 import YandexReviews from "@/components/features/reviews/YandexReviews.astro";
 import { site } from "@/content/site";
+import { homeContent } from "@/content/home";
 ---
 
 {/* Section copy and Yandex settings come from site configuration. */}
 <Section
   id="reviews"
-  title={site.sections.reviews.title}
-  subtitle={site.sections.reviews.subtitle}
+  title={homeContent.sections.reviews.title}
+  subtitle={homeContent.sections.reviews.subtitle}
   background="default"
 >
   <YandexReviews
-    {...site.yandexReviews}
+    {...site.integrations.yandexReviews}
     companyName={site.logoText}
   />
 </Section>

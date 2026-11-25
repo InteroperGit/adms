@@ -2,7 +2,7 @@ import { z } from "astro/zod";
 import type { SiteMode } from "../types/site";
 import type { AssertContract, SameContract } from "./shared";
 
-const imageSchema = z
+export const imageSchema = z
   .object({
     src: z.string(),
     alt: z.string(),
@@ -11,21 +11,21 @@ const imageSchema = z
   })
   .strict();
 
-const sectionSchema = z
+export const sectionSchema = z
   .object({
     title: z.string(),
     subtitle: z.string().optional(),
   })
   .strict();
 
-const linkSchema = z
+export const linkSchema = z
   .object({
     label: z.string(),
     href: z.string(),
   })
   .strict();
 
-export const siteSchema = z
+export const siteSettingsSchema = z
   .object({
     mode: z.enum(["setup", "live"]).default("live"),
     outputCatalog: z
@@ -41,15 +41,38 @@ export const siteSchema = z
       ),
     title: z.string(),
     description: z.string(),
-    logoText: z.string(),
+  })
+  .strict();
+
+export const contactsDataSchema = z
+  .object({
     phone: z.string(),
     email: z.string(),
     address: z.string(),
     workHours: z.string(),
     workHoursWeekend: z.string(),
-    mapSrc: z.string(),
-    mapEnabled: z.boolean(),
-    mapFallback: imageSchema,
+  })
+  .strict();
+
+export const companyDataSchema = z
+  .object({
+    stats: z.array(z.object({ value: z.string(), label: z.string() }).strict()),
+    logoText: z.string(),
+  })
+  .strict();
+
+export const navigationSchema = z
+  .object({
+    menu: z.array(linkSchema),
+    legal: z.array(linkSchema),
+  })
+  .strict();
+
+export const integrationsSchema = z
+  .object({
+    yandexMap: z
+      .object({ enabled: z.boolean(), src: z.string(), fallback: imageSchema })
+      .strict(),
     yandexReviews: z
       .object({
         enabled: z.boolean(),
@@ -58,8 +81,26 @@ export const siteSchema = z
         placeholder: imageSchema,
       })
       .strict(),
-    menu: z.array(linkSchema),
-    legal: z.array(linkSchema),
+    submission: z
+      .object({
+        enabled: z.boolean(),
+        endpoint: z.string(),
+        timeoutMs: z.number(),
+      })
+      .strict(),
+  })
+  .strict();
+
+export const footerSchema = z
+  .object({
+    footer: z
+      .object({ description: z.string(), copyright: z.string() })
+      .strict(),
+  })
+  .strict();
+
+export const homeSchema = z
+  .object({
     sections: z
       .object({
         about: sectionSchema,
@@ -68,15 +109,34 @@ export const siteSchema = z
         contacts: sectionSchema.extend({ panelTitle: z.string() }).strict(),
       })
       .strict(),
-    footer: z
-      .object({
-        description: z.string(),
-        copyright: z.string(),
-      })
-      .strict(),
   })
   .strict();
 
+const siteConfigInputSchema = z
+  .object({
+    settings: siteSettingsSchema,
+    contacts: contactsDataSchema,
+    company: companyDataSchema,
+    navigation: navigationSchema,
+    integrations: integrationsSchema,
+    footer: footerSchema,
+  })
+  .strict();
+
+export const siteConfigSchema = siteConfigInputSchema.transform(
+  ({ settings, contacts, company, navigation, integrations, footer }) => ({
+    ...settings,
+    contacts,
+    logoText: company.logoText,
+    ...navigation,
+    integrations: {
+      yandexMap: integrations.yandexMap,
+      yandexReviews: integrations.yandexReviews,
+    },
+    ...footer,
+  }),
+);
+
 export type SiteModeSchemaContract = AssertContract<
-  SameContract<z.output<typeof siteSchema>["mode"], SiteMode>
+  SameContract<z.output<typeof siteSettingsSchema>["mode"], SiteMode>
 >;

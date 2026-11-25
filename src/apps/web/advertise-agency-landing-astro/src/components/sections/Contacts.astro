@@ -4,6 +4,7 @@
 // Reserve map space while lazy content loads and keep iframe naming intact.
 
 import { site } from "@/content/site";
+import { homeContent } from "@/content/home";
 import ContactInfo from "@/components/site-shell/contacts/ContactInfo.astro";
 import Section from "@/components/ui/Section.astro";
 import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
@@ -14,8 +15,8 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
 */}
 <Section
   id="contacts"
-  title={site.sections.contacts.title}
-  subtitle={site.sections.contacts.subtitle}
+  title={homeContent.sections.contacts.title}
+  subtitle={homeContent.sections.contacts.subtitle}
   background="dark"
   class="[overflow-wrap:anywhere]"
 >
@@ -28,23 +29,23 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
         ]}
       >
         <h3 class="text-xl font-semibold mb-6">
-          {site.sections.contacts.panelTitle}
+          {homeContent.sections.contacts.panelTitle}
         </h3>
         <ContactInfo
-          address={site.address}
-          phone={site.phone}
-          email={site.email}
-          workHours={site.workHours}
-          workHoursWeekend={site.workHoursWeekend}
+          address={site.contacts.address}
+          phone={site.contacts.phone}
+          email={site.contacts.email}
+          workHours={site.contacts.workHours}
+          workHoursWeekend={site.contacts.workHoursWeekend}
         />
       </div>
     </div>
     <div class="lg:col-span-2 min-w-0">
       <ContactsMap
-        enabled={site.mapEnabled}
-        src={site.mapSrc}
-        title={`Карта расположения ${site.logoText}: ${site.address}`}
-        fallback={site.mapFallback}
+        enabled={site.integrations.yandexMap.enabled}
+        src={site.integrations.yandexMap.src}
+        title={`Карта расположения ${site.logoText}: ${site.contacts.address}`}
+        fallback={site.integrations.yandexMap.fallback}
       />
     </div>
   </div>

@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 async function setup() {
-  const body = await render(Component, { phone: site.phone });
+  const body = await render(Component, { phone: site.contacts.phone });
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
     runScripts: "outside-only",
@@ -65,7 +65,7 @@ async function setup() {
 }
 
 it("renders five contact choices with local social assets", async () => {
-  const body = await render(Component, { phone: site.phone });
+  const body = await render(Component, { phone: site.contacts.phone });
   const dialog = body.querySelector<HTMLDialogElement>("#contact-menu")!;
 
   expect(
@@ -84,7 +84,7 @@ it("renders five contact choices with local social assets", async () => {
   );
   expect(dialog.querySelector("[data-contact-options] a")).toHaveAttribute(
     "href",
-    `tel:${site.phone.replace(/\s/g, "")}`,
+    `tel:${site.contacts.phone.replace(/\s/g, "")}`,
   );
   const callbackDialog =
     body.querySelector<HTMLDialogElement>("#callback-dialog")!;

@@ -5,6 +5,7 @@
 
 import Section from "@/components/ui/Section.astro";
 import { site } from "@/content/site";
+import { homeContent } from "@/content/home";
 import { about } from "@/content/about";
 import AboutIntroduction from "./AboutIntroduction.astro";
 import Stats from "@/components/ui/Stats.astro";
@@ -25,7 +26,7 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
 {/* Description and statistics remain static content, not browser state. */}
 <Section
   id="about"
-  title={site.sections.about.title}
+  title={homeContent.sections.about.title}
   headingClass="opening-section-title"
   background="default"
   class="opening"
@@ -38,13 +39,13 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
       contacts={
         contacts && {
           href: contacts.href,
-          label: site.sections.contacts.panelTitle,
+          label: homeContent.sections.contacts.panelTitle,
         }
       }
       projects={
         projects && {
           href: projects.href,
-          label: site.sections.projects.title,
+          label: homeContent.sections.projects.title,
         }
       }
     />
