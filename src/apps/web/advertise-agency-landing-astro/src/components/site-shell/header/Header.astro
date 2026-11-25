@@ -21,9 +21,9 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
 >
   <div class="header-layout site-container">
     <HeaderBrand />
-    <HeaderAddress address={site.contacts.address} />
-    <HeaderCall phone={site.contacts.phone} />
-    <ContactMenu phone={site.contacts.phone} />
+    <HeaderAddress address={site.company.contacts.address} />
+    <HeaderCall phone={site.company.contacts.phone} />
+    <ContactMenu phone={site.company.contacts.phone} />
     <Settings />
     <HeaderMenuOpener />
   </div>

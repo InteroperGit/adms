@@ -1,6 +1,7 @@
 import { z } from "astro/zod";
 import type { SiteMode } from "../types/site";
 import type { AssertContract, SameContract } from "./shared";
+import { actionRailConfigSchema } from "./actionRail";
 
 export const imageSchema = z
   .object({
@@ -39,6 +40,7 @@ export const siteSettingsSchema = z
           !value.split("/").includes(".."),
         "Must be a relative directory within the project",
       ),
+    actionRails: actionRailConfigSchema,
   })
   .strict();
 
@@ -46,20 +48,19 @@ export const seoSchema = z
   .object({ title: z.string(), description: z.string() })
   .strict();
 
-export const contactsDataSchema = z
-  .object({
-    phone: z.string(),
-    email: z.string(),
-    address: z.string(),
-    workHours: z.string(),
-    workHoursWeekend: z.string(),
-  })
-  .strict();
-
 export const companyDataSchema = z
   .object({
     stats: z.array(z.object({ value: z.string(), label: z.string() }).strict()),
     logoText: z.string(),
+    contacts: z
+      .object({
+        phone: z.string(),
+        email: z.string(),
+        address: z.string(),
+        workHours: z.string(),
+        workHoursWeekend: z.string(),
+      })
+      .strict(),
   })
   .strict();
 
@@ -117,7 +118,6 @@ const siteConfigInputSchema = z
   .object({
     settings: siteSettingsSchema,
     seo: seoSchema,
-    contacts: contactsDataSchema,
     company: companyDataSchema,
     navigation: navigationSchema,
     integrations: integrationsSchema,
@@ -126,10 +126,10 @@ const siteConfigInputSchema = z
   .strict();
 
 export const siteConfigSchema = siteConfigInputSchema.transform(
-  ({ settings, seo, contacts, company, navigation, integrations, footer }) => ({
+  ({ settings, seo, company, navigation, integrations, footer }) => ({
     ...settings,
     ...seo,
-    contacts,
+    company: { contacts: company.contacts },
     logoText: company.logoText,
     ...navigation,
     integrations: {

@@ -198,20 +198,13 @@ try {
   await cp("tests/fixtures/content/site", join(fixtureRoot, "site"), {
     recursive: true,
   });
-  const migratedSettingsFixture = join(
-    fixtureRoot,
-    "site/settings/actionRail.json",
-  );
   await mkdir(join(templateRoot, "site/settings"), { recursive: true });
   await mkdir(join(fixtureRoot, "site/settings"), { recursive: true });
   const ciOutput = join(workspace, "ci-content");
   await prepareCiContent({ templateRoot, fixtureRoot, outputRoot: ciOutput });
   assert.equal(
-    await readFile(
-      join(ciOutput, "data/site/settings/actionRail.json"),
-      "utf8",
-    ),
-    await readFile(migratedSettingsFixture, "utf8"),
+    await readFile(join(ciOutput, "data/site/settings/site.json"), "utf8"),
+    await readFile(join(fixtureRoot, "site/settings/site.json"), "utf8"),
   );
   assert.equal(
     await readFile(join(ciOutput, "data/articles/projects/1.mdx"), "utf8"),

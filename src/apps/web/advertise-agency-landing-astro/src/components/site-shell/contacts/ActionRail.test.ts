@@ -45,7 +45,7 @@ it("renders labeled chat, phone, collapse, and return actions", async () => {
   expect(call).toHaveClass("action-rail-button-call");
   expect(call).toHaveAttribute(
     "href",
-    `tel:${site.contacts.phone.replace(/\s/g, "")}`,
+    `tel:${site.company.contacts.phone.replace(/\s/g, "")}`,
   );
   const collapse = getByRole(body, "button", {
     name: "Свернуть панель действий",

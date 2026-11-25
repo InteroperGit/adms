@@ -4,7 +4,7 @@ import type { AssertContract, SameContract } from "./shared";
 
 export const actionRailConfigSchema = z
   .object({
-    callReminderIntervalSeconds: z.number().int().min(30).default(30),
+    callReminderInterval: z.number().int().min(30).default(30),
   })
   .strict();
 

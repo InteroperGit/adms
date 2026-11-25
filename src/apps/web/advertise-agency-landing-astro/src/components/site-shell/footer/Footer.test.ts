@@ -29,14 +29,14 @@ it("renders the configured footer content", async () => {
     links.map((link) => [link.textContent?.trim(), link.getAttribute("href")]),
   ).toContainEqual([site.legal[1]?.label, site.legal[1]?.href]);
   expect(links.map((link) => link.getAttribute("href"))).toContain(
-    `tel:${site.contacts.phone.replace(/\s/g, "")}`,
+    `tel:${site.company.contacts.phone.replace(/\s/g, "")}`,
   );
   expect(links.map((link) => link.getAttribute("href"))).toContain(
-    `mailto:${site.contacts.email}`,
+    `mailto:${site.company.contacts.email}`,
   );
-  expect(footer?.textContent).toContain(site.contacts.address);
-  expect(footer?.textContent).toContain(site.contacts.workHours);
-  expect(footer?.textContent).toContain(site.contacts.workHoursWeekend);
+  expect(footer?.textContent).toContain(site.company.contacts.address);
+  expect(footer?.textContent).toContain(site.company.contacts.workHours);
+  expect(footer?.textContent).toContain(site.company.contacts.workHoursWeekend);
   const socialLinks = [...footer!.querySelectorAll(".footer-socials a")];
   expect(
     socialLinks.map((link) => [

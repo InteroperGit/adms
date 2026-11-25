@@ -227,9 +227,13 @@ assert.deepEqual(
   ["/projects/1/"],
 );
 
-const catalog = JSON.parse(
+const catalogContent = JSON.parse(
   await readFile(`${contentPaths.site}/content/services.json`, "utf8"),
 );
+const catalogData = JSON.parse(
+  await readFile(`${contentPaths.site}/data/services.json`, "utf8"),
+);
+const catalog = { ...catalogContent, ...catalogData };
 const paths = catalog.items.map((item) => item.href);
 const service = {
   ...catalog.items[0],

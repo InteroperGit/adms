@@ -92,11 +92,6 @@
       "output": "site/data/company.json"
     },
     {
-      "path": "site/data/contacts.json",
-      "kind": "json",
-      "output": "site/data/contacts.json"
-    },
-    {
       "path": "site/data/projectCategories.json",
       "kind": "json",
       "output": "site/data/projectCategories.json"
@@ -115,11 +110,6 @@
       "path": "site/data/services.json",
       "kind": "json",
       "output": "site/data/services.json"
-    },
-    {
-      "path": "site/settings/actionRail.json",
-      "kind": "json",
-      "output": "site/settings/actionRail.json"
     },
     {
       "path": "site/settings/icons.json",

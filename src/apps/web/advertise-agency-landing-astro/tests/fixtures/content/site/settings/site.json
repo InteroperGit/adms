@@ -1,4 +1,7 @@
 {
   "mode": "live",
-  "outputCatalog": "output"
+  "outputCatalog": "output",
+  "actionRails": {
+    "callReminderInterval": 30
+  }
 }

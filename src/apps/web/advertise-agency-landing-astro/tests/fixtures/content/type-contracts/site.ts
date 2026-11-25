@@ -4,15 +4,20 @@ import type * as Domain from "@/types/site";
 export const value = {
   mode: "live",
   outputCatalog: "output",
+  actionRails: {
+    callReminderInterval: 30,
+  },
   title: "TEST_TITLE",
   description: "TEST_DESCRIPTION",
   logoText: "TEST_LOGOTEXT",
-  contacts: {
-    phone: "TEST_PHONE",
-    email: "test@example.com",
-    address: "TEST_ADDRESS",
-    workHours: "TEST_WORKHOURS",
-    workHoursWeekend: "TEST_WORKHOURSWEEKEND",
+  company: {
+    contacts: {
+      phone: "TEST_PHONE",
+      email: "test@example.com",
+      address: "TEST_ADDRESS",
+      workHours: "TEST_WORKHOURS",
+      workHoursWeekend: "TEST_WORKHOURSWEEKEND",
+    },
   },
   integrations: {
     yandexMap: {

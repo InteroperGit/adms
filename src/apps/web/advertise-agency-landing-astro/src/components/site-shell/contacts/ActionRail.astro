@@ -7,7 +7,7 @@ import { actionRail } from "@/content/actionRail";
 import Link from "@/components/ui/Link.astro";
 import { MessageCircle } from "@lucide/astro";
 
-const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
+const reminderInterval = actionRail.callReminderInterval + "s";
 ---
 
 {/* Keep persistent actions in a named navigation landmark. */}
@@ -43,7 +43,7 @@ const reminderInterval = actionRail.callReminderIntervalSeconds + "s";
       <Link
         class="action-rail-button action-rail-button-call"
         underline={false}
-        href={`tel:${site.contacts.phone.replace(/\s/g, "")}`}
+        href={`tel:${site.company.contacts.phone.replace(/\s/g, "")}`}
         aria-label="Позвонить нам"
         data-tooltip="Позвонить нам"
       >

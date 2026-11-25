@@ -1,6 +1,11 @@
 // Service aggregate imports resolve authored articles and gate public cards.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "../../tests/fixtures/content/site/content/services.json";
+import dataFixture from
+  "../../tests/fixtures/content/site/data/services.json";
+import contentFixture from
+  "../../tests/fixtures/content/site/content/services.json";
+
+const fixture = { ...contentFixture, ...dataFixture };
 
 const collection = vi.hoisted(() => ({ entries: [] as unknown[] }));
 vi.mock("astro:content", () => ({
@@ -14,16 +19,21 @@ vi.mock("astro:content", () => ({
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/content/services.json");
+  vi.doUnmock("@site-data/site/data/services.json");
   vi.resetModules();
 });
 
-function load(data: unknown, entries: unknown[] = []) {
+function load(data: Record<string, unknown>, entries: unknown[] = []) {
   vi.resetModules();
+  const { items, ...content } = data;
   vi.doUnmock("@site-data/site/content/services.json");
-  collection.entries = entries;
-  vi.doMock("@site-data/site/content/services.json", () => ({
-    default: data,
+  vi.doMock("@site-data/site/data/services.json", () => ({
+    default: { items },
   }));
+  vi.doMock("@site-data/site/content/services.json", () => ({
+    default: content,
+  }));
+  collection.entries = entries;
   return { result: import("./services") };
 }
 

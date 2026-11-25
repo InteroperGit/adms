@@ -1,3 +1,5 @@
+import type { ActionRailConfig } from "./actionRail";
+
 export type SiteMode = "setup" | "live";
 
 export interface MenuItem {
@@ -48,6 +50,10 @@ export interface ContactConfig {
   workHoursWeekend: string;
 }
 
+export interface CompanyConfig {
+  contacts: ContactConfig;
+}
+
 export interface HomeContent {
   sections: {
     about: SectionContent;
@@ -60,10 +66,11 @@ export interface HomeContent {
 export interface SiteConfig {
   mode: SiteMode;
   outputCatalog: string;
+  actionRails: ActionRailConfig;
   title: string;
   description: string;
   logoText: string;
-  contacts: ContactConfig;
+  company: CompanyConfig;
   integrations: {
     yandexMap: YandexMapConfig;
     yandexReviews: YandexReviewsConfig;

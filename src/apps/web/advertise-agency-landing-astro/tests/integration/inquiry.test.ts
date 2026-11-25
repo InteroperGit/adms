@@ -152,7 +152,9 @@ it("uses a native general inquiry link for unregistered form IDs", async () => {
 });
 
 it("keeps callback submission disabled with its privacy link", async () => {
-  const body = await render(ContactMenu, { phone: site.contacts.phone });
+  const body = await render(ContactMenu, {
+    phone: site.company.contacts.phone,
+  });
 
   const dialog = body.querySelector<HTMLDialogElement>("#callback-dialog")!;
   const form = dialog.querySelector("form")!;

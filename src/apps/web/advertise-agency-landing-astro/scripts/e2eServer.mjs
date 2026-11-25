@@ -57,6 +57,8 @@ for (const entry of validateContentManifest(templates)) {
   }
   if (path === "site/content/services.json") {
     value.copyApproved = overrides.services.copyApproved;
+  }
+  if (path === "site/data/services.json") {
     const itemOverride = overrides.services.item;
     const service = value.items.find((item) => item.id === itemOverride.id);
     if (!service) {

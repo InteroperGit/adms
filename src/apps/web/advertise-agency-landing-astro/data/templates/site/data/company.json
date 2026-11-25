@@ -5,5 +5,12 @@
       "label": "TEST_LABEL"
     }
   ],
-  "logoText": "TEST_LOGOTEXT"
+  "logoText": "TEST_LOGOTEXT",
+  "contacts": {
+    "phone": "TEST_PHONE",
+    "email": "test@example.com",
+    "address": "TEST_ADDRESS",
+    "workHours": "TEST_WORKHOURS",
+    "workHoursWeekend": "TEST_WORKHOURSWEEKEND"
+  }
 }

@@ -2,7 +2,6 @@
 import { expect, it } from "vitest";
 import seo from "../../tests/fixtures/content/site/content/seo.json";
 import settings from "../../tests/fixtures/content/site/settings/site.json";
-import contacts from "../../tests/fixtures/content/site/data/contacts.json";
 import company from "../../tests/fixtures/content/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
@@ -12,7 +11,6 @@ import { expectContentContract } from "../../tests/helpers/contentContract";
 import { parseContent } from "./parseContent";
 import {
   companyDataSchema,
-  contactsDataSchema,
   footerSchema,
   homeSchema,
   integrationsSchema,
@@ -25,7 +23,6 @@ import {
 const physical = {
   settings: siteSettingsSchema.parse(settings),
   seo: seoSchema.parse(seo),
-  contacts: contactsDataSchema.parse(contacts),
   company: companyDataSchema.parse(company),
   navigation: navigationSchema.parse(navigation),
   integrations: integrationsSchema.parse(integrations),

@@ -32,11 +32,11 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
           {homeContent.sections.contacts.panelTitle}
         </h3>
         <ContactInfo
-          address={site.contacts.address}
-          phone={site.contacts.phone}
-          email={site.contacts.email}
-          workHours={site.contacts.workHours}
-          workHoursWeekend={site.contacts.workHoursWeekend}
+          address={site.company.contacts.address}
+          phone={site.company.contacts.phone}
+          email={site.company.contacts.email}
+          workHours={site.company.contacts.workHours}
+          workHoursWeekend={site.company.contacts.workHoursWeekend}
         />
       </div>
     </div>
@@ -44,7 +44,9 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
       <ContactsMap
         enabled={site.integrations.yandexMap.enabled}
         src={site.integrations.yandexMap.src}
-        title={`Карта расположения ${site.logoText}: ${site.contacts.address}`}
+        title={`Карта расположения ${site.logoText}: ${
+          site.company.contacts.address
+        }`}
         fallback={site.integrations.yandexMap.fallback}
       />
     </div>

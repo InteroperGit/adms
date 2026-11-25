@@ -1,4 +1,7 @@
 {
   "mode": "setup",
-  "outputCatalog": "output"
+  "outputCatalog": "output",
+  "actionRails": {
+    "callReminderInterval": 30
+  }
 }

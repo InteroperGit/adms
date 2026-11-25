@@ -1,6 +1,5 @@
 import seo from "@site-data/site/content/seo.json";
 import siteSettings from "@site-data/site/settings/site.json";
-import contacts from "@site-data/site/data/contacts.json";
 import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
@@ -9,7 +8,6 @@ import type { SiteConfig } from "@/types/site";
 import { parseContent } from "@/validation/parseContent";
 import {
   companyDataSchema,
-  contactsDataSchema,
   footerSchema,
   integrationsSchema,
   navigationSchema,
@@ -30,11 +28,6 @@ const validatedSite = parseContent(
       `${source}/settings/site.json`,
     ),
     seo: parseContent(seoSchema, seo, `${source}/content/seo.json`),
-    contacts: parseContent(
-      contactsDataSchema,
-      contacts,
-      `${source}/data/contacts.json`,
-    ),
     company: parseContent(
       companyDataSchema,
       company,
