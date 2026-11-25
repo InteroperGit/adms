@@ -4,9 +4,10 @@
 import Button from "@/components/ui/Button.astro";
 import PhotoGrid from "@/components/ui/PhotoGrid.astro";
 import Section from "@/components/ui/Section.astro";
-// prettier-ignore
-import { productionAndGuarantees as content } from
-  "@/content/productionAndGuarantees";
+import {
+  productionAndGuarantees as data,
+  productionAndGuaranteesContent as content,
+} from "@/content/productionAndGuarantees";
 import type { ProductionItem } from "@/types/productionAndGuarantees";
 import { siteMode } from "@/content/siteMode";
 import ProductionGuidance from "./ProductionGuidance.astro";
@@ -14,28 +15,28 @@ import ProductionEvidenceGroup from "./evidence/ProductionEvidenceGroup.astro";
 import WarrantyTerms from "./warranty/WarrantyTerms.astro";
 import MaintenanceDetails from "./MaintenanceDetails.astro";
 
-const agencyCopyReady = content.copyApproved && siteMode === "live";
+const agencyCopyReady = data.copyApproved && siteMode === "live";
 const approvedItems = (items: ProductionItem[]) =>
   agencyCopyReady ? items.filter((item) => item.approval === "approved") : [];
 const groups = [
   {
-    title: "Производство",
-    items: approvedItems(content.productionOperations),
+    title: content.productionOperations.title,
+    items: approvedItems(data.productionOperations),
   },
-  { title: "Материалы", items: approvedItems(content.materials) },
+  { title: content.materials.title, items: approvedItems(data.materials) },
   {
-    title: "Проверки качества",
-    items: approvedItems(content.qualityChecks),
+    title: content.qualityChecks.title,
+    items: approvedItems(data.qualityChecks),
   },
 ];
-const warranties = content.warrantyTerms.filter(
+const warranties = data.warrantyTerms.filter(
   (term) => agencyCopyReady && term.approval === "approved",
 );
-const photos = content.photos.filter(
+const photos = data.photos.filter(
   (photo) => agencyCopyReady && photo.approval === "approved",
 );
 const maintenanceReady =
-  agencyCopyReady && content.maintenance.approval === "approved";
+  agencyCopyReady && data.maintenance.approval === "approved";
 ---
 
 <Section
@@ -44,9 +45,12 @@ const maintenanceReady =
   subtitle={content.introduction}
   background="none"
   headingClass="production-introduction"
-  ariaLabel="Гарантии и сопровождение заказа"
+  ariaLabel={content.ariaLabel}
 >
-  <ProductionGuidance items={content.guidance} />
+  <ProductionGuidance
+    items={content.guidance.items}
+    label={content.guidance.ariaLabel}
+  />
   <PhotoGrid
     photos={photos}
     class="production-photos"
@@ -62,17 +66,25 @@ const maintenanceReady =
         ),
     )}
   </div>
-  <WarrantyTerms terms={warranties} />
-  {maintenanceReady && <MaintenanceDetails maintenance={content.maintenance} />}
+  <WarrantyTerms
+    terms={warranties}
+    content={content.warranty}
+  />
+  {maintenanceReady && (
+    <MaintenanceDetails
+      maintenance={data.maintenance}
+      content={content.maintenance}
+    />
+  )}
   <div
     slot="action"
     class="production-action"
   >
     <Button
-      href={content.inquiryHref}
+      href={content.inquiry.href}
       size="lg"
     >
-      Задать вопрос
+      {content.inquiry.label}
     </Button>
   </div>
 </Section>

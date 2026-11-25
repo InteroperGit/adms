@@ -2,20 +2,36 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
-import { productionAndGuarantees } from "./productionAndGuarantees";
+import {
+  productionAndGuarantees,
+  productionAndGuaranteesContent,
+} from "./productionAndGuarantees";
 
 const fixture = JSON.parse(
   await readFile(
     resolve(
-      "tests/fixtures/content/site/content/" + "productionAndGuarantees.json",
+      "tests/fixtures/content/site/data/" + "productionAndGuarantees.json",
     ),
     "utf8",
   ),
 ) as typeof productionAndGuarantees;
 
 afterEach(() => {
+  vi.doUnmock("@site-data/site/data/productionAndGuarantees.json");
   vi.doUnmock("@site-data/site/content/productionAndGuarantees.json");
   vi.resetModules();
+});
+
+it("rejects missing interface text in the content file", async () => {
+  vi.resetModules();
+  vi.doMock("@site-data/site/content/productionAndGuarantees.json", () => ({
+    default: { ...productionAndGuaranteesContent, ariaLabel: "" },
+  }));
+
+  await expect(import("./productionAndGuarantees")).rejects.toThrow(
+    "Invalid content in data/content/data/site/content/" +
+      "productionAndGuarantees.json",
+  );
 });
 
 it("exports authored item IDs, order and optional empty photos", () => {
@@ -41,12 +57,12 @@ it("rejects a warranty missing required content", async () => {
     return missingCoverage;
   });
   vi.resetModules();
-  vi.doMock("@site-data/site/content/productionAndGuarantees.json", () => ({
+  vi.doMock("@site-data/site/data/productionAndGuarantees.json", () => ({
     default: { ...fixture, warrantyTerms },
   }));
 
   await expect(import("./productionAndGuarantees")).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/" +
+    "Invalid content in data/content/data/site/data/" +
       "productionAndGuarantees.json",
   );
 });
@@ -56,13 +72,12 @@ it("rejects an unsupported warranty source type", async () => {
     index === 0 ? { ...term, sourceType: "unknown" } : term,
   );
   vi.resetModules();
-  vi.doMock("@site-data/site/content/productionAndGuarantees.json", () => ({
+  vi.doMock("@site-data/site/data/productionAndGuarantees.json", () => ({
     default: { ...fixture, warrantyTerms },
   }));
 
   await expect(import("./productionAndGuarantees")).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/" +
+    "Invalid content in data/content/data/site/data/" +
       "productionAndGuarantees.json",
   );
 });
-

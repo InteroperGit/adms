@@ -2,65 +2,40 @@
   "demoNotice": "TEST_DEMONOTICE",
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
-  "guidance": [
-    {
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "icon": "TEST_ICON"
-    }
-  ],
-  "copyApproved": false,
-  "approvalSource": null,
-  "pendingInputs": ["TEST_PENDINGINPUTS"],
-  "productionOperations": [
-    {
-      "id": "TEST_ID",
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "evidence": "TEST_EVIDENCE",
-      "approval": "TEST_APPROVAL"
-    }
-  ],
-  "materials": [
-    {
-      "id": "TEST_ID",
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "evidence": "TEST_EVIDENCE",
-      "approval": "TEST_APPROVAL"
-    }
-  ],
-  "qualityChecks": [
-    {
-      "id": "TEST_ID",
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "evidence": "TEST_EVIDENCE",
-      "approval": "TEST_APPROVAL"
-    }
-  ],
-  "photos": [],
-  "warrantyTerms": [
-    {
-      "id": "TEST_ID",
-      "title": "TEST_TITLE",
-      "coverage": "TEST_COVERAGE",
-      "duration": "TEST_DURATION",
-      "starts": "TEST_STARTS",
-      "conditions": ["TEST_CONDITIONS"],
-      "exclusions": ["TEST_EXCLUSIONS"],
-      "claimRoute": "TEST_CLAIMROUTE",
-      "sourceType": "TEST_SOURCETYPE",
-      "source": "TEST_SOURCE",
-      "approval": "TEST_APPROVAL"
-    }
-  ],
-  "maintenance": {
-    "scope": ["TEST_SCOPE"],
-    "customerResponsibilities": ["TEST_CUSTOMERRESPONSIBILITIES"],
-    "pricing": "TEST_PRICING",
-    "requestRoute": "TEST_REQUESTROUTE",
-    "approval": "TEST_APPROVAL"
+  "ariaLabel": "TEST_ARIALABEL",
+  "guidance": {
+    "ariaLabel": "TEST_GUIDANCEARIALABEL",
+    "items": [
+      {
+        "title": "TEST_TITLE",
+        "description": "TEST_DESCRIPTION",
+        "icon": "/icons/guarantees/production.svg"
+      }
+    ]
   },
-  "inquiryHref": "/test-destination"
+  "productionOperations": {
+    "title": "TEST_PRODUCTIONTITLE"
+  },
+  "materials": {
+    "title": "TEST_MATERIALSTITLE"
+  },
+  "qualityChecks": {
+    "title": "TEST_QUALITYCHECKSTITLE"
+  },
+  "warranty": {
+    "title": "TEST_WARRANTYTITLE",
+    "coverage": "TEST_COVERAGELABEL",
+    "duration": "TEST_DURATIONLABEL",
+    "starts": "TEST_STARTSLABEL",
+    "conditions": "TEST_CONDITIONSLABEL",
+    "exclusions": "TEST_EXCLUSIONSLABEL"
+  },
+  "maintenance": {
+    "title": "TEST_MAINTENANCETITLE",
+    "customerResponsibilities": "TEST_CUSTOMERRESPONSIBILITIESLABEL"
+  },
+  "inquiry": {
+    "label": "TEST_INQUIRYLABEL",
+    "href": "/#order-inquiry"
+  }
 }

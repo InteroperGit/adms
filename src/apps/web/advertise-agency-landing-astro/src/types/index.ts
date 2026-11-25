@@ -54,6 +54,7 @@ export type {
   WarrantyTerm,
   MaintenanceContent,
   ProductionAndGuaranteesContent,
+  ProductionAndGuaranteesData,
 } from "./productionAndGuarantees";
 
 export type {

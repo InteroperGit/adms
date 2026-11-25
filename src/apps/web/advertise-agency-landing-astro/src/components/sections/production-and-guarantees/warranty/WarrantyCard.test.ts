@@ -1,12 +1,18 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./WarrantyCard.astro";
-import { productionAndGuarantees } from "@/content/productionAndGuarantees";
+import {
+  productionAndGuarantees,
+  productionAndGuaranteesContent,
+} from "@/content/productionAndGuarantees";
 import { render } from "../../../../../tests/helpers/render";
 
 it("renders warranty periods, conditions and claim route", async () => {
   const term = productionAndGuarantees.warrantyTerms[0];
-  const body = await render(Component, { term });
+  const body = await render(Component, {
+    content: productionAndGuaranteesContent.warranty,
+    term,
+  });
   const card = body.querySelector(":scope > article");
 
   expect(card).toHaveClass("card-surface", "warranty-card");

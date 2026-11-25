@@ -1,12 +1,16 @@
 ---
-import type { WarrantyTerm } from "@/types/productionAndGuarantees";
+import type {
+  ProductionAndGuaranteesContent,
+  WarrantyTerm,
+} from "@/types/productionAndGuarantees";
 import WarrantyCard from "./WarrantyCard.astro";
 
 interface Props {
   terms: WarrantyTerm[];
+  content: ProductionAndGuaranteesContent["warranty"];
 }
 
-const { terms } = Astro.props;
+const { terms, content } = Astro.props;
 ---
 
 {terms.length > 0 && (
@@ -14,10 +18,13 @@ const { terms } = Astro.props;
     class="warranty-group"
     aria-labelledby="warranty-heading"
   >
-    <h3 id="warranty-heading">Гарантия</h3>
+    <h3 id="warranty-heading">{content.title}</h3>
     <div class="warranty-cards">
       {terms.map((term) => (
-        <WarrantyCard term={term} />
+        <WarrantyCard
+          term={term}
+          content={content}
+        />
       ))}
     </div>
   </section>

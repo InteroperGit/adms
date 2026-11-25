@@ -6,17 +6,18 @@ import CardCarousel from "../../ui/carousel/card-carousel/CardCarousel.astro";
 import GuidanceCard from "./GuidanceCard.astro";
 
 interface Props {
-  items: ProductionAndGuaranteesContent["guidance"];
+  items: ProductionAndGuaranteesContent["guidance"]["items"];
+  label: string;
 }
 
-const { items } = Astro.props;
+const { items, label } = Astro.props;
 ---
 
 <div class="production-guidance">
   <CardCarousel
     Item={GuidanceCard}
     items={items}
-    label="Наши гарантии"
+    label={label}
   />
 </div>
 

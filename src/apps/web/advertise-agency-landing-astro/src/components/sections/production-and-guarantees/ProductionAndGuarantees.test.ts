@@ -3,6 +3,9 @@ import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./ProductionAndGuarantees.astro";
 import { render } from "../../../../tests/helpers/render";
+// prettier-ignore
+import { productionAndGuaranteesContent } from
+  "@/content/productionAndGuarantees";
 
 const approval = vi.hoisted(() => ({ enabled: false }));
 
@@ -12,6 +15,7 @@ vi.mock("@/content/productionAndGuarantees", async (importOriginal) => {
   const content = actual.productionAndGuarantees;
 
   return {
+    productionAndGuaranteesContent: actual.productionAndGuaranteesContent,
     get productionAndGuarantees() {
       const approve = <T extends { approval: "draft" | "approved" }>(
         item: T,
@@ -81,4 +85,13 @@ it("shows approved production evidence and service details", async () => {
   );
   expect(body.querySelector(".warranty-group")).toBeInTheDocument();
   expect(body.querySelector(".maintenance-group")).toBeInTheDocument();
+  expect(body.querySelector(".production-groups")).toHaveTextContent(
+    productionAndGuaranteesContent.materials.title,
+  );
+  expect(body.querySelector(".warranty-card")).toHaveTextContent(
+    productionAndGuaranteesContent.warranty.coverage,
+  );
+  expect(body.querySelector(".maintenance-group")).toHaveTextContent(
+    productionAndGuaranteesContent.maintenance.title,
+  );
 });

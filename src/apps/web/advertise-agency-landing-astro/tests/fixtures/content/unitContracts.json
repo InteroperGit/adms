@@ -233,16 +233,6 @@
     ]
   },
   "production-and-guarantees": {
-    "demoNotice": "TEST_DEMONOTICE",
-    "heading": "TEST_HEADING",
-    "introduction": "TEST_INTRODUCTION",
-    "guidance": [
-      {
-        "title": "TEST_TITLE",
-        "description": "TEST_DESCRIPTION",
-        "icon": "/icons/guarantees/production.svg"
-      }
-    ],
     "copyApproved": false,
     "approvalSource": null,
     "pendingInputs": ["TEST_PENDINGINPUTS"],
@@ -295,8 +285,7 @@
       "pricing": "TEST_PRICING",
       "requestRoute": "TEST_REQUESTROUTE",
       "approval": "draft"
-    },
-    "inquiryHref": "/#order-inquiry"
+    }
   },
   "business-solutions": {
     "heading": "TEST_HEADING",

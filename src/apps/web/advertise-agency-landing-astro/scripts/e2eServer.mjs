@@ -76,7 +76,7 @@ for (const entry of validateContentManifest(templates)) {
     }
     project.article.content.push(...overrides.projectBlocks);
   }
-  if (path === "site/content/productionAndGuarantees.json") {
+  if (path === "site/data/productionAndGuarantees.json") {
     // Publish just two synthetic panels for browser interaction checks.
     value.copyApproved = true;
     value.approvalSource = "Synthetic E2E fixture";

@@ -1,13 +1,17 @@
 ---
 // Present the coverage, conditions and claim route of a warranty.
 import Card from "@/components/ui/Card.astro";
-import type { WarrantyTerm } from "@/types/productionAndGuarantees";
+import type {
+  ProductionAndGuaranteesContent,
+  WarrantyTerm,
+} from "@/types/productionAndGuarantees";
 
 interface Props {
   term: WarrantyTerm;
+  content: ProductionAndGuaranteesContent["warranty"];
 }
 
-const { term } = Astro.props;
+const { term, content } = Astro.props;
 ---
 
 <Card
@@ -18,25 +22,25 @@ const { term } = Astro.props;
   <h4>{term.title}</h4>
   <dl>
     <div>
-      <dt>Покрытие</dt>
+      <dt>{content.coverage}</dt>
       <dd>{term.coverage}</dd>
     </div>
     <div>
-      <dt>Срок</dt>
+      <dt>{content.duration}</dt>
       <dd>{term.duration}</dd>
     </div>
     <div>
-      <dt>Начало</dt>
+      <dt>{content.starts}</dt>
       <dd>{term.starts}</dd>
     </div>
   </dl>
-  <h5>Условия</h5>
+  <h5>{content.conditions}</h5>
   <ul>
     {term.conditions.map((item) => (
       <li>{item}</li>
     ))}
   </ul>
-  <h5>Исключения</h5>
+  <h5>{content.exclusions}</h5>
   <ul>
     {term.exclusions.map((item) => (
       <li>{item}</li>

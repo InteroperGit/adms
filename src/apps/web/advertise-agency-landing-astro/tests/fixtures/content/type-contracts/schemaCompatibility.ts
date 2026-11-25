@@ -55,7 +55,7 @@ export type Pricing = AssertContract<
 export type Production = AssertContract<
   SameContract<
     z.output<typeof productionAndGuaranteesSchema>,
-    Domain.ProductionAndGuaranteesContent
+    Domain.ProductionAndGuaranteesData
   >
 >;
 export type Project = AssertContract<

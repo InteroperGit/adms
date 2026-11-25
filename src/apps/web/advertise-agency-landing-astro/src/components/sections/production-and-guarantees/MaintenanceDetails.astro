@@ -3,24 +3,29 @@
 import type { MaintenanceContent as MaintenanceData } from
   "@/types/productionAndGuarantees";
 
+// prettier-ignore
+import type { ProductionAndGuaranteesContent } from
+  "@/types/productionAndGuarantees";
+
 interface Props {
   maintenance: MaintenanceData;
+  content: ProductionAndGuaranteesContent["maintenance"];
 }
 
-const { maintenance } = Astro.props;
+const { maintenance, content } = Astro.props;
 ---
 
 <section
   class="maintenance-group"
   aria-labelledby="maintenance-heading"
 >
-  <h3 id="maintenance-heading">Обслуживание</h3>
+  <h3 id="maintenance-heading">{content.title}</h3>
   <ul>
     {maintenance.scope.map((item) => (
       <li>{item}</li>
     ))}
   </ul>
-  <h4>Что требуется от заказчика</h4>
+  <h4>{content.customerResponsibilities}</h4>
   <ul>
     {maintenance.customerResponsibilities.map((item) => (
       <li>{item}</li>

@@ -2,16 +2,6 @@
 import type * as Domain from "@/types/productionAndGuarantees";
 
 export const value = {
-  demoNotice: "TEST_DEMONOTICE",
-  heading: "TEST_HEADING",
-  introduction: "TEST_INTRODUCTION",
-  guidance: [
-    {
-      title: "TEST_TITLE",
-      description: "TEST_DESCRIPTION",
-      icon: "/icons/guarantees/production.svg",
-    },
-  ],
   copyApproved: false,
   approvalSource: null,
   pendingInputs: ["TEST_PENDINGINPUTS"],
@@ -65,13 +55,12 @@ export const value = {
     requestRoute: "TEST_REQUESTROUTE",
     approval: "draft",
   },
-  inquiryHref: "/#order-inquiry",
-} satisfies Domain.ProductionAndGuaranteesContent;
+} satisfies Domain.ProductionAndGuaranteesData;
 
 export const ProductionApproval = value.maintenance
   .approval satisfies Domain.ProductionApproval;
-export const ProductionGuidanceIcon = value.guidance[0]
-  .icon satisfies Domain.ProductionGuidanceIcon;
+export const ProductionGuidanceIcon =
+  "/icons/guarantees/production.svg" satisfies Domain.ProductionGuidanceIcon;
 export const ProductionPhoto = {
   src: "/fixture.svg",
   alt: "Fixture workshop",
@@ -89,8 +78,38 @@ export const WarrantyTerm = value
 export const MaintenanceContent =
   value.maintenance satisfies Domain.MaintenanceContent;
 
+export const content = {
+  demoNotice: "TEST_DEMONOTICE",
+  heading: "TEST_HEADING",
+  introduction: "TEST_INTRODUCTION",
+  ariaLabel: "TEST_ARIALABEL",
+  guidance: {
+    ariaLabel: "TEST_LABEL",
+    items: [
+      {
+        title: "TEST_TITLE",
+        description: "TEST_DESCRIPTION",
+        icon: "/icons/guarantees/production.svg",
+      },
+    ],
+  },
+  productionOperations: { title: "TEST_TITLE" },
+  materials: { title: "TEST_TITLE" },
+  qualityChecks: { title: "TEST_TITLE" },
+  warranty: {
+    title: "TEST_TITLE",
+    coverage: "TEST_COVERAGE",
+    duration: "TEST_DURATION",
+    starts: "TEST_STARTS",
+    conditions: "TEST_CONDITIONS",
+    exclusions: "TEST_EXCLUSIONS",
+  },
+  maintenance: { title: "TEST_TITLE", customerResponsibilities: "TEST_LABEL" },
+  inquiry: { label: "TEST_LABEL", href: "/#order-inquiry" },
+} satisfies Domain.ProductionAndGuaranteesContent;
+
 export const invalid = {
-  ...value,
-  // @ts-expect-error inquiryHref must retain its domain type.
-  inquiryHref: "/wrong",
+  ...content,
+  // @ts-expect-error inquiry href must retain its domain type.
+  inquiry: { label: "TEST_LABEL", href: "/wrong" },
 } satisfies Domain.ProductionAndGuaranteesContent;

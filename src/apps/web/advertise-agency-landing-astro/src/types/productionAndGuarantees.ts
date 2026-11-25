@@ -52,11 +52,31 @@ export interface ProductionAndGuaranteesContent {
   demoNotice: string;
   heading: string;
   introduction: string;
+  ariaLabel: string;
   guidance: {
+    ariaLabel: string;
+    items: {
+      title: string;
+      description: string;
+      icon: ProductionGuidanceIcon;
+    }[];
+  };
+  productionOperations: { title: string };
+  materials: { title: string };
+  qualityChecks: { title: string };
+  warranty: {
     title: string;
-    description: string;
-    icon: ProductionGuidanceIcon;
-  }[];
+    coverage: string;
+    duration: string;
+    starts: string;
+    conditions: string;
+    exclusions: string;
+  };
+  maintenance: { title: string; customerResponsibilities: string };
+  inquiry: { label: string; href: "/#order-inquiry" };
+}
+
+export interface ProductionAndGuaranteesData {
   copyApproved: boolean;
   approvalSource: string | null;
   pendingInputs: string[];
@@ -66,5 +86,4 @@ export interface ProductionAndGuaranteesContent {
   photos: ProductionPhoto[];
   warrantyTerms: WarrantyTerm[];
   maintenance: MaintenanceContent;
-  inquiryHref: "/#order-inquiry";
 }

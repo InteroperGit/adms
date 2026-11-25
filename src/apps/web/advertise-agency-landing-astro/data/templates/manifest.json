@@ -140,6 +140,11 @@
       "path": "site/content/seo.json",
       "kind": "json",
       "output": "site/content/seo.json"
+    },
+    {
+      "path": "site/data/productionAndGuarantees.json",
+      "kind": "json",
+      "output": "site/data/productionAndGuarantees.json"
     }
   ],
   "placeholders": {

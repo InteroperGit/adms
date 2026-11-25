@@ -1,5 +1,9 @@
 // Browser contracts for publication gates and guidance card states.
 import { expect, test } from "./fixtures";
+// prettier-ignore
+import content from
+  "../fixtures/content/site/content/productionAndGuarantees.json"
+  with { type: "json" };
 
 const GUIDANCE_CARD_COUNT = 6;
 const MOUSE_DRAG_DISTANCE_PX = 320;
@@ -23,7 +27,10 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   const cards = carousel.locator(".production-card");
   const controls = carousel.locator(".card-carousel-controls");
   await expect(cards).toHaveCount(GUIDANCE_CARD_COUNT);
-  await expect(carousel).toHaveAttribute("aria-label", "Наши гарантии");
+  await expect(carousel).toHaveAttribute(
+    "aria-label",
+    content.guidance.ariaLabel,
+  );
   await expect(section.locator(".production-photos")).toHaveCount(0);
   await expect(section.locator(".warranty-group")).toHaveCount(1);
   await expect(section.locator(".production-group")).toHaveCount(1);

@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 // prettier-ignore
-import type { ProductionAndGuaranteesContent } from
+import type { ProductionAndGuaranteesContent, ProductionAndGuaranteesData } from
   '../types/productionAndGuarantees';
 import { mediaSource, text, uniqueValues } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
@@ -76,22 +76,58 @@ const maintenance = z
   })
   .strict();
 
-export const productionAndGuaranteesSchema = z
+export const productionAndGuaranteesContentSchema = z
   .object({
     demoNotice: text,
     heading: text,
     introduction: text,
+    ariaLabel: text,
     guidance: z
-      .array(
-        z
-          .object({
-            title: text,
-            description: text,
-            icon: z.enum(guaranteeIcons),
-          })
-          .strict(),
-      )
-      .min(1),
+      .object({
+        ariaLabel: text,
+        items: z
+          .array(
+            z
+              .object({
+                title: text,
+                description: text,
+                icon: z.enum(guaranteeIcons),
+              })
+              .strict(),
+          )
+          .min(1),
+      })
+      .strict(),
+    productionOperations: z.object({ title: text }).strict(),
+    materials: z.object({ title: text }).strict(),
+    qualityChecks: z.object({ title: text }).strict(),
+    warranty: z
+      .object({
+        title: text,
+        coverage: text,
+        duration: text,
+        starts: text,
+        conditions: text,
+        exclusions: text,
+      })
+      .strict(),
+    maintenance: z
+      .object({
+        title: text,
+        customerResponsibilities: text,
+      })
+      .strict(),
+    inquiry: z
+      .object({
+        label: text,
+        href: z.literal("/#order-inquiry"),
+      })
+      .strict(),
+  })
+  .strict();
+
+export const productionAndGuaranteesSchema = z
+  .object({
     copyApproved: z.boolean(),
     approvalSource: text.nullable(),
     pendingInputs: z.array(text),
@@ -101,7 +137,6 @@ export const productionAndGuaranteesSchema = z
     photos: z.array(photo),
     warrantyTerms: z.array(warranty).min(1),
     maintenance,
-    inquiryHref: z.literal("/#order-inquiry"),
   })
   .strict()
   .superRefine((value, context) => {
@@ -143,6 +178,13 @@ export const productionAndGuaranteesSchema = z
 export type ProductionAndGuaranteesSchemaContract = AssertContract<
   SameContract<
     z.output<typeof productionAndGuaranteesSchema>,
+    ProductionAndGuaranteesData
+  >
+>;
+
+export type ProductionAndGuaranteesContentSchemaContract = AssertContract<
+  SameContract<
+    z.output<typeof productionAndGuaranteesContentSchema>,
     ProductionAndGuaranteesContent
   >
 >;
