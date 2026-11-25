@@ -23,7 +23,7 @@ const moves = [
     "content/productionAndGuarantees.json",
   ],
   ["sections/offers.json", "content/offers.json"],
-  ["pages/projects.json", "content/projectCatalog.json"],
+  ["pages/projects.json", "content/projects.json"],
   ["pages/legal/privacyPolicy.json", "content/legal/privacyPolicy.json"],
   ["pages/legal/termsOfUse.json", "content/legal/termsOfUse.json"],
 ];

@@ -127,9 +127,9 @@
       "output": "site/settings/integrations.json"
     },
     {
-      "path": "site/content/projectCatalog.json",
+      "path": "site/content/projects.json",
       "kind": "json",
-      "output": "site/content/projectCatalog.json"
+      "output": "site/content/projects.json"
     },
     {
       "path": "site/settings/site.json",

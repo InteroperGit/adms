@@ -167,7 +167,7 @@ try {
 
   const hyphenatedManifest = structuredClone(productionManifest);
   const renamedEntry = hyphenatedManifest.files.find(
-    (entry) => entry.path === "site/content/projectCatalog.json",
+    (entry) => entry.path === "site/content/projects.json",
   );
   renamedEntry.path = "site/pages/project-catalog.json";
   renamedEntry.output = renamedEntry.path;
