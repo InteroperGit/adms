@@ -1,10 +1,10 @@
 // The action rail export parses its versioned configuration strictly.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/sections/actionRail.json";
+import fixture from "@site-data/site/settings/contacts.json";
 import { actionRail } from "./actionRail";
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/sections/actionRail.json");
+  vi.doUnmock("@site-data/site/settings/contacts.json");
   vi.resetModules();
 });
 
@@ -15,7 +15,7 @@ it("exports the configured call reminder interval", () => {
 
 it("rejects malformed settings at the content export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/sections/actionRail.json", () => ({
+  vi.doMock("@site-data/site/settings/contacts.json", () => ({
     default: { callReminderIntervalSeconds: 29 },
   }));
 

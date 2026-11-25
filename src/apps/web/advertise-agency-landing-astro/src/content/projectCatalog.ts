@@ -1,4 +1,4 @@
-import data from "@site-data/site/pages/projects.json";
+import data from "@site-data/site/content/projectCatalog.json";
 import { parseContent } from "@/validation/parseContent";
 import { projectCatalogSchema } from "@/validation/projectCatalog";
 
@@ -6,5 +6,5 @@ import { projectCatalogSchema } from "@/validation/projectCatalog";
 export const projectCatalogSettings = parseContent(
   projectCatalogSchema,
   data,
-  "data/content/data/site/pages/projects.json",
+  "data/content/data/site/content/projectCatalog.json",
 );

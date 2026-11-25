@@ -1,4 +1,4 @@
-import data from "@site-data/site/sections/faq.json";
+import data from "@site-data/site/content/faq.json";
 import { faqSchema } from "../validation/faq";
 import { parseContent } from "../validation/parseContent";
 
@@ -6,5 +6,5 @@ import { parseContent } from "../validation/parseContent";
 export const faq = parseContent(
   faqSchema,
   data,
-  "data/content/data/site/sections/faq.json",
+  "data/content/data/site/content/faq.json",
 );

@@ -1,4 +1,4 @@
-import data from "@site-data/site/lists/projects.json";
+import data from "@site-data/site/data/projects.json";
 import { getCollection, render } from "astro:content";
 import { createProjectSchemas } from "../validation/projects";
 import { projectCategories } from "./projectCategories";
@@ -19,7 +19,7 @@ const projectSchemas = createProjectSchemas(
 const records = parseContent(
   projectSchemas.projectRecordsSchema,
   data,
-  "data/content/data/site/lists/projects.json",
+  "data/content/data/site/data/projects.json",
 );
 const entries = await getCollection("projectArticles");
 const articleById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -45,7 +45,7 @@ const resolved = await Promise.all(
 export const projectRecords = parseContent(
   projectSchemas.projectsSchema,
   resolved,
-  "data/content/data/site/lists/projects.json",
+  "data/content/data/site/data/projects.json",
 );
 projectRecords.forEach((project) =>
   assertPublicationPolicy(

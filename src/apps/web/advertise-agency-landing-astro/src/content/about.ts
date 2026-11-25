@@ -1,5 +1,7 @@
 // src/content/about.ts
-import aboutData from "@site-data/site/sections/about.json";
+import aboutCopy from "@site-data/site/content/about.json";
+import aboutDataValues from "@site-data/site/data/company.json";
+const aboutData = { ...aboutCopy, ...aboutDataValues };
 import type { AboutContent } from "@/types";
 import { parseContent } from "@/validation/parseContent";
 import { aboutSchema } from "@/validation/about";
@@ -7,5 +9,5 @@ import { aboutSchema } from "@/validation/about";
 export const about: AboutContent = parseContent(
   aboutSchema,
   aboutData,
-  "data/content/data/site/sections/about.json",
+  "data/content/data/site/content/about.json",
 );

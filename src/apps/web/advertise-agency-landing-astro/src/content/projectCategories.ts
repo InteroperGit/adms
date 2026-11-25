@@ -1,4 +1,4 @@
-import data from "@site-data/site/lists/projectCategories.json";
+import data from "@site-data/site/data/projectCategories.json";
 import { z } from "astro/zod";
 import type { ProjectCategory, ProjectCategoryConfig } from "@/types/project";
 

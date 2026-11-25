@@ -4,7 +4,7 @@ import fixture from "../../tests/fixtures/content/projectCategories.json";
 import { getProjectCategory, projectCategories } from "./projectCategories";
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/lists/projectCategories.json");
+  vi.doUnmock("@site-data/site/data/projectCategories.json");
   vi.resetModules();
 });
 
@@ -28,7 +28,7 @@ it.each(
   ].map((data) => ({ data })),
 )("rejects invalid registry data: $data", async ({ data }) => {
   vi.resetModules();
-  vi.doMock("@site-data/site/lists/projectCategories.json", () => ({
+  vi.doMock("@site-data/site/data/projectCategories.json", () => ({
     default: data,
   }));
   await expect(import("./projectCategories")).rejects.toThrow();
@@ -36,7 +36,7 @@ it.each(
 
 it("reports duplicate slugs at the offending registry index", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/lists/projectCategories.json", () => ({
+  vi.doMock("@site-data/site/data/projectCategories.json", () => ({
     default: [fixture[0], fixture[0]],
   }));
   await expect(import("./projectCategories")).rejects.toMatchObject({

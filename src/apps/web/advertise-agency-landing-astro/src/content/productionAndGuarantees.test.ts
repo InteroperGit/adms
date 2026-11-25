@@ -7,14 +7,14 @@ import { productionAndGuarantees } from "./productionAndGuarantees";
 const fixture = JSON.parse(
   await readFile(
     resolve(
-      "tests/fixtures/content/site/sections/" + "productionAndGuarantees.json",
+      "tests/fixtures/content/site/content/" + "productionAndGuarantees.json",
     ),
     "utf8",
   ),
 ) as typeof productionAndGuarantees;
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/sections/productionAndGuarantees.json");
+  vi.doUnmock("@site-data/site/content/productionAndGuarantees.json");
   vi.resetModules();
 });
 
@@ -41,12 +41,12 @@ it("rejects a warranty missing required content", async () => {
     return missingCoverage;
   });
   vi.resetModules();
-  vi.doMock("@site-data/site/sections/productionAndGuarantees.json", () => ({
+  vi.doMock("@site-data/site/content/productionAndGuarantees.json", () => ({
     default: { ...fixture, warrantyTerms },
   }));
 
   await expect(import("./productionAndGuarantees")).rejects.toThrow(
-    "Invalid content in data/content/data/site/sections/" +
+    "Invalid content in data/content/data/site/content/" +
       "productionAndGuarantees.json",
   );
 });
@@ -56,12 +56,13 @@ it("rejects an unsupported warranty source type", async () => {
     index === 0 ? { ...term, sourceType: "unknown" } : term,
   );
   vi.resetModules();
-  vi.doMock("@site-data/site/sections/productionAndGuarantees.json", () => ({
+  vi.doMock("@site-data/site/content/productionAndGuarantees.json", () => ({
     default: { ...fixture, warrantyTerms },
   }));
 
   await expect(import("./productionAndGuarantees")).rejects.toThrow(
-    "Invalid content in data/content/data/site/sections/" +
+    "Invalid content in data/content/data/site/content/" +
       "productionAndGuarantees.json",
   );
 });
+

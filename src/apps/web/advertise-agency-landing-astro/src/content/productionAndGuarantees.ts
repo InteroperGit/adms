@@ -1,4 +1,4 @@
-import data from "@site-data/site/sections/productionAndGuarantees.json";
+import data from "@site-data/site/content/productionAndGuarantees.json";
 import { parseContent } from "../validation/parseContent";
 // prettier-ignore
 import { productionAndGuaranteesSchema } from
@@ -8,5 +8,5 @@ import { productionAndGuaranteesSchema } from
 export const productionAndGuarantees = parseContent(
   productionAndGuaranteesSchema,
   data,
-  "data/content/data/site/sections/productionAndGuarantees.json",
+  "data/content/data/site/content/productionAndGuarantees.json",
 );

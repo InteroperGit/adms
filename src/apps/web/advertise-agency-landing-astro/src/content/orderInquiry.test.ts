@@ -1,10 +1,10 @@
 // Keep export validation separate from browser submission.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/pages/orderInquiry.json";
+import fixture from "@site-data/site/content/orderInquiry.json";
 import { orderInquiry } from "./orderInquiry";
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/pages/orderInquiry.json");
+  vi.doUnmock("@site-data/site/content/orderInquiry.json");
   vi.resetModules();
 });
 
@@ -19,18 +19,18 @@ it("exports authored copy, field settings and disabled delivery", () => {
 it("rejects missing required inquiry copy at the export boundary", async () => {
   const { title: _title, ...missingTitle } = fixture;
   vi.resetModules();
-  vi.doMock("@site-data/site/pages/orderInquiry.json", () => ({
+  vi.doMock("@site-data/site/content/orderInquiry.json", () => ({
     default: missingTitle,
   }));
 
   await expect(import("./orderInquiry")).rejects.toThrow(
-    "Invalid content in data/content/data/site/pages/orderInquiry.json",
+    "Invalid content in data/content/data/site/content/orderInquiry.json",
   );
 });
 
 it("rejects a malformed delivery endpoint at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/pages/orderInquiry.json", () => ({
+  vi.doMock("@site-data/site/content/orderInquiry.json", () => ({
     default: {
       ...fixture,
       submission: { ...fixture.submission, endpoint: "http://invalid.test" },
@@ -38,6 +38,6 @@ it("rejects a malformed delivery endpoint at the export boundary", async () => {
   }));
 
   await expect(import("./orderInquiry")).rejects.toThrow(
-    "Invalid content in data/content/data/site/pages/orderInquiry.json",
+    "Invalid content in data/content/data/site/content/orderInquiry.json",
   );
 });

@@ -1,4 +1,4 @@
-import data from "@site-data/site/sections/pricing.json";
+import data from "@site-data/site/content/pricing.json";
 import { projects } from "./projects";
 import { createPricingSchema } from "../validation/pricing";
 import { parseContent } from "../validation/parseContent";
@@ -16,7 +16,7 @@ export const pricing = parseContent(
       .map((project) => `/projects/${project.id}`),
   ),
   data,
-  "data/content/data/site/sections/pricing.json",
+  "data/content/data/site/content/pricing.json",
 );
 
 export const publishedPricingExamples = getPublishedPricingExamples(pricing);

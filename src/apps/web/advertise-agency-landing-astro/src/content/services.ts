@@ -1,4 +1,6 @@
-import data from "@site-data/site/lists/services.json";
+import dataContent from "@site-data/site/content/services.json";
+import dataMeta from "@site-data/site/data/services.json";
+const data = { ...dataMeta, ...dataContent };
 import { getCollection, render } from "astro:content";
 import {
   createServiceRecordsSchema,
@@ -23,7 +25,7 @@ const servicePaths = data.items.flatMap((item) =>
 const records = parseContent(
   createServiceRecordsSchema(servicePaths),
   data,
-  "data/content/data/site/lists/services.json",
+  "data/content/data/site/content/services.json",
 );
 const entries = await getCollection("serviceArticles");
 const articleById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -59,7 +61,7 @@ const items = await Promise.all(
 export const services = parseContent(
   createServicesSchema(servicePaths),
   { ...records, items },
-  "data/content/data/site/lists/services.json",
+  "data/content/data/site/content/services.json",
 );
 services.items.forEach((service) =>
   assertPublicationPolicy(

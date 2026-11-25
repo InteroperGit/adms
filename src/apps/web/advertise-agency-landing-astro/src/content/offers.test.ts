@@ -1,10 +1,10 @@
 // Offer exports preserve authored order and derive enabled items consistently.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/sections/offers.json";
+import fixture from "@site-data/site/content/offers.json";
 import { enabledOffers, offers } from "./offers";
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/sections/offers.json");
+  vi.doUnmock("@site-data/site/content/offers.json");
   vi.resetModules();
 });
 
@@ -18,7 +18,7 @@ it("exports normalized offers with source IDs and order", () => {
 
 it("filters disabled offers without reordering enabled items", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/sections/offers.json", () => ({
+  vi.doMock("@site-data/site/content/offers.json", () => ({
     default: {
       ...fixture,
       items: fixture.items.map((item, index) => ({
@@ -39,11 +39,11 @@ it("filters disabled offers without reordering enabled items", async () => {
 
 it("rejects an invalid offer interval at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/sections/offers.json", () => ({
+  vi.doMock("@site-data/site/content/offers.json", () => ({
     default: { ...fixture, intervalMs: 4999 },
   }));
 
   await expect(import("./offers")).rejects.toThrow(
-    "Invalid content in data/content/data/site/sections/offers.json",
+    "Invalid content in data/content/data/site/content/offers.json",
   );
 });
