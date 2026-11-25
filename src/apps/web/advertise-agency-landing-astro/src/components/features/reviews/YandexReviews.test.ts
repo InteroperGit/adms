@@ -6,7 +6,6 @@ import { render } from "../../../../tests/helpers/render";
 const props = {
   organizationId: "123456",
   companyName: "North Studio",
-  reviewsUrl: "https://yandex.ru/maps/org/123456/reviews/",
   placeholder: {
     src: "/reviews.webp",
     alt: "Recent customer reviews",
@@ -23,7 +22,10 @@ it("embeds the live reviews widget and keeps its direct link", async () => {
   );
   expect(body.querySelector("iframe")).toHaveAttribute("loading", "lazy");
   expect(body.querySelector("img")).toBeNull();
-  expect(body.querySelector("a")).toHaveAttribute("href", props.reviewsUrl);
+  expect(body.querySelector("a")).toHaveAttribute(
+    "href",
+    "https://yandex.ru/maps/org/123456/reviews/",
+  );
   expect(body.querySelector(".yandex-reviews-link a")).toHaveClass(
     "btn-primary",
     "btn-lg",

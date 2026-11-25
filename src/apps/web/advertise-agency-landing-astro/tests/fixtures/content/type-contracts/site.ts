@@ -28,7 +28,6 @@ export const value = {
     yandexReviews: {
       enabled: false,
       organizationId: "1",
-      reviewsUrl: "https://example.test/reviews",
       placeholder: {
         src: "/favicon.svg",
         alt: "Synthetic review placeholder",

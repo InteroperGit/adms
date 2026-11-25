@@ -7,7 +7,6 @@ interface Props {
   enabled: boolean;
   organizationId: string;
   companyName: string;
-  reviewsUrl: string;
   placeholder: {
     src: string;
     alt: string;
@@ -16,14 +15,14 @@ interface Props {
   };
 }
 
-const { enabled, organizationId, companyName, reviewsUrl, placeholder } =
-  Astro.props;
+const { enabled, organizationId, companyName, placeholder } = Astro.props;
 
 // Reject incomplete IDs instead of embedding another or missing organization.
 if (!/^[1-9]\d*$/.test(organizationId)) {
   throw new Error("Yandex reviews require a numeric organization ID");
 }
 
+const reviewsUrl = `https://yandex.ru/maps/org/${organizationId}/reviews/`;
 const widgetSrc =
   "https://yandex.ru/maps-reviews-widget/" + `${organizationId}?comments`;
 ---

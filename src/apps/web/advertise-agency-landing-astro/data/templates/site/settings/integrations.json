@@ -13,5 +13,15 @@
     "enabled": false,
     "endpoint": "TEST_ENDPOINT",
     "timeoutMs": 1
+  },
+  "yandexReviews": {
+    "enabled": false,
+    "organizationId": "1",
+    "placeholder": {
+      "src": "https://example.test/test-asset",
+      "alt": "TEST_ALT",
+      "width": 1,
+      "height": 1
+    }
   }
 }

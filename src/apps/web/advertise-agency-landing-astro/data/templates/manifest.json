@@ -117,9 +117,9 @@
       "output": "site/data/services.json"
     },
     {
-      "path": "site/settings/contacts.json",
+      "path": "site/settings/actionRail.json",
       "kind": "json",
-      "output": "site/settings/contacts.json"
+      "output": "site/settings/actionRail.json"
     },
     {
       "path": "site/settings/icons.json",
@@ -127,9 +127,9 @@
       "output": "site/settings/icons.json"
     },
     {
-      "path": "site/settings/navigation.json",
+      "path": "site/content/navigation.json",
       "kind": "json",
-      "output": "site/settings/navigation.json"
+      "output": "site/content/navigation.json"
     },
     {
       "path": "site/settings/integrations.json",
@@ -145,6 +145,11 @@
       "path": "site/settings/site.json",
       "kind": "json",
       "output": "site/settings/site.json"
+    },
+    {
+      "path": "site/content/seo.json",
+      "kind": "json",
+      "output": "site/content/seo.json"
     }
   ],
   "placeholders": {

@@ -1,7 +1,8 @@
+import seo from "@site-data/site/content/seo.json";
 import siteSettings from "@site-data/site/settings/site.json";
 import contacts from "@site-data/site/data/contacts.json";
 import company from "@site-data/site/data/company.json";
-import navigation from "@site-data/site/settings/navigation.json";
+import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 import footer from "@site-data/site/content/footer.json";
 import type { SiteConfig } from "@/types/site";
@@ -14,6 +15,7 @@ import {
   navigationSchema,
   siteConfigSchema,
   siteSettingsSchema,
+  seoSchema,
 } from "@/validation/site";
 import { visibleServices } from "./services";
 import { siteMode } from "./siteMode";
@@ -27,6 +29,7 @@ const validatedSite = parseContent(
       siteSettings,
       `${source}/settings/site.json`,
     ),
+    seo: parseContent(seoSchema, seo, `${source}/content/seo.json`),
     contacts: parseContent(
       contactsDataSchema,
       contacts,
@@ -40,7 +43,7 @@ const validatedSite = parseContent(
     navigation: parseContent(
       navigationSchema,
       navigation,
-      `${source}/settings/navigation.json`,
+      `${source}/content/navigation.json`,
     ),
     integrations: parseContent(
       integrationsSchema,

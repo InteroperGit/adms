@@ -30,6 +30,6 @@ test("keeps local shell fallbacks available", async ({ page }) => {
   );
   await expect(reviews.locator("a")).toHaveAttribute(
     "href",
-    "https://example.test/reviews",
+    "https://yandex.ru/maps/org/1/reviews/",
   );
 });

@@ -1,4 +1,4 @@
-import actionRailData from "@site-data/site/settings/contacts.json";
+import actionRailData from "@site-data/site/settings/actionRail.json";
 import { actionRailConfigSchema } from "@/validation/actionRail";
 import type { ActionRailConfig } from "@/types/actionRail";
 

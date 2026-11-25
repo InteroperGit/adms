@@ -18,7 +18,6 @@ export interface SectionContent {
 export interface YandexReviewsConfig {
   enabled: boolean;
   organizationId: string;
-  reviewsUrl: string;
   placeholder: {
     src: string;
     alt: string;

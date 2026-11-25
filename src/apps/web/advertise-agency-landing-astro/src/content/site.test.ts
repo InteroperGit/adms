@@ -1,7 +1,7 @@
 // The services menu entry follows the visible service aggregate.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "../../tests/fixtures/content/site/settings/site.json";
-import navigation from "@site-data/site/settings/navigation.json";
+import fixture from "../../tests/fixtures/content/site/content/seo.json";
+import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 
 afterEach(() => {

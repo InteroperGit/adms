@@ -15,15 +15,16 @@ const jsonPaths = new Map(
     "site/content/pricing.json",
     "site/content/productionAndGuarantees.json",
     "site/content/services.json",
+    "site/content/seo.json",
     "site/data/company.json",
     "site/data/contacts.json",
     "site/data/projectCategories.json",
     "site/data/projects.json",
     "site/data/reviews.json",
     "site/data/services.json",
-    "site/settings/contacts.json",
+    "site/settings/actionRail.json",
     "site/settings/icons.json",
-    "site/settings/navigation.json",
+    "site/content/navigation.json",
     "site/settings/integrations.json",
     "site/content/projectCatalog.json",
     "site/settings/site.json",
@@ -99,8 +100,8 @@ export function validateContentManifest(manifest) {
   const mdxCount = manifest.files.filter(
     (entry) => entry.kind === "mdx",
   ).length;
-  if (jsonCount !== 27 || mdxCount !== 2) {
-    fail("manifest must contain 27 JSON files and 2 MDX starters");
+  if (jsonCount !== 28 || mdxCount !== 2) {
+    fail("manifest must contain 28 JSON files and 2 MDX starters");
   }
   return manifest.files;
 }

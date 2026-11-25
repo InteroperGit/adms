@@ -1,4 +1,4 @@
-﻿import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+﻿import { cp, mkdir, rename, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
@@ -18,9 +18,12 @@ const moves = [
   ["sections/faq.json", "content/faq.json"],
   ["sections/orderingProcess.json", "content/orderingProcess.json"],
   ["sections/pricing.json", "content/pricing.json"],
-  ["sections/productionAndGuarantees.json", "content/productionAndGuarantees.json"],
+  [
+    "sections/productionAndGuarantees.json",
+    "content/productionAndGuarantees.json",
+  ],
   ["sections/offers.json", "content/offers.json"],
-  ["sections/actionRail.json", "settings/contacts.json"],
+  ["sections/actionRail.json", "settings/actionRail.json"],
   ["pages/projects.json", "content/projectCatalog.json"],
   ["pages/legal/privacyPolicy.json", "content/legal/privacyPolicy.json"],
   ["pages/legal/termsOfUse.json", "content/legal/termsOfUse.json"],
@@ -32,8 +35,12 @@ for (const targetRoot of targetRoots) {
   for (const [source, destination] of moves) {
     const from = join(targetRoot, source);
     const to = join(targetRoot, destination);
-    if (!existsSync(from)) continue;
-    if (existsSync(to)) throw new Error(`destination exists: ${to}`);
+    if (!existsSync(from)) {
+      continue;
+    }
+    if (existsSync(to)) {
+      throw new Error(`destination exists: ${to}`);
+    }
     plan.push({ from, to });
   }
 }
