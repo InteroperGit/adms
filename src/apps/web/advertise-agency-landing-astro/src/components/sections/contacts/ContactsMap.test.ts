@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+// prettier-ignore
 import integrations from
   "@/../tests/fixtures/content/site/settings/integrations.json";
 import Component from "./ContactsMap.astro";

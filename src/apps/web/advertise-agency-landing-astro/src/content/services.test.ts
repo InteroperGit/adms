@@ -1,7 +1,7 @@
 // Service aggregate imports resolve authored articles and gate public cards.
 import { afterEach, expect, it, vi } from "vitest";
-import dataFixture from
-  "../../tests/fixtures/content/site/data/services.json";
+import dataFixture from "../../tests/fixtures/content/site/data/services.json";
+// prettier-ignore
 import contentFixture from
   "../../tests/fixtures/content/site/content/services.json";
 
