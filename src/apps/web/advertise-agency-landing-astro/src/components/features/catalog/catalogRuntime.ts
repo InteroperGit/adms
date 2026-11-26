@@ -1,4 +1,4 @@
-﻿// Enhance the static catalogue with filtering, URL state and pagination.
+// Enhance the static catalogue with filtering, URL state and pagination.
 
 import { getPaginationItems } from "@/components/ui/pagination/pagination";
 
@@ -7,7 +7,7 @@ const SEARCH_DELAY = 250;
 export function normalizeSearch(value: string): string {
   return value
     .toLocaleLowerCase("ru-RU")
-    .replace(/ё/g, "е")
+    .replace(/�/g, "�")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -182,7 +182,7 @@ function renderPagination(
   ) => {
     const link = document.createElement("a");
     link.className =
-      label === "←" || label === "→"
+      label === "<" || label === ">"
         ? "catalog-pagination__link catalog-pagination__direction"
         : "catalog-pagination__link";
     link.textContent = label;
@@ -216,12 +216,12 @@ function renderPagination(
     });
     elements.pages.append(link);
   };
-  add("←", Math.max(1, current - 1), current === 1, "Previous page");
+  add("<", Math.max(1, current - 1), current === 1, "Previous page");
   for (const page of getPaginationItems(total, current)) {
     if (page === "ellipsis") {
       const ellipsis = document.createElement("span");
       ellipsis.className = "catalog-pagination__ellipsis";
-      ellipsis.textContent = "…";
+      ellipsis.textContent = "�";
       ellipsis.setAttribute("aria-hidden", "true");
       elements.pages.append(ellipsis);
       continue;
@@ -230,7 +230,7 @@ function renderPagination(
       page === 1 ? "First page" : page === total ? "Last page" : `Page ${page}`;
     add(String(page), page, false, pageLabel);
   }
-  add("→", Math.min(total, current + 1), current === total, "Next page");
+  add(">", Math.min(total, current + 1), current === total, "Next page");
 }
 
 function pageUrl(elements: CatalogElements, page: number): string {
@@ -341,3 +341,4 @@ function initializeCatalog(): void {
 if (typeof document !== "undefined") {
   initializeCatalog();
 }
+

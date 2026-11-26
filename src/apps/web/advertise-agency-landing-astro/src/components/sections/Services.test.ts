@@ -46,3 +46,4 @@ it("withholds unapproved default services in live mode", async () => {
   expect(body.querySelector(".services-demo")).toBeNull();
   expect(body.querySelector("#services")).toBeNull();
 });
+

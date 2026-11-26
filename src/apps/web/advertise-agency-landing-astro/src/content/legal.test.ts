@@ -11,3 +11,4 @@ it("pairs each legal export with its matching authored document", () => {
   expect(privacyPolicy.sections[0].list).toBeUndefined();
   expect(termsOfUse.sections[0].list).toEqual(termsFixture.sections[0].list);
 });
+

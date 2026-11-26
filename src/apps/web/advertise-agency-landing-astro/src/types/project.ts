@@ -1,4 +1,4 @@
-﻿import type { ContentBlock } from "./contentBlocks";
+import type { ContentBlock } from "./contentBlocks";
 
 export interface ProjectApproval {
   source: string;
@@ -41,3 +41,4 @@ export interface Project {
   evidence?: ProjectEvidence;
   content: ContentBlock[];
 }
+

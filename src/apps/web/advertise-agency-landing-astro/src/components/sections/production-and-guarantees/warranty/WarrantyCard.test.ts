@@ -24,3 +24,4 @@ it("renders warranty periods, conditions and claim route", async () => {
     term.claimRoute,
   );
 });
+

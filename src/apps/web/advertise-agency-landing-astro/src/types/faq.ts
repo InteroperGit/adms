@@ -20,3 +20,4 @@ export interface FaqContent {
   approval: FaqApproval;
   items: FaqItem[];
 }
+

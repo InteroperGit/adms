@@ -19,3 +19,4 @@ it("fails the render for an unknown service identifier", async () => {
     render(Component, { serviceId: "missing-service" }),
   ).rejects.toThrow("Unknown service: missing-service");
 });
+

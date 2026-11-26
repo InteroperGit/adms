@@ -55,3 +55,4 @@ it("styles the catalogue link as a large primary action", async () => {
   expect(link).toHaveClass("btn-primary", "btn-lg");
   expect(link).not.toHaveClass("btn-outline");
 });
+

@@ -219,3 +219,4 @@ test("project article return restores filters and the catalog anchor", async ({
     page.locator("[data-catalog-item]:visible [data-project-link]"),
   ).toHaveAttribute("href", "/projects/2/");
 });
+

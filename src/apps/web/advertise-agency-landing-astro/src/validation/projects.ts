@@ -1,4 +1,4 @@
-﻿import { z } from "astro/zod";
+import { z } from "astro/zod";
 import type { ProjectCategory } from "../types/project";
 import type { Project } from "../types/project";
 import { contentBlocksSchema } from "./contentBlocks";
@@ -134,3 +134,4 @@ export type ProjectsContract = AssertContract<
     Project[]
   >
 >;
+

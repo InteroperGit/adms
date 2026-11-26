@@ -97,3 +97,4 @@ it("renders the configured footer content", async () => {
     `© 2042 ${site.logoText}. ${site.footer.copyright}.`,
   );
 });
+

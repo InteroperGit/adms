@@ -8,3 +8,4 @@ export const homeContent: HomeContent = parseContent(
   home,
   "data/content/data/site/content/home.json",
 );
+

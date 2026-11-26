@@ -45,3 +45,4 @@ it("maps manifest paths to their configured roots", () => {
     /article-data[\\/]projects[\\/]1\.mdx$/,
   );
 });
+

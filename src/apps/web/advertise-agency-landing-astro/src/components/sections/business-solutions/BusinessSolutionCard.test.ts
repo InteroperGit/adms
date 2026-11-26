@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { getByRole, queryByText } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/data/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/businessSolutions";
 import Component from "./BusinessSolutionCard.astro";
 import { render } from "../../../../tests/helpers/render";
@@ -25,8 +25,8 @@ it("renders the labelled solution and its inquiry action", async () => {
   expect(article.firstElementChild).toHaveClass("solution-gallery");
   expect(heading).toHaveAttribute("id", `solution-${item.id}`);
   expect(article).toHaveAttribute("aria-labelledby", heading.id);
-  expect(action).toHaveAccessibleName(item.inquiryLabel);
-  expect(action).toHaveAttribute("href", item.inquiryHref);
+  expect(action).toHaveAccessibleName(item.inquiry.label);
+  expect(action).toHaveAttribute("href", item.inquiry.href);
   expect(action).toHaveClass("btn-primary", "btn-md");
 });
 
@@ -58,3 +58,4 @@ it("requires name and evidence for customer attribution", async () => {
   expect(completeBody).toHaveTextContent("Approved project evidence");
   expect(attributionLink).toHaveAttribute("href", "/projects/1/");
 });
+

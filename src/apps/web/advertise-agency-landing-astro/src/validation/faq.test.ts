@@ -72,3 +72,4 @@ it("keeps FAQ inquiry links on the local inquiry section", () => {
     }).success,
   ).toBe(false);
 });
+

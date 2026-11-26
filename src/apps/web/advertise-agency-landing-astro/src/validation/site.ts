@@ -2,6 +2,7 @@ import { z } from "astro/zod";
 import type { SiteMode } from "../types/site";
 import type { AssertContract, SameContract } from "./shared";
 import { actionRailConfigSchema } from "./actionRail";
+import { businessSolutionsSchema } from "./businessSolutions";
 
 export const imageSchema = z
   .object({
@@ -121,17 +122,19 @@ const siteConfigInputSchema = z
     company: companyDataSchema,
     navigation: navigationSchema,
     integrations: integrationsSchema,
+    businessSolutions: businessSolutionsSchema,
     footer: footerSchema,
   })
   .strict();
 
 export const siteConfigSchema = siteConfigInputSchema.transform(
-  ({ settings, seo, company, navigation, integrations, footer }) => ({
+  ({ settings, seo, company, navigation, integrations, businessSolutions, footer }) => ({
     ...settings,
     ...seo,
     company: { contacts: company.contacts },
     logoText: company.logoText,
     ...navigation,
+    businessSolutions,
     integrations: {
       yandexMap: integrations.yandexMap,
       yandexReviews: integrations.yandexReviews,
@@ -143,3 +146,4 @@ export const siteConfigSchema = siteConfigInputSchema.transform(
 export type SiteModeSchemaContract = AssertContract<
   SameContract<z.output<typeof siteSettingsSchema>["mode"], SiteMode>
 >;
+

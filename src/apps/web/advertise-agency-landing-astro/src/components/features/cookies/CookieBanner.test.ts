@@ -229,3 +229,4 @@ it("still allows dismissal when ResizeObserver is unavailable", async () => {
   expect(state.dom.window.document.body.style.paddingBottom).toBe("");
   state.dom.window.close();
 });
+

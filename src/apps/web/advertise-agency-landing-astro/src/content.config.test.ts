@@ -116,3 +116,4 @@ it("uses the E2E content root for synthetic fixture articles", async () => {
     base: pathToFileURL(getContentPaths().articleFixtures).href,
   });
 });
+

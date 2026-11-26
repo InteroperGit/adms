@@ -32,3 +32,4 @@ it.each([
     `User-agent: *\nAllow: /\nSitemap: ${sitemap}\n`,
   );
 });
+

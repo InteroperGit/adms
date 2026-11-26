@@ -161,3 +161,4 @@ it("omits the call to action when no link is supplied", async () => {
   );
   expect(body.querySelector("a")).toBeNull();
 });
+

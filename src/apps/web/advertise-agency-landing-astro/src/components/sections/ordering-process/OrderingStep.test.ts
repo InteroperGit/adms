@@ -18,3 +18,4 @@ it("renders a numbered list item with its configured heading", async () => {
     2,
   );
 });
+

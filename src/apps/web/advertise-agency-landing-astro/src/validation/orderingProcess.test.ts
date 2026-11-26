@@ -33,3 +33,4 @@ it("rejects wrong step counts, duplicates and malformed media", () => {
   invalid.steps[0].icon = "javascript:alert(1)";
   expect(orderingProcessSchema.safeParse(invalid).success).toBe(false);
 });
+

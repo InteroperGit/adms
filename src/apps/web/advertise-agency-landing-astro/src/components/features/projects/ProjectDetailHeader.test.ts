@@ -30,3 +30,4 @@ it("shows the fallback when a project date is not provided", async () => {
   expect(body.querySelector("time")).toBeNull();
   expect(body.textContent).toContain("Уточняется");
 });
+

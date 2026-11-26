@@ -1,4 +1,4 @@
-﻿// Check every public barrel type against its direct module export.
+// Check every public barrel type against its direct module export.
 import type * as Public from "@/types";
 import type { AssertContract, SameContract } from "@/validation/shared";
 import type * as review from "@/types/review";
@@ -235,3 +235,4 @@ export const categories =
   projectCategories satisfies project.ProjectCategoryConfig[];
 // @ts-expect-error Barrel exports preserve the draft/public union.
 export const invalid = "archived" satisfies Public.Project["status"];
+

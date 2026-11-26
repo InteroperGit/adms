@@ -48,3 +48,4 @@ export interface PricingContent {
   inquiryLabel: string;
   items: PricingExample[];
 }
+

@@ -31,3 +31,4 @@ it("keeps About carousel settings under their own schema", () => {
     aboutSettingsSchema.safeParse({ options: { intervalMs: 4999 } }).success,
   ).toBe(false);
 });
+

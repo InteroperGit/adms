@@ -122,3 +122,4 @@ it("requires a complete and valid mobile image variant", () => {
     );
   }
 });
+

@@ -17,3 +17,4 @@ it("renders a transparent-background cylinder arrow", async () => {
   expect(control).toHaveAttribute("data-cylinder-next");
   expect(control).not.toHaveAttribute("data-cylinder-prev");
 });
+

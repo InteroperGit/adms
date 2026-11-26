@@ -42,10 +42,10 @@ const items = getVisibleFaqItems(faq, siteMode);
         class="faq-inquiry"
       >
         <Button
-          href={faq.inquiryHref}
+          href={faq.inquiry.href}
           size="lg"
         >
-          {faq.inquiryLabel}
+          {faq.inquiry.label}
         </Button>
       </div>
     </div>
@@ -148,3 +148,4 @@ const items = getVisibleFaqItems(faq, siteMode);
     }
   }
 </style>
+

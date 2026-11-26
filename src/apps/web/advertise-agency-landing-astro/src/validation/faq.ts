@@ -57,3 +57,4 @@ export const faqSchema = z
 export type FaqSchemaContract = AssertContract<
   SameContract<z.output<typeof faqSchema>, FaqContent>
 >;
+

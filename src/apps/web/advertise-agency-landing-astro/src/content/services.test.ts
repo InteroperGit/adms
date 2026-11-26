@@ -81,3 +81,4 @@ it("rejects mismatched article IDs before rendering", async () => {
   const { result } = load(mdxData("different"));
   await expect(result).rejects.toThrow("Service article id mismatch");
 });
+

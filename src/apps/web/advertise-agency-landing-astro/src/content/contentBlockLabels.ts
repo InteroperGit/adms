@@ -15,3 +15,4 @@ export const contentBlockTypeLabels: Record<ContentBlock["type"], string> = {
   quote: "Цитата",
   footnote: "Сноска",
 };
+

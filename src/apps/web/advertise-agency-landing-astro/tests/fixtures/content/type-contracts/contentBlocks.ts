@@ -160,3 +160,4 @@ const missingLevel = {
 };
 // @ts-expect-error A heading cannot omit its level.
 export const missing = missingLevel satisfies Domain.ContentBlock;
+

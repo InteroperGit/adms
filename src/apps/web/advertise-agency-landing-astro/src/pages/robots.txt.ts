@@ -14,3 +14,4 @@ export const GET: APIRoute = ({ site }) => {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };
+

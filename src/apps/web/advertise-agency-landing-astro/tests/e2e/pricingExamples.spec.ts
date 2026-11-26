@@ -431,3 +431,4 @@ test.describe("pricing without JavaScript", () => {
       .toBe(true);
   });
 });
+

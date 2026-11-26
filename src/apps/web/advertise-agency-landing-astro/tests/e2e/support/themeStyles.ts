@@ -120,3 +120,4 @@ export async function expectDocumentFocus(page: Page, theme: SiteTheme) {
   await expect(focused).toHaveCSS("outline-offset", "4px");
   await expect(focused).toHaveCSS("outline-color", palettes[theme].primary);
 }
+

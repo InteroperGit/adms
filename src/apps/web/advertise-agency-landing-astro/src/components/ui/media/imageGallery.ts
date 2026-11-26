@@ -217,3 +217,4 @@ export function initializeImageGalleries(): void {
     .querySelectorAll<HTMLElement>("[data-gallery]")
     .forEach(initializeGallery);
 }
+

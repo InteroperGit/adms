@@ -39,3 +39,4 @@ it("omits the section when offers are disabled", async () => {
 
   expect(body.querySelector("section#offers")).toBeNull();
 });
+

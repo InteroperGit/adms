@@ -20,3 +20,4 @@ it("renders a local decorative messenger mark", async () => {
   );
   expect(body.querySelectorAll("img, a")).toHaveLength(0);
 });
+

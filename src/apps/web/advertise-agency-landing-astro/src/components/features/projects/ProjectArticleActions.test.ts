@@ -13,3 +13,4 @@ it("renders the catalog fallback and supplied contact label", async () => {
   expect(links[1]?.getAttribute("href")).toBe("/#contacts");
   expect(links[1]?.textContent).toBe("Discuss a project");
 });
+

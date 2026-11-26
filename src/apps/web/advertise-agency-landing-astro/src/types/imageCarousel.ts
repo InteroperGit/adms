@@ -54,3 +54,4 @@ export interface CarouselContent {
   options: CarouselOptions;
   items: CarouselItem[];
 }
+

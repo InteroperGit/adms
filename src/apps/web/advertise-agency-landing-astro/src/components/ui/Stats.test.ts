@@ -29,3 +29,4 @@ it("renders an empty definition list", async () => {
   expect(body.querySelector("dl")).toBeInTheDocument();
   expect(body.querySelectorAll("dt, dd")).toHaveLength(0);
 });
+

@@ -29,8 +29,10 @@ export interface BusinessSolutionItem {
     title: string;
     text: string;
   };
-  inquiryLabel: string;
-  inquiryHref: "/#order-inquiry";
+  inquiry: {
+    label: string;
+    href: "/#order-inquiry";
+  };
   carousel: BusinessSolutionCarousel;
   attribution: BusinessSolutionAttribution;
 }
@@ -46,6 +48,8 @@ export interface BusinessSolutionCarousel extends CarouselContent {
 
 export interface BusinessSolutionsContent {
   heading: string;
-  introduction: string;
+  introduction: string[];
   items: BusinessSolutionItem[];
 }
+
+

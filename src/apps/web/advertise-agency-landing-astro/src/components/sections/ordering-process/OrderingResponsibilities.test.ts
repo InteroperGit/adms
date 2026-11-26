@@ -17,3 +17,4 @@ it("renders the customer and agency responsibilities in order", async () => {
   expect(lists.item(0)).toHaveTextContent(step.customerProvides.join(" "));
   expect(lists.item(1)).toHaveTextContent(step.agencyHandles.join(" "));
 });
+

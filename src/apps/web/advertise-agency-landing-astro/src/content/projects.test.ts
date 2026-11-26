@@ -88,3 +88,4 @@ it("resets collections between imports", async () => {
   expect((await load([record(1)]).result).projects).toHaveLength(1);
   expect((await load([]).result).projects).toEqual([]);
 });
+

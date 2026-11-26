@@ -24,7 +24,7 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
         items={visiblePricingExamples.map((example) => ({
           example,
           demoPriceLabel: pricing.demoPriceLabel,
-          inquiryLabel: pricing.inquiryLabel,
+          inquiryLabel: pricing.inquiry.label,
         }))}
         label={pricing.heading}
       />
@@ -129,3 +129,4 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
     }
   }
 </style>
+

@@ -61,3 +61,4 @@ it("leaves mobile contacts to the drawer and escapes item labels", async () => {
   expect(body.querySelectorAll('a[href="https://max.ru/"]')).toHaveLength(0);
   expect(body.querySelector(`a[href="${phoneHref}"]`)).toBeNull();
 });
+

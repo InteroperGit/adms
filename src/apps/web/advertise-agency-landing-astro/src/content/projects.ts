@@ -59,3 +59,4 @@ export const availableProjectCategories = getAvailableProjectCategories(
   projects,
   projectCategories,
 );
+

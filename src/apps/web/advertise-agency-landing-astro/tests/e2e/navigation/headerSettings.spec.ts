@@ -230,3 +230,4 @@ test("tablet header has navigation and a nonmodal contact menu", async ({
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
 });
+

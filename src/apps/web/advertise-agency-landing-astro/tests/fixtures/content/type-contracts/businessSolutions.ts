@@ -15,8 +15,10 @@ export const value = {
         title: "TEST_TITLE",
         text: "TEST_TEXT",
       },
-      inquiryLabel: "TEST_INQUIRYLABEL",
-      inquiryHref: "/#order-inquiry",
+      inquiry: {
+        label: "TEST_INQUIRYLABEL",
+        href: "/#order-inquiry",
+      },
       carousel: {
         itemLabel: "TEST_ITEMLABEL",
         mediaSource: "TEST_MEDIASOURCE",
@@ -90,3 +92,4 @@ export const invalid = {
   // @ts-expect-error heading must retain its domain type.
   heading: 0,
 } satisfies Domain.BusinessSolutionsContent;
+

@@ -17,3 +17,4 @@ it("renders a decorative placeholder for lazy images", async () => {
   expect(skeleton).toHaveClass("image-skeleton");
   expect(skeleton).toBeEmptyDOMElement();
 });
+

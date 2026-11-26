@@ -17,3 +17,4 @@ const options = parseContent(
 export const aboutMedia = media;
 export const aboutCarouselOptions = options;
 export const visibleAboutMedia = media.filter(isVisibleMedia);
+

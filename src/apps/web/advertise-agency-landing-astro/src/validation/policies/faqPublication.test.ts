@@ -34,3 +34,4 @@ it("requires approved section and answers with nonblank evidence", () => {
   expect(getPublishedFaqItems(content)).toEqual([]);
   expect(getVisibleFaqItems(content, "live")).toEqual([]);
 });
+

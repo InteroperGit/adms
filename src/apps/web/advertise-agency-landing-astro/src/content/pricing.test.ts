@@ -50,3 +50,4 @@ it("accepts a link to a published project", async () => {
   const parsed = await load("published", true);
   expect(parsed.pricing.items[0].href).toBe("/projects/1");
 });
+

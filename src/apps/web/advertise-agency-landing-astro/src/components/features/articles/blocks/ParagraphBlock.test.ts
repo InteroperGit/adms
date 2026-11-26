@@ -33,3 +33,4 @@ it("escapes unsafe URL text and preserves paragraph boundaries", async () => {
   expect(body.querySelector("a")).toBeNull();
   expect(body).toHaveTextContent("javascript:alert(1)");
 });
+

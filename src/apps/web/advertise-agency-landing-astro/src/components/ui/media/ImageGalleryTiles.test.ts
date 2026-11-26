@@ -60,3 +60,4 @@ it("renders an empty grid without interactive tiles", async () => {
   expect(body.querySelector(".gallery-grid")).toBeInTheDocument();
   expect(body.querySelectorAll(".gallery-tile")).toHaveLength(0);
 });
+

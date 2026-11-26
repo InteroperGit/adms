@@ -32,3 +32,4 @@ export function getArticleFormRegistration(
   }
   return getOrderFormRegistration(owner.kind, owner.category, block.formId);
 }
+

@@ -68,3 +68,4 @@ it("renders bundled photos responsively", async () => {
     "Bundled photo caption",
   );
 });
+

@@ -89,3 +89,4 @@ it("rejects child slide markup", async () => {
     "CylinderCarousel accepts items and Item props, not slide slots",
   );
 });
+

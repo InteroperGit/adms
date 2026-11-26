@@ -30,3 +30,4 @@ it("renders the sequence, responsibilities and inquiry action", async () => {
     "/#order-inquiry",
   );
 });
+

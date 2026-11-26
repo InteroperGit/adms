@@ -15,3 +15,4 @@ export interface GalleryImage {
 }
 
 export type ImageCrop = "contain" | "cover-3:2" | "cover-4:3";
+

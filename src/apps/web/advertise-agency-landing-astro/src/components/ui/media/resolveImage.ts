@@ -82,3 +82,4 @@ export async function resolveImage(image: MediaImage) {
   });
   return { ...image, src: optimized.src };
 }
+

@@ -28,3 +28,4 @@ it("escapes heading text and supports boundary levels", async () => {
   expect(body.querySelector("h6#safe")).toHaveTextContent("<em>Details</em>");
   expect(body.querySelector("em")).toBeNull();
 });
+

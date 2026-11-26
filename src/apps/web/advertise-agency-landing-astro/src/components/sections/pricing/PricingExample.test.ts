@@ -114,3 +114,4 @@ it("rejects a missing bundled image", async () => {
     render(PricingExample, { example: item, ...labels }),
   ).rejects.toThrow("Image asset not found: /src/assets/missing.webp");
 });
+

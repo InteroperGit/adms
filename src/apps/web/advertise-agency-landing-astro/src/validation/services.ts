@@ -181,3 +181,4 @@ export type ServiceImageSchemaContract = AssertContract<
 export type ServiceFocalPointSchemaContract = AssertContract<
   SameContract<z.output<typeof focalPoint>, ServiceFocalPoint>
 >;
+

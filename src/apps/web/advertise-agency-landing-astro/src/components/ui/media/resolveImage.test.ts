@@ -178,3 +178,4 @@ it("preserves image optimization failures for the build caller", async () => {
     }),
   ).rejects.toBe(failure);
 });
+

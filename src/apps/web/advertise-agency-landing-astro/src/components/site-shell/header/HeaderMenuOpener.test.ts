@@ -18,3 +18,4 @@ it("renders an accessible menu trigger with both state icons", async () => {
   expect(button.querySelector(".lucide-x")).not.toBeNull();
   expect(button.querySelector("[aria-hidden='true']")).not.toBeNull();
 });
+

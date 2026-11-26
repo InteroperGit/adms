@@ -57,3 +57,4 @@ export const invalid = {
   // @ts-expect-error status must retain its domain type.
   status: "archived",
 } satisfies Domain.Project;
+

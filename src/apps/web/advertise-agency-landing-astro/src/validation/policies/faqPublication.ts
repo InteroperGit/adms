@@ -21,3 +21,4 @@ export function getPublishedFaqItems(content: FaqContent) {
 export function getVisibleFaqItems(content: FaqContent, mode: SiteMode) {
   return mode === "setup" ? content.items : getPublishedFaqItems(content);
 }
+

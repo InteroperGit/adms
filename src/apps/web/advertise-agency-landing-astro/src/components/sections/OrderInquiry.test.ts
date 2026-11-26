@@ -17,3 +17,4 @@ it("composes the inquiry section around its protected form", async () => {
     "polite",
   );
 });
+

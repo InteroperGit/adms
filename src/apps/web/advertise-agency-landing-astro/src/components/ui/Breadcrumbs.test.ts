@@ -48,3 +48,4 @@ it("supports an empty ancestor collection", async () => {
   expect(body.querySelector("a")).toBeNull();
   expect(body.querySelector("[aria-current]")).toHaveTextContent("Home");
 });
+

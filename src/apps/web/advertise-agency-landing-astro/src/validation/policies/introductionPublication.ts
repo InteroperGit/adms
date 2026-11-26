@@ -10,3 +10,4 @@ export function getVisibleIntroductionPhoto(
     ? content.photo
     : null;
 }
+

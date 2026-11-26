@@ -11,3 +11,4 @@ it("keeps the CAPTCHA hook without a site key", async () => {
   expect(captcha).toHaveAttribute("role", "group");
   expect(captcha).toHaveAttribute("tabindex", "-1");
 });
+

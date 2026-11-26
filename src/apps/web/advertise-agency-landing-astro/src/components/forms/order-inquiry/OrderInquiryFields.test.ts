@@ -21,3 +21,4 @@ it("preserves protected control names and descriptions", async () => {
   expect(fieldset.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
   expect(fieldset.querySelector('[name="consent"]')).toBeRequired();
 });
+

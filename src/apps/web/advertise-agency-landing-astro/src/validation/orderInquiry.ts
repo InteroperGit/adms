@@ -121,3 +121,4 @@ export const orderInquirySchema = z
 export type OrderInquirySchemaContract = AssertContract<
   SameContract<z.output<typeof orderInquirySchema>, OrderInquiryContent>
 >;
+

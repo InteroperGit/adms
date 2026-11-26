@@ -57,3 +57,4 @@ export const GET: APIRoute = ({ site }) => {
     headers: { "Content-Type": "application/xml; charset=utf-8" },
   });
 };
+

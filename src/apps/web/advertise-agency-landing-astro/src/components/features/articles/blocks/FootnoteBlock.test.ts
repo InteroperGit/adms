@@ -33,3 +33,4 @@ it("omits optional reference and backlink fields when absent", async () => {
   expect(body.querySelector("b")).toBeNull();
   expect(body).toHaveTextContent("<b>Note</b>");
 });
+

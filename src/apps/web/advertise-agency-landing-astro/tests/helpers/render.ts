@@ -49,3 +49,4 @@ export async function render(
   dom.window.close();
   return body;
 }
+

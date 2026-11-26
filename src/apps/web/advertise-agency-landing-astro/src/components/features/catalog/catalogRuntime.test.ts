@@ -373,3 +373,4 @@ describe("catalog browser state", () => {
     expect(window.location.hash).toBe("#results");
   });
 });
+

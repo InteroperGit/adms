@@ -69,3 +69,4 @@ export const test = base.extend<E2eFixtures>({
 });
 
 export const expect = baseExpect;
+

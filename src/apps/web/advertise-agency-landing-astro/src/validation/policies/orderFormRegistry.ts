@@ -65,3 +65,4 @@ export function isValidOrderFormTuple(
   }
   return Boolean(getOrderFormRegistration(context, category, formId));
 }
+

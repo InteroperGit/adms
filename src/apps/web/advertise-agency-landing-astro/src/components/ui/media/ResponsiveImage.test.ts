@@ -124,3 +124,4 @@ it("omits sizes for plain public and SVG images", async () => {
     expect(body.querySelector("img")).not.toHaveAttribute("sizes");
   }
 });
+

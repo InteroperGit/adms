@@ -26,3 +26,4 @@ export const invalid = {
   // @ts-expect-error phone must retain its domain type.
   phone: 0,
 } satisfies Domain.Icons;
+

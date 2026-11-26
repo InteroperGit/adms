@@ -39,3 +39,4 @@ export const invalid = {
   // @ts-expect-error photo must retain its domain type.
   photo: false,
 } satisfies Domain.IntroductionContent;
+

@@ -13,3 +13,4 @@ it("renders heading, location, action and optional photo", async () => {
   expect(getByRole(body, "link")).toHaveAttribute("href");
   expect(body.querySelector(".introduction-photo, img")).toBeNull();
 });
+

@@ -217,3 +217,4 @@ for (const scenario of [
     await expect(gallery.locator(".gallery-tile").first()).toBeFocused();
   });
 }
+

@@ -190,3 +190,4 @@ export function validateInquiryPayload(
     ? { valid: false, errors: [...errors] }
     : { valid: true, kind, fields };
 }
+

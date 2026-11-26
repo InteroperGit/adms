@@ -80,3 +80,4 @@ it("clears expired tokens, reports failure and resets the widget", async () => {
   expect(token.value).toBe("");
   expect(api.reset).toHaveBeenCalledWith("widget-2");
 });
+

@@ -19,3 +19,4 @@ it("renders a closed native disclosure with its summary and slot", async () => {
   expect(details.firstElementChild?.tagName).toBe("SUMMARY");
   expect(details.querySelector("p")).toHaveTextContent("Delivery by agreement");
 });
+

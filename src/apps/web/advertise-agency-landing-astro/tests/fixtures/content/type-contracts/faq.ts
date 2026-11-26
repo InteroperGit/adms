@@ -33,3 +33,4 @@ export const invalid = {
   // @ts-expect-error inquiryHref must retain its domain type.
   inquiryHref: "/wrong",
 } satisfies Domain.FaqContent;
+

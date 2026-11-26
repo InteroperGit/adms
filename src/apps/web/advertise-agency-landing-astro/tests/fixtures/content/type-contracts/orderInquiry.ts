@@ -72,3 +72,4 @@ export const invalid = {
   // @ts-expect-error consent must retain its domain type.
   consent: false,
 } satisfies Domain.OrderInquiryContent;
+

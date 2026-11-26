@@ -52,3 +52,4 @@ it("hides items outside the server-rendered page", async () => {
     ),
   ).toEqual([true, true, false]);
 });
+

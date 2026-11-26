@@ -160,3 +160,4 @@ it("keeps controls usable with blocked storage", async () => {
   expect(dom.window.document.documentElement.dataset.theme).toBe("dark");
   expect(dark.checked).toBe(true);
 });
+

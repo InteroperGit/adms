@@ -22,3 +22,4 @@ it("rejects malformed statistics and unknown fields", () => {
     false,
   );
 });
+

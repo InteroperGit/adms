@@ -1,10 +1,10 @@
 // Preserve joined business copy and item order.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/content/businessSolutions.json";
+import fixture from "@site-data/site/data/businessSolutions.json";
 import { businessSolutions } from "./businessSolutions";
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/content/businessSolutions.json");
+  vi.doUnmock("@site-data/site/data/businessSolutions.json");
   vi.resetModules();
 });
 
@@ -24,11 +24,12 @@ it("exports normalized solution copy in authored order", () => {
 
 it("rejects malformed solution data at the export boundary", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/content/businessSolutions.json", () => ({
+  vi.doMock("@site-data/site/data/businessSolutions.json", () => ({
     default: { ...fixture, items: fixture.items.slice(0, 3) },
   }));
 
   await expect(import("./businessSolutions")).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/businessSolutions.json",
+    "Invalid content in data/content/data/site/data/businessSolutions.json",
   );
 });
+

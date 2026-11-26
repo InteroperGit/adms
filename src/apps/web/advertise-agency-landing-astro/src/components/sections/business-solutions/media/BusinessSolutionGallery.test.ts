@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/data/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/businessSolutions";
 import Component from "./BusinessSolutionGallery.astro";
 import { render } from "../../../../../tests/helpers/render";
@@ -47,3 +47,4 @@ it("names each enabled carousel from its solution", async () => {
 
   expect(region).toHaveAttribute("id", "business-solutions-solution-b");
 });
+

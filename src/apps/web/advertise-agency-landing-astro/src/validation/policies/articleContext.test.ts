@@ -60,3 +60,4 @@ it("rejects absent owners, unpublished pages and mismatched references", () => {
     getArticleFormRegistration(block, { ...owner, category: null }),
   ).toBeUndefined();
 });
+

@@ -28,3 +28,4 @@ it("rejects missing settings and unknown keys", () => {
     projectCatalogSchema.safeParse({ pageSize: 1, extra: true }).success,
   ).toBe(false);
 });
+

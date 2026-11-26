@@ -135,3 +135,4 @@ test("a one-result search resets the current pagination route", async ({
     .toBe("Synthetic project 2");
   await expect(pagination).toBeHidden();
 });
+

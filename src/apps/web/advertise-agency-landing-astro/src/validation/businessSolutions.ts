@@ -69,8 +69,10 @@ const item = z
         text: copy,
       })
       .strict(),
-    inquiryLabel: text,
-    inquiryHref: z.literal("/#order-inquiry"),
+    inquiry: z.object({
+      label: text,
+      href: z.literal("/#order-inquiry"),
+    }).strict(),
     carousel: carouselContentSchema
       .extend({
         itemLabel: text,
@@ -101,3 +103,5 @@ export type BusinessSolutionsSchemaContract = AssertContract<
     BusinessSolutionsContent
   >
 >;
+
+

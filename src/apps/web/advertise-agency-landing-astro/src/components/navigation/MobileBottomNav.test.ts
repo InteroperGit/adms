@@ -30,3 +30,4 @@ it("renders the available section links as accessible anchors", async () => {
     ),
   ).toBe(true);
 });
+

@@ -43,3 +43,4 @@ export function formatPricingPrice(price: PricingPrice): string {
   }
   return `${rubles.format(price.min)} – ${rubles.format(price.max)}`;
 }
+

@@ -15,3 +15,4 @@ export const termsOfUse: LegalDocument = parseContent(
   termsData,
   "data/content/data/site/content/legal/termsOfUse.json",
 );
+

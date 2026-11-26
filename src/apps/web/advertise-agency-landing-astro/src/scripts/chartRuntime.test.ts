@@ -230,3 +230,4 @@ it(
     expect(browser.fetch).not.toHaveBeenCalled();
   },
 );
+

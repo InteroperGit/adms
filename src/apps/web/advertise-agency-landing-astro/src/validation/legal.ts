@@ -16,3 +16,4 @@ export const legalDocumentSchema = z
     ),
   })
   .strict();
+

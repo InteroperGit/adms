@@ -27,3 +27,4 @@ import type { HomeContent } from "@/types/site";
 export type HomeSchemaOutput = AssertContract<
   SameContract<z.output<typeof homeSchema>, HomeContent>
 >;
+

@@ -8,3 +8,4 @@ export const projectCatalogSettings = parseContent(
   data,
   "data/content/data/site/content/projects.json",
 );
+

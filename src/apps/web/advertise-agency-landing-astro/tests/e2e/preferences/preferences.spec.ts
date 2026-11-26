@@ -189,3 +189,4 @@ test("theme choice synchronizes across two pages in one context", async ({
   );
   await secondPage.close();
 });
+

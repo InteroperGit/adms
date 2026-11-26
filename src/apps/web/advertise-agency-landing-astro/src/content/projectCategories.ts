@@ -50,3 +50,4 @@ export function getProjectCategory(
 ): ProjectCategoryConfig | undefined {
   return slug ? categoryBySlug.get(slug as ProjectCategory) : undefined;
 }
+

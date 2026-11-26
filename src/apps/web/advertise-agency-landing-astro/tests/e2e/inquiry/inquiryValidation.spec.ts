@@ -98,3 +98,4 @@ test("corrected email clears its error before one successful request", async ({
     captchaToken: "synthetic-yandex-token-1",
   });
 });
+

@@ -213,3 +213,4 @@ export type PricingSchemaContract = AssertContract<
 export type PricingExampleSchemaContract = AssertContract<
   SameContract<z.output<typeof example>, PricingExample>
 >;
+

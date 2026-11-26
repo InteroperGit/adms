@@ -59,13 +59,13 @@ const { item } = Astro.props;
     )}
   </div>
   <Button
-    href={item.inquiryHref}
+    href={item.inquiry.href}
     variant="primary"
     size="md"
     class="solution-inquiry"
-    aria-label={item.inquiryLabel}
+    aria-label={item.inquiry.label}
   >
-    {item.inquiryLabel}
+    {item.inquiry.label}
   </Button>
 </Card>
 
@@ -196,3 +196,5 @@ const { item } = Astro.props;
     }
   }
 </style>
+
+

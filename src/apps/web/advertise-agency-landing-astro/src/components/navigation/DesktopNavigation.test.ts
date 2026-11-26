@@ -18,3 +18,4 @@ it("renders supplied destinations in the dedicated row", async () => {
     [...nav!.querySelectorAll("a")].map((link) => link.getAttribute("href")),
   ).toEqual(items.map((item) => item.href));
 });
+

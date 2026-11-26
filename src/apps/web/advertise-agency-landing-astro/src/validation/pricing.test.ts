@@ -163,3 +163,4 @@ it("checks approval, uniqueness, project paths and image geometry", () => {
     ).toBe(false);
   }
 });
+

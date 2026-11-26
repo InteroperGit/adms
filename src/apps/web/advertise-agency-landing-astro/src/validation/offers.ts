@@ -1,4 +1,4 @@
-﻿import { z } from "astro/zod";
+import { z } from "astro/zod";
 import type {
   Offer,
   Offers,
@@ -106,3 +106,4 @@ export type OfferSchemaContract = AssertContract<
 export type OffersSchemaContract = AssertContract<
   SameContract<z.output<typeof offersSchema>, Offers>
 >;
+

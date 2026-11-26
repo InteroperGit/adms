@@ -61,3 +61,4 @@ describe("project catalog return state", () => {
     ).not.toThrow();
   });
 });
+

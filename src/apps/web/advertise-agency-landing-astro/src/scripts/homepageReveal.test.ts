@@ -1,4 +1,4 @@
-﻿// Browser-state coverage verifies reveal fallback, navigation and cleanup.
+// Browser-state coverage verifies reveal fallback, navigation and cleanup.
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -113,3 +113,4 @@ it("does not initialize under reduced motion", async () => {
 
   expect(ObserverMock.instances).toHaveLength(0);
 });
+

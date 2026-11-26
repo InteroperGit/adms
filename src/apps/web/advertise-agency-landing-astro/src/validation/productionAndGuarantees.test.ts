@@ -90,3 +90,4 @@ it("validates photo evidence, safe media, dimensions and strict keys", () => {
   }
   expect(schema.safeParse({ ...source, extra: true }).success).toBe(false);
 });
+

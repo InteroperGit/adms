@@ -47,3 +47,4 @@ export function getVisibleServices(content: ServicesContent, mode: SiteMode) {
   }
   return content.items.filter((item) => isServicePublished(content, item));
 }
+

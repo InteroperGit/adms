@@ -32,3 +32,4 @@ it("renders caller labels and category options", async () => {
   );
   expect(body.querySelector("form")?.hasAttribute("hidden")).toBe(true);
 });
+

@@ -77,3 +77,4 @@ export function expectCanonical(document: Document, path: string) {
     document.head.querySelector('meta[property="og:url"]'),
   ).toHaveAttribute("content", canonical);
 }
+

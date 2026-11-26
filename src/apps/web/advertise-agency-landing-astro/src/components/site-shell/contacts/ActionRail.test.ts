@@ -200,3 +200,4 @@ it("shows the rail when a desktop header scrolls out of view", async () => {
   expect(host.dataset.headerHidden).toBe("false");
   dom.window.close();
 });
+

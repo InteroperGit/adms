@@ -20,3 +20,4 @@ export const iconsSchema = z
       .strict(),
   })
   .strict();
+

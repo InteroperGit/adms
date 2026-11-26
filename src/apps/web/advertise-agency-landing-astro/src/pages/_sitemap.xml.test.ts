@@ -85,3 +85,4 @@ it("escapes published route text as valid XML", async () => {
     [...document.querySelectorAll("loc")].map((node) => node.textContent),
   ).toContain("https://example.test/projects/a&b/");
 });
+

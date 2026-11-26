@@ -110,3 +110,4 @@ it("escapes project copy while keeping the stable detail URL", async () => {
     "/projects/42/",
   );
 });
+

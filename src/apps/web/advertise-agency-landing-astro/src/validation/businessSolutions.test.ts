@@ -14,6 +14,7 @@ it("parses four versioned solution items and normalizes copy", () => {
   const value = businessSolutionsSchema.parse(fixture["business-solutions"]);
   expect(value.items).toHaveLength(4);
   expect(value.items[0].summary).toBe("TEST_SUMMARY");
+  expect(value.items[0].inquiry.href).toBe("/#order-inquiry");
 });
 
 it("requires evidence for named attribution and media", () => {
@@ -51,3 +52,4 @@ it("rejects wrong item counts, IDs and unsafe project links", () => {
   invalid.items[0].attribution.href = "https://example.test/project";
   expect(businessSolutionsSchema.safeParse(invalid).success).toBe(false);
 });
+

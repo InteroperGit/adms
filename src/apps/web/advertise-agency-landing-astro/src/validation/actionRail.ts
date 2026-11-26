@@ -11,3 +11,4 @@ export const actionRailConfigSchema = z
 export type ActionRailConfigContract = AssertContract<
   SameContract<z.output<typeof actionRailConfigSchema>, ActionRailConfig>
 >;
+

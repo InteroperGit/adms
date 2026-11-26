@@ -17,3 +17,4 @@ export interface Icons {
     vk: string;
   };
 }
+

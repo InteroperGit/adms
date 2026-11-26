@@ -8,3 +8,4 @@ it("exports the configured positive page size", () => {
   expect(Number.isInteger(projectCatalogSettings.pageSize)).toBe(true);
   expect(projectCatalogSettings.pageSize).toBeGreaterThan(0);
 });
+

@@ -28,3 +28,4 @@ it("reports the source of an invalid disabled record", async () => {
     "Invalid content in data/content/data/site/data/aboutMedia.json",
   );
 });
+

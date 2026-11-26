@@ -9,3 +9,4 @@ export const icons: Icons = parseContent(
   iconsData,
   "data/content/data/site/settings/icons.json",
 );
+

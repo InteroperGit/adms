@@ -56,3 +56,4 @@ export type IntroductionPhotoSchemaContract = AssertContract<
 export type IntroductionFocalPointSchemaContract = AssertContract<
   SameContract<z.output<typeof focalPoint>, IntroductionFocalPoint>
 >;
+

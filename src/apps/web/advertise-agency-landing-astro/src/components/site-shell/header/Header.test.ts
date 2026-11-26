@@ -259,3 +259,4 @@ it("ignores malformed initial hashes and removes input listeners", async () => {
   expect(remove).toHaveBeenCalledWith("keydown", expect.any(Function));
   state.dom.window.close();
 });
+

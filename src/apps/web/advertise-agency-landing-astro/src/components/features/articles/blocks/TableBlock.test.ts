@@ -40,3 +40,4 @@ it("keeps empty cells, numeric labels and escaped values", async () => {
   expect(body.querySelectorAll("td")).toHaveLength(4);
   expect(body.querySelectorAll("td")[2]).toHaveTextContent("");
 });
+

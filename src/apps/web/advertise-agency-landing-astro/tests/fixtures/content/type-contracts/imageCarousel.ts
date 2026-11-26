@@ -56,3 +56,4 @@ export const invalid = {
   // @ts-expect-error items must retain its domain type.
   items: [false],
 } satisfies Domain.CarouselContent;
+

@@ -10,3 +10,4 @@ test("external requests fail while the document remains available", async ({
   await page.goto("/");
   await expect(page.locator("main")).toBeVisible();
 });
+

@@ -43,3 +43,4 @@ export const orderingProcessSchema = z
 export type OrderingProcessSchemaContract = AssertContract<
   SameContract<z.output<typeof orderingProcessSchema>, OrderingProcessContent>
 >;
+

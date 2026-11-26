@@ -99,3 +99,4 @@ it("omits the section when no pricing examples are visible", async () => {
     visiblePricingExamples.push(...examples);
   }
 });
+

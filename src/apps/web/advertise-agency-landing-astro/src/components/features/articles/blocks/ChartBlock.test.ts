@@ -86,3 +86,4 @@ it("keeps unitless values and an authored chart id in fallback", async () => {
     body.querySelector(".content-chart__bar-number"),
   ).not.toHaveTextContent("undefined");
 });
+

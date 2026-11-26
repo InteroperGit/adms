@@ -146,3 +146,4 @@ it("keeps native anchor and button props type-safe", () => {
   void invalidButtonAnchorAttribute;
   void misspelledAttribute;
 });
+

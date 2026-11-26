@@ -92,3 +92,4 @@ export const invalid = {
   // @ts-expect-error the obsolete per-content switch is not supported.
   demoMode: "yes",
 } satisfies Domain.PricingContent;
+

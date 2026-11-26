@@ -24,3 +24,4 @@ it("provides the expected Russian label for every fixture block type", () => {
     footnote: "Сноска",
   });
 });
+

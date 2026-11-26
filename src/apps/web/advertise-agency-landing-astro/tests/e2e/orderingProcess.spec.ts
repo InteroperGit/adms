@@ -302,3 +302,4 @@ test("ordering steps remain natively scrollable without JavaScript", async ({
 
   await context.close();
 });
+

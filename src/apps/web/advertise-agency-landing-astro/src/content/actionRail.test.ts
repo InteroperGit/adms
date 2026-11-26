@@ -21,3 +21,4 @@ it("rejects malformed settings at the content export boundary", async () => {
 
   await expect(import("./actionRail")).rejects.toThrow();
 });
+

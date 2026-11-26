@@ -24,3 +24,4 @@ it("keeps the footer size variant on the same local asset", async () => {
   expect(image).toHaveClass("brand-logo", "footer");
   expect(image).toHaveAttribute("alt", "");
 });
+

@@ -199,3 +199,4 @@ it("clears pointer focus when the settings panel closes", async () => {
   expect(dom.window.document.activeElement).not.toBe(trigger);
   dom.window.close();
 });
+

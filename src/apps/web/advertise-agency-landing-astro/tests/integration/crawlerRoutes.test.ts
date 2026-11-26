@@ -178,3 +178,4 @@ describe("sitemap.xml", () => {
     ).toEqual(expected);
   });
 });
+
