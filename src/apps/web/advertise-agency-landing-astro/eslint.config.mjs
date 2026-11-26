@@ -48,6 +48,18 @@ export default defineConfig(
   },
   {
     rules: {
+      // ESLint owns the repository's hard source line-length limit.
+      "max-len": [
+        "error",
+        {
+          code: 80,
+          comments: 80,
+          ignoreUrls: true,
+          ignoreStrings: true,
+          ignoreTemplateLiterals: true,
+          ignoreRegExpLiterals: true,
+        },
+      ],
       "@typescript-eslint/no-unused-vars": [
         "error",
         {

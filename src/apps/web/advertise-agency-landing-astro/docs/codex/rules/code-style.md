@@ -28,10 +28,10 @@ the established camel-case form for acronyms, such as `Mdx`, `Ci`, `Url` and
 
 Code lines, including indentation, markup, scripts, styles, configuration and
 examples, must be <=80 characters. Wrap with valid syntax. Prettier
-`printWidth: 80` is a target; `pnpm check:style` enforces the hard limit on
-changed sources so legacy lines can be cleaned incrementally. The rule still
-applies to every new/edited line. Run `pnpm check:style`, `pnpm check` before
-review, and `pnpm format:check` alongside final tests.
+`printWidth: 80` is a target; ESLint's `max-len` rule enforces the hard limit
+for linted source files. The rule still applies to every new/edited line. Run
+`pnpm lint`, `pnpm check` before review, and `pnpm format:check` alongside final
+tests.
 
 ## Syntax and comments
 

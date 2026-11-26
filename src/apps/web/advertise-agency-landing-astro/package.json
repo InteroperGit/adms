@@ -8,8 +8,7 @@
   "scripts": {
     "astro": "astro",
     "build": "pnpm prepare:images && astro build",
-    "check": "astro check && node scripts/checkCodeStyle.mjs",
-    "check:style": "node scripts/checkCodeStyle.mjs",
+    "check": "astro check",
     "clean:temp": "node scripts/cleanTemp.mjs",
     "clean:temp:apply": "node scripts/cleanTemp.mjs --apply",
     "clean:temp:output": "node scripts/cleanTemp.mjs --all",

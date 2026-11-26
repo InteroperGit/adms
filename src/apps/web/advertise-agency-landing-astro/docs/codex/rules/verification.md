@@ -15,7 +15,12 @@ required final gate.
 
 ## Final gates
 
-Run from the application root, in order:
+Run `pnpm verify` from the application root for the complete sequence below. It
+is a read-only source check: it uses `format:check`, never the writing `format`
+command. Build and test tools may create generated artifacts in their configured
+output directories.
+
+The command runs these gates in order:
 
 ```sh
 pnpm format:check

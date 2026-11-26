@@ -17,6 +17,7 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
+- [289 - Consolidate style checks in ESLint](../docs/codex/tasks/fixed/2026/11/26/289-consolidate-style-checks.md): completed; ESLint owns line length and the dedicated script was removed.
 - [269 - Restore verification baseline](../docs/codex/tasks/backlog/269-restore-verification-baseline.md): unrelated failures found during 266.
 
 - [264 - Define and implement site data responsibility layout](../docs/codex/tasks/fixed/2026/11/25/264-regroup-site-data.md): runtime ownership layout completed; focused checks passed.
