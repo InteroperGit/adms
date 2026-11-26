@@ -10,7 +10,7 @@ import type {
   CarouselPresentation,
 } from "@/types/imageCarousel";
 import {
-  carouselItemsSchema,
+  displayCarouselItemsSchema,
   carouselOptionsSchema,
 } from "@/validation/imageCarousel";
 
@@ -22,7 +22,7 @@ interface Props {
   itemLabel?: string;
   slideIdPrefix?: string;
   items: Array<
-    Omit<CarouselItem, "enabled" | "presentation"> & {
+    Omit<CarouselItem<number | string>, "enabled" | "presentation"> & {
       enabled?: boolean;
       presentation?: Partial<CarouselPresentation>;
     }
@@ -59,7 +59,7 @@ const options = (() => {
 })();
 const parsedItems = (() => {
   try {
-    return carouselItemsSchema.parse(suppliedItems);
+    return displayCarouselItemsSchema.parse(suppliedItems);
   } catch (error) {
     throw new Error(`ImageCarousel items are invalid: ${String(error)}`);
   }

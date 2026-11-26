@@ -9,19 +9,9 @@
     "descriptions": false,
     "buttons": false,
     "animation": false,
-    "layout": "full",
-    "imageFit": "cover",
+    "layout": "panel",
+    "imageFit": "contain",
     "aspectRatio": 1,
     "eagerFirst": false
-  },
-  "items": [
-    {
-      "id": 1,
-      "enabled": false,
-      "image": "/a.png",
-      "imageAlt": "TEST_IMAGEALT",
-      "imageWidth": 1,
-      "imageHeight": 1
-    }
-  ]
+  }
 }

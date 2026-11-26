@@ -31,8 +31,9 @@ it.each([
 ])(
   "uses the full text width when carousel content is $name",
   async ({ options, items }) => {
-    vi.doMock("@/content/aboutCarousel", () => ({
-      aboutCarousel: { options, items },
+    vi.doMock("@/content/aboutMedia", () => ({
+      aboutCarouselOptions: options,
+      visibleAboutMedia: items,
     }));
     vi.resetModules();
 
@@ -44,8 +45,56 @@ it.each([
       expect(row).not.toHaveClass("opening-with-images");
       expect(row?.querySelector(".opening-media")).toBeNull();
     } finally {
-      vi.doUnmock("@/content/aboutCarousel");
+      vi.doUnmock("@/content/aboutMedia");
       vi.resetModules();
     }
   },
 );
+
+it("publishes only media with the required evidence", async () => {
+  const base = {
+    id: "1",
+    enabled: true,
+    image: "/a.png",
+    imageAlt: "demo",
+    imageWidth: 1,
+    imageHeight: 1,
+    status: "demo",
+  };
+  vi.doMock("@/content/aboutMedia", () => ({
+    aboutCarouselOptions: { enabled: true },
+    visibleAboutMedia: [
+      base,
+      {
+        ...base,
+        id: "2",
+        provenance: {
+          source: "source",
+          rights: "rights",
+        },
+      },
+      {
+        ...base,
+        id: "3",
+        status: "published",
+        provenance: { source: "source", rights: "rights" },
+      },
+      { ...base, id: "4", status: "draft" },
+    ],
+  }));
+  vi.resetModules();
+  try {
+    const { default: About } = await import("./About.astro");
+    const body = await render(About, {});
+    expect(body.querySelector('[data-item-id="2"]')).not.toBeNull();
+    expect(body.querySelector("figcaption")).toHaveTextContent(
+      "Демонстрационные",
+    );
+    for (const id of ["1", "3", "4"]) {
+      expect(body.querySelector(`[data-item-id="${id}"]`)).toBeNull();
+    }
+  } finally {
+    vi.doUnmock("@/content/aboutMedia");
+    vi.resetModules();
+  }
+});

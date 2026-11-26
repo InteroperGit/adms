@@ -12,9 +12,9 @@
       "output": "articles/services/starter-service.mdx"
     },
     {
-      "path": "site/content/aboutMedia.json",
+      "path": "site/data/aboutMedia.json",
       "kind": "json",
-      "output": "site/content/aboutMedia.json"
+      "output": "site/data/aboutMedia.json"
     },
     {
       "path": "site/content/about.json",
@@ -145,6 +145,11 @@
       "path": "site/data/productionAndGuarantees.json",
       "kind": "json",
       "output": "site/data/productionAndGuarantees.json"
+    },
+    {
+      "path": "site/settings/about.json",
+      "kind": "json",
+      "output": "site/settings/about.json"
     }
   ],
   "placeholders": {

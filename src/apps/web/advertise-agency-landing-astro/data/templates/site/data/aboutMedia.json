@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1",
+    "enabled": false,
+    "image": "/media/example.png",
+    "imageAlt": "TEST_IMAGEALT",
+    "imageWidth": 1,
+    "imageHeight": 1,
+    "status": "demo"
+  }
+]

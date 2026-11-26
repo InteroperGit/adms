@@ -14,8 +14,8 @@ export interface CarouselPresentation {
   mobileFocalPoint?: CarouselFocalPoint;
 }
 
-export interface CarouselItem {
-  id: number;
+export interface CarouselItem<T extends number | string = number> {
+  id: T;
   enabled: boolean;
   image: string;
   imageAlt: string;
@@ -25,6 +25,12 @@ export interface CarouselItem {
   href?: string;
   linkLabel?: string;
   presentation: CarouselPresentation;
+}
+
+export interface MediaItem extends Omit<CarouselItem<string>, "id"> {
+  id: string;
+  status: import("./contentBlocks").ContentBlockStatus;
+  provenance?: import("./contentBlocks").ContentBlockProvenance;
 }
 
 // All options have defaults applied by the shared build-time schema.

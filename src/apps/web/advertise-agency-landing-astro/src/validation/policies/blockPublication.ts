@@ -156,3 +156,14 @@ export function assertPublicationPolicy(
     ].join("\n"),
   );
 }
+
+/** Media needs independent source, rights and, for publication, approval. */
+export function isVisibleMedia(value: ContentBlockMeta): boolean {
+  const p = value.provenance;
+  return (
+    value.status !== "draft" &&
+    !!p?.source &&
+    !!p.rights &&
+    (value.status !== "published" || (!!p.approvedBy && !!p.approvedAt))
+  );
+}

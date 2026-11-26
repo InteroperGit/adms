@@ -1,6 +1,6 @@
 // Shared carousel validation runs at build time, never in browser scripts.
 import { z } from "astro/zod";
-import { text, id, uniqueIds } from "./shared";
+import { text, id, uniqueIds, uniqueValues } from "./shared";
 import type {
   CarouselItem,
   CarouselOptions,
@@ -160,6 +160,25 @@ export const carouselItemSchema = z
       });
     }
   });
+
+export const displayCarouselItemsSchema = z
+  .array(
+    z
+      .object({ ...carouselItemSchema.shape, id: z.union([id, text]) })
+      .strict()
+      .superRefine((item, context) => {
+        if (Boolean(item.href) !== Boolean(item.linkLabel)) {
+          context.addIssue({
+            code: "custom",
+            path: ["href"],
+            message: "Supply both href and linkLabel, or omit both",
+          });
+        }
+      }),
+  )
+  .superRefine((items, context) =>
+    uniqueValues(items, (item) => item.id, context, "id"),
+  );
 
 export const carouselItemsSchema = z
   .array(carouselItemSchema)

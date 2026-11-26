@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { contentPaths } from "../src/content/contentPaths.mjs";
 const timeoutMs = 10_000;
 const sourceFiles = [
-  join(contentPaths.site, "sections/aboutCarousel.json"),
+  join(contentPaths.site, "data/aboutMedia.json"),
   join(contentPaths.site, "sections/introduction.json"),
   join(contentPaths.site, "lists/projects.json"),
   join(contentPaths.site, "lists/reviews.json"),

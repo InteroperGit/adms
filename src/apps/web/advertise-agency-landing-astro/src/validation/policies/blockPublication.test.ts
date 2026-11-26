@@ -186,3 +186,22 @@ it("throws source-labelled diagnostics and accepts valid copy", () => {
       "content.0: Block needs approval",
   );
 });
+
+it("requires independent media evidence before publication", async () => {
+  const { isVisibleMedia } = await import("./blockPublication");
+  const provenance = { source: "source", rights: "rights" };
+  expect(isVisibleMedia({ status: "draft", provenance })).toBe(false);
+  expect(isVisibleMedia({ status: "demo" })).toBe(false);
+  expect(isVisibleMedia({ status: "demo", provenance })).toBe(true);
+  expect(isVisibleMedia({ status: "published", provenance })).toBe(false);
+  expect(
+    isVisibleMedia({
+      status: "published",
+      provenance: {
+        ...provenance,
+        approvedBy: "editor",
+        approvedAt: "2026-01-01",
+      },
+    }),
+  ).toBe(true);
+});

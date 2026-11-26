@@ -59,6 +59,7 @@ export type {
 
 export type {
   CarouselItem,
+  MediaItem,
   CarouselOptions,
   CarouselContent,
   CarouselPresentation,

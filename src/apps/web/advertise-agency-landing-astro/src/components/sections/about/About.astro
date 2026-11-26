@@ -4,7 +4,9 @@
 // Description and statistics remain static content, not browser state.
 
 import Section from "@/components/ui/Section.astro";
+import { aboutCarouselOptions, visibleAboutMedia } from "@/content/aboutMedia";
 import { site } from "@/content/site";
+import { isVisibleMedia } from "@/validation/policies/blockPublication";
 import { homeContent } from "@/content/home";
 import { about } from "@/content/about";
 import AboutIntroduction from "./AboutIntroduction.astro";
@@ -15,10 +17,10 @@ import ImageCarousel from
 // prettier-ignore
 import ImageCarouselSlide from
   "../../ui/carousel/image-carousel/ImageCarouselSlide.astro";
-import { aboutCarousel } from "@/content/aboutCarousel";
-const hasImages =
-  aboutCarousel.options.enabled &&
-  aboutCarousel.items.some((item) => item.enabled);
+const items = visibleAboutMedia.filter(isVisibleMedia);
+const options = aboutCarouselOptions;
+const hasDemo = items.some((item) => item.enabled && item.status === "demo");
+const hasImages = options.enabled && items.some((item) => item.enabled);
 const projects = site.menu.find((item) => item.href === "/#projects");
 const contacts = site.menu.find((item) => item.href === "/#contacts");
 ---
@@ -55,9 +57,10 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
           Item={ImageCarouselSlide}
           id="about-carousel"
           label="Иллюстрации наружной рекламы"
-          items={aboutCarousel.items}
-          options={aboutCarousel.options}
+          items={items.map(({ status, provenance, ...item }) => item)}
+          options={options}
         />
+        {hasDemo && <figcaption>Демонстрационные иллюстрации</figcaption>}
       </figure>
     )}
   </div>

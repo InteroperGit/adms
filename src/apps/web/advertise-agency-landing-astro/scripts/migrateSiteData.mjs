@@ -12,7 +12,6 @@ const moves = [
   ["lists/projects.json", "data/projects.json"],
   ["lists/projectCategories.json", "data/projectCategories.json"],
   ["lists/reviews.json", "data/reviews.json"],
-  ["sections/aboutCarousel.json", "content/aboutMedia.json"],
   ["sections/introduction.json", "content/introduction.json"],
   ["sections/businessSolutions.json", "content/businessSolutions.json"],
   ["sections/faq.json", "content/faq.json"],

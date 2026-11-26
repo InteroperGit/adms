@@ -5,7 +5,7 @@ import type { CarouselItem } from "@/types/imageCarousel";
 
 interface Props {
   // Only the enabled slides reach this navigation group.
-  items: Array<Pick<CarouselItem, "id">>;
+  items: Array<Pick<CarouselItem<number | string>, "id">>;
   // Keep each accessible button label aligned with the carousel wording.
   itemName: string;
   // Match each marker's controlled target to the rendered slide ID.

@@ -9,6 +9,8 @@ verification.
 
 
 
+
+
 Task 174 awaits requested full verification; UI task 171 is archived and
 deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 7.4.12 and the fixture baseline remain incomplete.
@@ -28,6 +30,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [271 - About media](../docs/codex/tasks/fixed/2026/11/26/271-about-media.md): archived at user request; full E2E failures tracked in task 288.
 
 - [266 - Centralize site operating mode](../docs/codex/tasks/fixed/2026/11/25/266-centralize-site-mode.md): complete; unrelated failures are tracked in 269.
 

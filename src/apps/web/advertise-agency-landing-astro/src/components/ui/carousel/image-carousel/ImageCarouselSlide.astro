@@ -8,7 +8,7 @@ import type { CarouselItem, CarouselOptions } from "@/types/imageCarousel";
 interface Props {
   // This leaf receives validated items/options from ImageCarousel only.
   id: string;
-  item: CarouselItem;
+  item: CarouselItem<number | string>;
   // Zero-based index drives accessible position and first-image loading.
   index: number;
   total: number;

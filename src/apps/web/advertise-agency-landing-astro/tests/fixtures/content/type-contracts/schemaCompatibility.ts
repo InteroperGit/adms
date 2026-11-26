@@ -7,6 +7,7 @@ import type { businessSolutionsSchema } from "@/validation/businessSolutions";
 import type { contentBlockSchema } from "@/validation/contentBlocks";
 import type { faqSchema } from "@/validation/faq";
 import type { carouselContentSchema } from "@/validation/imageCarousel";
+import type { mediaItemSchema } from "@/validation/aboutMedia";
 import type { introductionSchema } from "@/validation/introduction";
 import type { offersSchema } from "@/validation/offers";
 import type { orderInquirySchema } from "@/validation/orderInquiry";
@@ -79,3 +80,7 @@ type ExtraShape = Domain.Review & { accidental: string };
 type ExtraComparison = SameContract<ExtraShape, Domain.Review>;
 // @ts-expect-error Surplus schema keys also break compatibility.
 export type Extra = AssertContract<ExtraComparison>;
+
+export type Media = AssertContract<
+  SameContract<z.output<typeof mediaItemSchema>, Domain.MediaItem>
+>;
