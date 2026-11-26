@@ -4,7 +4,7 @@
 // Content and destinations come from the validated site configuration.
 
 import { site } from "@/content/site";
-import { visibleServices } from "@/content/services";
+import { services } from "@/content/services";
 import type { LegalItem } from "@/types";
 import { ChevronDown } from "@lucide/astro";
 import ContactInfo from "@/components/site-shell/contacts/ContactInfo.astro";
@@ -12,6 +12,7 @@ import Logo from "@/components/site-shell/branding/Logo.astro";
 import Link from "@/components/ui/Link.astro";
 
 const agencyLinks = site.menu.filter((item) => item.href !== "/#services");
+const footerServices = services.items;
 ---
 
 {/* Content and destinations come from the validated site configuration. */}
@@ -106,7 +107,7 @@ const agencyLinks = site.menu.filter((item) => item.href !== "/#services");
             aria-label="Услуги"
           >
             <ul class="footer-link-list space-y-1">
-              {visibleServices.map((service) => (
+              {footerServices.map((service) => (
                 <li>
                   <Link
                     href={service.href}
@@ -116,7 +117,7 @@ const agencyLinks = site.menu.filter((item) => item.href !== "/#services");
                   </Link>
                 </li>
               ))}
-              {visibleServices.length > 0 && (
+              {footerServices.length > 0 && (
                 <li>
                   <Link
                     href="/#services"

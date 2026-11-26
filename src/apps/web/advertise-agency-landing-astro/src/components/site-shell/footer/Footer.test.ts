@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { site } from "@/content/site";
-import { visibleServices } from "@/content/services";
+import { services } from "@/content/services";
 import { render } from "../../../../tests/helpers/render";
 import Component from "./Footer.astro";
 
@@ -51,19 +51,15 @@ it("renders the configured footer content", async () => {
     ["Telegram", "https://t.me/", "/icons/social/telegram.svg", "lazy"],
   ]);
   const servicesLink = footer?.querySelector('a[href="/#services"]');
-  if (visibleServices.length > 0) {
-    expect(servicesLink).not.toBeNull();
-  } else {
-    expect(servicesLink).toBeNull();
-  }
+  expect(servicesLink).not.toBeNull();
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Услуги"] a')].map((link) =>
       link.getAttribute("href"),
     ),
   ).toEqual(
-    visibleServices
+    services.items
       .map((service) => service.href)
-      .concat(visibleServices.length > 0 ? ["/#services"] : []),
+      .concat(["/#services"]),
   );
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Агентство"] a')].map((link) =>

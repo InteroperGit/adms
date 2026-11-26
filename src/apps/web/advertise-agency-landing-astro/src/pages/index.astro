@@ -30,32 +30,35 @@ import BusinessSolutions from
   "@/components/sections/business-solutions/BusinessSolutions.astro";
 import Contacts from "@/components/sections/Contacts.astro";
 import OrderInquiry from "@/components/sections/OrderInquiry.astro";
+import { homeSections } from "@/content/home";
+
+const sectionComponents = {
+  offers: OffersCarousel,
+  introduction: Introduction,
+  about: About,
+  services: Services,
+  projects: Projects,
+  pricing: PricingExamples,
+  orderingProcess: OrderingProcess,
+  productionAndGuarantees: ProductionAndGuarantees,
+  reviews: Reviews,
+  faq: Faq,
+  businessSolutions: BusinessSolutions,
+  contacts: Contacts,
+  orderInquiry: OrderInquiry,
+} as const;
 ---
 
 {/* Each section owns its content and any narrowly scoped browser behavior. */}
 <Layout title={site.logoText}>
   <div class="homepage-sections">
-    {/* Optional offers precede the primary service heading. */}
-    <OffersCarousel />
-    <Introduction />
-    {/* Follow the opening with agency, services and supplied proof. */}
-    <About />
-    <Services />
-    <Projects />
-    {/* Compare complete example scopes before the supplied reviews. */}
-    <PricingExamples />
-    {/* Explain the ordering sequence immediately before testimonials. */}
-    <OrderingProcess />
-    {/* Publish approved production evidence before testimonials. */}
-    <ProductionAndGuarantees />
-    <Reviews />
-    {/* FAQ answers precede contact paths and project inquiries. */}
-    <Faq />
-    {/* Match visitors with a relevant business solution before contacts. */}
-    <BusinessSolutions />
-    {/* End page content with contact paths and the inquiry form. */}
-    <Contacts />
-    <OrderInquiry />
+    {homeSections.sections.map(({ id, enabled }) => {
+      if (!enabled) {
+        return null;
+      }
+      const Component = sectionComponents[id];
+      return <Component />;
+    })}
   </div>
 </Layout>
 

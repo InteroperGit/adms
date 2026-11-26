@@ -6,7 +6,7 @@ import company from "../../tests/fixtures/content/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 import footer from "../../tests/fixtures/content/site/content/footer.json";
-import home from "../../tests/fixtures/content/site/content/home.json";
+import home from "../../tests/fixtures/content/site/settings/home.json";
 import { expectContentContract } from "../../tests/helpers/contentContract";
 import { parseContent } from "./parseContent";
 import {

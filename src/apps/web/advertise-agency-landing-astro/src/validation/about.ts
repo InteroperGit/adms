@@ -2,6 +2,7 @@ import { z } from "astro/zod";
 
 export const aboutSchema = z
   .object({
+    title: z.string(),
     description1: z.string(),
     description2: z.string(),
     stats: z.array(

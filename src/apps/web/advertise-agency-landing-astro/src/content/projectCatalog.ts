@@ -5,6 +5,6 @@ import { projectCatalogSchema } from "@/validation/projectCatalog";
 /** Validated settings shared by the server-rendered and client catalog. */
 export const projectCatalogSettings = parseContent(
   projectCatalogSchema,
-  data,
+  { pageSize: data.pageSize },
   "data/content/data/site/content/projects.json",
 );

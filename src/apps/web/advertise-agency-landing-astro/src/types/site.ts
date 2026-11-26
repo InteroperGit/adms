@@ -55,13 +55,17 @@ export interface CompanyConfig {
 }
 
 export interface HomeContent {
-  sections: {
-    about: SectionContent;
-    projects: SectionContent;
-    reviews: SectionContent;
-    contacts: ContactSectionContent;
-  };
+  sections: HomeSection[];
 }
+
+export interface HomeMetadata { sections: HomeSection[] }
+
+export type HomeSectionId =
+  | "offers" | "introduction" | "about" | "services" | "projects"
+  | "pricing" | "orderingProcess" | "productionAndGuarantees"
+  | "reviews" | "faq" | "businessSolutions" | "contacts" | "orderInquiry";
+
+export interface HomeSection { id: HomeSectionId; enabled: boolean }
 
 export interface SiteConfig {
   mode: SiteMode;

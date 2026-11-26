@@ -37,11 +37,6 @@
       "output": "site/content/footer.json"
     },
     {
-      "path": "site/content/home.json",
-      "kind": "json",
-      "output": "site/content/home.json"
-    },
-    {
       "path": "site/content/introduction.json",
       "kind": "json",
       "output": "site/content/introduction.json"
@@ -150,6 +145,21 @@
       "path": "site/settings/about.json",
       "kind": "json",
       "output": "site/settings/about.json"
+    },
+    {
+      "path": "site/settings/home.json",
+      "kind": "json",
+      "output": "site/settings/home.json"
+    },
+    {
+      "path": "site/content/reviews.json",
+      "kind": "json",
+      "output": "site/content/reviews.json"
+    },
+    {
+      "path": "site/content/contacts.json",
+      "kind": "json",
+      "output": "site/content/contacts.json"
     }
   ],
   "placeholders": {

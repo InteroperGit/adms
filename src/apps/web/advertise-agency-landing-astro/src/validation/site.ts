@@ -103,14 +103,12 @@ export const footerSchema = z
 
 export const homeSchema = z
   .object({
-    sections: z
-      .object({
-        about: sectionSchema,
-        projects: sectionSchema,
-        reviews: sectionSchema,
-        contacts: sectionSchema.extend({ panelTitle: z.string() }).strict(),
-      })
-      .strict(),
+    sections: z.array(z.object({
+      id: z.enum(["offers", "introduction", "about", "services", "projects",
+        "pricing", "orderingProcess", "productionAndGuarantees", "reviews",
+        "faq", "businessSolutions", "contacts", "orderInquiry"]),
+      enabled: z.boolean(),
+    }).strict()).length(13),
   })
   .strict();
 
