@@ -2,7 +2,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole } from "@testing-library/dom";
-import { visibleServices } from "@/content/services";
 import Component from "./MobileBottomNav.astro";
 import { render } from "../../../tests/helpers/render";
 
@@ -13,7 +12,7 @@ it("renders the available section links as accessible anchors", async () => {
   });
   const links = getAllByRole(navigation, "link");
   const expected = [
-    ...(visibleServices.length > 0 ? [["Услуги", "/#services"]] : []),
+    ["Услуги", "/#services"],
     ["Проекты", "/#projects"],
     ["Отзывы", "/#reviews"],
     ["Контакты", "/#contacts"],

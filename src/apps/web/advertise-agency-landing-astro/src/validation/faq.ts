@@ -42,8 +42,9 @@ export const faqSchema = z
   .object({
     demoNotice: text,
     heading: text,
-    inquiryLabel: text,
-    inquiryHref: z.literal("/#order-inquiry"),
+    inquiry: z
+      .object({ label: text, href: z.literal("/#order-inquiry") })
+      .strict(),
     approval,
     items: z
       .array(item)
@@ -57,4 +58,3 @@ export const faqSchema = z
 export type FaqSchemaContract = AssertContract<
   SameContract<z.output<typeof faqSchema>, FaqContent>
 >;
-

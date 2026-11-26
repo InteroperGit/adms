@@ -68,8 +68,16 @@ it("keeps FAQ inquiry links on the local inquiry section", () => {
   expect(
     faqSchema.safeParse({
       ...fixture.faq,
-      inquiryHref: "https://example.invalid/",
+      inquiry: { ...fixture.faq.inquiry, href: "https://example.invalid/" },
     }).success,
   ).toBe(false);
 });
 
+it("rejects unknown inquiry fields", () => {
+  expect(
+    faqSchema.safeParse({
+      ...fixture.faq,
+      inquiry: { ...fixture.faq.inquiry, extra: true },
+    }).success,
+  ).toBe(false);
+});

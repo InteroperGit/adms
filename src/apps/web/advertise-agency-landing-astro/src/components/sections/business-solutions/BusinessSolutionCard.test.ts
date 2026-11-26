@@ -40,7 +40,7 @@ it("requires name and evidence for customer attribution", async () => {
   expect(
     queryByText(
       incompleteBody,
-      /Р В Р ВµР В°Р В»Р С‘Р В·Р С•Р Р†Р В°Р Р…Р С• Р Т‘Р В»РЎРЏ: Client/,
+      /Реализовано для: Client/,
     ),
   ).not.toBeInTheDocument();
 

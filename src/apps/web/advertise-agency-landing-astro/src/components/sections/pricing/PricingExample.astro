@@ -7,15 +7,15 @@ import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 import { formatPricingPrice } from "@/validation/policies/pricingPublication";
-import type { PricingExample } from "@/types/pricing";
+import type { PricingContent, PricingExample } from "@/types/pricing";
 
 export interface Props {
   example: PricingExample;
   demoPriceLabel: string;
-  inquiryLabel: string;
+  inquiry: PricingContent["inquiry"];
 }
 
-const { example, demoPriceLabel, inquiryLabel } = Astro.props;
+const { example, demoPriceLabel, inquiry } = Astro.props;
 const { image, price } = example;
 const headingId = `pricing-${example.id}`;
 // Match image requests to one card in the responsive carousel.
@@ -109,11 +109,11 @@ const referenceDate = price.asOf
     {/* Distinct native links avoid nesting project and inquiry actions. */}
     <div class="pricing-actions">
       <Button
-        href="/#order-inquiry"
+        href={inquiry.href}
         class="pricing-inquiry"
-        aria-label={`${inquiryLabel}: ${example.title}`}
+        aria-label={`${inquiry.label}: ${example.title}`}
       >
-        {inquiryLabel}
+        {inquiry.label}
       </Button>
       {example.href && (
         <Link
@@ -288,4 +288,3 @@ const referenceDate = price.asOf
     }
   }
 </style>
-

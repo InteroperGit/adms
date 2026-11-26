@@ -9,13 +9,12 @@ import {
   productionAndGuaranteesContent as content,
 } from "@/content/productionAndGuarantees";
 import type { ProductionItem } from "@/types/productionAndGuarantees";
-import { siteMode } from "@/content/siteMode";
 import ProductionGuidance from "./ProductionGuidance.astro";
 import ProductionEvidenceGroup from "./evidence/ProductionEvidenceGroup.astro";
 import WarrantyTerms from "./warranty/WarrantyTerms.astro";
 import MaintenanceDetails from "./MaintenanceDetails.astro";
 
-const agencyCopyReady = data.copyApproved && siteMode === "live";
+const agencyCopyReady = data.copyApproved;
 const approvedItems = (items: ProductionItem[]) =>
   agencyCopyReady ? items.filter((item) => item.approval === "approved") : [];
 const groups = [

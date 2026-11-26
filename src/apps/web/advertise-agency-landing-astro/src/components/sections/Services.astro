@@ -1,11 +1,11 @@
 ---
 // Render the service catalog only when at least one item is available.
-// Optional items default to the validated visibleServices collection.
+// Optional items default to the validated service collection.
 
 import ServiceCard from "@/components/features/services/ServiceCard.astro";
 import Section from "@/components/ui/Section.astro";
 import Button from "@/components/ui/Button.astro";
-import { services, visibleServices } from "@/content/services";
+import { services } from "@/content/services";
 import type { Service } from "@/types/services";
 
 // Caller-supplied data and presentation options for this component.
@@ -13,7 +13,7 @@ export interface Props {
   items?: Service[];
 }
 
-const { items = visibleServices } = Astro.props;
+const { items = services.items } = Astro.props;
 ---
 
 {items.length > 0 && (
@@ -26,7 +26,7 @@ const { items = visibleServices } = Astro.props;
     class="services"
   >
     {/*
-        Cards share the filtered catalog order without client-side rendering.
+        Cards share the catalog order without client-side rendering.
       */}
     <div class="services-grid">
       {items.map((service) => (

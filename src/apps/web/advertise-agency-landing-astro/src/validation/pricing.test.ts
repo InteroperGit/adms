@@ -20,6 +20,15 @@ it("enforces the pricing root contract", () => {
   );
 });
 
+it("requires a local inquiry link and rejects unknown inquiry fields", () => {
+  for (const inquiry of [
+    { ...source.inquiry, href: "https://example.invalid/" },
+    { ...source.inquiry, extra: true },
+  ]) {
+    expect(pricingSchema.safeParse({ ...source, inquiry }).success).toBe(false);
+  }
+});
+
 it("accepts exact, range and empty catalogs", () => {
   expect(pricingSchema.parse(source)).toEqual(source);
   expect(schema.safeParse({ ...source, items: [] }).success).toBe(true);
@@ -163,4 +172,3 @@ it("checks approval, uniqueness, project paths and image geometry", () => {
     ).toBe(false);
   }
 });
-

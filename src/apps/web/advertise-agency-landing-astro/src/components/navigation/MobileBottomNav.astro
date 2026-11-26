@@ -1,13 +1,10 @@
 ---
 // Keep the most-used section links available at the bottom of mobile pages.
 import { FolderKanban, MapPin, Star, Wrench } from "@lucide/astro";
-import { visibleServices } from "@/content/services";
 import Link from "@/components/ui/Link.astro";
 
 const items = [
-  ...(visibleServices.length > 0
-    ? [{ label: "Услуги", href: "/#services", Icon: Wrench }]
-    : []),
+  { label: "Услуги", href: "/#services", Icon: Wrench },
   { label: "Проекты", href: "/#projects", Icon: FolderKanban },
   { label: "Отзывы", href: "/#reviews", Icon: Star },
   { label: "Контакты", href: "/#contacts", Icon: MapPin },

@@ -1,4 +1,3 @@
-import type { SiteMode } from "../../types/site";
 import type { PricingContent, PricingPrice } from "../../types/pricing";
 
 /** Agency publication always excludes fictional amounts, even after edits. */
@@ -16,16 +15,12 @@ export function getPublishedPricingExamples(content: PricingContent) {
   );
 }
 
-/** Demo visibility uses explicit demo entries without modifying approvals. */
-export function getVisiblePricingExamples(
-  content: PricingContent,
-  mode: SiteMode,
-) {
-  if (mode === "live") {
-    return getPublishedPricingExamples(content);
-  }
+/** Show labeled demo entries alongside approved prices in either mode. */
+export function getVisiblePricingExamples(content: PricingContent) {
+  const published = new Set(getPublishedPricingExamples(content));
   return content.items.filter(
-    (item) => item.price.context === "demo" && item.image,
+    (item) =>
+      published.has(item) || (item.price.context === "demo" && item.image),
   );
 }
 

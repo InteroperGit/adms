@@ -7,7 +7,16 @@ import { render } from "../../../../tests/helpers/render";
 import { productionAndGuaranteesContent } from
   "@/content/productionAndGuarantees";
 
-const approval = vi.hoisted(() => ({ enabled: false }));
+const approval = vi.hoisted(() => ({
+  enabled: false,
+  mode: "live" as "setup" | "live",
+}));
+
+vi.mock("@/content/siteMode", () => ({
+  get siteMode() {
+    return approval.mode;
+  },
+}));
 
 vi.mock("@/content/productionAndGuarantees", async (importOriginal) => {
   const actual =
@@ -56,6 +65,7 @@ vi.mock("@/content/productionAndGuarantees", async (importOriginal) => {
 
 afterEach(() => {
   approval.enabled = false;
+  approval.mode = "live";
 });
 
 it("shows guidance and hides unapproved production evidence", async () => {
@@ -72,27 +82,30 @@ it("shows guidance and hides unapproved production evidence", async () => {
   expect(body.querySelector(".maintenance-group")).toBeNull();
 });
 
-it("shows approved production evidence and service details", async () => {
-  approval.enabled = true;
-  const body = await render(Component, {});
+it.each(["setup", "live"] as const)(
+  "shows approved production evidence in %s mode",
+  async (mode) => {
+    approval.enabled = true;
+    approval.mode = mode;
+    const body = await render(Component, {});
 
-  expect(body.querySelector(".production-photos img")).toHaveAttribute(
-    "alt",
-    "Synthetic production photo",
-  );
-  expect(body.querySelector(".production-groups")).toHaveTextContent(
-    "TEST_EVIDENCE",
-  );
-  expect(body.querySelector(".warranty-group")).toBeInTheDocument();
-  expect(body.querySelector(".maintenance-group")).toBeInTheDocument();
-  expect(body.querySelector(".production-groups")).toHaveTextContent(
-    productionAndGuaranteesContent.materials.title,
-  );
-  expect(body.querySelector(".warranty-card")).toHaveTextContent(
-    productionAndGuaranteesContent.warranty.coverage,
-  );
-  expect(body.querySelector(".maintenance-group")).toHaveTextContent(
-    productionAndGuaranteesContent.maintenance.title,
-  );
-});
-
+    expect(body.querySelector(".production-photos img")).toHaveAttribute(
+      "alt",
+      "Synthetic production photo",
+    );
+    expect(body.querySelector(".production-groups")).toHaveTextContent(
+      "TEST_EVIDENCE",
+    );
+    expect(body.querySelector(".warranty-group")).toBeInTheDocument();
+    expect(body.querySelector(".maintenance-group")).toBeInTheDocument();
+    expect(body.querySelector(".production-groups")).toHaveTextContent(
+      productionAndGuaranteesContent.materials.title,
+    );
+    expect(body.querySelector(".warranty-card")).toHaveTextContent(
+      productionAndGuaranteesContent.warranty.coverage,
+    );
+    expect(body.querySelector(".maintenance-group")).toHaveTextContent(
+      productionAndGuaranteesContent.maintenance.title,
+    );
+  },
+);

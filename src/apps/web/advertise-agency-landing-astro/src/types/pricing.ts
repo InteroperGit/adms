@@ -45,7 +45,6 @@ export interface PricingContent {
   approvalSource: string | null;
   costFactors: { heading: string; items: string[] };
   estimateGuidance: { heading: string; text: string };
-  inquiryLabel: string;
+  inquiry: { href: "/#order-inquiry"; label: string };
   items: PricingExample[];
 }
-

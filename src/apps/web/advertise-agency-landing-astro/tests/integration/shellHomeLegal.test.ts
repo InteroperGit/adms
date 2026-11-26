@@ -129,7 +129,7 @@ function expectPage(document: Document) {
   expect(new Set(ids).size).toBe(ids.length);
 }
 
-function expectHomeFragmentsResolve(document: Document) {
+function expectHomeFragmentsResolve(document: Document, servicesEmpty = false) {
   const documentUrl = new URL(document.URL);
   const links = [...document.querySelectorAll<HTMLAnchorElement>("a[href]")];
 
@@ -144,6 +144,10 @@ function expectHomeFragmentsResolve(document: Document) {
     }
 
     const id = decodeURIComponent(target.hash.slice(1));
+    if (servicesEmpty && id === "services") {
+      expect(document.getElementById(id)).toBeNull();
+      continue;
+    }
     expect(document.getElementById(id)).toBeInTheDocument();
   }
 }
@@ -182,15 +186,17 @@ it("composes homepage sections in editorial order", async () => {
     "about",
     "services",
     "projects",
+    "pricing",
     "ordering-process",
     "production-and-guarantees",
     "reviews",
+    "faq",
     "business-solutions",
     "contacts",
     "order-inquiry",
   ]);
-  expect(body.querySelector("#pricing")).toBeNull();
-  expect(body.querySelector("#faq")).toBeNull();
+  expect(body.querySelector("#pricing")).toBeInTheDocument();
+  expect(body.querySelector("#faq")).toBeInTheDocument();
   expect(body.querySelector("h1")).toBeInTheDocument();
   expect(body.querySelector("[data-inquiry]")).toBeInTheDocument();
   expect(new Set(sections).size).toBe(sections.length);
@@ -204,7 +210,10 @@ it("omits optional homepage sections when their content is empty", async () => {
     site: "https://production.test/",
   });
   expectPage(document);
-  expectHomeFragmentsResolve(document);
+  expectHomeFragmentsResolve(document, true);
+  expect(
+    document.querySelector('.mobile-bottom-nav a[href="/#services"]'),
+  ).toBeInTheDocument();
   const sections = [...document.querySelectorAll("main section[id]")].map(
     (section) => section.id,
   );
@@ -213,9 +222,11 @@ it("omits optional homepage sections when their content is empty", async () => {
     "introduction",
     "about",
     "projects",
+    "pricing",
     "ordering-process",
     "production-and-guarantees",
     "reviews",
+    "faq",
     "business-solutions",
     "contacts",
     "order-inquiry",
@@ -432,9 +443,11 @@ it.each([false, true])(
       "about",
       "services",
       "projects",
+      "pricing",
       "ordering-process",
       "production-and-guarantees",
       "reviews",
+      "faq",
       "business-solutions",
       "contacts",
       "order-inquiry",

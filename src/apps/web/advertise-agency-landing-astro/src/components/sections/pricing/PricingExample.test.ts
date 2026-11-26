@@ -7,7 +7,10 @@ import fixtures from "../../../../tests/fixtures/content/unitContracts.json";
 import { render } from "../../../../tests/helpers/render";
 
 const example = () => pricingSchema.parse(fixtures.pricing).items[0];
-const labels = { demoPriceLabel: "Demo price", inquiryLabel: "Get estimate" };
+const labels = {
+  demoPriceLabel: "Demo price",
+  inquiry: { href: "/#order-inquiry", label: "Get estimate" },
+};
 
 it("renders specs, work lists, demo context and inquiry", async () => {
   const item = example();
@@ -114,4 +117,3 @@ it("rejects a missing bundled image", async () => {
     render(PricingExample, { example: item, ...labels }),
   ).rejects.toThrow("Image asset not found: /src/assets/missing.webp");
 });
-

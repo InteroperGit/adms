@@ -1,6 +1,7 @@
 ---
 // Render eligible pricing scopes and shared estimate guidance as static HTML.
-// Empty collections omit the section. The loader owns demo/approval gates;
+// Empty collections omit the section. The loader selects labeled demo and
+// approved examples;
 // this section owns the shared heading and price examples.
 import PricingExample from "@/components/sections/pricing/PricingExample.astro";
 import Section from "@/components/ui/Section.astro";
@@ -24,7 +25,7 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
         items={visiblePricingExamples.map((example) => ({
           example,
           demoPriceLabel: pricing.demoPriceLabel,
-          inquiryLabel: pricing.inquiry.label,
+          inquiry: pricing.inquiry,
         }))}
         label={pricing.heading}
       />
@@ -129,4 +130,3 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
     }
   }
 </style>
-

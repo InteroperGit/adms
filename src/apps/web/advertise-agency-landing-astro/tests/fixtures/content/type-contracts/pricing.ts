@@ -16,7 +16,7 @@ export const value = {
     heading: "TEST_HEADING",
     text: "TEST_TEXT",
   },
-  inquiryLabel: "TEST_INQUIRYLABEL",
+  inquiry: { href: "/#order-inquiry", label: "TEST_INQUIRYLABEL" },
   items: [
     {
       id: "sample",
@@ -93,3 +93,8 @@ export const invalid = {
   demoMode: "yes",
 } satisfies Domain.PricingContent;
 
+export const invalidInquiry = {
+  ...value,
+  // @ts-expect-error Pricing inquiries must target the local inquiry section.
+  inquiry: { ...value.inquiry, href: "/wrong" },
+} satisfies Domain.PricingContent;

@@ -2,7 +2,7 @@ import data from "@site-data/site/content/faq.json";
 import { faqSchema } from "../validation/faq";
 import { parseContent } from "../validation/parseContent";
 
-/** Draft copy is reusable; consumers must apply the publication helper. */
+/** Validated FAQ copy is shared by section consumers. */
 export const faq = parseContent(
   faqSchema,
   data,

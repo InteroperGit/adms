@@ -2,6 +2,7 @@
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./Services.astro";
+import { services } from "@/content/services";
 import { render } from "../../../tests/helpers/render";
 
 it("renders the visible service collection in source order", async () => {
@@ -39,11 +40,13 @@ it("omits the section when the supplied collection is empty", async () => {
   expect(body.querySelector("section#services")).toBeNull();
 });
 
-it("withholds unapproved default services in live mode", async () => {
+it("renders default services regardless of approval in live mode", async () => {
   const body = await render(Component, {});
 
-  expect(body.querySelectorAll(".catalog-card")).toHaveLength(0);
+  expect(body.querySelectorAll(".catalog-card")).toHaveLength(
+    services.items.length,
+  );
   expect(body.querySelector(".services-demo")).toBeNull();
-  expect(body.querySelector("#services")).toBeNull();
+  expect(body.querySelector("#services")).toBeInTheDocument();
 });
 

@@ -1,4 +1,4 @@
-// The services menu entry follows the visible service aggregate.
+// Site navigation retains the configured entries independently of services.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "../../tests/fixtures/content/site/content/seo.json";
 import navigation from "@site-data/site/content/navigation.json";
@@ -7,21 +7,27 @@ import integrations from "@site-data/site/settings/integrations.json";
 afterEach(() => {
   vi.doUnmock("./services");
   vi.doUnmock("./siteMode");
+  vi.doUnmock("@site-data/site/content/navigation.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
   vi.resetModules();
 });
 
 it.each([false, true])(
-  "filters service navigation for visibility %s",
+  "retains service navigation for visibility %s",
   async (visible) => {
     vi.resetModules();
     vi.doMock("./services", () => ({
       visibleServices: visible ? [{ id: "sample" }] : [],
     }));
+    const menu = [
+      ...navigation.menu,
+      { label: "Услуги", href: "/#services" },
+    ];
+    vi.doMock("@site-data/site/content/navigation.json", () => ({
+      default: { ...navigation, menu },
+    }));
     const { site } = await import("./site");
-    expect(site.menu).toEqual(
-      navigation.menu.filter((item) => visible || item.href !== "/#services"),
-    );
+    expect(site.menu).toEqual(menu);
     expect(site.title).toBe(fixture.title);
   },
 );

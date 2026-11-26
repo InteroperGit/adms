@@ -168,7 +168,9 @@ export function createPricingSchema(
         })
         .strict(),
       estimateGuidance: z.object({ heading: text, text }).strict(),
-      inquiryLabel: text,
+      inquiry: z
+        .object({ href: z.literal("/#order-inquiry"), label: text })
+        .strict(),
       items: z.array(example),
     })
     .strict()
@@ -213,4 +215,3 @@ export type PricingSchemaContract = AssertContract<
 export type PricingExampleSchemaContract = AssertContract<
   SameContract<z.output<typeof example>, PricingExample>
 >;
-

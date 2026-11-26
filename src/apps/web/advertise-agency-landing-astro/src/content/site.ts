@@ -15,7 +15,6 @@ import {
   siteSettingsSchema,
   seoSchema,
 } from "@/validation/site";
-import { visibleServices } from "./services";
 import { siteMode } from "./siteMode";
 
 const source = "data/content/data/site";
@@ -63,7 +62,4 @@ export const site: SiteConfig = {
         siteMode === "live" && validatedSite.integrations.yandexReviews.enabled,
     },
   },
-  menu: validatedSite.menu.filter(
-    (item) => item.href !== "/#services" || visibleServices.length > 0,
-  ),
 };

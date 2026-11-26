@@ -15,13 +15,13 @@ const firstImage = images[0]?.image;
 <dialog
   class="gallery-lightbox"
   data-gallery-dialog
-  aria-label="Ãàëåðåÿ èçîáðàæåíèé"
+  aria-label="Ð“Ð°Ð»ÐµÑ€ÐµÑ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ð¹"
 >
   {/* The close control remains independent of the selected image size. */}
   <CarouselControl
     className="gallery-close"
     variant="close"
-    label="Çàêðûòü ãàëåðåþ"
+    label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ Ð³Ð°Ð»ÐµÑ€ÐµÑŽ"
     dataGallery="close"
   />
 
@@ -31,7 +31,7 @@ const firstImage = images[0]?.image;
       <CarouselControl
         className="gallery-navigation gallery-previous"
         direction="previous"
-        label="Ïðåäûäóùåå èçîáðàæåíèå"
+        label="ÐŸÑ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰ÐµÐµ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ"
         dataGallery="previous"
       />
     )}
@@ -52,7 +52,7 @@ const firstImage = images[0]?.image;
       <CarouselControl
         className="gallery-navigation gallery-next"
         direction="next"
-        label="Ñëåäóþùåå èçîáðàæåíèå"
+        label="Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰ÐµÐµ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ"
         dataGallery="next"
       />
     )}
@@ -73,7 +73,7 @@ const firstImage = images[0]?.image;
           <button
             class="gallery-lightbox-thumbnail"
             type="button"
-            aria-label={`Ïîêàçàòü èçîáðàæåíèå ${index + 1}`}
+            aria-label={`ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ ${index + 1}`}
             aria-current={index === 0 ? "true" : undefined}
             data-gallery-lightbox-thumb={index}
           >

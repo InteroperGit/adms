@@ -10,7 +10,7 @@ vi.mock("@/content/pricing", () => ({
     demoPriceLabel: "Demo amount",
     heading: "Pricing",
     introduction: "Examples",
-    inquiryLabel: "Ask",
+    inquiry: { href: "/#order-inquiry", label: "Ask" },
     costFactors: { heading: "Factors", items: ["Size"] },
     estimateGuidance: { heading: "Estimate", text: "Contact us" },
   },
@@ -82,6 +82,11 @@ it("renders visible pricing examples and shared guidance", async () => {
     "Pricing",
   );
   expect(body.querySelectorAll(".pricing-example")).toHaveLength(2);
+  expect(body.querySelector(".pricing-example a")).toHaveTextContent("Ask");
+  expect(body.querySelector(".pricing-example a")).toHaveAttribute(
+    "href",
+    "/#order-inquiry",
+  );
   expect(body.querySelector(".pricing-guidance")).toBeInTheDocument();
   expect(
     Array.from(body.querySelectorAll(".pricing-example")).map(
@@ -99,4 +104,3 @@ it("omits the section when no pricing examples are visible", async () => {
     visiblePricingExamples.push(...examples);
   }
 });
-

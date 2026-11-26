@@ -7,7 +7,7 @@ const SEARCH_DELAY = 250;
 export function normalizeSearch(value: string): string {
   return value
     .toLocaleLowerCase("ru-RU")
-    .replace(/¸/g, "å")
+    .replace(/Ñ‘/g, "Ðµ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -221,7 +221,7 @@ function renderPagination(
     if (page === "ellipsis") {
       const ellipsis = document.createElement("span");
       ellipsis.className = "catalog-pagination__ellipsis";
-      ellipsis.textContent = "…";
+      ellipsis.textContent = "â€¦";
       ellipsis.setAttribute("aria-hidden", "true");
       elements.pages.append(ellipsis);
       continue;

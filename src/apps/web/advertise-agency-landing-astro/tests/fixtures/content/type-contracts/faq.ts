@@ -4,8 +4,7 @@ import type * as Domain from "@/types/faq";
 export const value = {
   demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
-  inquiryLabel: "TEST_INQUIRYLABEL",
-  inquiryHref: "/#order-inquiry",
+  inquiry: { label: "TEST_INQUIRYLABEL", href: "/#order-inquiry" },
   approval: {
     state: "draft",
     source: null,
@@ -30,7 +29,6 @@ export const FaqApproval = value.approval satisfies Domain.FaqApproval;
 
 export const invalid = {
   ...value,
-  // @ts-expect-error inquiryHref must retain its domain type.
-  inquiryHref: "/wrong",
+  // @ts-expect-error inquiry.href must retain its domain type.
+  inquiry: { ...value.inquiry, href: "/wrong" },
 } satisfies Domain.FaqContent;
-

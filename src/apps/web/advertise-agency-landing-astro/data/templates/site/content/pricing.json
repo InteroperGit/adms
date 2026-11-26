@@ -13,7 +13,10 @@
     "heading": "TEST_HEADING",
     "text": "TEST_TEXT"
   },
-  "inquiryLabel": "TEST_INQUIRYLABEL",
+  "inquiry": {
+    "href": "/test-destination",
+    "label": "TEST_INQUIRYLABEL"
+  },
   "items": [
     {
       "id": "TEST_ID",

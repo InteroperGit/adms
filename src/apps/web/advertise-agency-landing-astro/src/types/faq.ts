@@ -15,9 +15,7 @@ export interface FaqItem {
 export interface FaqContent {
   demoNotice: string;
   heading: string;
-  inquiryLabel: string;
-  inquiryHref: "/#order-inquiry";
+  inquiry: { label: string; href: "/#order-inquiry" };
   approval: FaqApproval;
   items: FaqItem[];
 }
-

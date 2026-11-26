@@ -8,10 +8,8 @@ import Button from "@/components/ui/Button.astro";
 import Disclosure from "@/components/ui/Disclosure.astro";
 import { faq } from "@/content/faq";
 import { siteMode } from "@/content/siteMode";
-import { getVisibleFaqItems } from "@/validation/policies/faqPublication";
 
-// Outside demo mode, only approved section copy and answers are displayed.
-const items = getVisibleFaqItems(faq, siteMode);
+const items = faq.items;
 ---
 
 {/* Omit empty sections; identify preliminary copy in explicit demo mode. */}
@@ -148,4 +146,3 @@ const items = getVisibleFaqItems(faq, siteMode);
     }
   }
 </style>
-

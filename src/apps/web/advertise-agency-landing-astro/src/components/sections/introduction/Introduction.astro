@@ -1,19 +1,13 @@
 ---
 // Lead the homepage with service heading, location and inquiry action.
 // A configured photo is optional; no missing-photo column is reserved.
-// Keep photo visibility in publication policy and crop data in the renderer.
+// Keep photo crop data in the renderer.
 
 import Button from "@/components/ui/Button.astro";
 import { introduction as content } from "@/content/introduction";
-import { siteMode } from "@/content/siteMode";
 import IntroductionPhoto from "./IntroductionPhoto.astro";
-// prettier-ignore
-import { getVisibleIntroductionPhoto } from
-  '@/validation/policies/introductionPublication';
 
-// Explicit demo mode restores the configured illustration at user request.
-// Otherwise, display media only after copy and photo rights are approved.
-const photo = getVisibleIntroductionPhoto(content, siteMode);
+const photo = content.photo;
 ---
 
 <section
@@ -110,4 +104,3 @@ const photo = getVisibleIntroductionPhoto(content, siteMode);
   @media (max-width: 63.999rem) {
   }
 </style>
-

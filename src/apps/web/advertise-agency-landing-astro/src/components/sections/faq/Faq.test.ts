@@ -40,14 +40,15 @@ afterEach(() => {
   visibility.approved = false;
 });
 
-it("omits the FAQ section when no approved answers are visible", async () => {
+it("shows draft answers in live mode", async () => {
   const body = await render(Component, {});
   expect(Component).toBeDefined();
-  expect(body.querySelector("#faq")).toBeNull();
-  expect(body.querySelectorAll("details.faq-item")).toHaveLength(0);
+  expect(body.querySelector("#faq")).toBeInTheDocument();
+  expect(body.querySelector("details#faq-sample")).toBeInTheDocument();
+  expect(body.querySelector(".faq-notice")).toBeNull();
 });
 
-it("keeps anchors and filters draft answers in production", async () => {
+it("keeps anchors for approved and draft answers in production", async () => {
   visibility.approved = true;
   const body = await render(Component);
   const item = body.querySelector("details#faq-approved");
@@ -55,7 +56,7 @@ it("keeps anchors and filters draft answers in production", async () => {
   expect(item).toHaveClass("faq-item");
   expect(item?.querySelector("summary")).toHaveTextContent("TEST_QUESTION");
   expect(item?.querySelector(".faq-answer")).toHaveTextContent("TEST_ANSWER");
-  expect(body.querySelector("#faq-sample")).toBeNull();
+  expect(body.querySelector("#faq-sample")).toBeInTheDocument();
   expect(body.querySelector(".faq-notice")).toBeNull();
 });
 
@@ -71,5 +72,11 @@ it("shows draft answers and the notice in explicit demo mode", async () => {
     "btn-primary",
     "btn-lg",
   );
+  expect(body.querySelector(".faq-inquiry a")).toHaveAttribute(
+    "href",
+    "/#order-inquiry",
+  );
+  expect(body.querySelector(".faq-inquiry a")).toHaveTextContent(
+    "TEST_INQUIRYLABEL",
+  );
 });
-

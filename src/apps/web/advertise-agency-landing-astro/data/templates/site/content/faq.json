@@ -1,8 +1,10 @@
 {
   "demoNotice": "TEST_DEMONOTICE",
   "heading": "TEST_HEADING",
-  "inquiryLabel": "TEST_INQUIRYLABEL",
-  "inquiryHref": "/test-destination",
+  "inquiry": {
+    "label": "TEST_INQUIRYLABEL",
+    "href": "/test-destination"
+  },
   "approval": {
     "state": "TEST_STATE",
     "source": null,

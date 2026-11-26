@@ -11,6 +11,8 @@ it("renders heading, location, action and optional photo", async () => {
   expect(body.querySelector(".introduction-summary")).toBeInTheDocument();
   expect(body.querySelector(".introduction-location")).toBeInTheDocument();
   expect(getByRole(body, "link")).toHaveAttribute("href");
-  expect(body.querySelector(".introduction-photo, img")).toBeNull();
+  expect(body.querySelector(".introduction-photo img")).toHaveAttribute(
+    "alt",
+    "TEST_ALT",
+  );
 });
-
