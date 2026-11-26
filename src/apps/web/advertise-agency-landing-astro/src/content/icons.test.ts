@@ -26,4 +26,3 @@ it("exports the configured top-level and nested icon keys", () => {
     expect.arrayContaining(["youtube", "telegram", "vk"]),
   );
 });
-

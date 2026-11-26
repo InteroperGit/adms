@@ -229,4 +229,3 @@ it("closes nonmodal contacts with Escape", async () => {
   expect(dialog.open).toBe(false);
   expect(openers[0]!.ownerDocument.activeElement).toBe(openers[0]);
 });
-

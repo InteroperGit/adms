@@ -87,4 +87,3 @@ export interface ProductionAndGuaranteesData {
   warrantyTerms: WarrantyTerm[];
   maintenance: MaintenanceContent;
 }
-

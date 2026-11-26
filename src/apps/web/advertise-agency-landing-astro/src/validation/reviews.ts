@@ -25,4 +25,3 @@ export type ReviewSchemaContract = AssertContract<
 export type ReviewsSchemaContract = AssertContract<
   SameContract<z.output<typeof reviewsSchema>, Review[]>
 >;
-

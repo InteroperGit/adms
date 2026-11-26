@@ -48,4 +48,3 @@ it("reports duplicate slugs at the offending registry index", async () => {
     ]),
   });
 });
-

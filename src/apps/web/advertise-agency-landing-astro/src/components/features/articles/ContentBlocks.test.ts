@@ -94,4 +94,3 @@ it("uses general inquiry when article ownership is absent", async () => {
   );
   expect(queryByRole(body, "form")).toBeNull();
 });
-

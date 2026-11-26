@@ -5,4 +5,3 @@ import type { ActionRailConfig } from "@/types/actionRail";
 export const actionRail: ActionRailConfig = actionRailConfigSchema.parse(
   siteSettings.actionRails,
 );
-

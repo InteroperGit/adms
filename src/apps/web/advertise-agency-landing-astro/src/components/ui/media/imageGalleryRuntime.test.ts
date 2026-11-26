@@ -305,4 +305,3 @@ describe("initializeImageGalleries", () => {
     expect(first.isConnected).toBe(false);
   });
 });
-

@@ -49,4 +49,3 @@ export const invalid = {
   // @ts-expect-error intervalMs must retain its domain type.
   intervalMs: "7000",
 } satisfies Domain.Offers;
-

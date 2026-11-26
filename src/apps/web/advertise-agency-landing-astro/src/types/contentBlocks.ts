@@ -125,4 +125,3 @@ export type ContentBlock =
   | OrderFormBlock
   | QuoteBlock
   | FootnoteBlock;
-

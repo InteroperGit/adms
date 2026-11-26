@@ -7,4 +7,3 @@ export const siteMode = parseContent(
   "mode" in settings ? settings.mode : undefined,
   "data/content/data/site/settings/site.json:mode",
 );
-

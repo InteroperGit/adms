@@ -221,4 +221,3 @@ it("keeps manual controls with reduced motion", async () => {
   expect(slides[1]).not.toHaveAttribute("aria-hidden");
   expect(carousel.dataset.ready).toBeUndefined();
 });
-

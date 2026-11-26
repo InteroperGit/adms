@@ -42,4 +42,3 @@ it("renders the sized image fallback when the map is disabled", async () => {
   expect(image?.closest(".responsive-image-frame")).not.toBeNull();
   expect(body.querySelector("iframe")).toBeNull();
 });
-

@@ -26,4 +26,3 @@ it("rejects malformed sections and unknown fields", () => {
     legalDocumentSchema.safeParse({ ...fixture, extra: true }).success,
   ).toBe(false);
 });
-

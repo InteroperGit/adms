@@ -38,10 +38,7 @@ it("requires name and evidence for customer attribution", async () => {
   const incompleteBody = await render(Component, { item: withoutEvidence });
 
   expect(
-    queryByText(
-      incompleteBody,
-      /Реализовано для: Client/,
-    ),
+    queryByText(incompleteBody, /Реализовано для: Client/),
   ).not.toBeInTheDocument();
 
   const withEvidence = {

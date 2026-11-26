@@ -53,4 +53,3 @@ it("renders an empty group when there are no items", async () => {
   expect(group).toHaveAttribute("role", "group");
   expect(group?.children).toHaveLength(0);
 });
-

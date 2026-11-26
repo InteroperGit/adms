@@ -134,4 +134,3 @@ export type ProjectsContract = AssertContract<
     Project[]
   >
 >;
-

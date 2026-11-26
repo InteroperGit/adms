@@ -55,4 +55,3 @@ export type SameContract<Output, Domain> = [Output] extends [Domain]
   : false;
 
 export type AssertContract<Match extends true> = Match;
-

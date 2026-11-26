@@ -8,4 +8,3 @@ export const orderingProcess = parseContent(
   data,
   "data/content/data/site/content/orderingProcess.json",
 );
-

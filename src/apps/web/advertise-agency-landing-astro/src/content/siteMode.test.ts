@@ -22,4 +22,3 @@ it("rejects an invalid mode at the content boundary", async () => {
   }));
   await expect(import("./siteMode")).rejects.toThrow(/site\.json:mode/);
 });
-

@@ -10,4 +10,3 @@ export interface LegalDocument {
   effectiveDate: string;
   sections: LegalSection[];
 }
-

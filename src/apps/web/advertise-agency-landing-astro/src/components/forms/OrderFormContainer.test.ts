@@ -33,4 +33,3 @@ it("omits empty description and preserves accessibility metadata", async () => {
   expect(section?.querySelector("p")).toBeNull();
   expect(body.querySelector("b")).toBeNull();
 });
-

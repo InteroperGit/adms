@@ -33,4 +33,3 @@ export function getAvailableProjectCategories(
   );
   return categories.filter(({ slug }) => used.has(slug));
 }
-

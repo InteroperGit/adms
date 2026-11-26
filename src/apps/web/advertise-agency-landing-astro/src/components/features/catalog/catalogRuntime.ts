@@ -341,4 +341,3 @@ function initializeCatalog(): void {
 if (typeof document !== "undefined") {
   initializeCatalog();
 }
-

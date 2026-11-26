@@ -26,4 +26,3 @@ export interface Offers {
   intervalMs: number;
   items: Offer[];
 }
-

@@ -27,4 +27,3 @@ export interface IntroductionContent {
   };
   photo: IntroductionPhoto | null;
 }
-

@@ -52,4 +52,3 @@ export function buildProject(overrides: Partial<Project> = {}): Project {
 export function jsonFixture<T extends JsonValue>(value: T): T {
   return cloneFixture(value);
 }
-

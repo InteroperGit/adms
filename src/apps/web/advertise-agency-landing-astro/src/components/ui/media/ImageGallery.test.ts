@@ -56,4 +56,3 @@ it("renders no interactive surface for an empty gallery", async () => {
   expect(body.querySelector(".media-gallery")).toBeNull();
   expect(body.querySelector("[data-gallery-dialog]")).toBeNull();
 });
-

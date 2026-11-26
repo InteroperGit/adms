@@ -29,4 +29,3 @@ it("renders labelled radios with system selected by default", async () => {
   expect(body.querySelectorAll("label[title]")).toHaveLength(3);
   expect(body.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(3);
 });
-

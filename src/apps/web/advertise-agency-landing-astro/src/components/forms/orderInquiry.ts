@@ -245,4 +245,3 @@ export function initializeInquiry(form: HTMLFormElement): void {
     button.disabled = !enabled;
   }
 }
-

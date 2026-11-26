@@ -42,4 +42,3 @@ it("rejects missing, unknown and mismatched categories", () => {
     isValidOrderFormTuple("service", undefined, GENERAL_ORDER_FORM_ID),
   ).toBe(true);
 });
-

@@ -33,4 +33,3 @@ export const serviceArticleSourceSchema = z.discriminatedUnion("format", [
     })
     .strict(),
 ]);
-

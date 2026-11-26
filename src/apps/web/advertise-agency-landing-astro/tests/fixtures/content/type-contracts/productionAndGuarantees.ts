@@ -113,4 +113,3 @@ export const invalid = {
   // @ts-expect-error inquiry href must retain its domain type.
   inquiry: { label: "TEST_LABEL", href: "/wrong" },
 } satisfies Domain.ProductionAndGuaranteesContent;
-

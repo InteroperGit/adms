@@ -520,4 +520,3 @@ it("keeps every Astro page in the route coverage inventory", () => {
   ].map((path) => `../../src/pages/${path}.astro`);
   expect(Object.keys(pages).sort()).toEqual(expected.sort());
 });
-

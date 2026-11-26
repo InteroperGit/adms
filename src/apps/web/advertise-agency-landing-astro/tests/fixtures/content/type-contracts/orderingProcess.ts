@@ -60,4 +60,3 @@ export const invalid = {
   // @ts-expect-error copyApproved must retain its domain type.
   copyApproved: "yes",
 } satisfies Domain.OrderingProcessContent;
-

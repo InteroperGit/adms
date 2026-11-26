@@ -185,4 +185,3 @@ describe("content block boundaries", () => {
     }
   });
 });
-

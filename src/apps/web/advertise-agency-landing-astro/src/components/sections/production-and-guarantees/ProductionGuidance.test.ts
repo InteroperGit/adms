@@ -34,4 +34,3 @@ it("renders supplied general guidance and its decorative icon", async () => {
     productionAndGuaranteesContent.guidance.items.map((item) => item.title),
   );
 });
-

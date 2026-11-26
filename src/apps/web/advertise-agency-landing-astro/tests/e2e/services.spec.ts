@@ -29,4 +29,3 @@ test("services retain named links and adapt their card grid", async ({
     ),
   ).toBeGreaterThan(1);
 });
-

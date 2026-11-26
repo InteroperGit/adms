@@ -167,4 +167,3 @@ export function isVisibleMedia(value: ContentBlockMeta): boolean {
     (value.status !== "published" || (!!p.approvedBy && !!p.approvedAt))
   );
 }
-

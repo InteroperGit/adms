@@ -27,4 +27,3 @@ it("omits empty warranty groups and renders supplied terms", async () => {
   );
   expect(populated.querySelector(".warranty-card")).toBeInTheDocument();
 });
-

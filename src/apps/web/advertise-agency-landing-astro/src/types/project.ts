@@ -41,4 +41,3 @@ export interface Project {
   evidence?: ProjectEvidence;
   content: ContentBlock[];
 }
-

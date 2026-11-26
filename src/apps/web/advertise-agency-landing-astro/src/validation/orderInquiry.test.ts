@@ -104,4 +104,3 @@ it.each([999, 30001, 1000.5])("rejects timeout %s", (timeoutMs) => {
     }).success,
   ).toBe(false);
 });
-

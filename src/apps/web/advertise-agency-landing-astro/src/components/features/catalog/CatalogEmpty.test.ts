@@ -45,4 +45,3 @@ it("hides search feedback until enhancement and exposes reset", async () => {
     "Reset filters",
   );
 });
-

@@ -51,4 +51,3 @@ it("rejects a nonnumeric organization ID", async () => {
     }),
   ).rejects.toThrow("numeric organization ID");
 });
-

@@ -16,4 +16,3 @@ it("renders the count in a polite live status", async () => {
     "3",
   );
 });
-

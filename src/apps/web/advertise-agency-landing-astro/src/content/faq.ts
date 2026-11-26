@@ -8,4 +8,3 @@ export const faq = parseContent(
   data,
   "data/content/data/site/content/faq.json",
 );
-

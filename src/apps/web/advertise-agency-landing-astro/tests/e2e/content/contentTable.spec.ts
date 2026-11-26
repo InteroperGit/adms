@@ -69,4 +69,3 @@ test("wide comparison scrolls with native keyboard arrows", async ({
     .poll(() => region.evaluate((node) => node.scrollLeft))
     .toBeGreaterThan(0);
 });
-

@@ -41,4 +41,3 @@ it("returns represented categories without assigning a fallback", () => {
     ),
   ).toEqual([category]);
 });
-

@@ -6,4 +6,3 @@ export interface AboutContent {
   stats: Stat[];
   icon: string;
 }
-

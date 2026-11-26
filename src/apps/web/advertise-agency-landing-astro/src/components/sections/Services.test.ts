@@ -49,4 +49,3 @@ it("renders default services regardless of approval in live mode", async () => {
   expect(body.querySelector(".services-demo")).toBeNull();
   expect(body.querySelector("#services")).toBeInTheDocument();
 });
-

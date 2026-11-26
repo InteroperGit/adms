@@ -78,4 +78,3 @@ it("optimizes bundled video posters through Astro assets", async () => {
   expect(poster).toContain("f=webp");
   expect(poster).not.toBe("/src/assets/services/neon-demo.png");
 });
-

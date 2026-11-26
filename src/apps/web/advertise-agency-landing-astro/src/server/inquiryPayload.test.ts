@@ -462,4 +462,3 @@ it("collects distinct field errors without a network request", () => {
   });
   expect(fetch).not.toHaveBeenCalled();
 });
-

@@ -50,4 +50,3 @@ export function paragraphLinks(text: string): ParagraphSegment[] {
   }
   return segments;
 }
-

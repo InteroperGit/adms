@@ -172,4 +172,3 @@ export function initializeHomepageReveal(): void {
   window.addEventListener("pagehide", onPageHide);
   motion.addEventListener("change", onMotion);
 }
-

@@ -11,4 +11,3 @@ export const about: AboutContent = parseContent(
   aboutData,
   "data/content/data/site/content/about.json",
 );
-

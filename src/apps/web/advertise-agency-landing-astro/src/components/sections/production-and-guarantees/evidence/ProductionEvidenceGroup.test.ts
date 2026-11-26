@@ -22,4 +22,3 @@ it("labels a group and renders each supplied evidence card", async () => {
     item.evidence,
   );
 });
-

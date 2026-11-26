@@ -17,4 +17,3 @@ export const productionAndGuarantees = parseContent(
   data,
   "data/content/data/site/data/productionAndGuarantees.json",
 );
-

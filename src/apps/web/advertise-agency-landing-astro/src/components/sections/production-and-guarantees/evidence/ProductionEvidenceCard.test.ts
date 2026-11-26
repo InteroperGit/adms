@@ -17,4 +17,3 @@ it("keeps evidence visible with a keyboard focus target", async () => {
     item.evidence,
   );
 });
-

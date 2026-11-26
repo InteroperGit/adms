@@ -32,4 +32,3 @@ it("renders the projects action with outline styling", async () => {
   expect(link).toHaveTextContent("Our projects");
   expect(link).toHaveClass("btn-outline");
 });
-

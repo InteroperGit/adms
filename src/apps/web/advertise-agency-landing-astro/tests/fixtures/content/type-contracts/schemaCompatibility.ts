@@ -84,4 +84,3 @@ export type Extra = AssertContract<ExtraComparison>;
 export type Media = AssertContract<
   SameContract<z.output<typeof mediaItemSchema>, Domain.MediaItem>
 >;
-

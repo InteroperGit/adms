@@ -64,4 +64,3 @@ it("disables edge controls and hides a single-page navigation", async () => {
   });
   expect(single.querySelector("nav")).toHaveAttribute("hidden");
 });
-

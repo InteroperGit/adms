@@ -13,4 +13,3 @@ it("renders the address as a link to the contact section", async () => {
   expect(link).toHaveTextContent(address);
   expect(link?.querySelector(".lucide-map-pin")).not.toBeNull();
 });
-

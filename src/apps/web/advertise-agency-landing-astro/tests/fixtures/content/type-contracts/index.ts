@@ -235,4 +235,3 @@ export const categories =
   projectCategories satisfies project.ProjectCategoryConfig[];
 // @ts-expect-error Barrel exports preserve the draft/public union.
 export const invalid = "archived" satisfies Public.Project["status"];
-

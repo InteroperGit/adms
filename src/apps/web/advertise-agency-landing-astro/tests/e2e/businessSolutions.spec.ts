@@ -398,4 +398,3 @@ test.describe("business solutions without JavaScript", () => {
     ).toBe(true);
   });
 });
-

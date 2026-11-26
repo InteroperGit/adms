@@ -69,4 +69,3 @@ describe("image carousel contracts", () => {
     );
   });
 });
-

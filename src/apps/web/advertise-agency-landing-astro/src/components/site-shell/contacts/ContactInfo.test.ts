@@ -48,4 +48,3 @@ it("omits weekend-only copy and supports hours without weekend", async () => {
   expect(hours.querySelectorAll("p")).toHaveLength(1);
   expect(hours).toHaveTextContent("Open daily");
 });
-

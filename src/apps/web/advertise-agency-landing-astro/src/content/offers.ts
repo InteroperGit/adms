@@ -10,4 +10,3 @@ export const offers = parseContent(
 
 /** Preserve editorial order; consumers filter enabled items separately. */
 export const enabledOffers = offers.items.filter((item) => item.enabled);
-

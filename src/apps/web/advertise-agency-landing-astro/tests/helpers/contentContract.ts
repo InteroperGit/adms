@@ -29,4 +29,3 @@ export function expectContentContract(
   const value = Array.isArray(fixture) ? [extra] : extra;
   expect(schema.safeParse(value).success).toBe(false);
 }
-

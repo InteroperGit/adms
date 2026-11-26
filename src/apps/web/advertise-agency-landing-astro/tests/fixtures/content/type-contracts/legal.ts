@@ -20,4 +20,3 @@ export const invalid = {
   // @ts-expect-error title must retain its domain type.
   title: 0,
 } satisfies Domain.LegalDocument;
-

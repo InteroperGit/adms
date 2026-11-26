@@ -136,4 +136,3 @@ export async function renderChart(element: HTMLElement): Promise<void> {
     chart.dispose();
   });
 }
-

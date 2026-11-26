@@ -109,4 +109,3 @@ it("keeps an unmarked action for ordinary linked content", async () => {
   expect(action).toHaveAttribute("href", "/services/sample/");
   expect(action).not.toHaveAttribute("data-project-link");
 });
-

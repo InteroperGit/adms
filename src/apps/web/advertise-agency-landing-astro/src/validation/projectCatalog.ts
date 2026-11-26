@@ -5,4 +5,3 @@ export const projectCatalogSchema = z
     pageSize: z.number().int().positive(),
   })
   .strict();
-

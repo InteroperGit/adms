@@ -136,4 +136,3 @@ export function resetBrowserState() {
   }
   document.body.replaceChildren();
 }
-

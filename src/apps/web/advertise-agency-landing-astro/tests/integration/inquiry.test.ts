@@ -166,4 +166,3 @@ it("keeps callback submission disabled with its privacy link", async () => {
   expect(form).not.toHaveAttribute("action");
   expect(form.querySelector('[type="submit"]')).toBeDisabled();
 });
-

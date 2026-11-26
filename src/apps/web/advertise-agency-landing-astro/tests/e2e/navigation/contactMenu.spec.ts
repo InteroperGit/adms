@@ -100,4 +100,3 @@ test("desktop contacts preserve choices and control alignment", async ({
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
-

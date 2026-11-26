@@ -18,4 +18,3 @@ export const orderInquiry = {
     enabled: siteMode === "live" && validatedInquiry.submission.enabled,
   },
 };
-

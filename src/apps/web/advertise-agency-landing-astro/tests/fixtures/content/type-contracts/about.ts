@@ -21,4 +21,3 @@ export const invalid = {
   // @ts-expect-error description1 must retain its domain type.
   description1: 0,
 } satisfies Domain.AboutContent;
-

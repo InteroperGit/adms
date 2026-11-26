@@ -38,4 +38,3 @@ it("rejects blank required copy and unknown keys", () => {
     ]).success,
   ).toBe(false);
 });
-

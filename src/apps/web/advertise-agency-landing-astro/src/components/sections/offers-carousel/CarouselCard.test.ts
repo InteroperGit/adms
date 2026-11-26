@@ -124,4 +124,3 @@ it("omits disabled copy and action options", async () => {
 
   expect(body.querySelector(".offers-track-copy")).toBeNull();
 });
-

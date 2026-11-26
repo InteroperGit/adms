@@ -20,4 +20,3 @@ it("renders a labeled circular arrow for card navigation", async () => {
   expect(control).toHaveAttribute("aria-label", "Next card");
   expect(control).toHaveAttribute("data-direction", "1");
 });
-

@@ -18,4 +18,3 @@ export const invalid = {
   // @ts-expect-error id must retain its domain type.
   id: "1",
 } satisfies Domain.Review;
-

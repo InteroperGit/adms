@@ -17,4 +17,3 @@ it("accepts configured intervals of at least thirty seconds", () => {
       .callReminderInterval,
   ).toBe(45);
 });
-

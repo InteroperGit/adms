@@ -81,4 +81,3 @@ it("rejects an unsupported warranty source type", async () => {
       "productionAndGuarantees.json",
   );
 });
-

@@ -80,4 +80,3 @@ it("requires approved article content and an existing route", () => {
   expect(getPublishedServicePaths(content, "live")).toEqual([]);
   expect(getVisibleServices(content, "live")).toEqual([]);
 });
-

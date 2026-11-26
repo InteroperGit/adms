@@ -146,4 +146,3 @@ test("mobile contact opener presents a full-width sheet", async ({ page }) => {
     ),
   ).toBe(true);
 });
-

@@ -54,4 +54,3 @@ it("defines a shared background only on the base selector", () => {
   expect(backgroundRules[0][1].trim()).toMatch(/:where\(\.card-surface\)$/);
   expect(styles).not.toMatch(/background(?:-color)?\s+\d+ms/);
 });
-

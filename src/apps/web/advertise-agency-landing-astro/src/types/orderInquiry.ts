@@ -35,4 +35,3 @@ export interface OrderInquiryContent {
     captchaExpired: string;
   };
 }
-

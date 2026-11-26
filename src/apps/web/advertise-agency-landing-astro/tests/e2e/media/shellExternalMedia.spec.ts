@@ -33,4 +33,3 @@ test("keeps local shell fallbacks available", async ({ page }) => {
     "https://yandex.ru/maps/org/1/reviews/",
   );
 });
-

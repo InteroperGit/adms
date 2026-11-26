@@ -40,4 +40,3 @@ it("rejects invalid action, geometry, media and unknown keys", () => {
     }).success,
   ).toBe(false);
 });
-

@@ -89,4 +89,3 @@ it("omits image navigation for a single image", async () => {
   expect(body.querySelector("[data-gallery-next]")).toBeNull();
   expect(body.querySelector(".gallery-position")).toBeNull();
 });
-

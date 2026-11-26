@@ -82,4 +82,3 @@ export const publishedServices = services.items.filter((item) =>
 );
 
 export const visibleServices = getVisibleServices(services, siteMode);
-

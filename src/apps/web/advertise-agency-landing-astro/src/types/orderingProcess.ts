@@ -17,4 +17,3 @@ export interface OrderingProcessContent {
   pendingInputs: string[];
   steps: OrderingProcessStep[];
 }
-

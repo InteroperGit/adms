@@ -56,4 +56,3 @@ it("composes catalog blocks around a caller card", async () => {
   );
   expect(body.querySelector("[data-catalog-pagination]")).toBeInTheDocument();
 });
-

@@ -349,4 +349,3 @@ export type QuoteBlockContract = AssertContract<
 export type FootnoteBlockContract = AssertContract<
   SameContract<z.output<typeof footnoteBlock>, FootnoteBlock>
 >;
-

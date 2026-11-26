@@ -15,4 +15,3 @@ export function parseContent<T extends z.ZodType>(
   }
   return result.data;
 }
-

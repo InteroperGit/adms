@@ -13,4 +13,3 @@ it("renders the configured brand name and decorative logo", async () => {
   expect(link).toHaveTextContent(site.logoText);
   expect(link?.querySelector("img")).toHaveAttribute("alt", "");
 });
-

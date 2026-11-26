@@ -32,4 +32,3 @@ export const aboutSettingsSchema = z
     options: carouselOptionsSchema,
   })
   .strict();
-

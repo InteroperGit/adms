@@ -78,4 +78,3 @@ it("rejects a missing bundled asset with service context", async () => {
     `Service image not found (${item.id})`,
   );
 });
-

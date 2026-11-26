@@ -15,4 +15,3 @@ it("renders contact links and the configured map branch", async () => {
     body.querySelector(".contact-map iframe, .contact-map img"),
   ).toBeInTheDocument();
 });
-

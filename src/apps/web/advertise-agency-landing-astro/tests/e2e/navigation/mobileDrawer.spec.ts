@@ -89,4 +89,3 @@ test("menu links navigate from a secondary page to home sections", async ({
   await expect(page).toHaveURL(/\/#order-inquiry$/);
   await expect(page.locator("#order-inquiry")).toBeVisible();
 });
-

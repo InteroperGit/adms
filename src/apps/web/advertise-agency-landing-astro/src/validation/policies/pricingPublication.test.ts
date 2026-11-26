@@ -63,4 +63,3 @@ it("formats exact, fractional and range amounts as Russian rubles", () => {
     formatPricingPrice({ ...price, type: "range", min: 1, max: 2.5 }),
   ).toBe("1\u00a0₽ – 2,5\u00a0₽");
 });
-

@@ -26,4 +26,3 @@ it("rejects an empty FAQ list at the export boundary", async () => {
     "Invalid content in data/content/data/site/content/faq.json",
   );
 });
-

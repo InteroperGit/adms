@@ -17,4 +17,3 @@ it("rejects missing nested icons and unknown fields", () => {
     false,
   );
 });
-

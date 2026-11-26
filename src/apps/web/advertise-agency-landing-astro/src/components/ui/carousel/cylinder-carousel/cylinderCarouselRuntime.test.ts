@@ -206,4 +206,3 @@ it("wraps one step and recenters the offscreen slide", async () => {
   carousel.remove();
   vi.useRealTimers();
 });
-

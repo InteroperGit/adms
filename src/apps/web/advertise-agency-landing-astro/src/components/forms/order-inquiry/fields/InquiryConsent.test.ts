@@ -13,4 +13,3 @@ it("keeps consent required and linked to privacy policy", async () => {
   );
   expect(body.querySelector('a[href="/privacy-policy"]')).toBeInTheDocument();
 });
-

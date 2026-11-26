@@ -15,4 +15,3 @@ export const aboutSchema = z
     icon: z.string(),
   })
   .strict();
-

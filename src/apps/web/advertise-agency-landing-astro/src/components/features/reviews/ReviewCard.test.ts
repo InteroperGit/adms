@@ -36,4 +36,3 @@ it("escapes supplied quotation and attribution as text", async () => {
   expect(body.querySelector("blockquote")).toHaveTextContent(review.text);
   expect(body.querySelector("figcaption")).toHaveTextContent(review.name);
 });
-

@@ -191,4 +191,3 @@ it.each([
     expect(result.menu.show).not.toHaveBeenCalled();
   }
 });
-

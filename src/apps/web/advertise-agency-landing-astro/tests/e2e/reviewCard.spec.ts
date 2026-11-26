@@ -42,4 +42,3 @@ test("keeps review attribution when its external portrait is blocked", async ({
     )
     .toBe(0);
 });
-

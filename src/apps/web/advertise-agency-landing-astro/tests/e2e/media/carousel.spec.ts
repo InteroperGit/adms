@@ -467,4 +467,3 @@ test("wraps without shifting the image inside the active card", async ({
   expect(geometry.imageX).toBe(geometry.cardX);
   expect(geometry.imageWidth).toBe(geometry.cardWidth);
 });
-

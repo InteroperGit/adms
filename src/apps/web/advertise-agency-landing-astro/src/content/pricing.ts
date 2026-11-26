@@ -24,4 +24,3 @@ export const pricing = parseContent(
 export const publishedPricingExamples = getPublishedPricingExamples(pricing);
 export const visiblePricingExamples = getVisiblePricingExamples(pricing);
 export { formatPricingPrice } from "../validation/policies/pricingPublication";
-

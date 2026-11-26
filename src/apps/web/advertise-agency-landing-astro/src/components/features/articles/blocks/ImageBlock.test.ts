@@ -39,4 +39,3 @@ it("omits an absent caption while preserving lazy media defaults", async () => {
   expect(body.querySelector(".media-gallery-caption")).toBeNull();
   expect(body.querySelector("img")).toHaveAttribute("loading", "lazy");
 });
-

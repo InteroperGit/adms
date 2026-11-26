@@ -48,4 +48,3 @@ export const missingHeight: GalleryImage["image"] = {
   alt: "Gallery fixture",
   width: 800,
 };
-

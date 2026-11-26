@@ -191,4 +191,3 @@ test("a rejected request keeps the entered lettering details", async ({
   await expect(form.locator('[name="consent"]')).toBeChecked();
   await expect(form.locator('[type="submit"]')).toBeEnabled();
 });
-

@@ -78,4 +78,3 @@ it("reports the source when a physical site node is invalid", () => {
   );
   expect(invalid).toThrow(/yandexMap\.fallback\.width/);
 });
-

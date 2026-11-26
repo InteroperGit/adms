@@ -52,4 +52,3 @@ it("renders bundled media through the responsive image pipeline", async () => {
   expect(image).toHaveAttribute("loading", "eager");
   expect(image).toHaveAttribute("fetchpriority", "high");
 });
-

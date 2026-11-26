@@ -31,4 +31,3 @@ it("eager-loads priority service imagery", async () => {
   expect(body.querySelector("img")).toHaveAttribute("loading", "eager");
   expect(body.querySelector("img")).toHaveAttribute("fetchpriority", "high");
 });
-

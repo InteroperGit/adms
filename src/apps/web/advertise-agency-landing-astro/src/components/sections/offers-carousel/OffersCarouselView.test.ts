@@ -44,4 +44,3 @@ it("keeps preview controls independently configurable", async () => {
   expect(body.querySelector("[data-cylinder-next]")).toBeNull();
   expect(body.querySelectorAll("[data-cylinder-index]")).toHaveLength(0);
 });
-

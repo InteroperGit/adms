@@ -11,4 +11,3 @@ it("exports the authored descriptions, stats and icon", () => {
   expect(about.stats).toEqual(company.stats);
   expect(about.icon).toBe(fixture.icon);
 });
-

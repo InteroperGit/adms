@@ -63,4 +63,3 @@ it("preserves offsets around rejected URLs and valid links", () => {
   ]);
   expect(segments.map((segment) => segment.text).join("")).toBe(text);
 });
-

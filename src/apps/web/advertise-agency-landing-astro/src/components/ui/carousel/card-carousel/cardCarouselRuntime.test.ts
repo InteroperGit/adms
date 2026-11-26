@@ -252,4 +252,3 @@ it("leaves predominantly vertical touch gestures to the page", () => {
   expect(move.defaultPrevented).toBe(false);
   expect(viewport.classList.contains("is-dragging")).toBe(true);
 });
-

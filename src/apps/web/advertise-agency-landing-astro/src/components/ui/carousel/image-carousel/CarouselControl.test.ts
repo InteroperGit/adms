@@ -29,4 +29,3 @@ it("renders the lightbox close action without arrow markers", async () => {
   expect(control).toHaveAttribute("data-gallery-close");
   expect(control).not.toHaveAttribute("data-direction");
 });
-

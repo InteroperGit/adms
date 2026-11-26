@@ -37,4 +37,3 @@ it("rejects an unsupported action at the export boundary", async () => {
     "Invalid content in data/content/data/site/content/introduction.json",
   );
 });
-

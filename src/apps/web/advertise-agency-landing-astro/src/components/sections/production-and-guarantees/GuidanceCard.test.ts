@@ -19,4 +19,3 @@ it("renders a guarantee card with a decorative icon", async () => {
     "true",
   );
 });
-

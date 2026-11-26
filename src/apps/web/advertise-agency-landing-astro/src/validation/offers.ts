@@ -106,4 +106,3 @@ export type OfferSchemaContract = AssertContract<
 export type OffersSchemaContract = AssertContract<
   SameContract<z.output<typeof offersSchema>, Offers>
 >;
-

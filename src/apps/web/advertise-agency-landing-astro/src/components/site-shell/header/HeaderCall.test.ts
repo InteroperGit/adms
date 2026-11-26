@@ -14,4 +14,3 @@ it("renders a direct call link with the supplied phone number", async () => {
   expect(link).toHaveTextContent(phone);
   expect(link?.querySelector(".header-call-icon .lucide-phone")).not.toBeNull();
 });
-

@@ -190,4 +190,3 @@ it("accepts an explicitly empty selection", async () => {
   });
   expect(body.querySelector("image-carousel")).toBeNull();
 });
-

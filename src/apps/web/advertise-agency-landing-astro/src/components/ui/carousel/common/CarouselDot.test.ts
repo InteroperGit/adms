@@ -34,4 +34,3 @@ it("renders passive markers without interactive semantics", async () => {
   expect(marker).not.toHaveAttribute("aria-controls");
   expect(body.querySelector("button")).toBeNull();
 });
-

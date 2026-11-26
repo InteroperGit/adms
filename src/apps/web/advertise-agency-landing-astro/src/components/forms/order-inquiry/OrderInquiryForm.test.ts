@@ -17,4 +17,3 @@ it("keeps delivery disabled and provides live and no-JS feedback", async () => {
   );
   expect(form.querySelector("noscript")).toHaveTextContent("JavaScript");
 });
-

@@ -256,4 +256,3 @@ test("published evidence and warranty cards show a focus outline", async ({
     await page.emulateMedia({ reducedMotion: "no-preference" });
   }
 });
-

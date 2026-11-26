@@ -21,4 +21,3 @@ it("associates textarea label, hint and error IDs", async () => {
     "hidden",
   );
 });
-

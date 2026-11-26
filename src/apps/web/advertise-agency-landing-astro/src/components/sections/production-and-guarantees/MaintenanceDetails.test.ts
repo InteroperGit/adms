@@ -24,4 +24,3 @@ it("renders scope, customer duties and service route", async () => {
     productionAndGuarantees.maintenance.requestRoute,
   );
 });
-

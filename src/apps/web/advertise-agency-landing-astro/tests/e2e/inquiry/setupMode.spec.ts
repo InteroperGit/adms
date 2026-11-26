@@ -36,4 +36,3 @@ test("setup provides fallbacks without JavaScript", async ({ browser }) => {
   await expect(page.locator("#order-inquiry noscript")).toBeAttached();
   await context.close();
 });
-

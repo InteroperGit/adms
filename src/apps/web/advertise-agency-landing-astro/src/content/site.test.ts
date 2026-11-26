@@ -19,10 +19,7 @@ it.each([false, true])(
     vi.doMock("./services", () => ({
       visibleServices: visible ? [{ id: "sample" }] : [],
     }));
-    const menu = [
-      ...navigation.menu,
-      { label: "Услуги", href: "/#services" },
-    ];
+    const menu = [...navigation.menu, { label: "Услуги", href: "/#services" }];
     vi.doMock("@site-data/site/content/navigation.json", () => ({
       default: { ...navigation, menu },
     }));
@@ -56,4 +53,3 @@ it.each(["setup", "live"] as const)(
     }
   },
 );
-
