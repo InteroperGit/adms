@@ -1,5 +1,4 @@
 import type { ActionRailConfig } from "./actionRail";
-import type { BusinessSolutionsContent } from "./businessSolutions";
 
 export type SiteMode = "setup" | "live";
 
@@ -78,10 +77,8 @@ export interface SiteConfig {
   };
   menu: MenuItem[];
   legal: LegalItem[];
-  businessSolutions: BusinessSolutionsContent;
   footer: {
     description: string;
     copyright: string;
   };
 }
-

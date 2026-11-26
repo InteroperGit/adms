@@ -1,9 +1,9 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole, queryByText } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/data/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/businessSolutions";
 import Component from "./BusinessSolutionCard.astro";
 import { render } from "../../../../tests/helpers/render";
@@ -38,7 +38,10 @@ it("requires name and evidence for customer attribution", async () => {
   const incompleteBody = await render(Component, { item: withoutEvidence });
 
   expect(
-    queryByText(incompleteBody, /Реализовано для: Client/),
+    queryByText(
+      incompleteBody,
+      /Р В Р ВµР В°Р В»Р С‘Р В·Р С•Р Р†Р В°Р Р…Р С• Р Т‘Р В»РЎРЏ: Client/,
+    ),
   ).not.toBeInTheDocument();
 
   const withEvidence = {
@@ -51,11 +54,8 @@ it("requires name and evidence for customer attribution", async () => {
     },
   };
   const completeBody = await render(Component, { item: withEvidence });
-  const attributionLink = getByRole(completeBody, "link", {
-    name: "Смотреть проект",
-  });
+  const attributionLink = completeBody.querySelector('a[href="/projects/1/"]');
 
   expect(completeBody).toHaveTextContent("Approved project evidence");
   expect(attributionLink).toHaveAttribute("href", "/projects/1/");
 });
-

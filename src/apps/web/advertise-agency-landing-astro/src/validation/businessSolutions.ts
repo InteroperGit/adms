@@ -5,10 +5,7 @@ import { carouselContentSchema } from "./imageCarousel";
 import type { AssertContract, SameContract } from "./shared";
 
 // Arrays keep long Russian paragraphs readable in the editable JSON source.
-const copy = z
-  .array(text)
-  .min(1)
-  .transform((lines) => lines.join(" "));
+const copy = z.array(text).min(1);
 
 const media = z
   .object({
@@ -69,10 +66,12 @@ const item = z
         text: copy,
       })
       .strict(),
-    inquiry: z.object({
-      label: text,
-      href: z.literal("/#order-inquiry"),
-    }).strict(),
+    inquiry: z
+      .object({
+        label: text,
+        href: z.literal("/#order-inquiry"),
+      })
+      .strict(),
     carousel: carouselContentSchema
       .extend({
         itemLabel: text,
@@ -103,5 +102,3 @@ export type BusinessSolutionsSchemaContract = AssertContract<
     BusinessSolutionsContent
   >
 >;
-
-

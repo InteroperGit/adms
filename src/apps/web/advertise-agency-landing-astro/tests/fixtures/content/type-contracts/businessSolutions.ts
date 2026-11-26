@@ -3,17 +3,17 @@ import type * as Domain from "@/types/businessSolutions";
 
 export const value = {
   heading: "TEST_HEADING",
-  introduction: "Fixture introduction",
+  introduction: ["Fixture introduction"],
   items: [
     {
       id: "solution-0",
       title: "TEST_TITLE",
-      summary: "TEST_SUMMARY",
-      customerTask: "TEST_CUSTOMERTASK",
-      solution: "TEST_SOLUTION",
+      summary: ["TEST_SUMMARY"],
+      customerTask: ["TEST_CUSTOMERTASK"],
+      solution: ["TEST_SOLUTION"],
       example: {
         title: "TEST_TITLE",
-        text: "TEST_TEXT",
+        text: ["TEST_TEXT"],
       },
       inquiry: {
         label: "TEST_INQUIRYLABEL",
@@ -92,4 +92,3 @@ export const invalid = {
   // @ts-expect-error heading must retain its domain type.
   heading: 0,
 } satisfies Domain.BusinessSolutionsContent;
-

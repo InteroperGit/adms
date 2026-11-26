@@ -301,8 +301,6 @@
           "title": "TEST_TITLE",
           "text": ["TEST_TEXT"]
         },
-        "inquiryLabel": "TEST_INQUIRYLABEL",
-        "inquiryHref": "/#order-inquiry",
         "carousel": {
           "itemLabel": "TEST_ITEMLABEL",
           "mediaSource": "TEST_MEDIASOURCE",
@@ -351,6 +349,10 @@
           "href": null,
           "evidence": null,
           "media": []
+        },
+        "inquiry": {
+          "label": "TEST_INQUIRYLABEL",
+          "href": "/#order-inquiry"
         }
       },
       {
@@ -363,8 +365,6 @@
           "title": "TEST_TITLE",
           "text": ["TEST_TEXT"]
         },
-        "inquiryLabel": "TEST_INQUIRYLABEL",
-        "inquiryHref": "/#order-inquiry",
         "carousel": {
           "itemLabel": "TEST_ITEMLABEL",
           "mediaSource": "TEST_MEDIASOURCE",
@@ -413,6 +413,10 @@
           "href": null,
           "evidence": null,
           "media": []
+        },
+        "inquiry": {
+          "label": "TEST_INQUIRYLABEL",
+          "href": "/#order-inquiry"
         }
       },
       {
@@ -425,8 +429,6 @@
           "title": "TEST_TITLE",
           "text": ["TEST_TEXT"]
         },
-        "inquiryLabel": "TEST_INQUIRYLABEL",
-        "inquiryHref": "/#order-inquiry",
         "carousel": {
           "itemLabel": "TEST_ITEMLABEL",
           "mediaSource": "TEST_MEDIASOURCE",
@@ -475,6 +477,10 @@
           "href": null,
           "evidence": null,
           "media": []
+        },
+        "inquiry": {
+          "label": "TEST_INQUIRYLABEL",
+          "href": "/#order-inquiry"
         }
       },
       {
@@ -487,8 +493,6 @@
           "title": "TEST_TITLE",
           "text": ["TEST_TEXT"]
         },
-        "inquiryLabel": "TEST_INQUIRYLABEL",
-        "inquiryHref": "/#order-inquiry",
         "carousel": {
           "itemLabel": "TEST_ITEMLABEL",
           "mediaSource": "TEST_MEDIASOURCE",
@@ -537,6 +541,10 @@
           "href": null,
           "evidence": null,
           "media": []
+        },
+        "inquiry": {
+          "label": "TEST_INQUIRYLABEL",
+          "href": "/#order-inquiry"
         }
       }
     ]

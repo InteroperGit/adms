@@ -12,8 +12,10 @@
         "title": "TEST_TITLE",
         "text": ["TEST_TEXT"]
       },
-      "inquiryLabel": "TEST_INQUIRYLABEL",
-      "inquiryHref": "/test-destination",
+      "inquiry": {
+        "label": "TEST_INQUIRYLABEL",
+        "href": "/test-destination"
+      },
       "carousel": {
         "itemLabel": "TEST_ITEMLABEL",
         "mediaSource": "TEST_MEDIASOURCE",

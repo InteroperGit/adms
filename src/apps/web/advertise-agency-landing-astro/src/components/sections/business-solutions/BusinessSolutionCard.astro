@@ -29,19 +29,19 @@ const { item } = Astro.props;
   >
     {item.title}
   </h3>
-  <p class="solution-summary">{item.summary}</p>
+  <p class="solution-summary">{item.summary.join(" ")}</p>
   <div class="solution-copy">
     <div class="solution-task">
       <h4>Задача клиента</h4>
-      <p>{item.customerTask}</p>
+      <p>{item.customerTask.join(" ")}</p>
     </div>
     <div class="solution-approach">
       <h4>Подходящее решение</h4>
-      <p>{item.solution}</p>
+      <p>{item.solution.join(" ")}</p>
     </div>
     <div class="solution-example">
       <h4>{item.example.title}</h4>
-      <p>{item.example.text}</p>
+      <p>{item.example.text.join(" ")}</p>
     </div>
   </div>
   {/* Omit attribution unless complete evidence metadata is available. */}
@@ -196,5 +196,3 @@ const { item } = Astro.props;
     }
   }
 </style>
-
-

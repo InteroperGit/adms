@@ -22,12 +22,12 @@ export interface BusinessSolutionAttribution {
 export interface BusinessSolutionItem {
   id: string;
   title: string;
-  summary: string;
-  customerTask: string;
-  solution: string;
+  summary: string[];
+  customerTask: string[];
+  solution: string[];
   example: {
     title: string;
-    text: string;
+    text: string[];
   };
   inquiry: {
     label: string;
@@ -51,5 +51,3 @@ export interface BusinessSolutionsContent {
   introduction: string[];
   items: BusinessSolutionItem[];
 }
-
-

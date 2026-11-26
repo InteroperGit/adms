@@ -3,7 +3,6 @@ import siteSettings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
-import businessSolutions from "@site-data/site/data/businessSolutions.json";
 import footer from "@site-data/site/content/footer.json";
 import type { SiteConfig } from "@/types/site";
 import { parseContent } from "@/validation/parseContent";
@@ -15,7 +14,6 @@ import {
   siteConfigSchema,
   siteSettingsSchema,
   seoSchema,
-  businessSolutionsSchema,
 } from "@/validation/site";
 import { visibleServices } from "./services";
 import { siteMode } from "./siteMode";
@@ -39,11 +37,6 @@ const validatedSite = parseContent(
       navigationSchema,
       navigation,
       `${source}/content/navigation.json`,
-    ),
-    businessSolutions: parseContent(
-      businessSolutionsSchema,
-      businessSolutions,
-      `${source}/data/businessSolutions.json`,
     ),
     integrations: parseContent(
       integrationsSchema,
@@ -74,4 +67,3 @@ export const site: SiteConfig = {
     (item) => item.href !== "/#services" || visibleServices.length > 0,
   ),
 };
-

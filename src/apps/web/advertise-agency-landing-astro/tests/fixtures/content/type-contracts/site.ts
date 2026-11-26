@@ -87,4 +87,3 @@ export const invalid = {
     },
   },
 } satisfies Domain.SiteConfig;
-

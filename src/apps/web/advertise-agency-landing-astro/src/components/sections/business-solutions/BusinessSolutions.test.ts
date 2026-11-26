@@ -1,9 +1,9 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/data/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/businessSolutions";
 import Component from "./BusinessSolutions.astro";
 import { render } from "../../../../tests/helpers/render";
@@ -34,4 +34,3 @@ it("renders ordered solutions, captions and inquiry actions", async () => {
     businessSolutions.items.map((item) => `solution-${item.id}`),
   );
 });
-
