@@ -15,12 +15,67 @@ it("renders every image as a native link in the tile gallery", async () => {
     images: [image("/one.webp"), image("/two.webp")],
   });
   expect(body.querySelector(".gallery-grid")).toBeInTheDocument();
-  expect(body.querySelectorAll(".gallery-tile")).toHaveLength(2);
-  expect(body.querySelector(".gallery-tile")).toHaveAttribute(
-    "aria-current",
-    "true",
-  );
+  expect(
+    body.querySelectorAll(".media-gallery-view-tiles .gallery-tile"),
+  ).toHaveLength(2);
+  expect(
+    body.querySelector(".media-gallery-view-tiles .gallery-tile"),
+  ).toHaveAttribute("aria-current", "true");
   expect(body.querySelector("[data-gallery-dialog]")).toBeInTheDocument();
+});
+
+it("selects the carousel by default above the configured threshold", async () => {
+  const images = Array.from({ length: 7 }, (_, index) => ({
+    src: `/image-${index}.webp`,
+    alt: `Gallery image ${index}`,
+    width: 800,
+    height: 600,
+  }));
+  const body = await render(ImageGallery, { images });
+
+  expect(body.querySelector(".media-gallery")).toHaveAttribute(
+    "data-gallery-view",
+    "carousel",
+  );
+  expect(body.querySelectorAll(".card-carousel .gallery-tile")).toHaveLength(7);
+});
+
+it("keeps up to three images in tiles without view controls", async () => {
+  const images = Array.from({ length: 3 }, (_, index) => ({
+    src: `/image-${index}.webp`,
+    alt: `Gallery image ${index}`,
+    width: 800,
+    height: 600,
+  }));
+  const body = await render(ImageGallery, { images });
+
+  expect(body.querySelector(".media-gallery")).toHaveAttribute(
+    "data-gallery-view",
+    "tiles",
+  );
+  expect(body.querySelector("[data-gallery-view-button]")).toBeNull();
+  expect(body.querySelector(".card-carousel")).toBeNull();
+});
+
+it("shows view controls for four or more images", async () => {
+  const images = Array.from({ length: 4 }, (_, index) => ({
+    src: `/image-${index}.webp`,
+    alt: `Gallery image ${index}`,
+    width: 800,
+    height: 600,
+  }));
+  const body = await render(ImageGallery, { images });
+
+  expect(
+    body.querySelector("[data-gallery-view-button=tiles]"),
+  ).toBeInTheDocument();
+  expect(
+    body.querySelector("[data-gallery-view-button=carousel]"),
+  ).toBeInTheDocument();
+  expect(body.querySelector(".media-gallery")).toHaveAttribute(
+    "data-gallery-view",
+    "tiles",
+  );
 });
 
 it("sizes a standalone detail image to its reading column", async () => {

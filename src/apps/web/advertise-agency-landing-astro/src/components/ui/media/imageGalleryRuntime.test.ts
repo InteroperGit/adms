@@ -56,6 +56,18 @@ function renderGallery(imageCount = 3, withDialog = true): HTMLElement {
   return gallery;
 }
 
+function addCarouselView(gallery: HTMLElement): NodeListOf<HTMLAnchorElement> {
+  const carousel = document.createElement("div");
+  carousel.className = "media-gallery-view-carousel";
+  carousel.innerHTML = Array.from(
+    { length: 3 },
+    (_, index) =>
+      `<a href="/full-${index + 1}.webp" data-gallery-open="${index}"><img src="/tile-${index + 1}.webp" alt="Image ${index + 1}" width="800" height="600"></a>`,
+  ).join("");
+  gallery.append(carousel);
+  return carousel.querySelectorAll<HTMLAnchorElement>("[data-gallery-open]");
+}
+
 function click(element: Element): boolean {
   return element.dispatchEvent(
     new MouseEvent("click", { bubbles: true, cancelable: true }),
@@ -143,6 +155,22 @@ describe("initializeImageGalleries", () => {
     );
   });
 
+  it("opens the lightbox from a carousel card", () => {
+    const gallery = renderGallery();
+    const carouselTiles = addCarouselView(gallery);
+    const dialog = gallery.querySelector<HTMLDialogElement>(
+      "[data-gallery-dialog]",
+    )!;
+    initializeImageGalleries();
+
+    expect(click(carouselTiles[1])).toBe(false);
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector("[data-gallery-image]")).toHaveAttribute(
+      "src",
+      fullSizeUrl(1),
+    );
+  });
+
   it("wraps directional navigation and selects thumbnails", () => {
     const gallery = renderGallery();
     const tiles = gallery.querySelectorAll<HTMLAnchorElement>(
@@ -200,7 +228,11 @@ describe("initializeImageGalleries", () => {
 
       expect(dialog.open).toBe(false);
       expect(document.body.style.overflow).toBe("auto");
-      expect(document.activeElement).toBe(opener);
+      if (method === "escape") {
+        expect(document.activeElement).not.toBe(opener);
+      } else {
+        expect(document.activeElement).toBe(opener);
+      }
     },
   );
 

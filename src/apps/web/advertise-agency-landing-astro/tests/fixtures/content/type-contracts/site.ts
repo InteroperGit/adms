@@ -7,6 +7,9 @@ export const value = {
   actionRails: {
     callReminderInterval: 30,
   },
+  imageGallery: {
+    carouselThreshold: 6,
+  },
   title: "TEST_TITLE",
   description: "TEST_DESCRIPTION",
   logoText: "TEST_LOGOTEXT",

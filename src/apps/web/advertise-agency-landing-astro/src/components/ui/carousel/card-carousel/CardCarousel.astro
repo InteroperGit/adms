@@ -99,6 +99,7 @@ const { items, label, ordered: isOrdered } = props;
   .card-carousel {
     display: flow-root;
     min-width: 0;
+    overflow: hidden;
     position: relative;
   }
 
@@ -114,14 +115,14 @@ const { items, label, ordered: isOrdered } = props;
     z-index: 1;
   }
 
-  /* Hide the panel and let wheel gestures pass between the arrows. */
+  /* Hide controls outside the carousel while letting wheel gestures pass through. */
   .card-carousel-controls {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
   }
 
-  /* Reveal arrows on hover or while keyboard-visible focus is inside. */
+  /* Reveal the dimmed controls while the pointer or keyboard focus is inside. */
   .card-carousel:hover .card-carousel-controls,
   .card-carousel:has(:focus-visible) .card-carousel-controls {
     opacity: 1;
@@ -144,9 +145,16 @@ const { items, label, ordered: isOrdered } = props;
   /* Keep each arrow targetable without blocking gestures across the panel. */
   .card-carousel :global(.card-carousel-arrow) {
     flex: 0 0 44px;
+    opacity: 0.5;
     pointer-events: auto;
+    transition: opacity 160ms ease;
     width: 44px;
     height: 44px;
+  }
+
+  .card-carousel :global(.card-carousel-arrow:hover),
+  .card-carousel :global(.card-carousel-arrow:focus-visible) {
+    opacity: 1;
   }
 
   /* Keep unavailable directions distinct while preserving their hit area. */
@@ -170,7 +178,8 @@ const { items, label, ordered: isOrdered } = props;
     scroll-padding-inline: var(--site-gutter);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    touch-action: pan-y pinch-zoom;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Keep cards under an active pointer; resume snapping on release. */

@@ -1,8 +1,7 @@
 ---
 // Render responsive native image links; the parent owns lightbox enhancement.
 import type { GalleryImage, ImageCrop } from "./types";
-import ResponsiveImage from "./ResponsiveImage.astro";
-import Link from "@/components/ui/Link.astro";
+import ImageGalleryCard from "./ImageGalleryCard.astro";
 
 interface Props {
   images: GalleryImage[];
@@ -23,26 +22,20 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 <div
   class:list={["gallery-grid", { "gallery-grid-single": layout === "single" }]}
 >
-  {images.map(({ image, src }, index) => (
-    <Link
-      class="gallery-tile"
-      href={src}
-      data-gallery-open={index}
-      aria-current={index === 0 ? "true" : undefined}
-    >
-      <ResponsiveImage
-        {...image}
-        crop={crop ?? "contain"}
-        priority={index === 0 && priority}
-        sizes={
-          layout === "single"
-            ? singleImageSizes
-            : index === 0
-              ? leadTileSizes
-              : tileSizes
-        }
-      />
-    </Link>
+  {images.map((image, index) => (
+    <ImageGalleryCard
+      image={image}
+      index={index}
+      crop={crop}
+      priority={index === 0 && priority}
+      sizes={
+        layout === "single"
+          ? singleImageSizes
+          : index === 0
+            ? leadTileSizes
+            : tileSizes
+      }
+    />
   ))}
 </div>
 
@@ -69,31 +62,19 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
     min-height: 0;
     overflow: hidden;
     border-radius: var(--radius-field);
-    background: var(--color-base-200);
+    background: transparent;
     color: inherit;
     cursor: zoom-in;
     text-decoration: none;
   }
 
-  /* Keep each tile at its image ratio unless a caller requests a crop. */
+  /* Keep every gallery image at one shared responsive height. */
   .gallery-tile :global(.responsive-image-frame) {
     width: 100%;
     height: auto;
-    aspect-ratio: var(--media-ratio);
-    border-radius: inherit;
-  }
-
-  /* Preserve explicit crop ratios in the masonry columns. */
-  .gallery-grid:not(.gallery-grid-single)
-    .gallery-tile
-    :global(.responsive-image-cover-3-2) {
     aspect-ratio: 3 / 2;
-  }
-
-  .gallery-grid:not(.gallery-grid-single)
-    .gallery-tile
-    :global(.responsive-image-cover-4-3) {
-    aspect-ratio: 4 / 3;
+    background: transparent;
+    border-radius: inherit;
   }
 
   /* Let single-image links follow the intrinsic media dimensions. */
@@ -105,6 +86,7 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
   .gallery-grid-single .gallery-tile :global(.responsive-image-frame) {
     height: auto;
     aspect-ratio: var(--media-ratio);
+    background: transparent;
   }
 
   /* Animate optional tile zoom without changing the masonry geometry. */
@@ -124,17 +106,6 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 
   /* Highlight tiles only on devices that can hover precisely. */
   @media (hover: hover) and (pointer: fine) {
-    /* Draw a stable hover frame over the complete image container. */
-    :global(.gallery-tile:hover)::after {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      border: 3px solid var(--color-primary);
-      border-radius: inherit;
-      content: "";
-      pointer-events: none;
-    }
-
     /* Zoom the image inside its clipped frame without changing tile bounds. */
     :global(.gallery-tile:hover .responsive-image) {
       transform: scale(1.035);

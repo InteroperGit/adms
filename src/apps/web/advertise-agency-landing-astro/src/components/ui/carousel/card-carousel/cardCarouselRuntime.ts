@@ -74,7 +74,7 @@ function initializeCardCarousel(carousel: HTMLElement) {
   const startPointerDrag = (event: PointerEvent) => {
     if (
       (event.pointerType !== "mouse" && event.pointerType !== "touch") ||
-      event.button !== 0
+      (event.pointerType === "mouse" && event.button !== 0)
     ) {
       return;
     }
@@ -116,6 +116,7 @@ function initializeCardCarousel(carousel: HTMLElement) {
 
     isTouchDragging ||= event.pointerType === "touch";
     didDrag = Math.abs(distance) >= MOUSE_DRAG_THRESHOLD_PX;
+    viewport.setPointerCapture?.(event.pointerId);
     viewport.scrollLeft = scrollStartLeft - distance;
     event.preventDefault();
   };
@@ -131,6 +132,9 @@ function initializeCardCarousel(carousel: HTMLElement) {
     viewport.classList.remove("is-mouse-pressed");
     suppressNextClick = didDrag;
     didDrag = false;
+    if (viewport.hasPointerCapture?.(event.pointerId)) {
+      viewport.releasePointerCapture?.(event.pointerId);
+    }
   };
 
   const suppressDragClick = (event: MouseEvent) => {

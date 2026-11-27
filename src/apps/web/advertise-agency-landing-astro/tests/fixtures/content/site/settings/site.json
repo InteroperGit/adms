@@ -3,5 +3,8 @@
   "outputCatalog": "output",
   "actionRails": {
     "callReminderInterval": 30
+  },
+  "imageGallery": {
+    "carouselThreshold": 6
   }
 }

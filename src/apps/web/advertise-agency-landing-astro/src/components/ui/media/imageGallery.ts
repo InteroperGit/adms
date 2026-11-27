@@ -54,8 +54,20 @@ function wrapFocus(dialog: HTMLDialogElement, event: KeyboardEvent): void {
 
 // Leave native image links intact if the required modal markup is missing.
 function initializeGallery(gallery: HTMLElement): void {
+  const hasViewContainers = gallery.querySelector(".media-gallery-view-tiles");
+  const tileSelector = hasViewContainers
+    ? ".media-gallery-view-tiles [data-gallery-open]"
+    : "[data-gallery-open]";
   const tiles = Array.from(
-    gallery.querySelectorAll<HTMLAnchorElement>("[data-gallery-open]"),
+    gallery.querySelectorAll<HTMLAnchorElement>(tileSelector),
+  );
+  const carouselTiles = Array.from(
+    gallery.querySelectorAll<HTMLAnchorElement>(
+      ".media-gallery-view-carousel [data-gallery-open]",
+    ),
+  );
+  const viewButtons = Array.from(
+    gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-view-button]"),
   );
   const dialog = gallery.querySelector<HTMLDialogElement>(
     "[data-gallery-dialog]",
@@ -91,9 +103,26 @@ function initializeGallery(gallery: HTMLElement): void {
     return;
   }
 
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const view = button.dataset.galleryViewButton;
+      if (view !== "tiles" && view !== "carousel") {
+        return;
+      }
+      gallery.dataset.galleryView = view;
+      viewButtons.forEach((candidate) => {
+        candidate.setAttribute(
+          "aria-pressed",
+          candidate.dataset.galleryViewButton === view ? "true" : "false",
+        );
+      });
+    });
+  });
+
   const items = tiles.map(readItem);
   let currentIndex = 0;
   let opener: HTMLElement | null = null;
+  let shouldBlurOpener = false;
   let previousOverflow = "";
 
   // Scroll only after opening: a closed dialog has no thumbnail geometry.
@@ -121,6 +150,7 @@ function initializeGallery(gallery: HTMLElement): void {
     const position = currentIndex + 1;
     announcement.textContent = `Изображение ${position} из ${items.length}`;
     markCurrent(tiles, currentIndex);
+    markCurrent(carouselTiles, currentIndex);
     markCurrent(thumbnails, currentIndex);
     revealThumbnail();
 
@@ -160,6 +190,12 @@ function initializeGallery(gallery: HTMLElement): void {
       openGallery(index, tile);
     });
   });
+  carouselTiles.forEach((tile, index) => {
+    tile.addEventListener("click", (event) => {
+      event.preventDefault();
+      openGallery(index, tile);
+    });
+  });
   thumbnails.forEach((thumbnail, index) => {
     thumbnail.addEventListener("click", () => showImage(index));
   });
@@ -183,11 +219,16 @@ function initializeGallery(gallery: HTMLElement): void {
   });
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
+    shouldBlurOpener = true;
     closeGallery();
   });
   dialog.addEventListener("close", () => {
     document.body.style.overflow = previousOverflow;
     opener?.focus();
+    if (shouldBlurOpener) {
+      opener?.blur();
+      shouldBlurOpener = false;
+    }
     opener = null;
   });
   dialog.addEventListener("keydown", (event) => {

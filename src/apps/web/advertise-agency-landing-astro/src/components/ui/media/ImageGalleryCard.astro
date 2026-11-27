@@ -1,0 +1,66 @@
+---
+// Render one lightbox-compatible image link for every gallery presentation.
+import type { GalleryImage, ImageCrop } from "./types";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import Link from "@/components/ui/Link.astro";
+
+interface Props {
+  image: GalleryImage;
+  index: number;
+  priority?: boolean;
+  crop?: ImageCrop;
+  sizes?: string;
+}
+
+const {
+  image: galleryImage,
+  index,
+  priority = false,
+  crop,
+  sizes,
+} = Astro.props;
+const { image, src } = galleryImage;
+---
+
+<Link
+  class="gallery-tile"
+  href={src}
+  data-gallery-open={index}
+  aria-current={index === 0 ? "true" : undefined}
+>
+  <ResponsiveImage
+    {...image}
+    crop={crop ?? "contain"}
+    priority={priority}
+    sizes={sizes}
+  />
+</Link>
+
+<style>
+  /* Keep each shared card a stable lightbox target. */
+  :global(.gallery-tile) {
+    position: relative;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-field);
+    background: transparent;
+    color: inherit;
+    cursor: zoom-in;
+    text-decoration: none;
+  }
+
+  /* Give tile and carousel images one consistent desktop frame. */
+  .gallery-tile :global(.responsive-image-frame) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: transparent;
+    border-radius: inherit;
+  }
+
+  /* Preserve a visible keyboard target in either presentation. */
+  :global(.gallery-tile:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+</style>

@@ -54,6 +54,20 @@ export interface CompanyConfig {
   contacts: ContactConfig;
 }
 
+export interface ImageGalleryConfig {
+  carouselThreshold: number;
+}
+
+export interface IntegrationsConfig {
+  yandexMap: YandexMapConfig;
+  yandexReviews: YandexReviewsConfig;
+}
+
+export interface FooterConfig {
+  description: string;
+  copyright: string;
+}
+
 export interface HomeContent {
   sections: HomeSection[];
 }
@@ -71,18 +85,13 @@ export interface SiteConfig {
   mode: SiteMode;
   outputCatalog: string;
   actionRails: ActionRailConfig;
+  imageGallery: ImageGalleryConfig;
   title: string;
   description: string;
   logoText: string;
   company: CompanyConfig;
-  integrations: {
-    yandexMap: YandexMapConfig;
-    yandexReviews: YandexReviewsConfig;
-  };
+  integrations: IntegrationsConfig;
   menu: MenuItem[];
   legal: LegalItem[];
-  footer: {
-    description: string;
-    copyright: string;
-  };
+  footer: FooterConfig;
 }

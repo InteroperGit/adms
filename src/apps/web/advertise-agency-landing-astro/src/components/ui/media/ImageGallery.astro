@@ -5,6 +5,10 @@ import { resolveImage } from "./resolveImage";
 import ImageGalleryTiles from "./ImageGalleryTiles.astro";
 import ImageGalleryLightbox from "./ImageGalleryLightbox.astro";
 import type { GalleryImage } from "./types";
+import CardCarousel from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
+import ImageGalleryCard from "./ImageGalleryCard.astro";
+import ImageGalleryViewSwitcher from "./ImageGalleryViewSwitcher.astro";
+import { site } from "@/content/site";
 
 interface Props {
   images: MediaImage[];
@@ -30,6 +34,11 @@ const images: GalleryImage[] = await Promise.all(
   })),
 );
 const galleryId = id ?? `gallery-${crypto.randomUUID()}`;
+const canSwitchView = layout === "tiles" && images.length > 3;
+const defaultView =
+  images.length > 3 && images.length > site.imageGallery.carouselThreshold
+    ? "carousel"
+    : "tiles";
 ---
 
 {images.length > 0 && (
@@ -38,14 +47,35 @@ const galleryId = id ?? `gallery-${crypto.randomUUID()}`;
     id={galleryId}
     data-gallery
     data-gallery-layout={layout}
+    data-gallery-view={defaultView}
   >
+    {canSwitchView && <ImageGalleryViewSwitcher defaultView={defaultView} />}
     {/* Keep every tile as a native link when JavaScript is unavailable. */}
-    <ImageGalleryTiles
-      images={images}
-      priority={priority}
-      layout={layout}
-      crop={crop}
-    />
+    <div class="media-gallery-view media-gallery-view-tiles">
+      <ImageGalleryTiles
+        images={images}
+        priority={priority}
+        layout={layout}
+        crop={crop}
+      />
+    </div>
+
+    {canSwitchView && (
+      <div class="media-gallery-view media-gallery-view-carousel">
+        <CardCarousel
+          Item={ImageGalleryCard}
+          items={images.map((image, index) => ({
+            image,
+            index,
+            crop,
+            priority: index === 0 && priority,
+            sizes: "(min-width: 48rem) 28rem, 86vw",
+          }))}
+          label={caption ?? "Галерея изображений"}
+          showControls
+        />
+      </div>
+    )}
 
     {/* Native modal dialog provides browser focus containment. */}
     <ImageGalleryLightbox
@@ -71,6 +101,31 @@ const galleryId = id ?? `gallery-${crypto.randomUUID()}`;
     gap: 0.875rem;
     min-width: 0;
     margin: 0;
+  }
+
+  .media-gallery-view-carousel {
+    display: none;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  [data-gallery-view="carousel"] .media-gallery-view-tiles {
+    display: none;
+  }
+
+  [data-gallery-view="carousel"] .media-gallery-view-carousel {
+    display: block;
+  }
+
+  @media (max-width: 47.999rem) {
+    .media-gallery-view-switcher,
+    .media-gallery-view-carousel {
+      display: none;
+    }
+
+    [data-gallery-view="carousel"] .media-gallery-view-tiles {
+      display: block;
+    }
   }
 
   /* Keep caller-provided captions visually secondary to the media. */
