@@ -57,6 +57,14 @@ const { items, current } = Astro.props;
     gap: 0.5rem 1rem;
   }
 
+  /* Give every breadcrumb its own row on narrow mobile layouts. */
+  @media (max-width: 47.999rem) {
+    ol {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
   /* Allow each trail item to shrink and wrap within its available width. */
   li {
     min-width: 0;

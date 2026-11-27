@@ -119,13 +119,18 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 
   /* Highlight tiles only on devices that can hover precisely. */
   @media (hover: hover) and (pointer: fine) {
-    /* Mark the hovered tile with a clear inset brand outline. */
-    :global(.gallery-tile:hover) {
-      outline: 3px solid var(--color-primary);
-      outline-offset: -3px;
+    /* Draw a stable hover frame over the complete image container. */
+    :global(.gallery-tile:hover)::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      border: 3px solid var(--color-primary);
+      border-radius: inherit;
+      content: "";
+      pointer-events: none;
     }
 
-    /* Bring the hovered image forward with a slight zoom and dim. */
+    /* Zoom the image inside its clipped frame without changing tile bounds. */
     :global(.gallery-tile:hover .responsive-image) {
       transform: scale(1.035);
       filter: brightness(0.92);
