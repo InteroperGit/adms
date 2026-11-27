@@ -25,20 +25,18 @@ it("forwards native attributes, classes, and slot content", async () => {
   expect(link).toHaveAttribute("rel", "noopener");
   expect(link).toHaveAttribute("data-action", "contact");
   expect(link).toHaveClass("custom-link");
-  expect(link).toHaveAttribute("data-link-underline", "true");
   expect(link).toHaveTextContent("Contact");
 });
 
-it("supports the underline opt-out", async () => {
+it("keeps the link presentation self-contained", async () => {
   const body = await render(
     Link,
-    { href: "/", underline: false, class: "brand-link" },
+    { href: "/", class: "brand-link" },
     { default: "Home" },
   );
   const link = getByRole(body, "link", { name: "Home" });
 
   expect(link).toHaveAttribute("href", "/");
-  expect(link).toHaveAttribute("data-link-underline", "false");
   expect(link).toHaveClass("brand-link");
 });
 

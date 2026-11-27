@@ -5,16 +5,14 @@ import type { HTMLAttributes } from "astro/types";
 export type Props = Omit<HTMLAttributes<"a">, "class" | "href"> & {
   href: string | undefined;
   class?: string;
-  underline?: boolean;
 };
 
-const { href, class: className, underline = true, ...attributes } = Astro.props;
+const { href, class: className, ...attributes } = Astro.props;
 ---
 
 <a
   href={href}
   class={className}
-  data-link-underline={underline ? "true" : "false"}
   {...attributes}
 >
   <slot />
@@ -22,13 +20,16 @@ const { href, class: className, underline = true, ...attributes } = Astro.props;
 
 <style>
   /* Place default text underlines below glyphs at inherited font sizes. */
-  a[data-link-underline] {
+  a {
     text-underline-offset: calc(0.2em + 1px);
     text-decoration-skip-ink: auto;
+    text-decoration: none;
   }
 
-  /* Keep graphical and control-like links free of browser underlines. */
-  a[data-link-underline="false"] {
-    text-decoration: none;
+  /* Reveal link underlines only during precise pointer interaction. */
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration: underline;
+    }
   }
 </style>

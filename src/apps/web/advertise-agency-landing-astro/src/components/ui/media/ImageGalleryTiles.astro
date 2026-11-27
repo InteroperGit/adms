@@ -26,14 +26,13 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
   {images.map(({ image, src }, index) => (
     <Link
       class="gallery-tile"
-      underline={false}
       href={src}
       data-gallery-open={index}
       aria-current={index === 0 ? "true" : undefined}
     >
       <ResponsiveImage
         {...image}
-        crop={crop ?? (layout === "single" ? "contain" : "cover-3:2")}
+        crop={crop ?? "contain"}
         priority={index === 0 && priority}
         sizes={
           layout === "single"
@@ -48,25 +47,24 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 </div>
 
 <style>
-  /* Arrange multi-image sets as a responsive tile composition. */
+  /* Arrange multi-image sets in columns that follow each image's ratio. */
   .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: clamp(12rem, 19vw, 15.5rem);
-    gap: 0.875rem;
+    column-count: 3;
+    column-gap: 0.875rem;
     min-width: 0;
   }
 
   /* Keep a single selected image in its original aspect ratio. */
   .gallery-grid-single {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
+    column-count: auto;
   }
 
   /* Make each whole tile a large, stable target for lightbox activation. */
   :global(.gallery-tile) {
     position: relative;
     display: block;
+    break-inside: avoid;
+    margin-bottom: 0.875rem;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -77,17 +75,25 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
     text-decoration: none;
   }
 
-  /* Give the first photo two adjacent places in the wide layout. */
-  :global(.gallery-grid:not(.gallery-grid-single) .gallery-tile:first-child) {
-    grid-column: span 2;
-  }
-
-  /* Fill each tile with a crop while preserving its intrinsic image ratio. */
+  /* Keep each tile at its image ratio unless a caller requests a crop. */
   .gallery-tile :global(.responsive-image-frame) {
     width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: var(--media-ratio);
     border-radius: inherit;
+  }
+
+  /* Preserve explicit crop ratios in the masonry columns. */
+  .gallery-grid:not(.gallery-grid-single)
+    .gallery-tile
+    :global(.responsive-image-cover-3-2) {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery-grid:not(.gallery-grid-single)
+    .gallery-tile
+    :global(.responsive-image-cover-4-3) {
+    aspect-ratio: 4 / 3;
   }
 
   /* Let single-image links follow the intrinsic media dimensions. */
@@ -101,11 +107,10 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
     aspect-ratio: var(--media-ratio);
   }
 
-  /* Crop tile imagery to its stable frame without stretching it. */
+  /* Animate optional tile zoom without changing the masonry geometry. */
   .gallery-grid:not(.gallery-grid-single)
     .gallery-tile
     :global(.responsive-image) {
-    object-fit: cover;
     transition:
       transform 180ms ease,
       filter 180ms ease;
@@ -144,24 +149,18 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
     }
   }
 
-  /* Switch the tile wall to two columns at tablet content widths. */
+  /* Switch the masonry wall to two columns at tablet content widths. */
   @media (max-width: 47.5rem) {
     .gallery-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 12rem;
+      column-count: 2;
     }
   }
 
   /* Give narrow phones one full-width tile at a time. */
   @media (max-width: 30rem) {
     .gallery-grid {
-      grid-template-columns: minmax(0, 1fr);
-      grid-auto-rows: 13.75rem;
-      gap: 0.75rem;
-    }
-
-    :global(.gallery-grid:not(.gallery-grid-single) .gallery-tile:first-child) {
-      grid-column: auto;
+      column-count: 1;
+      column-gap: 0;
     }
   }
 </style>

@@ -27,7 +27,6 @@ const items = getPaginationItems(pageCount, currentPage);
     >
       <Link
         class="catalog-pagination__link catalog-pagination__direction"
-        underline={false}
         href={pageHref(Math.max(1, currentPage - 1))}
         aria-label="Previous page"
         aria-disabled={currentPage === 1 ? "true" : undefined}
@@ -46,7 +45,6 @@ const items = getPaginationItems(pageCount, currentPage);
         ) : (
           <Link
             class="catalog-pagination__link"
-            underline={false}
             href={pageHref(item)}
             aria-label={
               item === 1
@@ -63,7 +61,6 @@ const items = getPaginationItems(pageCount, currentPage);
       )}
       <Link
         class="catalog-pagination__link catalog-pagination__direction"
-        underline={false}
         href={pageHref(Math.min(pageCount, currentPage + 1))}
         aria-label="Next page"
         aria-disabled={currentPage === pageCount ? "true" : undefined}

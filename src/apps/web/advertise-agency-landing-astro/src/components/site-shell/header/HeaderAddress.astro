@@ -11,7 +11,6 @@ const { address } = Astro.props;
 ---
 
 <Link
-  underline
   class="header-address"
   href="/#contacts"
 >
@@ -63,15 +62,6 @@ const { address } = Astro.props;
     /* Keep the address from competing with the header controls. */
     :global(.header-address) {
       flex-basis: 24rem;
-    }
-  }
-
-  /* Underline the contact destination only for precise pointer devices. */
-  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
-    /* Make the linked address visibly respond to mouse hover. */
-    :global(.header-address:hover) {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
     }
   }
 </style>

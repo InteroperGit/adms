@@ -90,7 +90,6 @@ it("renders linked titles and project actions", async () => {
   });
 
   expect(titleLink).toHaveAttribute("href", "/projects/sample/");
-  expect(titleLink).toHaveAttribute("data-link-underline", "false");
   expect(action).toHaveAttribute("href", "/projects/sample/");
   expect(action).toHaveTextContent("View project");
   expect(action).toHaveAttribute("data-project-link");

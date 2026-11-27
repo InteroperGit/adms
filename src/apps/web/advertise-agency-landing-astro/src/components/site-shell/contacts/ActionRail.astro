@@ -42,7 +42,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
       {/* Let visitors start a callback by calling the configured phone. */}
       <Link
         class="action-rail-button action-rail-button-call"
-        underline={false}
         href={`tel:${site.company.contacts.phone.replace(/\s/g, "")}`}
         aria-label="Позвонить нам"
         data-tooltip="Позвонить нам"
