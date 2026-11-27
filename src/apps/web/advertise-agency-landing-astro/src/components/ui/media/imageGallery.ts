@@ -5,7 +5,6 @@ interface GalleryItem {
   alt: string;
   width: number;
   height: number;
-  caption?: string;
 }
 
 const slideClasses = ["gallery-image-slide-left", "gallery-image-slide-right"];
@@ -19,7 +18,6 @@ function readItem(tile: HTMLAnchorElement): GalleryItem {
     alt: source?.alt ?? "",
     width: Number(source?.getAttribute("width")) || 0,
     height: Number(source?.getAttribute("height")) || 0,
-    caption: source?.dataset.caption || undefined,
   };
 }
 
@@ -40,7 +38,14 @@ function wrapFocus(dialog: HTMLDialogElement, event: KeyboardEvent): void {
     dialog.querySelectorAll<HTMLElement>(
       'button:not([hidden]), [href], [tabindex]:not([tabindex="-1"])',
     ),
-  ).filter((element) => !element.hasAttribute("disabled"));
+  ).filter(
+    (element) =>
+      !element.hasAttribute("disabled") &&
+      !element.closest("[hidden]") &&
+      (!element.closest(".card-carousel-controls") ||
+        getComputedStyle(element.closest(".card-carousel-controls")!)
+          .display !== "none"),
+  );
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   const target = event.shiftKey ? last : first;
@@ -73,7 +78,6 @@ function initializeGallery(gallery: HTMLElement): void {
     "[data-gallery-dialog]",
   );
   const image = gallery.querySelector<HTMLImageElement>("[data-gallery-image]");
-  const caption = gallery.querySelector<HTMLElement>("[data-gallery-caption]");
   const announcement = gallery.querySelector<HTMLElement>(
     "[data-gallery-announcement]",
   );
@@ -95,7 +99,6 @@ function initializeGallery(gallery: HTMLElement): void {
   if (
     !dialog ||
     !image ||
-    !caption ||
     !announcement ||
     !closeButton ||
     tiles.length === 0
@@ -120,10 +123,31 @@ function initializeGallery(gallery: HTMLElement): void {
   });
 
   const items = tiles.map(readItem);
+  const mobileViewport = window.matchMedia?.("(max-width: 47.999rem)");
   let currentIndex = 0;
   let opener: HTMLElement | null = null;
-  let shouldBlurOpener = false;
   let previousOverflow = "";
+
+  // Round the painted image, including when object-fit leaves empty space.
+  const updateImageClip = (): void => {
+    const { clientWidth, clientHeight, naturalWidth, naturalHeight } = image;
+    if (!clientWidth || !clientHeight || !naturalWidth || !naturalHeight) {
+      image.style.clipPath = "";
+      return;
+    }
+    const scale = Math.min(
+      clientWidth / naturalWidth,
+      clientHeight / naturalHeight,
+    );
+    const horizontal = (clientWidth - naturalWidth * scale) / 2;
+    const vertical = (clientHeight - naturalHeight * scale) / 2;
+    image.style.clipPath = `inset(${vertical}px ${horizontal}px round 0.75rem)`;
+  };
+  const imageObserver =
+    typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver(updateImageClip);
+  image.addEventListener("load", updateImageClip);
 
   // Scroll only after opening: a closed dialog has no thumbnail geometry.
   const revealThumbnail = (): void => {
@@ -141,12 +165,11 @@ function initializeGallery(gallery: HTMLElement): void {
     currentIndex = (index + items.length) % items.length;
     const item = items[currentIndex];
 
+    image.style.clipPath = "";
     image.src = item.src;
     image.alt = item.alt;
     image.width = item.width;
     image.height = item.height;
-    caption.textContent = item.caption ?? "";
-    caption.hidden = !item.caption;
     const position = currentIndex + 1;
     announcement.textContent = `Изображение ${position} из ${items.length}`;
     markCurrent(tiles, currentIndex);
@@ -167,6 +190,11 @@ function initializeGallery(gallery: HTMLElement): void {
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialog.showModal();
+    imageObserver?.observe(image);
+    if (!imageObserver) {
+      window.addEventListener("resize", updateImageClip);
+    }
+    updateImageClip();
     revealThumbnail();
     closeButton.focus();
   };
@@ -176,6 +204,24 @@ function initializeGallery(gallery: HTMLElement): void {
       dialog.close();
     }
   };
+  const updateMobileTiles = (): void => {
+    [...tiles, ...carouselTiles].forEach((tile) => {
+      if (mobileViewport?.matches) {
+        tile.setAttribute("aria-disabled", "true");
+        tile.setAttribute("tabindex", "-1");
+      } else {
+        tile.removeAttribute("aria-disabled");
+        tile.removeAttribute("tabindex");
+      }
+    });
+  };
+  updateMobileTiles();
+  mobileViewport?.addEventListener("change", (event) => {
+    if (event.matches) {
+      closeGallery();
+    }
+    updateMobileTiles();
+  });
 
   // The static image count determines whether directional controls are useful.
   if (previousButton) {
@@ -187,12 +233,18 @@ function initializeGallery(gallery: HTMLElement): void {
   tiles.forEach((tile, index) => {
     tile.addEventListener("click", (event) => {
       event.preventDefault();
+      if (mobileViewport?.matches) {
+        return;
+      }
       openGallery(index, tile);
     });
   });
   carouselTiles.forEach((tile, index) => {
     tile.addEventListener("click", (event) => {
       event.preventDefault();
+      if (mobileViewport?.matches) {
+        return;
+      }
       openGallery(index, tile);
     });
   });
@@ -219,19 +271,19 @@ function initializeGallery(gallery: HTMLElement): void {
   });
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
-    shouldBlurOpener = true;
     closeGallery();
   });
   dialog.addEventListener("close", () => {
+    imageObserver?.disconnect();
+    window.removeEventListener("resize", updateImageClip);
     document.body.style.overflow = previousOverflow;
     opener?.focus();
-    if (shouldBlurOpener) {
-      opener?.blur();
-      shouldBlurOpener = false;
-    }
     opener = null;
   });
   dialog.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
     switch (event.key) {
       case "Tab":
         wrapFocus(dialog, event);

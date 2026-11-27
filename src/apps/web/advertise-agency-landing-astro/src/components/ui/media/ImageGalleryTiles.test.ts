@@ -51,7 +51,6 @@ it("keeps tile order, full-size links and first-image priority", async () => {
   expect(photos[0]).toHaveAttribute("height", "600");
   expect(photos[0]).toHaveAttribute("loading", "eager");
   expect(photos[1]).toHaveAttribute("loading", "lazy");
-  expect(photos[0]).toHaveAttribute("data-caption", "First caption");
 });
 
 it("renders an empty grid without interactive tiles", async () => {

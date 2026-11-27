@@ -176,6 +176,16 @@ function initializeCardCarousel(carousel: HTMLElement) {
         viewport.scrollLeft >= maximumScroll - SCROLL_TOLERANCE_PX;
     };
 
+    // Repeated arrow clicks must not start selecting neighboring cards.
+    controls.addEventListener(
+      "mousedown",
+      (event) => {
+        if (event.detail > 1) {
+          event.preventDefault();
+        }
+      },
+      { signal },
+    );
     previous.addEventListener("click", () => scrollByCard(-1), { signal });
     next.addEventListener("click", () => scrollByCard(1), { signal });
     viewport.addEventListener("scroll", updateControls, { signal });

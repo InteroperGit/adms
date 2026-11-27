@@ -19,9 +19,12 @@ export const reviewSchema = z
 
 export const reviewsSchema = z.array(reviewSchema).superRefine(uniqueIds);
 
-export const reviewsContentSchema = z.object({
-  title: z.string(), subtitle: z.string(),
-}).strict();
+export const reviewsContentSchema = z
+  .object({
+    title: z.string(),
+    subtitle: z.string(),
+  })
+  .strict();
 
 export type ReviewSchemaContract = AssertContract<
   SameContract<z.output<typeof reviewSchema>, Review>

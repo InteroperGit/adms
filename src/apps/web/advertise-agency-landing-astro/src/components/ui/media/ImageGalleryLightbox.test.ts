@@ -52,9 +52,10 @@ it("renders labeled controls and thumbnail choices", async () => {
   expect(image).toHaveAttribute("alt", "First display");
   expect(image).toHaveAttribute("width", "800");
   expect(image).toHaveAttribute("height", "600");
-  expect(body.querySelector("[data-gallery-caption]")).toBeInTheDocument();
+  expect(body.querySelector("[data-gallery-caption]")).toBeNull();
   expect(body.querySelector("[aria-live='polite']")).toBeInTheDocument();
   expect(thumbnails).toHaveLength(2);
+  expect(body.querySelector(".card-carousel-controls")).toBeNull();
   expect(thumbnails[0]).toHaveAttribute("aria-label", "Показать изображение 1");
   expect(thumbnails[0]).toHaveAttribute("aria-current", "true");
   expect(thumbnails[1]).not.toHaveAttribute("aria-current");

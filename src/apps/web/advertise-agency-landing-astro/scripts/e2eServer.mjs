@@ -3,7 +3,6 @@ import { spawn } from "node:child_process";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { preview } from "astro";
-import { prepareImages } from "./prepareImages.mjs";
 import {
   fixtureSourcePath,
   validateContentManifest,
@@ -167,9 +166,6 @@ for (const entry of validateContentManifest(templates)) {
 await mkdir(fixturePaths.articleFixtures, { recursive: true });
 await cp(sourcePaths.articleFixtures, fixturePaths.articleFixtures, {
   recursive: true,
-});
-await prepareImages({
-  contentRoot: resolve(root, "no-provisioned-runtime-media"),
 });
 
 const env = {

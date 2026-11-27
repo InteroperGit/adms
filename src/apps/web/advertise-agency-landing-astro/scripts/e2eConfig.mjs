@@ -20,6 +20,23 @@ export default mergeConfig(config, {
     },
   ],
   vite: {
+    plugins: [
+      {
+        name: "exclude-runtime-media-from-e2e",
+        enforce: "pre",
+        transform(source) {
+          if (!source.includes("/src/assets/**/*")) {
+            return;
+          }
+          // Keep private runtime assets out of the fixture build without
+          // deleting inputs used by a running development server.
+          return source.replaceAll(
+            /"(\/src\/assets\/\*\*\/\*\.[^"\n]+)"/g,
+            '["$1", "!/src/assets/generated/**"]',
+          );
+        },
+      },
+    ],
     resolve: {
       alias: [
         {

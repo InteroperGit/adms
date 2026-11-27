@@ -252,3 +252,20 @@ it("leaves predominantly vertical touch gestures to the page", () => {
   expect(move.defaultPrevented).toBe(false);
   expect(viewport.classList.contains("is-dragging")).toBe(true);
 });
+
+it("prevents selection on repeated arrow presses", () => {
+  const { carousel } = createCarousel();
+  initializeCardCarousel(carousel);
+  const next = carousel.querySelector<HTMLButtonElement>(
+    '[data-direction="1"]',
+  )!;
+  const press = new MouseEvent("mousedown", {
+    bubbles: true,
+    cancelable: true,
+    detail: 2,
+  });
+
+  next.dispatchEvent(press);
+
+  expect(press.defaultPrevented).toBe(true);
+});

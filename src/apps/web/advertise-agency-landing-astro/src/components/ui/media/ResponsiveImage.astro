@@ -20,7 +20,6 @@ const {
   alt,
   width,
   height,
-  caption,
   focalPoint,
   mobileFocalPoint,
   crop = "contain",
@@ -45,7 +44,6 @@ const attributes = {
   fetchpriority: priority ? ("high" as const) : ("auto" as const),
   decoding: "async" as const,
   class: "responsive-image",
-  "data-caption": caption,
 };
 const optimizedAttributes = { ...attributes, sizes };
 ---

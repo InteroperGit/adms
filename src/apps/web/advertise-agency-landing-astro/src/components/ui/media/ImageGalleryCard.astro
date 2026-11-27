@@ -63,4 +63,11 @@ const { image, src } = galleryImage;
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
   }
+
+  /* Mobile tiles do not activate image viewing. */
+  @media (max-width: 47.999rem) {
+    :global(.gallery-tile) {
+      cursor: default;
+    }
+  }
 </style>

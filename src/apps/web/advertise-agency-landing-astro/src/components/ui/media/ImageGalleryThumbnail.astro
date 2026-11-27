@@ -1,0 +1,65 @@
+---
+// Render one selectable thumbnail inside the lightbox carousel.
+import type { GalleryImage } from "./types";
+
+interface Props extends GalleryImage {
+  index: number;
+}
+
+const { image, src, index } = Astro.props;
+---
+
+<button
+  class="gallery-lightbox-thumbnail"
+  type="button"
+  aria-label={`Показать изображение ${index + 1}`}
+  aria-current={index === 0 ? "true" : undefined}
+  data-gallery-lightbox-thumb={index}
+>
+  <img
+    src={src}
+    alt=""
+    width={image.width}
+    height={image.height}
+    loading="lazy"
+    decoding="async"
+  />
+</button>
+
+<style>
+  /* Keep thumbnail targets large and preserve their image proportions. */
+  .gallery-lightbox-thumbnail {
+    width: var(--gallery-thumbnail-width, 6rem);
+    height: calc(var(--gallery-thumbnail-width, 6rem) * 2 / 3);
+    box-sizing: border-box;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.2rem;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.72;
+  }
+
+  /* Fill the target without distorting its image. */
+  .gallery-lightbox-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Distinguish selection, hover and keyboard focus on the backdrop. */
+  .gallery-lightbox-thumbnail[aria-current="true"],
+  .gallery-lightbox-thumbnail:hover,
+  .gallery-lightbox-thumbnail:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+    opacity: 1;
+  }
+
+  /* Preserve a separate keyboard focus indicator for the selected image. */
+  .gallery-lightbox-thumbnail:focus-visible {
+    outline-width: 4px;
+  }
+</style>

@@ -57,9 +57,7 @@ it("renders the configured footer content", async () => {
       link.getAttribute("href"),
     ),
   ).toEqual(
-    services.items
-      .map((service) => service.href)
-      .concat(["/#services"]),
+    services.items.map((service) => service.href).concat(["/#services"]),
   );
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Агентство"] a')].map((link) =>

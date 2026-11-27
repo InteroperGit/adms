@@ -37,7 +37,9 @@ it("keeps every tile as a native link in a nine-image gallery", async () => {
       images,
     },
   });
-  const tiles = body.querySelectorAll<HTMLAnchorElement>(".gallery-tile");
+  const tiles = body.querySelectorAll<HTMLAnchorElement>(
+    ".media-gallery-view-tiles .gallery-tile",
+  );
 
   expect(tiles).toHaveLength(9);
   expect(tiles[0]).toHaveAttribute("data-gallery-open", "0");

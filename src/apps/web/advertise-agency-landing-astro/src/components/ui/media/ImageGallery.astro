@@ -117,9 +117,10 @@ const defaultView =
     display: block;
   }
 
+  /* Mobile galleries always show tiles without view controls. */
   @media (max-width: 47.999rem) {
-    .media-gallery-view-switcher,
-    .media-gallery-view-carousel {
+    .media-gallery :global(.media-gallery-view-switcher),
+    [data-gallery-view="carousel"] .media-gallery-view-carousel {
       display: none;
     }
 

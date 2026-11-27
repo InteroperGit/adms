@@ -106,12 +106,30 @@ export const footerSchema = z
 
 export const homeSchema = z
   .object({
-    sections: z.array(z.object({
-      id: z.enum(["offers", "introduction", "about", "services", "projects",
-        "pricing", "orderingProcess", "productionAndGuarantees", "reviews",
-        "faq", "businessSolutions", "contacts", "orderInquiry"]),
-      enabled: z.boolean(),
-    }).strict()).length(13),
+    sections: z
+      .array(
+        z
+          .object({
+            id: z.enum([
+              "offers",
+              "introduction",
+              "about",
+              "services",
+              "projects",
+              "pricing",
+              "orderingProcess",
+              "productionAndGuarantees",
+              "reviews",
+              "faq",
+              "businessSolutions",
+              "contacts",
+              "orderInquiry",
+            ]),
+            enabled: z.boolean(),
+          })
+          .strict(),
+      )
+      .length(13),
   })
   .strict();
 

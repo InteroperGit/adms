@@ -6,12 +6,9 @@ function renderGallery(imageCount = 3, withDialog = true): HTMLElement {
   gallery.dataset.gallery = "";
   gallery.innerHTML = Array.from({ length: imageCount }, (_, index) => {
     const number = index + 1;
-    const caption = index === 1 ? "Second caption" : "";
-
     return `<a href="/full-${number}.webp" data-gallery-open="${index}">
       <img src="/tile-${number}.webp" alt="Image ${number}"
-        width="${800 + index}" height="${600 + index}"
-        data-caption="${caption}">
+        width="${800 + index}" height="${600 + index}">
     </a>`;
   }).join("");
 
@@ -22,7 +19,6 @@ function renderGallery(imageCount = 3, withDialog = true): HTMLElement {
         <button data-gallery-close>Close</button>
         <button data-gallery-previous>Previous</button>
         <img data-gallery-image>
-        <figcaption data-gallery-caption></figcaption>
         <button data-gallery-next>Next</button>
         <p data-gallery-announcement></p>
         ${Array.from(
@@ -118,9 +114,6 @@ describe("initializeImageGalleries", () => {
     const image = gallery.querySelector<HTMLImageElement>(
       "[data-gallery-image]",
     )!;
-    const caption = gallery.querySelector<HTMLElement>(
-      "[data-gallery-caption]",
-    )!;
     const announcement = gallery.querySelector<HTMLElement>(
       "[data-gallery-announcement]",
     )!;
@@ -141,14 +134,6 @@ describe("initializeImageGalleries", () => {
     expect(
       gallery.querySelectorAll("[data-gallery-lightbox-thumb][aria-current]"),
     ).toHaveLength(1);
-
-    if (index === 1) {
-      expect(caption).toHaveTextContent("Second caption");
-      expect(caption).not.toHaveAttribute("hidden");
-    } else {
-      expect(caption).toBeEmptyDOMElement();
-      expect(caption).toHaveAttribute("hidden");
-    }
 
     expect(document.activeElement).toBe(
       gallery.querySelector("[data-gallery-close]"),
@@ -179,9 +164,6 @@ describe("initializeImageGalleries", () => {
     const image = gallery.querySelector<HTMLImageElement>(
       "[data-gallery-image]",
     )!;
-    const caption = gallery.querySelector<HTMLElement>(
-      "[data-gallery-caption]",
-    )!;
     const thumbnails = gallery.querySelectorAll<HTMLButtonElement>(
       "[data-gallery-lightbox-thumb]",
     );
@@ -197,7 +179,6 @@ describe("initializeImageGalleries", () => {
 
     click(thumbnails[1]);
     expect(image).toHaveAttribute("src", fullSizeUrl(1));
-    expect(caption).toHaveTextContent("Second caption");
     expect(thumbnails[1]).toHaveAttribute("aria-current", "true");
     expect(tiles[1]).toHaveAttribute("aria-current", "true");
   });
@@ -228,11 +209,7 @@ describe("initializeImageGalleries", () => {
 
       expect(dialog.open).toBe(false);
       expect(document.body.style.overflow).toBe("auto");
-      if (method === "escape") {
-        expect(document.activeElement).not.toBe(opener);
-      } else {
-        expect(document.activeElement).toBe(opener);
-      }
+      expect(document.activeElement).toBe(opener);
     },
   );
 
@@ -267,6 +244,10 @@ describe("initializeImageGalleries", () => {
     const last = gallery.querySelector<HTMLButtonElement>(
       '[data-gallery-lightbox-thumb="2"]',
     )!;
+    dialog.insertAdjacentHTML(
+      "beforeend",
+      "<div hidden><button>Hidden carousel control</button></div>",
+    );
     initializeImageGalleries();
     click(gallery.querySelector("a")!);
 

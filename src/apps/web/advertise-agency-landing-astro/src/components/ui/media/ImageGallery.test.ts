@@ -54,7 +54,7 @@ it("keeps up to three images in tiles without view controls", async () => {
     "tiles",
   );
   expect(body.querySelector("[data-gallery-view-button]")).toBeNull();
-  expect(body.querySelector(".card-carousel")).toBeNull();
+  expect(body.querySelector(".media-gallery-view-carousel")).toBeNull();
 });
 
 it("shows view controls for four or more images", async () => {

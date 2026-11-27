@@ -32,6 +32,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [291 - Lightbox thumbnail carousel](../docs/codex/tasks/fixed/2026/11/27/291-lightbox-thumbnail-carousel.md): archived at user request; full verification remains open.
+
 - [271 - About media](../docs/codex/tasks/fixed/2026/11/26/271-about-media.md): archived at user request; full E2E failures tracked in task 288.
 
 - [266 - Centralize site operating mode](../docs/codex/tasks/fixed/2026/11/25/266-centralize-site-mode.md): complete; unrelated failures are tracked in 269.
@@ -128,4 +130,3 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [Deferred tasks](../docs/codex/tasks/backlog/)
 - [Completed tasks](../docs/codex/tasks/fixed/) use `YYYY/MM/DD/`.
 - [Project rules](../AGENTS.md) and [workflow](../docs/codex/rules/workflow.md)
-

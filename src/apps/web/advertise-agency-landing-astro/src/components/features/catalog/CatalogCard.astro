@@ -66,15 +66,7 @@ const {
       id={titleId}
       class="catalog-title"
     >
-      {href ? (
-        <Link
-          href={href}
-        >
-          {title}
-        </Link>
-      ) : (
-        title
-      )}
+      {href ? <Link href={href}>{title}</Link> : title}
     </h3>
     {metadata && <p class="catalog-client">{metadata}</p>}
     <p class="catalog-description">{description}</p>
