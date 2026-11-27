@@ -18,6 +18,7 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
 
   const carousel = page.locator("#ordering-process .card-carousel");
   const viewport = carousel.locator(".card-carousel-viewport");
+  await expect(viewport).toHaveCSS("touch-action", "pan-y pinch-zoom");
   const list = carousel.locator("ol.card-carousel-list");
   const items = list.locator(":scope > li");
   await expect(carousel).toHaveAttribute("aria-label", "Как проходит заказ");
@@ -288,6 +289,7 @@ test("ordering steps remain natively scrollable without JavaScript", async ({
   await page.goto("/");
 
   const viewport = page.locator("#ordering-process .card-carousel-viewport");
+  await expect(viewport).toHaveCSS("touch-action", "pan-x");
   const items = page.locator("#ordering-process ol.card-carousel-list > li");
   await expect(items).toHaveCount(5);
   expect(

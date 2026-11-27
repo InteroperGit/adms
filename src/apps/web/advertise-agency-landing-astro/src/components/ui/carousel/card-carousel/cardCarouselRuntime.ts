@@ -29,6 +29,7 @@ function initializeCardCarousel(carousel: HTMLElement) {
   const abort = new AbortController();
   const { signal } = abort;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  viewport.classList.add("is-enhanced");
 
   const scrollByCard = (direction: -1 | 1) => {
     const firstCard = cards[0] as HTMLElement;
@@ -204,6 +205,7 @@ function initializeCardCarousel(carousel: HTMLElement) {
     () => {
       abort.abort();
       resizeObserver?.disconnect();
+      viewport.classList.remove("is-enhanced");
     },
     { once: true },
   );

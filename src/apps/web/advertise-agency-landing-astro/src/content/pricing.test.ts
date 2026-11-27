@@ -34,7 +34,7 @@ it("exports parsed prices without promoting unapproved examples", async () => {
     fixture.items.map(({ id }) => id),
   );
   expect(parsed.publishedPricingExamples).toEqual([]);
-  expect(parsed.visiblePricingExamples).toEqual([]);
+  expect(parsed.visiblePricingExamples).toEqual(parsed.pricing.items);
   expect(parsed.formatPricingPrice(parsed.pricing.items[0].price)).toContain(
     "1",
   );

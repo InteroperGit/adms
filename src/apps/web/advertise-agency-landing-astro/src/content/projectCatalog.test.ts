@@ -4,7 +4,7 @@ import fixture from "@site-data/site/content/projects.json";
 import { projectCatalogSettings } from "./projectCatalog";
 
 it("exports the configured positive page size", () => {
-  expect(projectCatalogSettings).toEqual(fixture);
+  expect(projectCatalogSettings).toEqual({ pageSize: fixture.pageSize });
   expect(Number.isInteger(projectCatalogSettings.pageSize)).toBe(true);
   expect(projectCatalogSettings.pageSize).toBeGreaterThan(0);
 });

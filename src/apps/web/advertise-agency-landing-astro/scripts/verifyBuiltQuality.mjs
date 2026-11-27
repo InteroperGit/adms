@@ -2,6 +2,7 @@
 // Browser and assistive-technology behavior still needs real-device review.
 import { access, readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { hasValidLeadImage } from "./verifyLeadImageQuality.mjs";
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -164,8 +165,7 @@ for (const file of files) {
     }
   }
   if (/[/\\](?:projects[/\\]\d+|services[/\\][a-z-]+)[/\\]/.test(file)) {
-    const eager = [...html.matchAll(/<img\b[^>]*loading="eager"[^>]*>/g)];
-    if (eager.length !== 1 || !eager[0][0].includes('fetchpriority="high"')) {
+    if (!hasValidLeadImage(html)) {
       errors.push(`${route}: expected one high-priority eager lead image`);
     }
   }

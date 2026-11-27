@@ -176,6 +176,7 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
     node.style.scrollBehavior = "auto";
     node.style.scrollSnapType = "none";
     node.scrollLeft = 0;
+    node.scrollIntoView({ behavior: "instant", block: "center" });
   });
   const viewportBounds = await viewport.boundingBox();
   if (!viewportBounds) {
@@ -233,6 +234,12 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
     });
     for (let swipe = 0; swipe < TOUCH_DRAG_COUNT; swipe += 1) {
       const scrollStart = await viewport.evaluate((node) => node.scrollLeft);
+      const atEnd = await viewport.evaluate(
+        (node) => node.scrollLeft >= node.scrollWidth - node.clientWidth - 1,
+      );
+      if (atEnd) {
+        break;
+      }
       await touchSession.send("Input.dispatchTouchEvent", {
         type: "touchStart",
         touchPoints: [touchPoint(touchStartX)],
@@ -282,6 +289,9 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
   await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
   await expect(card).toHaveCSS("background-color", pricingSurfaceColor);
   await page.mouse.move(0, 0);
+  await expect
+    .poll(() => card.evaluate((node) => node.matches(":hover")))
+    .toBe(false);
   await expect(card).toHaveCSS("transform", "none");
   const resting = await card.evaluate((element) => {
     const { borderTopColor, boxShadow } = getComputedStyle(element);
@@ -295,6 +305,9 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
     await page.keyboard.press("ArrowRight");
   }
   await expect(inquiry).toBeFocused();
+  await card.evaluate((node) => {
+    node.scrollIntoView({ behavior: "instant", block: "center" });
+  });
   const cardBounds = await card.boundingBox();
   const viewportSize = page.viewportSize();
   if (!cardBounds || !viewportSize) {
@@ -316,6 +329,9 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
     throw new Error("Could not move the pointer outside the pricing card");
   }
   await page.mouse.move(pointerTarget.x, pointerTarget.y);
+  await expect
+    .poll(() => card.evaluate((node) => node.matches(":hover")))
+    .toBe(false);
   await expect(card).toHaveCSS("transform", "none");
   await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
   await expect(card).toHaveCSS("box-shadow", resting.boxShadow);

@@ -74,6 +74,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it("restores native touch behavior when enhancement ends", () => {
+  const { carousel, viewport } = createCarousel();
+  initializeCardCarousel(carousel);
+  expect(viewport).toHaveClass("is-enhanced");
+
+  window.dispatchEvent(new Event("pagehide"));
+  expect(viewport).not.toHaveClass("is-enhanced");
+});
+
 it("reveals controls and disables arrows at the scroll boundaries", () => {
   const { carousel, viewport } = createCarousel();
   initializeCardCarousel(carousel);

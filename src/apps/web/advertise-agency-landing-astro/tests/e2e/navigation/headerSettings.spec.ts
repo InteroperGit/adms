@@ -21,6 +21,18 @@ test("mobile header hides down and returns up while scrolling", async ({
 
   await page.mouse.wheel(0, -100);
   await expect.poll(() => header.getAttribute("data-hidden")).toBe("false");
+  await expect(rail).not.toHaveAttribute("inert", "");
+  await expect(rail).toHaveCSS("visibility", "visible");
+  await expect(rail.locator("[data-action-rail-top]")).toBeVisible();
+  const group = rail.locator(".action-rail-group");
+  await rail.locator("[data-action-rail-collapse]").click();
+  await expect(group).toHaveAttribute("inert", "");
+  await expect(group).toBeHidden();
+  await expect(rail.locator("[data-action-rail-top]")).toBeVisible();
+  await rail.locator("[data-action-rail-restore]").click();
+  await expect(group).not.toHaveAttribute("inert", "");
+  await page.mouse.wheel(0, -1000);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(rail).toHaveAttribute("inert", "");
   await expect(rail).toHaveCSS("visibility", "hidden");
 });

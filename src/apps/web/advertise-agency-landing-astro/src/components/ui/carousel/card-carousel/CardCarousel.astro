@@ -182,6 +182,11 @@ const { items, label, ordered: isOrdered } = props;
     -webkit-overflow-scrolling: touch;
   }
 
+  /* Handle horizontal gestures while retaining vertical scroll and zoom. */
+  .card-carousel-viewport.is-enhanced {
+    touch-action: pan-y pinch-zoom;
+  }
+
   /* Keep cards under an active pointer; resume snapping on release. */
   .card-carousel-viewport.is-dragging {
     scroll-behavior: auto;

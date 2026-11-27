@@ -278,6 +278,13 @@ describe("catalog browser state", () => {
     await start(`/projects/page/${page}/`);
     const pages = document.querySelector("[data-catalog-pages]")!;
     expect([...pages.children].map((item) => item.textContent)).toEqual(labels);
+    expect(pages.firstElementChild).toHaveClass(
+      "catalog-pagination__direction",
+    );
+    expect(pages.lastElementChild).toHaveClass("catalog-pagination__direction");
+    expect(pages.querySelector('[aria-current="page"]')).not.toHaveClass(
+      "catalog-pagination__direction",
+    );
     expect(pages.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
     expect(pages.querySelector('[aria-current="page"]')?.textContent).toBe(
       String(page),

@@ -1,0 +1,29 @@
+﻿import { JSDOM } from "jsdom";
+
+// A switchable gallery has one lead image rendered in two exclusive views.
+export function hasValidLeadImage(html) {
+  const images = [
+    ...new JSDOM(html).window.document.querySelectorAll('img[loading="eager"]'),
+  ];
+  if (
+    !images.every((image) => image.getAttribute("fetchpriority") === "high")
+  ) {
+    return false;
+  }
+  if (images.length === 1) {
+    return true;
+  }
+  if (images.length !== 2) {
+    return false;
+  }
+  const [first, second] = images;
+  const gallery = first.closest("[data-gallery]");
+  return Boolean(
+    gallery &&
+    second.closest("[data-gallery]") === gallery &&
+    first.getAttribute("src") &&
+    first.getAttribute("src") === second.getAttribute("src") &&
+    gallery.querySelector(".media-gallery-view-tiles")?.contains(first) &&
+    gallery.querySelector(".media-gallery-view-carousel")?.contains(second),
+  );
+}

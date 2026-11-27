@@ -174,15 +174,30 @@ function renderPagination(
   if (total <= 1) {
     return;
   }
-  const add = (
-    label: string,
-    page: number,
+  const add = ({
+    kind,
+    page,
     disabled = false,
-    accessibleLabel = label,
-  ) => {
+  }: {
+    kind: "previous" | "page" | "next";
+    page: number;
+    disabled?: boolean;
+  }) => {
+    const label =
+      kind === "previous" ? "←" : kind === "next" ? "→" : String(page);
+    const accessibleLabel =
+      kind === "previous"
+        ? "Previous page"
+        : kind === "next"
+          ? "Next page"
+          : page === 1
+            ? "First page"
+            : page === total
+              ? "Last page"
+              : `Page ${page}`;
     const link = document.createElement("a");
     link.className =
-      label === "<" || label === ">"
+      kind !== "page"
         ? "catalog-pagination__link catalog-pagination__direction"
         : "catalog-pagination__link";
     link.textContent = label;
@@ -216,7 +231,11 @@ function renderPagination(
     });
     elements.pages.append(link);
   };
-  add("<", Math.max(1, current - 1), current === 1, "Previous page");
+  add({
+    kind: "previous",
+    page: Math.max(1, current - 1),
+    disabled: current === 1,
+  });
   for (const page of getPaginationItems(total, current)) {
     if (page === "ellipsis") {
       const ellipsis = document.createElement("span");
@@ -226,11 +245,13 @@ function renderPagination(
       elements.pages.append(ellipsis);
       continue;
     }
-    const pageLabel =
-      page === 1 ? "First page" : page === total ? "Last page" : `Page ${page}`;
-    add(String(page), page, false, pageLabel);
+    add({ kind: "page", page });
   }
-  add(">", Math.min(total, current + 1), current === total, "Next page");
+  add({
+    kind: "next",
+    page: Math.min(total, current + 1),
+    disabled: current === total,
+  });
 }
 
 function pageUrl(elements: CatalogElements, page: number): string {
