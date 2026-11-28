@@ -8,8 +8,10 @@ const sectionSelector = ":scope > section";
  * The server-rendered page remains fully readable when JavaScript,
  * IntersectionObserver or reduced-motion support is unavailable.
  */
-export function initializeHomepageReveal(): void {
-  const container = document.querySelector(".homepage-sections");
+export function initializeHomepageReveal(
+  container = document.querySelector(".homepage-sections"),
+  selector = sectionSelector,
+): void {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (
@@ -20,9 +22,7 @@ export function initializeHomepageReveal(): void {
     return;
   }
 
-  const sections = [
-    ...container.querySelectorAll<HTMLElement>(sectionSelector),
-  ];
+  const sections = [...container.querySelectorAll<HTMLElement>(selector)];
   const pending = new Set<HTMLElement>();
 
   // Decode IDs rather than treating arbitrary fragments as CSS selectors.
@@ -120,8 +120,12 @@ export function initializeHomepageReveal(): void {
     }
   };
 
-  // Stop observing a page that is being discarded or placed in the BFCache.
-  const onPageHide = (): void => cleanup();
+  // A restored BFCache page must not retain blocks without an observer.
+  const onPageHide = (): void => {
+    for (const section of pending) {
+      reveal(section, true);
+    }
+  };
 
   const onMotion = (): void => {
     if (!motion.matches) {

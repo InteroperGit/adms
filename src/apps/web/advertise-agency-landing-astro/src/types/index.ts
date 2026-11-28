@@ -18,6 +18,7 @@ export type {
   LegalItem,
   SectionContent,
   SiteConfig,
+  ArticleReveal,
   SiteMode,
 } from "./site";
 export { type LegalSection, type LegalDocument } from "./legal";

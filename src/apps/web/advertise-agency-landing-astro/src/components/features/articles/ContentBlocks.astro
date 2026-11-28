@@ -2,6 +2,7 @@
 // One ordered article renderer for normalized MDX and explicit JSON fallback.
 // Only the page supplies owner context; authors cannot enable production forms.
 import type { ContentBlock } from "@/types/contentBlocks";
+import { site } from "@/content/site";
 import type { ArticleContext } from "@/validation/policies/articleContext";
 import {
   getVisibleBlocks,
@@ -91,7 +92,11 @@ const wrapperId = (block: ContentBlock) =>
 ---
 
 {/* Block IDs identify article targets, including standalone headings. */}
-<div class="content-blocks">
+<div
+  class="content-blocks"
+  data-article-reveal={site.articleReveal.effect}
+  style={`--article-reveal-delay: ${site.articleReveal.delayMs}ms`}
+>
   {visibleBlocks.map((block: ContentBlock, index) => (
     <div
       class="content-block"
@@ -146,6 +151,18 @@ const wrapperId = (block: ContentBlock) =>
   ))}
 </div>
 
+<script>
+  import { initializeHomepageReveal } from "@/scripts/homepageReveal";
+
+  const articleSelector = '.content-blocks:not([data-article-reveal="off"])';
+  const blockSelector = ":scope > .content-block";
+
+  // Enhance each rendered article while retaining its static fallback.
+  for (const container of document.querySelectorAll(articleSelector)) {
+    initializeHomepageReveal(container, blockSelector);
+  }
+</script>
+
 <style>
   /* Keep articles in one reading column with consistent section spacing. */
   .content-blocks {
@@ -159,6 +176,43 @@ const wrapperId = (block: ContentBlock) =>
   .content-block {
     min-width: 0;
     scroll-margin-top: var(--site-header-clearance, 5rem);
+  }
+
+  /* Hide only blocks initialized by the progressive enhancement. */
+  .content-block[data-reveal-state="pending"] {
+    opacity: 0;
+  }
+
+  /* Slide mode adds a small vertical entrance to the shared fade. */
+  [data-article-reveal="slide-up"] .content-block[data-reveal-state="pending"] {
+    transform: translateY(1rem);
+  }
+
+  /* Leave blocks at their natural position after their first entrance. */
+  .content-block[data-reveal-state="revealed"] {
+    transition:
+      opacity 360ms ease-out,
+      transform 360ms ease-out;
+    transition-delay: var(--article-reveal-delay);
+  }
+
+  /* Navigation and keyboard focus must expose targets immediately. */
+  .content-block:focus-within,
+  .content-block:target,
+  .content-block:has(:target) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Respect changes to motion preferences before JavaScript runs. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Keep all article content visible without movement. */
+    .content-block[data-reveal-state] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   /* Briefly identify a fragment target after returning from a footnote. */

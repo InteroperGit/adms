@@ -99,7 +99,7 @@ it("tears down the observer on pagehide", async () => {
   window.dispatchEvent(new Event("pagehide"));
 
   expect(ObserverMock.instances[0].disconnected).toBe(true);
-  expect(sections[1]).toHaveAttribute("data-reveal-state", "pending");
+  expect(sections[1]).not.toHaveAttribute("data-reveal-state");
 });
 
 it("does not initialize under reduced motion", async () => {
@@ -112,4 +112,22 @@ it("does not initialize under reduced motion", async () => {
   initializeHomepageReveal();
 
   expect(ObserverMock.instances).toHaveLength(0);
+});
+
+it("reveals a pending article block immediately when its control is focused", async () => {
+  vi.stubGlobal("IntersectionObserver", ObserverMock);
+  vi.stubGlobal("matchMedia", () => mediaQuery());
+  const { initializeHomepageReveal } = await import("./homepageReveal");
+  document.body.innerHTML = "<div><div><button>Action</button></div></div>";
+  const container = document.body.firstElementChild!;
+  const block = container.firstElementChild!;
+  vi.spyOn(block, "getBoundingClientRect").mockReturnValue({
+    top: 1000,
+    bottom: 1500,
+  } as DOMRect);
+
+  initializeHomepageReveal(container, ":scope > div");
+  expect(block).toHaveAttribute("data-reveal-state", "pending");
+  block.querySelector("button")!.focus();
+  expect(block).not.toHaveAttribute("data-reveal-state");
 });

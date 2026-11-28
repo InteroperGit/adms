@@ -1,6 +1,10 @@
 import type { ActionRailConfig } from "./actionRail";
 
 export type SiteMode = "setup" | "live";
+export interface ArticleReveal {
+  effect: "fade" | "slide-up" | "off";
+  delayMs: number;
+}
 
 export interface MenuItem {
   label: string;
@@ -98,6 +102,7 @@ export interface HomeSection {
 
 export interface SiteConfig {
   mode: SiteMode;
+  articleReveal: ArticleReveal;
   outputCatalog: string;
   titleTemplate: string;
   actionRails: ActionRailConfig;

@@ -1,5 +1,9 @@
 {
   "mode": "setup",
+  "articleReveal": {
+    "effect": "fade",
+    "delayMs": 200
+  },
   "outputCatalog": "output",
   "titleTemplate": "{siteName} | {pageTitle}",
   "actionRails": {

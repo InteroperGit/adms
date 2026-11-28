@@ -60,6 +60,35 @@ it("validates the mode and defaults older settings to live", () => {
   ).toBe(false);
 });
 
+it("validates article reveal modes and defaults older settings to fade", () => {
+  expect(siteSettingsSchema.parse(settings).articleReveal).toEqual({
+    effect: "fade",
+    delayMs: 200,
+  });
+  expect(
+    siteSettingsSchema.parse({ ...settings, articleReveal: { delayMs: 0 } })
+      .articleReveal.delayMs,
+  ).toBe(0);
+  expect(
+    siteSettingsSchema.safeParse({
+      ...settings,
+      articleReveal: { delayMs: -1 },
+    }).success,
+  ).toBe(false);
+  for (const effect of ["fade", "slide-up", "off"]) {
+    expect(
+      siteSettingsSchema.parse({ ...settings, articleReveal: { effect } })
+        .articleReveal.effect,
+    ).toBe(effect);
+  }
+  expect(
+    siteSettingsSchema.safeParse({
+      ...settings,
+      articleReveal: { effect: "zoom" },
+    }).success,
+  ).toBe(false);
+});
+
 it("reports the source when a physical site node is invalid", () => {
   const invalid = () =>
     parseContent(

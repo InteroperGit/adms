@@ -3,6 +3,7 @@ import type * as Domain from "@/types/site";
 
 export const value = {
   mode: "live",
+  articleReveal: { effect: "fade", delayMs: 200 },
   outputCatalog: "output",
   titleTemplate: "{siteName} | {pageTitle}",
   actionRails: {

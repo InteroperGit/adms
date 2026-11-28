@@ -31,6 +31,9 @@ import type * as site from "@/types/site";
 export type SiteModeParity = AssertContract<
   SameContract<Public.SiteMode, site.SiteMode>
 >;
+export type ArticleRevealParity = AssertContract<
+  SameContract<Public.ArticleReveal, site.ArticleReveal>
+>;
 export type MenuItem = AssertContract<
   SameContract<Public.MenuItem, site.MenuItem>
 >;

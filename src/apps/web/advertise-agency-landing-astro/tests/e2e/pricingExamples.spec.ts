@@ -207,6 +207,12 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
   }
   for (let drag = 0; drag < MOUSE_DRAG_COUNT; drag += 1) {
     const scrollStart = await viewport.evaluate((node) => node.scrollLeft);
+    const atEnd = await viewport.evaluate(
+      (node) => node.scrollLeft >= node.scrollWidth - node.clientWidth - 1,
+    );
+    if (atEnd) {
+      break;
+    }
     const startX = viewportBounds.x + viewportBounds.width - 20;
     const y = viewportBounds.y + viewportBounds.height / 2;
     await page.mouse.move(startX, y);

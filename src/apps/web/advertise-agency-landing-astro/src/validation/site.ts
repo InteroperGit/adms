@@ -1,7 +1,9 @@
 import { z } from "astro/zod";
-import type { SiteMode } from "../types/site";
+import type { ArticleReveal, SiteMode } from "../types/site";
 import type { AssertContract, SameContract } from "./shared";
 import { actionRailConfigSchema } from "./actionRail";
+
+const DEFAULT_ARTICLE_REVEAL_DELAY_MS = 200;
 
 export const imageSchema = z
   .object({
@@ -29,6 +31,17 @@ export const linkSchema = z
 export const siteSettingsSchema = z
   .object({
     mode: z.enum(["setup", "live"]).default("live"),
+    articleReveal: z
+      .object({
+        effect: z.enum(["fade", "slide-up", "off"]).default("fade"),
+        delayMs: z
+          .number()
+          .int()
+          .nonnegative()
+          .default(DEFAULT_ARTICLE_REVEAL_DELAY_MS),
+      })
+      .strict()
+      .default({ effect: "fade", delayMs: DEFAULT_ARTICLE_REVEAL_DELAY_MS }),
     outputCatalog: z
       .string()
       .min(1)
@@ -162,4 +175,11 @@ export const siteConfigSchema = siteConfigInputSchema.transform(
 
 export type SiteModeSchemaContract = AssertContract<
   SameContract<z.output<typeof siteSettingsSchema>["mode"], SiteMode>
+>;
+
+export type ArticleRevealSchemaContract = AssertContract<
+  SameContract<
+    z.output<typeof siteSettingsSchema>["articleReveal"],
+    ArticleReveal
+  >
 >;
