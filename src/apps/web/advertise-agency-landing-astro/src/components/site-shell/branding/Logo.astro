@@ -20,6 +20,11 @@ const { size = "header" } = Astro.props;
   aria-hidden="true"
 />
 <style>
+  /* Keep links containing the logo unadorned on pointer hover. */
+  :global(a:has(img.brand-logo):hover) {
+    text-decoration: none;
+  }
+
   /* Reserve a nonshrinking inline butterfly beside brand text. */
   .brand-logo {
     display: block;
