@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./OrderingStep.astro";
+import Component from "./OrderingStepCard.astro";
 import { orderingProcess } from "@/content/orderingProcess";
 import { render } from "../../../../tests/helpers/render";
 

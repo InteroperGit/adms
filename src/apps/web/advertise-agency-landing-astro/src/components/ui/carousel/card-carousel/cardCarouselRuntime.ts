@@ -1,6 +1,10 @@
 // Support scrolling gestures and optional arrows for overflowing cards.
 const SCROLL_TOLERANCE_PX = 1;
 const MOUSE_DRAG_THRESHOLD_PX = 4;
+const PREVIOUS_CARD_DIRECTION = -1;
+const NEXT_CARD_DIRECTION = 1;
+type CardDirection =
+  typeof PREVIOUS_CARD_DIRECTION | typeof NEXT_CARD_DIRECTION;
 
 function initializeCardCarousel(carousel: HTMLElement) {
   const viewport = carousel.querySelector<HTMLElement>(
@@ -31,12 +35,29 @@ function initializeCardCarousel(carousel: HTMLElement) {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   viewport.classList.add("is-enhanced");
 
-  const scrollByCard = (direction: -1 | 1) => {
+  const scrollByCard = (direction: CardDirection) => {
     const firstCard = cards[0] as HTMLElement;
     const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
     const distance = firstCard.getBoundingClientRect().width + gap;
     viewport.scrollBy({
       left: direction * distance,
+      behavior: motion.matches ? "auto" : "smooth",
+    });
+  };
+
+  const snapAfterDrag = (direction: CardDirection) => {
+    const firstCard = cards[0] as HTMLElement;
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    const distance = firstCard.getBoundingClientRect().width + gap;
+    const currentCard = Math.round(scrollStartLeft / distance);
+    const maximumScroll = viewport.scrollWidth - viewport.clientWidth;
+    const left = Math.max(
+      0,
+      Math.min(maximumScroll, (currentCard + direction) * distance),
+    );
+
+    viewport.scrollTo({
+      left,
       behavior: motion.matches ? "auto" : "smooth",
     });
   };
@@ -57,7 +78,11 @@ function initializeCardCarousel(carousel: HTMLElement) {
 
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      scrollByCard(event.key === "ArrowLeft" ? -1 : 1);
+      scrollByCard(
+        event.key === "ArrowLeft"
+          ? PREVIOUS_CARD_DIRECTION
+          : NEXT_CARD_DIRECTION,
+      );
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
       scrollToEdge(event.key === "Home" ? "start" : "end");
@@ -127,6 +152,13 @@ function initializeCardCarousel(carousel: HTMLElement) {
       return;
     }
 
+    if (didDrag) {
+      snapAfterDrag(
+        event.clientX < pointerStartX
+          ? NEXT_CARD_DIRECTION
+          : PREVIOUS_CARD_DIRECTION,
+      );
+    }
     activePointerId = null;
     isTouchDragging = false;
     viewport.classList.remove("is-dragging");
@@ -187,8 +219,14 @@ function initializeCardCarousel(carousel: HTMLElement) {
       },
       { signal },
     );
-    previous.addEventListener("click", () => scrollByCard(-1), { signal });
-    next.addEventListener("click", () => scrollByCard(1), { signal });
+    previous.addEventListener(
+      "click",
+      () => scrollByCard(PREVIOUS_CARD_DIRECTION),
+      { signal },
+    );
+    next.addEventListener("click", () => scrollByCard(NEXT_CARD_DIRECTION), {
+      signal,
+    });
     viewport.addEventListener("scroll", updateControls, { signal });
     window.addEventListener("resize", updateControls, { signal });
     motion.addEventListener("change", updateControls, { signal });

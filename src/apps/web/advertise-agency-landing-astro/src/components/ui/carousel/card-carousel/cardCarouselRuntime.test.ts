@@ -7,6 +7,7 @@ const OVERFLOW_WIDTH_PX = 420;
 const CARD_WIDTH_PX = 120;
 const TEST_POINTER_START_X_PX = 200;
 const TEST_POINTER_END_X_PX = 100;
+const SHORT_SWIPE_END_X_PX = TEST_POINTER_START_X_PX - 5;
 const MOUSE_POINTER_ID = 1;
 const MAXIMUM_SCROLL_PX = OVERFLOW_WIDTH_PX - VIEWPORT_WIDTH_PX;
 
@@ -240,6 +241,26 @@ it("keeps touch-dragged cards under the pointer", () => {
     createPointerEvent("pointerup", "touch", TEST_POINTER_END_X_PX),
   );
   expect(viewport.classList.contains("is-dragging")).toBe(false);
+});
+
+it("advances one card after a short swipe", () => {
+  const { carousel, viewport } = createCarousel();
+  initializeCardCarousel(carousel);
+
+  viewport.dispatchEvent(
+    createPointerEvent("pointerdown", "touch", TEST_POINTER_START_X_PX),
+  );
+  window.dispatchEvent(
+    createPointerEvent("pointermove", "touch", SHORT_SWIPE_END_X_PX),
+  );
+  window.dispatchEvent(
+    createPointerEvent("pointerup", "touch", SHORT_SWIPE_END_X_PX),
+  );
+
+  expect(viewport.scrollTo).toHaveBeenCalledWith({
+    left: MAXIMUM_SCROLL_PX,
+    behavior: "smooth",
+  });
 });
 
 it("leaves predominantly vertical touch gestures to the page", () => {

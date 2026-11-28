@@ -23,6 +23,7 @@
   --color-base-200: #f3f5f7;
   --color-base-300: #dce2e8;
   --color-base-content: #18222d;
+  --site-card-surface: #fcfcfc;
   --site-navigation-background: var(--color-primary);
   --site-navigation-content: #ffffff;
   --site-navigation-button: var(--color-primary);
@@ -66,6 +67,11 @@
   --color-base-200: #202c38;
   --color-base-300: #354555;
   --color-base-content: #edf2f7;
+  --site-card-surface: color-mix(
+    in srgb,
+    var(--color-base-100) 90%,
+    var(--color-primary)
+  );
   --site-navigation-background: var(--color-primary);
   --site-navigation-content: #000000;
   --site-navigation-button: var(--color-primary);

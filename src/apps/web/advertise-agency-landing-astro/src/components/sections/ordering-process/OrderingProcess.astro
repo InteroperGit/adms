@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button.astro";
 import Section from "@/components/ui/Section.astro";
 import CardCarousel from "../../ui/carousel/card-carousel/CardCarousel.astro";
 import { orderingProcess } from "@/content/orderingProcess";
-import OrderingStep from "./OrderingStep.astro";
+import OrderingStepCard from "./OrderingStepCard.astro";
 ---
 
 <Section
@@ -20,7 +20,7 @@ import OrderingStep from "./OrderingStep.astro";
 >
   {/* Keep native list semantics inside the horizontal process carousel. */}
   <CardCarousel
-    Item={OrderingStep}
+    Item={OrderingStepCard}
     items={orderingProcess.steps.map((step, index) => ({
       step,
       number: index + 1,
