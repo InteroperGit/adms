@@ -60,3 +60,25 @@ it("uses a fallback for demo blocks with a valid owner", async () => {
     "/#order-inquiry",
   );
 });
+
+it("keeps a published form disabled when its block disables submission", async () => {
+  const body = await render(OrderFormBlock, {
+    block: {
+      type: "order-form",
+      formId: "led-letters",
+      context: "project",
+      category: "led-letters",
+      enabled: false,
+    },
+    context: {
+      kind: "project",
+      projectId: 42,
+      category: "led-letters",
+      published: true,
+    },
+  });
+  expect(body.querySelector("form[data-led-letters]")).toHaveAttribute(
+    "data-enabled",
+    "false",
+  );
+});

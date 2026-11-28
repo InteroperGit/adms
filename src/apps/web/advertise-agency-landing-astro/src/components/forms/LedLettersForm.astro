@@ -11,11 +11,13 @@ const smartCaptchaSiteKey =
 interface Props {
   projectId?: number;
   serviceId?: string;
+  enabled?: boolean;
 }
 
-const { projectId, serviceId = "svetovye-bukvy" } = Astro.props;
+const { projectId, serviceId, enabled = true } = Astro.props;
 const prefix = "led-letters";
-const { submission, feedback } = orderInquiry;
+const { orderFormSubmission, feedback } = orderInquiry;
+const orderFormSubmissionEnabled = orderFormSubmission.enabled && enabled;
 const fields = [
   {
     name: "name",
@@ -183,32 +185,28 @@ const groups = [
 <OrderFormContainer
   id={prefix}
   className="letter-order"
-  title="Заказать световые буквы"
 >
   <Fragment slot="default">
-    <p class="form-intro">
-      Расскажите о будущей вывеске. Размеры и технические детали можно уточнить
-      на замере. Обязательны только имя, телефон и согласие.
-    </p>
     <form
       method="post"
       data-led-letters
-      data-enabled={String(submission.enabled)}
-      data-endpoint={submission.endpoint}
-      data-timeout={submission.timeoutMs}
-      data-feedback={JSON.stringify({
-        ...feedback,
-        unavailable:
-          "Отправка пока недоступна. Свяжитесь с нами через контакты.",
-      })}
+      data-enabled={String(orderFormSubmissionEnabled)}
+      data-endpoint={orderFormSubmission.endpoint}
+      data-timeout={orderFormSubmission.timeoutMs}
+      data-feedback={JSON.stringify(feedback)}
       aria-describedby={statusId}
     >
+      <p class="required-note">
+        Поля со звёздочкой обязательны для заполнения.
+      </p>
       {/* Service and case context are submitted with the customer's fields. */}
-      <input
-        type="hidden"
-        name="serviceId"
-        value={serviceId}
-      />
+      {serviceId !== undefined && (
+        <input
+          type="hidden"
+          name="serviceId"
+          value={serviceId}
+        />
+      )}
       {projectId !== undefined && (
         <input
           type="hidden"
@@ -230,9 +228,15 @@ const groups = [
                   <div class="letter-field">
                     <label for={`${prefix}-${field.name}`}>
                       {field.label}
-                      <span data-requirement={field.name}>
-                        {field.required ? " *" : " (необязательно)"}
-                      </span>
+                      {field.required && (
+                        <span
+                          class="required-marker"
+                          data-requirement={field.name}
+                          aria-hidden="true"
+                        >
+                          *
+                        </span>
+                      )}
                     </label>
                     <input
                       id={`${prefix}-${field.name}`}
@@ -276,9 +280,7 @@ const groups = [
                 ))}
               {group.message && (
                 <div class="letter-field full-width">
-                  <label for={`${prefix}-message`}>
-                    Пожелания (необязательно)
-                  </label>
+                  <label for={`${prefix}-message`}>Пожелания</label>
                   <textarea
                     id={`${prefix}-message`}
                     name="message"
@@ -297,24 +299,26 @@ const groups = [
           </fieldset>
         ))}
         {/* Consent stays explicit and is never checked automatically. */}
-        <div class="full-width">
-          <label
-            class="letter-consent"
-            for={`${prefix}-consent`}
-          >
-            <input
-              id={`${prefix}-consent`}
-              name="consent"
-              type="checkbox"
-              required
-              aria-describedby={`${prefix}-consent-error`}
-            />
-            <span>Согласен на обработку персональных данных *</span>
-          </label>
-          <p class="legal-links">
-            <Link href="/privacy-policy">Политика конфиденциальности</Link>
-            <Link href="/terms-of-use">Согласие на обработку</Link>
-          </p>
+        <div class="full-width consent-block">
+          <div class="consent-row">
+            <label
+              class="letter-consent"
+              for={`${prefix}-consent`}
+            >
+              <input
+                id={`${prefix}-consent`}
+                name="consent"
+                type="checkbox"
+                required
+                aria-describedby={`${prefix}-consent-error`}
+              />
+              <span>Согласен на обработку персональных данных *</span>
+            </label>
+            <p class="legal-links">
+              <Link href="/privacy-policy">Политика конфиденциальности</Link>
+              <Link href="/terms-of-use">Согласие на обработку</Link>
+            </p>
+          </div>
           <p
             id={`${prefix}-consent-error`}
             class="field-error"
@@ -323,37 +327,40 @@ const groups = [
         </div>
       </fieldset>
       {/* Explain third-party processing before loading the challenge. */}
-      <div
-        class="letter-captcha"
-        data-smartcaptcha
-        data-sitekey={smartCaptchaSiteKey}
-        role="group"
-        aria-label="Проверка защиты формы"
-        tabindex="-1"
-      >
-        {smartCaptchaSiteKey && (
+      {smartCaptchaSiteKey && (
+        <div
+          class="letter-captcha"
+          data-smartcaptcha
+          data-sitekey={smartCaptchaSiteKey}
+          role="group"
+          aria-label="Проверка защиты формы"
+          tabindex="-1"
+        >
           <p class="group-hint">
             Проверка формы использует Яндекс SmartCaptcha, который обрабатывает
             технические данные взаимодействия.
           </p>
-        )}
-      </div>
+        </div>
+      )}
       {/* Initialization enables delivery only when a real endpoint is set. */}
-      <button
-        class="btn btn-primary site-button"
-        type="submit"
-        disabled
-      >
-        Отправить заявку на световые буквы
-      </button>
-      <p
-        id={statusId}
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {submission.enabled ? "" : "Отправка пока недоступна."}
-      </p>
+      <div class="submit-block">
+        <button
+          class="btn btn-primary site-button"
+          type="submit"
+          disabled
+        >
+          Отправить заявку на световые буквы
+        </button>
+        <p
+          id={statusId}
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {orderFormSubmissionEnabled ? "" : feedback.unavailable}
+        </p>
+      </div>
       <Link href="/#contacts">Связаться с агентством</Link>
       <noscript>
         Для отправки включите JavaScript или свяжитесь с агентством.
@@ -391,13 +398,6 @@ const groups = [
     font-weight: 700;
   }
 
-  /* Explain the short required path before asking technical questions. */
-  .form-intro {
-    max-width: var(--site-reading-width);
-    margin-bottom: 1.5rem;
-    line-height: 1.7;
-  }
-
   /* Reserve stable space for the challenge and its data-use notice. */
   .letter-captcha {
     min-height: 100px;
@@ -414,6 +414,21 @@ const groups = [
     background: var(--color-base-200);
   }
 
+  /* Keep the submit action and its delivery status centered together. */
+  .submit-block {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+  }
+
+  /* Keep unavailable feedback directly below the centered action. */
+  .form-status {
+    margin: 0;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-align: center;
+  }
+
   /* Keep the three field groups distinct from consent and submission. */
   .letter-fields {
     display: grid;
@@ -422,6 +437,13 @@ const groups = [
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  /* Explain the required marker before visitors reach the fields. */
+  .required-note {
+    margin: 0;
+    color: var(--site-muted);
+    line-height: 1.5;
   }
 
   /* Each native group uses a quiet divider rather than another card. */
@@ -467,6 +489,12 @@ const groups = [
     font-weight: 600;
   }
 
+  /* Use the theme accent to make required markers easy to scan. */
+  .required-marker {
+    margin-inline-start: 0.2em;
+    color: var(--color-primary);
+  }
+
   /* Shared themed inputs retain a comfortable keyboard and touch target. */
   .letter-field input,
   .letter-field select,
@@ -509,6 +537,12 @@ const groups = [
     line-height: 1.5;
   }
 
+  /* Keep consent links beside the agreement on wider screens. */
+  .consent-row {
+    display: grid;
+    gap: 0.25rem;
+  }
+
   /* Preserve the checkbox size when its label wraps. */
   .letter-consent input {
     flex-shrink: 0;
@@ -522,7 +556,7 @@ const groups = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
-    margin-top: 0.75rem;
+    margin-top: 0.25rem;
   }
 
   /* Underlines identify native destinations without JavaScript. */
@@ -551,7 +585,20 @@ const groups = [
   }
 
   /* Pair short fields when the page has room for two readable columns. */
-  @media (min-width: 48rem) {
+  @media (min-width: 40rem) {
+    /* Keep the agreement and its legal links on one readable line. */
+    .consent-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+
+    /* Remove the mobile-only separation when the row has room. */
+    .legal-links {
+      margin-top: 0;
+    }
+
     /* Avoid fixed field widths and allow enlarged text to wrap. */
     .group-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));

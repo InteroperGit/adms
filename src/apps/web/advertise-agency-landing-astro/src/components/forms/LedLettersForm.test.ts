@@ -1,7 +1,7 @@
 // @vitest-environment node
 // The lettering form exposes required contact fields and its service payload.
 import { expect, it } from "vitest";
-import { getByRole, getAllByRole } from "@testing-library/dom";
+import { getAllByRole } from "@testing-library/dom";
 import LedLettersForm from "./LedLettersForm.astro";
 import { render } from "../../../tests/helpers/render";
 
@@ -20,22 +20,25 @@ it("uses the default service with accessible field groups", async () => {
   expect(form).toHaveAttribute("data-enabled");
   expect(form).toHaveAttribute("data-endpoint");
   expect(form).toHaveAttribute("data-timeout");
-  expect(form.querySelector('input[name="serviceId"]')).toHaveValue(
-    "svetovye-bukvy",
+  expect(JSON.parse(form.dataset.feedback ?? "{}").unavailable).toBe(
+    "TEST_UNAVAILABLE",
   );
+  expect(form.querySelector('[role="status"]')).toHaveTextContent(
+    "TEST_UNAVAILABLE",
+  );
+  expect(form.querySelector('input[name="serviceId"]')).toBeNull();
   expect(form.querySelector('input[name="projectId"]')).toBeNull();
-  expect(
-    getByRole(body, "heading", { name: /световые буквы/i }),
-  ).toBeInTheDocument();
-  expect(getAllByRole(form, "group")).toHaveLength(5);
-  expect(
-    getByRole(form, "group", { name: "Проверка защиты формы" }),
-  ).toBeInTheDocument();
+  expect(body.querySelector(".form-intro")).toBeNull();
+  expect(body.querySelector(".letter-order > h2")).toBeNull();
+  expect(getAllByRole(form, "group")).toHaveLength(4);
+  expect(form.querySelector('[aria-label="Проверка защиты формы"]')).toBeNull();
   expect(form.querySelector('input[name="name"]')).toBeRequired();
   expect(form.querySelector('input[name="phone"]')).toBeRequired();
   expect(form.querySelector('input[name="consent"]')).toBeRequired();
-  expect(form.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
+  expect(form.querySelector("[data-smartcaptcha]")).toBeNull();
   expect(form.querySelector('input[name="email"]')).not.toBeRequired();
+  expect(form.textContent).not.toContain("необязательно");
+  expect(form.querySelectorAll(".required-marker")).toHaveLength(2);
 });
 
 it("keeps submit disabled until client initialization", async () => {

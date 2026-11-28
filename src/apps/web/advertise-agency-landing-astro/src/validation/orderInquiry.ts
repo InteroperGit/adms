@@ -46,7 +46,7 @@ export const orderInquirySchema = z
         label: text,
       })
       .strict(),
-    submission: z
+    orderFormSubmission: z
       .object({
         enabled: z.boolean(),
         endpoint: z.string(),
@@ -93,18 +93,21 @@ export const orderInquirySchema = z
   })
   .strict()
   .superRefine((value, context) => {
-    if (value.submission.endpoint && !safeEndpoint(value.submission.endpoint)) {
+    if (
+      value.orderFormSubmission.endpoint &&
+      !safeEndpoint(value.orderFormSubmission.endpoint)
+    ) {
       context.addIssue({
         code: "custom",
-        path: ["submission", "endpoint"],
+        path: ["orderFormSubmission", "endpoint"],
         message: "Use a local path or a credential-free HTTPS URL",
       });
     }
-    if (value.submission.enabled) {
-      if (!value.submission.endpoint) {
+    if (value.orderFormSubmission.enabled) {
+      if (!value.orderFormSubmission.endpoint) {
         context.addIssue({
           code: "custom",
-          path: ["submission", "endpoint"],
+          path: ["orderFormSubmission", "endpoint"],
           message: "Enabled delivery requires an approved endpoint",
         });
       }

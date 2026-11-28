@@ -1,7 +1,7 @@
 ---
 interface Props {
   id: string;
-  title: string;
+  title?: string;
   description?: string;
   describedBy?: string;
   className?: string;
@@ -23,7 +23,7 @@ const titleId = `${id}-title`;
   aria-labelledby={titleId}
   aria-describedby={describedBy}
 >
-  <h2 id={titleId}>{title}</h2>
+  {title && <h2 id={titleId}>{title}</h2>}
   {description && <p>{description}</p>}
   <slot />
 </section>

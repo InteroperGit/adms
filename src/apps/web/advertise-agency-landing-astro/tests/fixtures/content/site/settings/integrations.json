@@ -19,7 +19,7 @@
       "height": 700
     }
   },
-  "submission": {
+  "orderFormSubmission": {
     "enabled": false,
     "endpoint": "/__fixture/inquiry",
     "timeoutMs": 1000

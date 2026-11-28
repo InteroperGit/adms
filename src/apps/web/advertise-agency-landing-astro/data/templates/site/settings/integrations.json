@@ -9,7 +9,7 @@
     },
     "src": "https://example.test/test-asset"
   },
-  "submission": {
+  "orderFormSubmission": {
     "enabled": false,
     "endpoint": "TEST_ENDPOINT",
     "timeoutMs": 1

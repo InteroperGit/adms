@@ -11,7 +11,7 @@ export const value = {
     approved: false,
     label: "TEST_LABEL",
   },
-  submission: {
+  orderFormSubmission: {
     enabled: false,
     endpoint: "",
     timeoutMs: 1000,

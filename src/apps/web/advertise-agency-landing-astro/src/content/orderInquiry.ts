@@ -1,6 +1,9 @@
 import dataCopy from "@site-data/site/content/orderInquiry.json";
 import integrations from "@site-data/site/settings/integrations.json";
-const data = { ...dataCopy, submission: integrations.submission };
+const data = {
+  ...dataCopy,
+  orderFormSubmission: integrations.orderFormSubmission,
+};
 import { orderInquirySchema } from "../validation/orderInquiry";
 import { parseContent } from "../validation/parseContent";
 import { siteMode } from "./siteMode";
@@ -13,8 +16,9 @@ const validatedInquiry = parseContent(
 
 export const orderInquiry = {
   ...validatedInquiry,
-  submission: {
-    ...validatedInquiry.submission,
-    enabled: siteMode === "live" && validatedInquiry.submission.enabled,
+  orderFormSubmission: {
+    ...validatedInquiry.orderFormSubmission,
+    enabled:
+      siteMode === "live" && validatedInquiry.orderFormSubmission.enabled,
   },
 };

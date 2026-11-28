@@ -229,6 +229,7 @@ export const orderFormBlock = z
     formId: z.string(),
     context: z.enum(["project", "service"]),
     category: text.optional(),
+    enabled: z.boolean().optional(),
   })
   .strict()
   .superRefine((value, context) => {

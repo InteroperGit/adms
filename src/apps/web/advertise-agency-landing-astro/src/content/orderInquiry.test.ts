@@ -20,11 +20,13 @@ it.each(["setup", "live"] as const)(
       vi.doMock("@site-data/site/settings/integrations.json", () => ({
         default: {
           ...integrations,
-          submission: { ...integrations.submission, enabled },
+          orderFormSubmission: { ...integrations.orderFormSubmission, enabled },
         },
       }));
       const { orderInquiry } = await import("./orderInquiry");
-      expect(orderInquiry.submission.enabled).toBe(mode === "live" && enabled);
+      expect(orderInquiry.orderFormSubmission.enabled).toBe(
+        mode === "live" && enabled,
+      );
     }
   },
 );
@@ -32,7 +34,9 @@ it.each(["setup", "live"] as const)(
 it("exports authored copy, field settings and disabled delivery", () => {
   expect(orderInquiry.title).toBe(fixture.title);
   expect(orderInquiry.submitLabel).toBe(fixture.submitLabel);
-  expect(orderInquiry.submission).toEqual(integrations.submission);
+  expect(orderInquiry.orderFormSubmission).toEqual(
+    integrations.orderFormSubmission,
+  );
   expect(orderInquiry.fields.phone).toEqual(fixture.fields.phone);
   expect(orderInquiry.consent).toEqual(fixture.consent);
 });
@@ -54,8 +58,8 @@ it("rejects a malformed delivery endpoint at the export boundary", async () => {
   vi.doMock("@site-data/site/settings/integrations.json", () => ({
     default: {
       ...integrations,
-      submission: {
-        ...integrations.submission,
+      orderFormSubmission: {
+        ...integrations.orderFormSubmission,
         endpoint: "http://invalid.test",
       },
     },

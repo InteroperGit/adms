@@ -12,7 +12,11 @@ export interface OrderInquiryContent {
   privacyLabel: string;
   submitLabel: string;
   consent: { approved: boolean; label: string };
-  submission: { enabled: boolean; endpoint: string; timeoutMs: number };
+  orderFormSubmission: {
+    enabled: boolean;
+    endpoint: string;
+    timeoutMs: number;
+  };
   fields: {
     name: InquiryField & { required: true };
     email: InquiryField & { required: true };

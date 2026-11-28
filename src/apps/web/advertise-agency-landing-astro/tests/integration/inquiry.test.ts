@@ -22,8 +22,8 @@ vi.mock("@/content/orderInquiry", async (importOriginal) => {
     get orderInquiry(): OrderInquiryContent {
       return {
         ...actual.orderInquiry,
-        submission: {
-          ...actual.orderInquiry.submission,
+        orderFormSubmission: {
+          ...actual.orderInquiry.orderFormSubmission,
           enabled: inquiryConfig.enabled,
         },
       };

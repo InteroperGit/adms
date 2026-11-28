@@ -14,9 +14,9 @@ const { content } = Astro.props;
     class="inquiry-form"
     method="post"
     data-inquiry
-    data-enabled={String(content.submission.enabled)}
-    data-endpoint={content.submission.endpoint}
-    data-timeout={content.submission.timeoutMs}
+    data-enabled={String(content.orderFormSubmission.enabled)}
+    data-endpoint={content.orderFormSubmission.endpoint}
+    data-timeout={content.orderFormSubmission.timeoutMs}
     data-feedback={JSON.stringify(content.feedback)}
     aria-describedby="inquiry-required inquiry-status"
   >
@@ -42,7 +42,7 @@ const { content } = Astro.props;
       aria-live="polite"
       aria-atomic="true"
     >
-      {content.submission.enabled ? "" : content.feedback.unavailable}
+      {content.orderFormSubmission.enabled ? "" : content.feedback.unavailable}
     </p>
     <noscript>
       <p class="inquiry-note">{content.feedback.noJavaScript}</p>

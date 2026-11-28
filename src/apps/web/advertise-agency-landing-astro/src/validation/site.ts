@@ -86,7 +86,7 @@ export const integrationsSchema = z
         placeholder: imageSchema,
       })
       .strict(),
-    submission: z
+    orderFormSubmission: z
       .object({
         enabled: z.boolean(),
         endpoint: z.string(),

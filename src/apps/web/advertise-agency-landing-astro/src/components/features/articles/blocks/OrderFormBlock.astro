@@ -24,6 +24,7 @@ const sectionId = block.id ?? `order-form-${block.formId}`;
     <LedLettersForm
       projectId={context.kind === "project" ? context.projectId : undefined}
       serviceId={context.kind === "service" ? context.serviceId : undefined}
+      enabled={block.enabled}
     />
   </div>
 ) : (

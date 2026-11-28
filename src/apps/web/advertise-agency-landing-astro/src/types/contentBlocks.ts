@@ -101,6 +101,8 @@ export interface OrderFormBlock extends ContentBlockMeta {
   formId: string;
   context: "project" | "service";
   category?: string;
+  /** Allow a published form block to disable its own submission UI. */
+  enabled?: boolean;
 }
 
 export interface QuoteBlock extends ContentBlockMeta {
