@@ -9,6 +9,29 @@ const TOUCH_DRAG_DISTANCE_PX = 280;
 const TOUCH_DRAG_COUNT = 5;
 const TOUCH_POINTER_ID = 1;
 
+test("hovered pricing card stays inside the carousel", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
+  const carousel = page.locator("#pricing .card-carousel");
+  const card = carousel.locator(".pricing-example").first();
+  await card.hover();
+  await expect(card).not.toHaveCSS("transform", "none");
+  await card.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+  );
+  await expect
+    .poll(() =>
+      card.evaluate((element) => {
+        const bounds = element.getBoundingClientRect();
+        const container = element.closest(".card-carousel")!;
+        return bounds.top - container.getBoundingClientRect().top;
+      }),
+    )
+    .toBeGreaterThanOrEqual(0);
+});
+
 test("pricing carousel cards fit across breakpoints", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
