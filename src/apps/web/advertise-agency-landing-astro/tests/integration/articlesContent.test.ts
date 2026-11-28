@@ -93,6 +93,10 @@ it("composes content blocks with ownership and safe fallback", async () => {
 
   expect(body.querySelector(".content-blocks")).toBeInTheDocument();
   expect(body.querySelector("h2")).toBeInTheDocument();
+  expect(body.querySelector('nav[aria-label="Contents"]')).toBeInTheDocument();
+  expect(body.querySelector('nav a[href="#intro"]')).toHaveTextContent(
+    "Fixture heading",
+  );
   expect(body.querySelector(".inquiry-link")).toBeInTheDocument();
   expect(body.querySelector('a[href^="javascript:"]')).toBeNull();
   expect(body.querySelectorAll("ol, ul").length).toBeGreaterThanOrEqual(2);

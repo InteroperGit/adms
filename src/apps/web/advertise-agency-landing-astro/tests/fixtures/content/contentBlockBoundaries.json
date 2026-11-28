@@ -1,5 +1,6 @@
 [
   { "type": "heading", "level": 2, "text": "Heading", "id": "heading" },
+  { "type": "table-of-contents", "title": "Contents" },
   { "type": "paragraph", "paragraphs": ["Paragraph"] },
   { "type": "ordered-list", "items": ["One"] },
   { "type": "unordered-list", "items": ["One"] },

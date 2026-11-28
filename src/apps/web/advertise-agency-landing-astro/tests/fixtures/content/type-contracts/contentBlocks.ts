@@ -7,6 +7,10 @@ export const HeadingBlock = {
   level: 2,
   text: "Fixture heading",
 } satisfies Domain.HeadingBlock;
+export const TableOfContentsBlock = {
+  type: "table-of-contents",
+  title: "Contents",
+} satisfies Domain.TableOfContentsBlock;
 export const ParagraphBlock = {
   type: "paragraph",
   paragraphs: ["Read https://example.test/guide and javascript:alert(1)."],
@@ -132,6 +136,7 @@ export const FootnoteBlock = {
 
 export const all = [
   HeadingBlock,
+  TableOfContentsBlock,
   ParagraphBlock,
   OrderedListBlock,
   UnorderedListBlock,
@@ -144,6 +149,11 @@ export const all = [
   QuoteBlock,
   FootnoteBlock,
 ] satisfies Domain.ContentBlock[];
+export const invalidTableOfContents: Domain.TableOfContentsBlock = {
+  type: "table-of-contents",
+  // @ts-expect-error Unknown table-of-contents fields are forbidden.
+  extra: true,
+};
 export const level = 6 satisfies Domain.HeadingLevel;
 export const status = "demo" satisfies Domain.ContentBlockStatus;
 export const meta = { status } satisfies Domain.ContentBlockMeta;

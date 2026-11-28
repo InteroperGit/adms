@@ -58,6 +58,7 @@ assert.equal(projectPolicy.isProjectPublished(project), true);
 
 const components = {
   paragraph: "ParagraphBlock",
+  "table-of-contents": "TableOfContentsBlock",
   image: "ImageBlock",
   "image-gallery": "ImageGalleryBlock",
   footnote: "FootnoteBlock",
@@ -84,9 +85,14 @@ async function check(blocks, valid, status = "published") {
 }
 
 const paragraph = approved[0];
+const tableOfContents = approved.find(
+  (block) => block.type === "table-of-contents",
+);
 const image = approved.find((block) => block.type === "image");
 const gallery = approved.find((block) => block.type === "image-gallery");
 await check([paragraph], true);
+await check([tableOfContents], true);
+await check([{ ...tableOfContents, status: "draft" }], false);
 await check([{ ...paragraph, provenance: undefined }], false);
 await check(
   [

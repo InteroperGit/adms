@@ -10,6 +10,7 @@ it("provides the expected Russian label for every fixture block type", () => {
       .sort(),
   );
   expect(contentBlockTypeLabels).toEqual({
+    "table-of-contents": "Содержание",
     heading: "Заголовок",
     paragraph: "Текст",
     "ordered-list": "Нумерованный список",

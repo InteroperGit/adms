@@ -1,0 +1,84 @@
+---
+// Render native article navigation without requiring browser scripting.
+import type { HeadingBlock } from "@/types/contentBlocks";
+
+type TocHeading = HeadingBlock & { anchor: string; parent?: string };
+interface TocItem {
+  heading: TocHeading;
+  children: TocHeading[];
+}
+interface Props {
+  title?: string;
+  headings: TocHeading[];
+}
+const { title = "Содержание", headings } = Astro.props as Props;
+const items: TocItem[] = [];
+let current: TocItem | undefined;
+for (const heading of headings) {
+  if (heading.level === 2) {
+    current = { heading, children: [] };
+    items.push(current);
+  } else if (heading.parent && current?.heading.anchor === heading.parent) {
+    current.children.push(heading);
+  } else {
+    items.push({ heading, children: [] });
+  }
+}
+---
+
+{headings.length > 0 && (
+  <nav
+    class="table-of-contents"
+    aria-label={title}
+  >
+    <h2>{title}</h2>
+    <ol>
+      {items.map(({ heading, children }) => (
+        <li>
+          <a href={`#${heading.anchor}`}>{heading.text}</a>
+          {children.length > 0 && (
+            <ol>
+              {children.map((child) => (
+                <li>
+                  <a href={`#${child.anchor}`}>{child.text}</a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  /* Distinguish navigation from article prose without changing the reading flow. */
+  .table-of-contents {
+    padding: 1rem;
+    border: 1px solid var(--content-block-border);
+  }
+
+  /* Keep the label compact above its links. */
+  .table-of-contents h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  /* Retain native list hierarchy after the site's list reset. */
+  .table-of-contents ol {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  /* Make each link comfortable to target with touch or keyboard. */
+  .table-of-contents a {
+    display: inline-block;
+    min-height: 44px;
+    padding: 0.65rem 0;
+  }
+
+  /* Keep keyboard focus visible against either theme. */
+  .table-of-contents a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>

@@ -20,6 +20,27 @@ html {
     line-height: 1.2;
   }
 
+  /* Keep page titles prominent across components and article content. */
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+  }
+
+  /* Give semantic section headings a shared size and visual weight. */
+  h2 {
+    font-size: var(--content-block-heading-size);
+    font-weight: 700;
+  }
+
+  /* Preserve a clear nested hierarchy for all semantic subheadings. */
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 700;
+  }
+
   /* Keep keyboard focus visible across native and custom controls. */
   :focus-visible {
     outline: var(--site-focus-ring);

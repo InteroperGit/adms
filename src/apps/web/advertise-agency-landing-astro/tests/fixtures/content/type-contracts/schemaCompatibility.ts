@@ -4,7 +4,10 @@ import type { z } from "astro/zod";
 import type * as Domain from "@/types";
 import type { AssertContract, SameContract } from "@/validation/shared";
 import type { businessSolutionsSchema } from "@/validation/businessSolutions";
-import type { contentBlockSchema } from "@/validation/contentBlocks";
+import type {
+  contentBlockSchema,
+  tableOfContentsBlock,
+} from "@/validation/contentBlocks";
 import type { faqSchema } from "@/validation/faq";
 import type { carouselContentSchema } from "@/validation/imageCarousel";
 import type { mediaItemSchema } from "@/validation/aboutMedia";
@@ -28,6 +31,12 @@ export type Business = AssertContract<
 >;
 export type Blocks = AssertContract<
   SameContract<z.output<typeof contentBlockSchema>, Domain.ContentBlock>
+>;
+export type TableOfContents = AssertContract<
+  SameContract<
+    z.output<typeof tableOfContentsBlock>,
+    Domain.TableOfContentsBlock
+  >
 >;
 export type Faq = AssertContract<
   SameContract<z.output<typeof faqSchema>, Domain.FaqContent>

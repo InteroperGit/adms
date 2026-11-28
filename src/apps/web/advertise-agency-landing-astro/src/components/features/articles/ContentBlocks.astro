@@ -10,6 +10,7 @@ import {
 import ChartBlock from "./blocks/ChartBlock.astro";
 import FootnoteBlock from "./blocks/FootnoteBlock.astro";
 import HeadingBlock from "./blocks/HeadingBlock.astro";
+import TableOfContentsBlock from "./blocks/TableOfContentsBlock.astro";
 import ImageBlock from "./blocks/ImageBlock.astro";
 import ImageGalleryBlock from "./blocks/ImageGalleryBlock.astro";
 import ListBlock from "./blocks/ListBlock.astro";
@@ -27,6 +28,51 @@ interface Props {
 const { blocks, context } = Astro.props as Props;
 // Filter before choosing eager media so hidden drafts never take its priority.
 const visibleBlocks = getVisibleBlocks(blocks);
+const used = new Set(
+  visibleBlocks.flatMap((block) => (block.id ? [block.id] : [])),
+);
+const anchors = new Map<ContentBlock, string>();
+const parents = new Map<ContentBlock, string | undefined>();
+let currentH2: string | undefined;
+for (const block of visibleBlocks) {
+  if (block.type !== "heading" || block.level < 2 || block.level > 3) {
+    continue;
+  }
+  const generated =
+    block.text
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "heading";
+  let anchor = block.id;
+  if (!anchor) {
+    anchor = generated;
+    let suffix = 2;
+    while (used.has(anchor)) {
+      anchor = `${generated}-${suffix++}`;
+    }
+    used.add(anchor);
+  }
+  anchors.set(block, anchor);
+  if (block.level === 2) {
+    currentH2 = anchor;
+  }
+  parents.set(block, block.level === 3 ? currentH2 : undefined);
+}
+type HeadingBlockWithTarget = Extract<ContentBlock, { type: "heading" }> & {
+  anchor: string;
+  parent?: string;
+};
+const tocHeadings = visibleBlocks
+  .filter(
+    (block) =>
+      block.type === "heading" && (block.level === 2 || block.level === 3),
+  )
+  .map((block) => ({
+    ...block,
+    anchor: anchors.get(block)!,
+    parent: parents.get(block),
+  })) as HeadingBlockWithTarget[];
 const demo = hasDemoBlocks(blocks);
 // A mixed demo stream cannot enable production forms via an approved owner.
 const formContext =
@@ -52,7 +98,18 @@ const wrapperId = (block: ContentBlock) =>
       data-block-type={block.type}
       id={wrapperId(block)}
     >
-      {block.type === "heading" && <HeadingBlock block={block} />}
+      {block.type === "heading" && (
+        <HeadingBlock
+          block={block}
+          anchor={anchors.get(block)}
+        />
+      )}
+      {block.type === "table-of-contents" && (
+        <TableOfContentsBlock
+          title={block.title}
+          headings={tocHeadings}
+        />
+      )}
       {block.type === "paragraph" && <ParagraphBlock block={block} />}
       {(block.type === "ordered-list" || block.type === "unordered-list") && (
         <ListBlock block={block} />

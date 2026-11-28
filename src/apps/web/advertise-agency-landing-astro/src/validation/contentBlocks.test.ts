@@ -18,6 +18,7 @@ import {
   provenance,
   quoteBlock,
   tableBlock,
+  tableOfContentsBlock,
   unorderedListBlock,
   videoBlock,
 } from "./contentBlocks";
@@ -37,6 +38,7 @@ describe("content block contracts", () => {
 
   it.each([
     ["heading", headingBlock],
+    ["table of contents", tableOfContentsBlock],
     ["paragraph", paragraphBlock],
     ["ordered list", orderedListBlock],
     ["unordered list", unorderedListBlock],
@@ -71,6 +73,33 @@ describe("content block boundaries", () => {
     { type: "footnote", text: "Note", targetId: "bad id" },
   ])("rejects an invalid block: $type", (block) => {
     expect(contentBlockSchema.safeParse(block).success).toBe(false);
+  });
+
+  it("validates optional table-of-contents titles and metadata", () => {
+    expect(tableOfContentsBlock.parse({ type: "table-of-contents" })).toEqual({
+      type: "table-of-contents",
+    });
+    expect(
+      tableOfContentsBlock.parse({
+        type: "table-of-contents",
+        title: "Contents",
+        id: "contents",
+      }),
+    ).toMatchObject({ title: "Contents", id: "contents" });
+    for (const title of ["", "   "]) {
+      expect(
+        tableOfContentsBlock.safeParse({
+          type: "table-of-contents",
+          title,
+        }).success,
+      ).toBe(false);
+    }
+    expect(
+      tableOfContentsBlock.safeParse({
+        type: "table-of-contents",
+        extra: true,
+      }).success,
+    ).toBe(false);
   });
 
   it.each([NaN, Infinity, -Infinity])(

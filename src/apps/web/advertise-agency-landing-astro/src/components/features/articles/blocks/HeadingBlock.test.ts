@@ -16,6 +16,19 @@ it("renders the requested heading level and id", async () => {
   expect(body.querySelector("h3#details")).toHaveTextContent("Details");
 });
 
+it("uses a prepared target when the renderer supplies one", async () => {
+  const body = await render(HeadingBlock, {
+    block: {
+      type: "heading",
+      level: 2,
+      id: "authored",
+      text: "Section",
+    },
+    anchor: "prepared",
+  });
+  expect(body.querySelector("h2#prepared")).toHaveTextContent("Section");
+});
+
 it("escapes heading text and supports boundary levels", async () => {
   const body = await render(HeadingBlock, {
     block: {

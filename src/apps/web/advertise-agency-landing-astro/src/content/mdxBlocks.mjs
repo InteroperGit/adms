@@ -3,6 +3,7 @@
 export const blockComponentTypes = Object.freeze({
   ParagraphBlock: "paragraph",
   HeadingBlock: "heading",
+  TableOfContentsBlock: "table-of-contents",
   OrderedListBlock: "ordered-list",
   UnorderedListBlock: "unordered-list",
   TableBlock: "table",

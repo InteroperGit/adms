@@ -1,5 +1,6 @@
 [
   { "type": "heading", "id": "intro", "level": 2, "text": "Fixture heading" },
+  { "type": "table-of-contents", "title": "Contents" },
   {
     "type": "paragraph",
     "paragraphs": ["Read https://example.test/guide and javascript:alert(1)."]

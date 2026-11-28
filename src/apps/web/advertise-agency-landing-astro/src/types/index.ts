@@ -85,6 +85,7 @@ export type {
   ParagraphBlock,
   QuoteBlock,
   TableBlock,
+  TableOfContentsBlock,
   UnorderedListBlock,
   VideoBlock,
 } from "./contentBlocks";

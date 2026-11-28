@@ -15,7 +15,7 @@ it("renders every block with semantic output and safe links", async () => {
   expect(body.querySelector("h2.content-heading")).toHaveTextContent(
     "Fixture heading",
   );
-  expect(getAllByRole(body, "list")).toHaveLength(3);
+  expect(getAllByRole(body, "list")).toHaveLength(4);
   expect(body.querySelector(".content-chart__legend")).toHaveTextContent(
     "Reach",
   );
@@ -44,15 +44,21 @@ it("renders every block with semantic output and safe links", async () => {
 });
 
 it("keeps drafts out and discloses demo media in the stream", async () => {
-  const gallery = blocks[7] as Extract<
-    ContentBlock,
-    {
-      type: "image-gallery";
-    }
-  >;
+  const gallery = blocks.find(
+    (block): block is Extract<ContentBlock, { type: "image-gallery" }> =>
+      block.type === "image-gallery",
+  )!;
   const demoBlocks: ContentBlock[] = [
     { ...blocks[0], status: "draft" },
-    { ...blocks[6], status: "demo" },
+    {
+      type: "table-of-contents",
+      title: "Hidden contents",
+      status: "draft",
+    },
+    {
+      ...blocks.find((block) => block.type === "image")!,
+      status: "demo",
+    },
     {
       ...gallery,
       images: [
@@ -64,6 +70,7 @@ it("keeps drafts out and discloses demo media in the stream", async () => {
   const body = await render(ContentBlocks, { blocks: demoBlocks });
 
   expect(queryByRole(body, "heading", { name: "Fixture heading" })).toBeNull();
+  expect(body.querySelector('nav[aria-label="Hidden contents"]')).toBeNull();
   expect(body.querySelectorAll(".content-block")).toHaveLength(2);
   expect(body.querySelectorAll('img[alt="Two"]')).not.toHaveLength(0);
   expect(queryByRole(body, "img", { name: "One" })).toBeNull();
@@ -93,4 +100,63 @@ it("uses general inquiry when article ownership is absent", async () => {
     "/#order-inquiry",
   );
   expect(queryByRole(body, "form")).toBeNull();
+});
+
+it("renders a nested table of contents with stable heading anchors", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      { type: "table-of-contents", title: "On this page" },
+      { type: "heading", level: 2, text: "Overview" },
+      { type: "heading", level: 3, text: "Details" },
+      { type: "heading", level: 2, id: "contact", text: "Contact" },
+    ],
+  });
+  expect(
+    body.querySelector("nav[aria-label='On this page']"),
+  ).toBeInTheDocument();
+  expect(body.querySelectorAll("nav a")).toHaveLength(3);
+  expect(body.querySelector("h2#overview")).toBeInTheDocument();
+  expect(body.querySelector("h3#details")).toBeInTheDocument();
+  expect(body.querySelector("h2#contact")).toBeInTheDocument();
+});
+
+it("keeps TOC order, explicit IDs, and a unique generated target", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      { type: "table-of-contents" },
+      { type: "heading", level: 3, text: "Opening detail" },
+      { type: "heading", level: 2, id: "overview", text: "Overview" },
+      { type: "heading", level: 3, text: "Overview" },
+      { type: "paragraph", id: "overview-2", paragraphs: ["Copy"] },
+      { type: "heading", level: 2, text: "Overview" },
+    ],
+  });
+  const links = Array.from(body.querySelectorAll("nav a"));
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Opening detail",
+    "Overview",
+    "Overview",
+    "Overview",
+  ]);
+  expect(links.map((link) => link.getAttribute("href"))).toEqual([
+    "#opening-detail",
+    "#overview",
+    "#overview-3",
+    "#overview-4",
+  ]);
+  expect(body.querySelectorAll("#overview-2")).toHaveLength(1);
+  expect(body.querySelectorAll("#overview-3")).toHaveLength(1);
+  expect(body.querySelectorAll("#overview-4")).toHaveLength(1);
+});
+
+it("omits the contents navigation without visible H2 or H3 headings", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      { type: "table-of-contents" },
+      { type: "heading", level: 1, text: "Title" },
+      { type: "heading", level: 4, text: "Subsection" },
+      { type: "heading", level: 2, status: "draft", text: "Hidden" },
+    ],
+  });
+  expect(body.querySelector("nav[aria-label='Содержание']")).toBeNull();
 });

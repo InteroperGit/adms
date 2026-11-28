@@ -37,8 +37,14 @@ for (const blocks of [
 ]) {
   assert.equal(contentBlocksSchema.safeParse(blocks).success, false);
 }
-for (const name of ["minimal", "project", "service"]) {
-  const path = `tests/fixtures/content/articles/${name}.mdx`;
+const mdxPaths = [
+  ...["minimal", "project", "service"].map(
+    (name) => `tests/fixtures/content/articles/${name}.mdx`,
+  ),
+  "data/templates/articles/projects/1.mdx",
+  "data/templates/articles/services/starter-service.mdx",
+];
+for (const path of mdxPaths) {
   const { content } = await compileMdx(await readFile(path, "utf8"), path);
   contentBlocksSchema.parse(content);
 }
@@ -58,6 +64,7 @@ for (const body of [
 const types = new Set(valid.map((block) => block.type));
 const expected = new Set([
   "heading",
+  "table-of-contents",
   "paragraph",
   "ordered-list",
   "unordered-list",
@@ -75,18 +82,29 @@ assert.equal(types.size, expected.size);
 assert.ok(valid.every((block) => typeof block.id === "string"));
 assert.equal(invalid[0].type, "unknown");
 assert.ok(!expected.has(invalid[0].type));
+const invalidLists = invalid.filter(
+  (block) => block.type === "ordered-list" || block.type === "unordered-list",
+);
 assert.deepEqual(
-  invalid.slice(1).map((block) => block.type),
+  invalidLists.map((block) => block.type),
   ["ordered-list", "unordered-list"],
 );
 assert.ok(
-  invalid
-    .slice(1)
-    .every(
-      (block) =>
-        block.items.length === 0 ||
-        block.items.some((item) => item.trim() === ""),
-    ),
+  invalidLists.every(
+    (block) =>
+      block.items.length === 0 ||
+      block.items.some((item) => item.trim() === ""),
+  ),
+);
+assert.ok(
+  invalid.some(
+    (block) => block.type === "table-of-contents" && block.title === " ",
+  ),
+);
+assert.ok(
+  invalid.some(
+    (block) => block.type === "table-of-contents" && block.extra === true,
+  ),
 );
 
 const table = valid.find((block) => block.type === "table");

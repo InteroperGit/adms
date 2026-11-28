@@ -58,6 +58,21 @@
       "reason": "Synthetic browser fixture",
       "content": [
         {
+          "type": "table-of-contents",
+          "title": "Detailed project contents and section navigation overview"
+        },
+        {
+          "type": "heading",
+          "id": "fixture-overview",
+          "level": 2,
+          "text": "Fixture overview"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Fixture details"
+        },
+        {
           "type": "paragraph",
           "paragraphs": ["Synthetic copy"]
         },

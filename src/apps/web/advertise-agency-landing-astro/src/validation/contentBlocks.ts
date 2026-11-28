@@ -13,6 +13,7 @@ import type {
   ParagraphBlock,
   QuoteBlock,
   TableBlock,
+  TableOfContentsBlock,
   UnorderedListBlock,
   VideoBlock,
 } from "../types/contentBlocks";
@@ -72,6 +73,14 @@ export const headingBlock = z
       z.literal(6),
     ]),
     text,
+  })
+  .strict();
+
+export const tableOfContentsBlock = z
+  .object({
+    ...meta,
+    type: z.literal("table-of-contents"),
+    title: text.optional(),
   })
   .strict();
 
@@ -254,6 +263,7 @@ export const footnoteBlock = z
 
 export const contentBlockSchema = z.discriminatedUnion("type", [
   headingBlock,
+  tableOfContentsBlock,
   paragraphBlock,
   orderedListBlock,
   unorderedListBlock,
@@ -309,6 +319,9 @@ export type ContentBlockContract = AssertContract<
 >;
 export type HeadingBlockContract = AssertContract<
   SameContract<z.output<typeof headingBlock>, HeadingBlock>
+>;
+export type TableOfContentsBlockContract = AssertContract<
+  SameContract<z.output<typeof tableOfContentsBlock>, TableOfContentsBlock>
 >;
 export type ContentBlockProvenanceContract = AssertContract<
   SameContract<z.output<typeof provenance>, ContentBlockProvenance>

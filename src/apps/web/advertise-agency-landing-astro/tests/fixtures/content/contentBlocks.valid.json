@@ -94,5 +94,10 @@
     "id": "fixture-footnote",
     "text": "Fixture note",
     "targetId": "fixture-paragraph"
+  },
+  {
+    "type": "table-of-contents",
+    "id": "contents",
+    "title": "Contents"
   }
 ]

@@ -23,6 +23,11 @@ export interface HeadingBlock extends ContentBlockMeta {
   text: string;
 }
 
+export interface TableOfContentsBlock extends ContentBlockMeta {
+  type: "table-of-contents";
+  title?: string;
+}
+
 export interface ParagraphBlock extends ContentBlockMeta {
   type: "paragraph";
   paragraphs: string[];
@@ -114,6 +119,7 @@ export interface FootnoteBlock extends ContentBlockMeta {
 
 export type ContentBlock =
   | HeadingBlock
+  | TableOfContentsBlock
   | ParagraphBlock
   | OrderedListBlock
   | UnorderedListBlock

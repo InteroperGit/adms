@@ -1,5 +1,22 @@
 [
-  { "type": "unknown", "text": "Unsupported block" },
-  { "type": "ordered-list", "items": [] },
-  { "type": "unordered-list", "items": [] }
+  {
+    "type": "unknown",
+    "text": "Unsupported block"
+  },
+  {
+    "type": "ordered-list",
+    "items": []
+  },
+  {
+    "type": "unordered-list",
+    "items": []
+  },
+  {
+    "type": "table-of-contents",
+    "title": " "
+  },
+  {
+    "type": "table-of-contents",
+    "extra": true
+  }
 ]
