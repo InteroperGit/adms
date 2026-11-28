@@ -99,6 +99,7 @@ export interface HomeSection {
 export interface SiteConfig {
   mode: SiteMode;
   outputCatalog: string;
+  titleTemplate: string;
   actionRails: ActionRailConfig;
   imageGallery: ImageGalleryConfig;
   title: string;

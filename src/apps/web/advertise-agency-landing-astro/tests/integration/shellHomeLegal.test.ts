@@ -285,7 +285,7 @@ it("renders noindex layout overrides and canonical path", async () => {
   expectPage(document);
   expectMetadata(
     document,
-    `${site.logoText} ? Fixture title`,
+    `${site.logoText} | Fixture title`,
     "Fixture summary",
     true,
   );
@@ -299,7 +299,7 @@ it("renders legal layout dates, lists and ordered sections", async () => {
   expectPage(document);
   expectMetadata(
     document,
-    `${site.logoText} ? Legal metadata override`,
+    `${site.logoText} | Legal metadata override`,
     routeFixture.legal.description,
   );
   expect(document.querySelector("h1")).toHaveTextContent(
@@ -362,7 +362,7 @@ it.each(legalRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `${site.logoText} ? ${content.title}`,
+      `${site.logoText} | ${content.title}`,
       content.description,
     );
     expectCanonical(document, path);
@@ -414,7 +414,7 @@ it.each(legalRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `${site.logoText} ? Fixture legal document`,
+      `${site.logoText} | Fixture legal document`,
       "Fixture legal description",
     );
     expect(document.querySelector(".legal-date")).toBeNull();
@@ -475,7 +475,7 @@ it.each([false, true])(
     expectPage(document);
     expectMetadata(
       document,
-      `${site.logoText} ? Страница не найдена`,
+      `${site.logoText} | Страница не найдена`,
       /Запрошенная страница не найдена\.[\s\S]*выберите другой раздел сайта\./,
       true,
     );

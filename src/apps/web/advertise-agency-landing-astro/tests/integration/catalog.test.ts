@@ -142,7 +142,7 @@ it.each(catalogRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `${site.logoText} ? Проекты`,
+      `${site.logoText} | Проекты`,
       "Каталог проектов наружной рекламы и световых конструкций.",
     );
     expectCanonical(document, path);

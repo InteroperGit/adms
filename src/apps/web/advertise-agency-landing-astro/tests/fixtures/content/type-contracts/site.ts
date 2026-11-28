@@ -4,6 +4,7 @@ import type * as Domain from "@/types/site";
 export const value = {
   mode: "live",
   outputCatalog: "output",
+  titleTemplate: "{siteName} | {pageTitle}",
   actionRails: {
     callReminderInterval: 30,
   },

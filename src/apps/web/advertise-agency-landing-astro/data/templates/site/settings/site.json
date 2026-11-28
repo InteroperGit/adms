@@ -1,6 +1,7 @@
 {
   "mode": "setup",
   "outputCatalog": "output",
+  "titleTemplate": "{siteName} | {pageTitle}",
   "actionRails": {
     "callReminderInterval": 30
   },

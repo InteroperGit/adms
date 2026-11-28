@@ -40,6 +40,7 @@ export const siteSettingsSchema = z
           !value.split("/").includes(".."),
         "Must be a relative directory within the project",
       ),
+    titleTemplate: z.string().min(1),
     actionRails: actionRailConfigSchema,
     imageGallery: z
       .object({ carouselThreshold: z.number().int().positive() })
