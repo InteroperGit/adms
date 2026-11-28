@@ -22,7 +22,7 @@ export interface Props {
 const { title, description = site.description, noindex = false } = Astro.props;
 const pageTitle =
   title && title !== site.logoText
-    ? `${title} | ${site.logoText}`
+    ? `${site.logoText} ? ${title}`
     : (title ?? site.title);
 // Astro.site is undefined until a verified production URL is configured.
 const canonicalURL = Astro.site

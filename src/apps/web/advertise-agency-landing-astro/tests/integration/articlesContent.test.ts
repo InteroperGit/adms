@@ -133,7 +133,7 @@ it("renders approved project content and native actions", async () => {
   expectPage(document);
   expectMetadata(
     document,
-    `Route project 1 | ${site.logoText}`,
+    `${site.logoText} ? Route project 1`,
     project.description,
   );
   expectCanonical(document, "/projects/1/");
@@ -173,7 +173,7 @@ it.each(["demo", "empty", "nested-demo"])(
     expectPage(document);
     expectMetadata(
       document,
-      `Edge project | ${site.logoText}`,
+      `${site.logoText} ? Edge project`,
       project.description,
       true,
     );
@@ -245,7 +245,7 @@ it.each(serviceRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `Article ${id} | ${site.logoText}`,
+      `${site.logoText} ? Article ${id}`,
       `Summary ${id}`,
     );
     expectCanonical(document, `/services/${id}/`);
@@ -290,7 +290,7 @@ it.each(serviceRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `Article ${id} | ${site.logoText}`,
+      `${site.logoText} ? Article ${id}`,
       `Summary ${id}`,
       true,
     );
@@ -316,7 +316,7 @@ it.each(serviceRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `Article ${id} | ${site.logoText}`,
+      `${site.logoText} ? Article ${id}`,
       `Summary ${id}`,
       true,
     );
@@ -415,7 +415,7 @@ it.each([
       expectCanonical(document, "/projects/81/");
       expectMetadata(
         document,
-        `${project.title} | ${site.logoText}`,
+        `${site.logoText} ? ${project.title}`,
         project.description,
         !projectIndex,
       );
@@ -442,7 +442,7 @@ it.each([
     expectCanonical(document, `/services/${service.id}/`);
     expectMetadata(
       document,
-      `${service.article.title} | ${site.logoText}`,
+      `${site.logoText} ? ${service.article.title}`,
       service.article.description,
       !serviceIndex,
     );
