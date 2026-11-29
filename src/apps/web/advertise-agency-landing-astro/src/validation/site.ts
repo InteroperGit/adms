@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { ArticleReveal, SiteMode } from "../types/site";
+import type { ArticleReveal } from "../types/site";
 import type { AssertContract, SameContract } from "./shared";
 import { actionRailConfigSchema } from "./actionRail";
 
@@ -30,7 +30,6 @@ export const linkSchema = z
 
 export const siteSettingsSchema = z
   .object({
-    mode: z.enum(["setup", "live"]).default("live"),
     articleReveal: z
       .object({
         effect: z.enum(["fade", "slide-up", "off"]).default("fade"),
@@ -172,10 +171,6 @@ export const siteConfigSchema = siteConfigInputSchema.transform(
     ...footer,
   }),
 );
-
-export type SiteModeSchemaContract = AssertContract<
-  SameContract<z.output<typeof siteSettingsSchema>["mode"], SiteMode>
->;
 
 export type ArticleRevealSchemaContract = AssertContract<
   SameContract<

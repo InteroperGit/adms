@@ -29,7 +29,7 @@ it.each([false, true])(
   },
 );
 
-it.each(["setup", "live"] as const)(
+it.each(["development", "production"] as const)(
   "applies %s mode to independent map and review flags",
   async (mode) => {
     for (const enabled of [false, true]) {
@@ -45,10 +45,10 @@ it.each(["setup", "live"] as const)(
       }));
       const { site } = await import("./site");
       expect(site.integrations.yandexMap.enabled).toBe(
-        mode === "live" && enabled,
+        mode === "production" && enabled,
       );
       expect(site.integrations.yandexReviews.enabled).toBe(
-        mode === "live" && !enabled,
+        mode === "production" && !enabled,
       );
     }
   },

@@ -1,8 +1,8 @@
 import { expect, test } from "../fixtures";
 
-test.skip(process.env.E2E_SETUP_MODE !== "1", "Requires setup fixture build");
+test.skip(process.env.E2E_DEVELOPMENT_MODE !== "1", "Requires setup fixture build");
 
-test("setup keeps providers local and preserves inquiry input", async ({
+test("development keeps providers local and preserves inquiry input", async ({
   page,
 }) => {
   const requests: string[] = [];
@@ -24,7 +24,7 @@ test("setup keeps providers local and preserves inquiry input", async ({
   expect(requests).toEqual([]);
 });
 
-test("setup provides fallbacks without JavaScript", async ({ browser }) => {
+test("development provides fallbacks without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");

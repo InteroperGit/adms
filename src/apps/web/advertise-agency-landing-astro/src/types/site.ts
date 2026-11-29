@@ -1,6 +1,6 @@
 import type { ActionRailConfig } from "./actionRail";
 
-export type SiteMode = "setup" | "live";
+export type SiteMode = "development" | "production";
 export interface ArticleReveal {
   effect: "fade" | "slide-up" | "off";
   delayMs: number;

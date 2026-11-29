@@ -36,10 +36,12 @@ data/content-staging/
 data/content-runtime/
 
 # Local secrets and release exports.
-.env.*.local
+.env.*
+!.env.example
 .secrets/
 release-export/
 .codex/config.toml
 
 # Static assets are supplied externally and kept out of Git.
 public/*
+

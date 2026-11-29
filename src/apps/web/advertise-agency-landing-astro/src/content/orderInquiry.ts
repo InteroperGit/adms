@@ -19,6 +19,6 @@ export const orderInquiry = {
   orderFormSubmission: {
     ...validatedInquiry.orderFormSubmission,
     enabled:
-      siteMode === "live" && validatedInquiry.orderFormSubmission.enabled,
+      siteMode === "production" && validatedInquiry.orderFormSubmission.enabled,
   },
 };

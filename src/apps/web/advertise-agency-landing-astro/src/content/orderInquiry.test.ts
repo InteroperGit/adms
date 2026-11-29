@@ -11,7 +11,7 @@ afterEach(() => {
   vi.resetModules();
 });
 
-it.each(["setup", "live"] as const)(
+it.each(["development", "production"] as const)(
   "applies %s mode to the delivery flag",
   async (mode) => {
     for (const enabled of [false, true]) {
@@ -25,7 +25,7 @@ it.each(["setup", "live"] as const)(
       }));
       const { orderInquiry } = await import("./orderInquiry");
       expect(orderInquiry.orderFormSubmission.enabled).toBe(
-        mode === "live" && enabled,
+        mode === "production" && enabled,
       );
     }
   },

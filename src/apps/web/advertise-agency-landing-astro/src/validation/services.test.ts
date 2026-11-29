@@ -64,7 +64,7 @@ it("requires each service link to use its own catalog ID", () => {
 });
 
 it("requires demo images and detail links but permits text-only drafts", () => {
-  const setup = createServicesSchema(["/services/sample/"], "setup");
+  const setup = createServicesSchema(["/services/sample/"], "development");
   expect(setup.safeParse(source).success).toBe(true);
   for (const change of [{ image: null }, { href: undefined }]) {
     expect(setup.safeParse(withItem(change)).success).toBe(false);

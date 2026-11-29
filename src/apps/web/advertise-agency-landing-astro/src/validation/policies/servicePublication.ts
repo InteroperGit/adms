@@ -19,7 +19,7 @@ export function isServiceArticlePublished(
   mode: SiteMode,
 ) {
   return (
-    mode === "live" &&
+    mode === "production" &&
     isServicePublished(content, service) &&
     service.article.approved &&
     getVisibleBlocks(service.article.content).length > 0 &&
@@ -42,7 +42,7 @@ export function getPublishedServicePaths(
 
 /** Demonstration visibility does not change any agency approval flags. */
 export function getVisibleServices(content: ServicesContent, mode: SiteMode) {
-  if (mode === "setup") {
+  if (mode === "development") {
     return content.items;
   }
   return content.items.filter((item) => isServicePublished(content, item));

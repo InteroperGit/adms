@@ -263,12 +263,12 @@ const serviceCatalog = {
 };
 services.createServicesSchema(paths).parse(serviceCatalog);
 assert.deepEqual(
-  servicePolicy.getPublishedServicePaths(serviceCatalog, "live"),
+  servicePolicy.getPublishedServicePaths(serviceCatalog, "production"),
   [service.href],
 );
 service.article.content[0] = { ...paragraph, status: "demo" };
 assert.deepEqual(
-  servicePolicy.getPublishedServicePaths(serviceCatalog, "live"),
+  servicePolicy.getPublishedServicePaths(serviceCatalog, "production"),
   [],
 );
 service.article.content[0] = { ...paragraph, status: "draft" };

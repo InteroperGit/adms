@@ -151,7 +151,7 @@ const example = z
 /** Callers supply only generated, approved agency project destinations. */
 export function createPricingSchema(
   projectPaths: readonly string[],
-  mode: SiteMode = "live",
+  mode: SiteMode = "production",
 ) {
   return z
     .object({
@@ -193,7 +193,7 @@ export function createPricingSchema(
         if (item.href && !projectPaths.includes(item.href)) {
           report("href", "Requires a generated approved agency project route");
         }
-        if (mode === "setup" && item.price.context === "demo") {
+        if (mode === "development" && item.price.context === "demo") {
           if (!item.image) {
             report("image", "Visible demo examples require a local test image");
           } else if (!item.image.src.startsWith("/src/assets/")) {

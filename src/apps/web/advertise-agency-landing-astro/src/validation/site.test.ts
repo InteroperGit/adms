@@ -48,18 +48,6 @@ it("validates each physical site JSON node and the assembled config", () => {
   ).toMatchObject({ success: false });
 });
 
-it("validates the mode and defaults older settings to live", () => {
-  expect(siteSettingsSchema.parse({ ...settings, mode: undefined }).mode).toBe(
-    "live",
-  );
-  expect(siteSettingsSchema.parse({ ...settings, mode: "setup" }).mode).toBe(
-    "setup",
-  );
-  expect(
-    siteSettingsSchema.safeParse({ ...settings, mode: "demo" }).success,
-  ).toBe(false);
-});
-
 it("validates article reveal modes and defaults older settings to fade", () => {
   expect(siteSettingsSchema.parse(settings).articleReveal).toEqual({
     effect: "fade",

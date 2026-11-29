@@ -67,7 +67,7 @@ export const services = parseContent(
 services.items.forEach((service) =>
   assertPublicationPolicy(
     service.article.content,
-    siteMode === "live" &&
+    siteMode === "production" &&
       isServicePublished(services, service) &&
       service.article.approved
       ? "published"

@@ -4,7 +4,7 @@ import Component from "./Faq.astro";
 import { render } from "../../../../tests/helpers/render";
 
 const visibility = vi.hoisted(() => ({
-  mode: "live" as "setup" | "live",
+  mode: "production" as "development" | "production",
   approved: false,
 }));
 
@@ -36,7 +36,7 @@ vi.mock("@/content/faq", async (importOriginal) => {
 });
 
 afterEach(() => {
-  visibility.mode = "live";
+  visibility.mode = "production";
   visibility.approved = false;
 });
 
@@ -61,7 +61,7 @@ it("keeps anchors for approved and draft answers in production", async () => {
 });
 
 it("shows draft answers and the notice in explicit demo mode", async () => {
-  visibility.mode = "setup";
+  visibility.mode = "development";
   const body = await render(Component);
 
   expect(body.querySelector("details#faq-sample")).toBeInTheDocument();

@@ -43,16 +43,16 @@ for (const entry of validateContentManifest(templates)) {
   );
   if (path === "site/settings/integrations.json") {
     value.orderFormSubmission.enabled = true;
-    if (process.env.E2E_SETUP_MODE === "1") {
+    if (process.env.E2E_DEVELOPMENT_MODE === "1") {
       value.yandexMap.enabled = true;
       value.yandexReviews.enabled = true;
     }
   }
   if (
     path === "site/settings/site.json" &&
-    process.env.E2E_SETUP_MODE === "1"
+    process.env.E2E_DEVELOPMENT_MODE === "1"
   ) {
-    value.mode = "setup";
+    value.mode = "development";
   }
   if (path === "site/content/services.json") {
     value.copyApproved = overrides.services.copyApproved;

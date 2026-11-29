@@ -118,7 +118,7 @@ it("rejects demo approvals and links independently", () => {
 });
 
 it("requires local originals for visible demos", () => {
-  const setup = createPricingSchema(["/projects/1"], "setup");
+  const setup = createPricingSchema(["/projects/1"], "development");
   for (const image of [null, item.image]) {
     expect(
       setup.safeParse({

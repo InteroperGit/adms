@@ -19,7 +19,7 @@ export type LegalSchemaOutput = AssertContract<
   SameContract<z.output<typeof legalDocumentSchema>, LegalDocument>
 >;
 export type SiteSchemaOutput = AssertContract<
-  SameContract<z.output<typeof siteConfigSchema>, SiteConfig>
+  SameContract<z.output<typeof siteConfigSchema>, Omit<SiteConfig, "mode">>
 >;
 
 import type { homeSchema } from "@/validation/site";

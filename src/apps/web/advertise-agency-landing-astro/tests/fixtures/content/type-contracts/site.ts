@@ -2,7 +2,7 @@
 import type * as Domain from "@/types/site";
 
 export const value = {
-  mode: "live",
+  mode: "production" as const,
   articleReveal: { effect: "fade", delayMs: 200 },
   outputCatalog: "output",
   titleTemplate: "{siteName} | {pageTitle}",

@@ -9,7 +9,7 @@ import { productionAndGuaranteesContent } from
 
 const approval = vi.hoisted(() => ({
   enabled: false,
-  mode: "live" as "setup" | "live",
+  mode: "production" as "development" | "production",
 }));
 
 vi.mock("@/content/siteMode", () => ({
@@ -65,7 +65,7 @@ vi.mock("@/content/productionAndGuarantees", async (importOriginal) => {
 
 afterEach(() => {
   approval.enabled = false;
-  approval.mode = "live";
+  approval.mode = "production";
 });
 
 it("shows guidance and hides unapproved production evidence", async () => {
@@ -82,7 +82,7 @@ it("shows guidance and hides unapproved production evidence", async () => {
   expect(body.querySelector(".maintenance-group")).toBeNull();
 });
 
-it.each(["setup", "live"] as const)(
+it.each(["development", "production"] as const)(
   "shows approved production evidence in %s mode",
   async (mode) => {
     approval.enabled = true;

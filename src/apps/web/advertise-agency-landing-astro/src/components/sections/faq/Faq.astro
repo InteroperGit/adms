@@ -21,7 +21,7 @@ const items = faq.items;
   >
     <div class="faq-content">
       {/* Explain that these answers remain subject to order-specific terms. */}
-      {siteMode === "setup" && <p class="faq-notice">{faq.demoNotice}</p>}
+      {siteMode === "development" && <p class="faq-notice">{faq.demoNotice}</p>}
       {/* Native disclosures keep every full answer after its question. */}
       <div class="faq-list">
         {items.map((item) => (

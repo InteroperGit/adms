@@ -60,7 +60,7 @@ vi.mock("@/content/services", async (importOriginal) => {
       return overrides.services ?? actual.services;
     },
     get visibleServices() {
-      return getVisibleServices(overrides.services ?? actual.services, "live");
+      return getVisibleServices(overrides.services ?? actual.services, "production");
     },
   };
 });

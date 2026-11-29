@@ -49,17 +49,20 @@ const validatedSite = parseContent(
 
 export const site: SiteConfig = {
   ...validatedSite,
+  mode: siteMode,
   integrations: {
     ...validatedSite.integrations,
     yandexMap: {
       ...validatedSite.integrations.yandexMap,
       enabled:
-        siteMode === "live" && validatedSite.integrations.yandexMap.enabled,
+        siteMode === "production" &&
+        validatedSite.integrations.yandexMap.enabled,
     },
     yandexReviews: {
       ...validatedSite.integrations.yandexReviews,
       enabled:
-        siteMode === "live" && validatedSite.integrations.yandexReviews.enabled,
+        siteMode === "production" &&
+        validatedSite.integrations.yandexReviews.enabled,
     },
   },
 };
