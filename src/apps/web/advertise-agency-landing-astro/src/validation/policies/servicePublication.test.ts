@@ -52,7 +52,9 @@ it("requires approved article content and an existing route", () => {
   const service = content.items[0];
   expect(isServiceArticlePublished(content, service, "production")).toBe(true);
   expect(getVisibleServices(content, "production")).toEqual([service]);
-  expect(getPublishedServicePaths(content, "production")).toEqual([service.href]);
+  expect(getPublishedServicePaths(content, "production")).toEqual([
+    service.href,
+  ]);
   const snapshot = structuredClone(content);
   expect(getVisibleServices(content, "development")).toEqual([service]);
   expect(getPublishedServicePaths(content, "development")).toEqual([]);
@@ -75,7 +77,9 @@ it("requires approved article content and an existing route", () => {
   service.article.content[0].status = "demo";
   expect(isServiceArticlePublished(content, service, "production")).toBe(false);
   service.article.content[0].status = "published";
-  expect(isServiceArticlePublished(content, service, "development")).toBe(false);
+  expect(isServiceArticlePublished(content, service, "development")).toBe(
+    false,
+  );
   content.items = [];
   expect(getPublishedServicePaths(content, "production")).toEqual([]);
   expect(getVisibleServices(content, "production")).toEqual([]);

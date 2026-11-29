@@ -11,11 +11,16 @@ verification.
 
 
 
+
 Task 174 awaits requested full verification; UI task 171 is archived and
 deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 7.4.12 and the fixture baseline remain incomplete.
 
 ## Deferred tasks
+
+- [296 - Ошибки SITE_MODE в тестах](../docs/codex/tasks/backlog/296-site-mode-test-failures.md): backlog; восстановить запуск тестов и проверку покрытия.
+
+- [295 - Инвентаризация daisyUI и задачи на постепенный отказ](../docs/codex/tasks/backlog/295-inventory-daisyui-migration.md): backlog; инвентаризация и подготовка задач миграции.
 
 - [294 - Управление режимом сайта через окружение](../docs/codex/tasks/backlog/294-environment-driven-site-modes.md): backlog; унификация
   `development`/`production`, env-priority resolver и команды сборки.
@@ -33,6 +38,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [293 - Pricing carousel E2E reliability](../docs/codex/tasks/fixed/2026/11/29/293-pricing-carousel-e2e-reliability.md): archived at user request; full verification remains open.
 
 - [291 - Lightbox thumbnail carousel](../docs/codex/tasks/fixed/2026/11/27/291-lightbox-thumbnail-carousel.md): archived at user request; full verification remains open.
 

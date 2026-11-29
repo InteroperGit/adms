@@ -25,35 +25,47 @@ test("hovered pricing card stays inside the carousel", async ({ page }) => {
     .poll(() =>
       card.evaluate((element) => {
         const bounds = element.getBoundingClientRect();
-        const container = element.closest(".card-carousel")!;
-        return bounds.top - container.getBoundingClientRect().top;
+        const viewport = element.closest(".card-carousel-viewport")!;
+        const carousel = element.closest(".card-carousel")!;
+        return Math.min(
+          bounds.left - viewport.getBoundingClientRect().left,
+          bounds.left - carousel.getBoundingClientRect().left,
+          viewport.getBoundingClientRect().right - bounds.right,
+          carousel.getBoundingClientRect().right - bounds.right,
+          bounds.top - viewport.getBoundingClientRect().top,
+          bounds.top - carousel.getBoundingClientRect().top,
+          viewport.getBoundingClientRect().bottom - bounds.bottom,
+          carousel.getBoundingClientRect().bottom - bounds.bottom,
+        );
       }),
     )
     .toBeGreaterThanOrEqual(0);
 });
 
-test("pricing carousel cards fit across breakpoints", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
-  await page.mouse.move(0, 0);
+for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
+  test(`pricing carousel cards fit at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page
+      .locator("#cookie-banner [data-cookie-choice='accepted']")
+      .click();
+    await page.mouse.move(0, 0);
 
-  const carousel = page.locator("#pricing .card-carousel");
-  const viewport = carousel.locator(".card-carousel-viewport");
-  const cards = carousel.locator(".pricing-example");
-  await expect(cards).toHaveCount(5);
-  const textSurfaceColors = await page.evaluate(() => ({
-    project: getComputedStyle(
-      document.querySelector("#projects .catalog-copy")!,
-    ).backgroundColor,
-    pricing: getComputedStyle(
-      document.querySelector("#pricing .pricing-example")!,
-    ).backgroundColor,
-  }));
-  expect(textSurfaceColors.pricing).toBe(textSurfaceColors.project);
+    const carousel = page.locator("#pricing .card-carousel");
+    const viewport = carousel.locator(".card-carousel-viewport");
+    const cards = carousel.locator(".pricing-example");
+    await expect(cards).toHaveCount(5);
+    const textSurfaceColors = await page.evaluate(() => ({
+      project: getComputedStyle(
+        document.querySelector("#projects .catalog-copy")!,
+      ).backgroundColor,
+      pricing: getComputedStyle(
+        document.querySelector("#pricing .pricing-example")!,
+      ).backgroundColor,
+    }));
+    expect(textSurfaceColors.pricing).toBe(textSurfaceColors.project);
 
-  for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.mouse.move(0, 0);
     await expect
@@ -166,13 +178,10 @@ test("pricing carousel cards fit across breakpoints", async ({ page }) => {
       node.style.removeProperty("scroll-behavior");
       node.style.removeProperty("scroll-snap-type");
     });
-  }
-});
+  });
+}
 
-test("pricing carousel supports keyboard and pointer navigation", async ({
-  page,
-  browserName,
-}) => {
+test("pricing carousel supports keyboard navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -193,6 +202,19 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
       ),
     )
     .toBe(true);
+});
+
+test("pricing carousel supports mouse navigation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
+  await page.mouse.move(0, 0);
+
+  const carousel = page.locator("#pricing .card-carousel");
+  const viewport = carousel.locator(".card-carousel-viewport");
+  const cards = carousel.locator(".pricing-example");
+  await expect(cards).toHaveCount(5);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await viewport.evaluate((node) => {
@@ -238,14 +260,33 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
       }, GEOMETRY_TOLERANCE_PX),
     )
     .toBe(true);
-  if (browserName === "chromium") {
-    await viewport.evaluate((node) => {
-      node.scrollLeft = 0;
-    });
-    await expect
-      .poll(() => viewport.evaluate((node) => node.scrollLeft))
-      .toBe(0);
-    const touchSession = await page.context().newCDPSession(page);
+});
+
+test("pricing carousel supports touch navigation", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "CDP touch requires Chromium");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
+  await page.mouse.move(0, 0);
+
+  const carousel = page.locator("#pricing .card-carousel");
+  const viewport = carousel.locator(".card-carousel-viewport");
+  const cards = carousel.locator(".pricing-example");
+  await expect(cards).toHaveCount(5);
+
+  await viewport.evaluate((node) => {
+    node.style.scrollBehavior = "auto";
+    node.style.scrollSnapType = "none";
+    node.scrollLeft = 0;
+    node.scrollIntoView({ behavior: "instant", block: "center" });
+  });
+  await expect.poll(() => viewport.evaluate((node) => node.scrollLeft)).toBe(0);
+  const touchSession = await page.context().newCDPSession(page);
+  try {
     await touchSession.send("Emulation.setTouchEmulationEnabled", {
       enabled: true,
       maxTouchPoints: 1,
@@ -289,25 +330,37 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
         .poll(() => viewport.evaluate((node) => node.scrollLeft))
         .toBeGreaterThan(scrollStart);
     }
+  } finally {
     await touchSession.detach();
-    await expect
-      .poll(() =>
-        cards.last().evaluate((card, tolerance) => {
-          const cardBounds = card.getBoundingClientRect();
-          const viewportBounds =
-            card.parentElement!.parentElement!.getBoundingClientRect();
-          return (
-            cardBounds.left >= viewportBounds.left - tolerance &&
-            cardBounds.right <= viewportBounds.right + tolerance
-          );
-        }, GEOMETRY_TOLERANCE_PX),
-      )
-      .toBe(true);
   }
-  await viewport.evaluate((node) => {
-    node.style.removeProperty("scroll-behavior");
-    node.style.removeProperty("scroll-snap-type");
-  });
+  await expect
+    .poll(() =>
+      cards.last().evaluate((card, tolerance) => {
+        const cardBounds = card.getBoundingClientRect();
+        const viewportBounds =
+          card.parentElement!.parentElement!.getBoundingClientRect();
+        return (
+          cardBounds.left >= viewportBounds.left - tolerance &&
+          cardBounds.right <= viewportBounds.right + tolerance
+        );
+      }, GEOMETRY_TOLERANCE_PX),
+    )
+    .toBe(true);
+});
+
+test("pricing card preserves hover and focus styles", async ({
+  page,
+  browserName,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
+  await page.mouse.move(0, 0);
+
+  const carousel = page.locator("#pricing .card-carousel");
+  const cards = carousel.locator(".pricing-example");
+  await expect(cards).toHaveCount(5);
 
   const card = cards.first();
   const inquiry = card.locator(".pricing-inquiry");
@@ -373,6 +426,7 @@ test("pricing carousel supports keyboard and pointer navigation", async ({
 test("pricing cards remain readable with enlarged text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
@@ -383,6 +437,7 @@ test("pricing cards remain readable with enlarged text", async ({ page }) => {
   await expect(card.locator(".pricing-context")).toBeVisible();
   await expect(card.locator(".pricing-conditions")).toBeVisible();
   await expect(card.locator(".pricing-inquiry")).toBeVisible();
+  await card.locator(".pricing-inquiry").click({ trial: true });
 
   const layout = await card.evaluate((node) => ({
     cardWidth: node.clientWidth,
@@ -397,6 +452,7 @@ test("a single pricing card fills the carousel with reduced motion", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
 
   const carousel = page.locator("#pricing .card-carousel");
   const viewport = carousel.locator(".card-carousel-viewport");
