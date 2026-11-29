@@ -3,13 +3,15 @@ import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/content/pricing.json";
 
 afterEach(() => {
+  vi.doUnmock("./siteMode");
   vi.doUnmock("./projects");
   vi.doUnmock("@site-data/site/content/pricing.json");
   vi.resetModules();
 });
 
-function load(status: string, linked = false) {
+function load(status: string, linked = false, mode = "development") {
   vi.resetModules();
+  vi.doMock("./siteMode", () => ({ siteMode: mode }));
   vi.doMock("./projects", () => ({ projects: [{ id: 1, status }] }));
   const data = structuredClone(fixture);
   if (linked) {
@@ -28,17 +30,20 @@ function load(status: string, linked = false) {
   return import("./pricing");
 }
 
-it("exports parsed prices without promoting unapproved examples", async () => {
-  const parsed = await load("demo");
-  expect(parsed.pricing.items.map(({ id }) => id)).toEqual(
-    fixture.items.map(({ id }) => id),
-  );
-  expect(parsed.publishedPricingExamples).toEqual([]);
-  expect(parsed.visiblePricingExamples).toEqual(parsed.pricing.items);
-  expect(parsed.formatPricingPrice(parsed.pricing.items[0].price)).toContain(
-    "1",
-  );
-});
+it.each(["development", "production"])(
+  "exports demo prices without promotion in %s mode",
+  async (mode) => {
+    const parsed = await load("demo", false, mode);
+    expect(parsed.pricing.items.map(({ id }) => id)).toEqual(
+      fixture.items.map(({ id }) => id),
+    );
+    expect(parsed.publishedPricingExamples).toEqual([]);
+    expect(parsed.visiblePricingExamples).toEqual(parsed.pricing.items);
+    expect(parsed.formatPricingPrice(parsed.pricing.items[0].price)).toContain(
+      "1",
+    );
+  },
+);
 
 it.each(["demo", "draft"])("rejects links to %s projects", async (status) => {
   await expect(load(status, true)).rejects.toThrow(

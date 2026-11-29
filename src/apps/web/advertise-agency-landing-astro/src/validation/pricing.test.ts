@@ -125,6 +125,7 @@ it("requires local originals for visible demos", () => {
         ...withItem({ image }),
       }).success,
     ).toBe(false);
+    expect(schema.safeParse(withItem({ image })).success).toBe(true);
   }
   expect(
     setup.safeParse({

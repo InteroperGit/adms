@@ -3,7 +3,7 @@ import { z } from "astro/zod";
 import { parseContent } from "../validation/parseContent";
 
 const modeSchema = z.enum(["development", "production"]);
-const source = "SITE_MODE or data/content/site/settings/site.json:mode";
+const source = "SITE_MODE";
 
 export function resolveSiteMode(envValue: unknown): SiteMode {
   if (envValue === undefined || envValue === "") {

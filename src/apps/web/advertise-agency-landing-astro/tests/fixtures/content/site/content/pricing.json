@@ -43,7 +43,7 @@
         "verifiedAt": null
       },
       "image": {
-        "src": "https://example.test/test-asset",
+        "src": "/src/assets/services/vyveski-demo.png",
         "alt": "TEST_ALT",
         "width": 1,
         "height": 1,

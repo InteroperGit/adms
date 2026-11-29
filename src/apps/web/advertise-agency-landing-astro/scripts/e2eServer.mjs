@@ -48,12 +48,6 @@ for (const entry of validateContentManifest(templates)) {
       value.yandexReviews.enabled = true;
     }
   }
-  if (
-    path === "site/settings/site.json" &&
-    process.env.E2E_DEVELOPMENT_MODE === "1"
-  ) {
-    value.mode = "development";
-  }
   if (path === "site/content/services.json") {
     value.copyApproved = overrides.services.copyApproved;
   }
@@ -170,6 +164,8 @@ await cp(sourcePaths.articleFixtures, fixturePaths.articleFixtures, {
 
 const env = {
   ...process.env,
+  SITE_MODE:
+    process.env.E2E_DEVELOPMENT_MODE === "1" ? "development" : "production",
   E2E_CONTENT_ROOT: "./output/playwright/content",
   PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY: "e2e-public-key",
 };

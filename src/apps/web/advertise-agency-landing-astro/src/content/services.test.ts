@@ -18,10 +18,24 @@ vi.mock("astro:content", () => ({
 }));
 
 afterEach(() => {
+  vi.doUnmock("./siteMode");
   vi.doUnmock("@site-data/site/content/services.json");
   vi.doUnmock("@site-data/site/data/services.json");
   vi.resetModules();
 });
+
+it.each(["development", "production"] as const)(
+  "applies %s visibility to unapproved services",
+  async (mode) => {
+    vi.doMock("./siteMode", () => ({ siteMode: mode }));
+    const parsed = await load(fixture).result;
+    expect(parsed.publishedServices).toEqual([]);
+    expect(parsed.visibleServices).toEqual(
+      mode === "development" ? parsed.services.items : [],
+    );
+  },
+  15_000,
+);
 
 function load(data: Record<string, unknown>, entries: unknown[] = []) {
   vi.resetModules();

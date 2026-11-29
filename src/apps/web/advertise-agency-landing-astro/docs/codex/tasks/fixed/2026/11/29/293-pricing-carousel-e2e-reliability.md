@@ -125,7 +125,7 @@
 - Full E2E is complete; `pnpm verify` remains failed and the final gate item
   stays open. These failures are outside the carousel task scope.
 
-Coverage failed files are listed in [task 296](../../../../backlog/296-site-mode-test-failures.md).
+Coverage failed files are listed in [task 296](../30/296-site-mode-test-failures.md).
 
 Archived at the user's request without further tests; the failed final gate
 remains unchecked and its recorded failures remain unresolved.
