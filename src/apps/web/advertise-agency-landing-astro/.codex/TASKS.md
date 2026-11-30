@@ -20,6 +20,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
+- Блоки статей: [299–307](../docs/codex/tasks/backlog/299-article-inline-formatting.md) в порядке реализации и [308–312](../docs/codex/tasks/backlog/308-article-key-metrics.md) с условиями старта. Все карточки в [backlog](../docs/codex/tasks/backlog/).
+
 - [298 - Единые границы адаптивных режимов](../docs/codex/tasks/fixed/2026/11/30/298-unify-responsive-breakpoints.md):
   fixed; pnpm verify passed (565 E2E passed, 8 skipped).
 

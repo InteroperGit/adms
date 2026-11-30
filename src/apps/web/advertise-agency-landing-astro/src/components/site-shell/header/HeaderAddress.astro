@@ -117,6 +117,18 @@ const { address } = Astro.props;
 
   /* Restore the larger address text when the desktop header has more room. */
   @media (--viewport-desktop) {
+    /* Keep long address text below the top of the map icon. */
+    :global(.header-address) {
+      align-items: flex-start;
+    }
+
+    /* Match the icon height while allowing a long address to wrap. */
+    :global(.header-address-text) {
+      min-height: 3rem;
+      align-content: space-between;
+      line-height: 1.2;
+    }
+
     /* Keep the desktop address at its original size. */
     :global(.header-address-value) {
       font-size: 1.125rem;

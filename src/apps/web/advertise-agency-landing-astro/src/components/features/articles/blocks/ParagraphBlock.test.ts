@@ -33,3 +33,26 @@ it("escapes unsafe URL text and preserves paragraph boundaries", async () => {
   expect(body.querySelector("a")).toBeNull();
   expect(body).toHaveTextContent("javascript:alert(1)");
 });
+
+it("renders structured inline formatting", async () => {
+  const body = await render(ParagraphBlock, {
+    block: {
+      type: "paragraph",
+      paragraphs: [
+        [
+          { type: "text", text: "Read " },
+          { type: "strong", text: "this" },
+          { type: "text", text: " and " },
+          { type: "em", text: "that" },
+          { type: "link", text: " guide", href: "https://example.test/guide" },
+        ],
+      ],
+    },
+  });
+  expect(body.querySelector("strong")).toHaveTextContent("this");
+  expect(body.querySelector("em")).toHaveTextContent("that");
+  expect(body.querySelector("a")).toHaveAttribute(
+    "href",
+    "https://example.test/guide",
+  );
+});

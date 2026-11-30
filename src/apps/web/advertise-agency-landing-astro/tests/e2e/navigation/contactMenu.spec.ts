@@ -2,6 +2,28 @@ import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Desktop contact menu browser contracts.
 import { expect, test } from "../fixtures";
 
+for (const width of [1024, 1280, 1440]) {
+  test(`desktop contacts align with their icons at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.locator(".header-address-value").evaluate((element) => {
+      element.textContent = "г. Череповец, ул. Металлургов, д. 9";
+    });
+    for (const name of ["address", "call"]) {
+      const icon = await page.locator(`.header-${name}-icon`).boundingBox();
+      const label = await page.locator(`.header-${name}-label`).boundingBox();
+      const value = await page.locator(`.header-${name}-value`).boundingBox();
+      expect(icon).not.toBeNull();
+      expect(label).not.toBeNull();
+      expect(value).not.toBeNull();
+      expect(label!.y).toBeCloseTo(icon!.y, 0);
+      expect(value!.y + value!.height).toBeCloseTo(icon!.y + icon!.height, 0);
+    }
+  });
+}
+
 test("desktop contacts preserve choices and control alignment", async ({
   page,
 }) => {

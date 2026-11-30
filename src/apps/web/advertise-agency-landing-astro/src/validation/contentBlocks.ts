@@ -60,6 +60,32 @@ const meta = {
   status: z.enum(["draft", "demo", "published"]).optional(),
 };
 
+const inlineFragment = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("text"), text }).strict(),
+  z.object({ type: z.literal("strong"), text }).strict(),
+  z.object({ type: z.literal("em"), text }).strict(),
+  z
+    .object({
+      type: z.literal("link"),
+      text,
+      href: text.refine((value) => {
+        try {
+          const url = new URL(value);
+          return (
+            ["http:", "https:"].includes(url.protocol) &&
+            !url.username &&
+            !url.password &&
+            !/[\u0000-\u001f\u007f]/u.test(value)
+          );
+        } catch {
+          return false;
+        }
+      }, "Link must be a safe HTTP(S) URL"),
+    })
+    .strict(),
+]);
+const inlineText = z.union([text, z.array(inlineFragment).min(1)]);
+
 export const headingBlock = z
   .object({
     ...meta,
@@ -88,7 +114,7 @@ export const paragraphBlock = z
   .object({
     ...meta,
     type: z.literal("paragraph"),
-    paragraphs: z.array(text).min(1),
+    paragraphs: z.array(inlineText).min(1),
   })
   .strict();
 
@@ -96,7 +122,7 @@ export const orderedListBlock = z
   .object({
     ...meta,
     type: z.literal("ordered-list"),
-    items: z.array(text).min(1),
+    items: z.array(inlineText).min(1),
   })
   .strict();
 
@@ -104,7 +130,7 @@ export const unorderedListBlock = z
   .object({
     ...meta,
     type: z.literal("unordered-list"),
-    items: z.array(text).min(1),
+    items: z.array(inlineText).min(1),
   })
   .strict();
 

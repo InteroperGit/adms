@@ -110,6 +110,18 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
 
   /* Restore the larger phone text when the desktop header has more room. */
   @media (--viewport-desktop) {
+    /* Align the text group with the top of the phone icon. */
+    :global(.header-call) {
+      align-items: flex-start;
+    }
+
+    /* Place the label and number at the icon's upper and lower edges. */
+    :global(.header-call-text) {
+      min-height: 3rem;
+      align-content: space-between;
+      line-height: 1.2;
+    }
+
     /* Keep the desktop phone number at its original size. */
     :global(.header-call-value) {
       font-size: 1.125rem;

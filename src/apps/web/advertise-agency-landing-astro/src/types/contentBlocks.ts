@@ -30,17 +30,23 @@ export interface TableOfContentsBlock extends ContentBlockMeta {
 
 export interface ParagraphBlock extends ContentBlockMeta {
   type: "paragraph";
-  paragraphs: string[];
+  paragraphs: (string | InlineFragment[])[];
 }
+
+export type InlineFragment =
+  | { type: "text"; text: string }
+  | { type: "strong"; text: string }
+  | { type: "em"; text: string }
+  | { type: "link"; text: string; href: string };
 
 export interface OrderedListBlock extends ContentBlockMeta {
   type: "ordered-list";
-  items: string[];
+  items: (string | InlineFragment[])[];
 }
 
 export interface UnorderedListBlock extends ContentBlockMeta {
   type: "unordered-list";
-  items: string[];
+  items: (string | InlineFragment[])[];
 }
 
 export interface TableBlock extends ContentBlockMeta {

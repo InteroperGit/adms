@@ -4,6 +4,7 @@ import type {
   OrderedListBlock,
   UnorderedListBlock,
 } from "@/types/contentBlocks";
+import Link from "@/components/ui/Link.astro";
 
 interface Props {
   // Validated plain strings remain escaped text in authored item order.
@@ -22,7 +23,21 @@ const markerDigits = Math.max(2, String(block.items.length).length);
   {/* Native list elements preserve numbering and screen-reader semantics. */}
   <ListTag style={`--list-marker-digits: ${markerDigits}`}>
     {block.items.map((item: ListItem) => (
-      <li>{item}</li>
+      <li>
+        {typeof item === "string"
+          ? item
+          : item.map((fragment) =>
+              fragment.type === "link" ? (
+                <Link href={fragment.href}>{fragment.text}</Link>
+              ) : fragment.type === "strong" ? (
+                <strong>{fragment.text}</strong>
+              ) : fragment.type === "em" ? (
+                <em>{fragment.text}</em>
+              ) : (
+                fragment.text
+              ),
+            )}
+      </li>
     ))}
   </ListTag>
 </section>
