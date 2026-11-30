@@ -15,5 +15,6 @@ export const contentBlockTypeLabels: Record<ContentBlock["type"], string> = {
   "order-form": "Форма заказа",
   quote: "Цитата",
   callout: "Врезка",
+  "catalog-cards": "Карточка каталога",
   footnote: "Сноска",
 };

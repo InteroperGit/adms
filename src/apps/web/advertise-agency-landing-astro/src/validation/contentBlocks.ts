@@ -1,6 +1,7 @@
 ﻿import { z } from "astro/zod";
 import type {
   CalloutBlock,
+  CatalogCardsBlock,
   ChartBlock,
   ContentBlock,
   ContentBlockProvenance,
@@ -284,6 +285,21 @@ export const calloutBlock = z
   })
   .strict();
 
+export const catalogCardsBlock = z
+  .object({
+    ...meta,
+    type: z.literal("catalog-cards"),
+    catalog: z.enum(["project", "service", "pricing", "business-solution"]),
+    recordIds: z
+      .array(text)
+      .min(1)
+      .refine(
+        (ids) => new Set(ids).size === ids.length,
+        "Catalog references must be unique",
+      ),
+  })
+  .strict();
+
 export const quoteBlock = z
   .object({
     ...meta,
@@ -318,6 +334,7 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
   orderFormBlock,
   quoteBlock,
   calloutBlock,
+  catalogCardsBlock,
   footnoteBlock,
 ]);
 
@@ -409,4 +426,7 @@ export type FootnoteBlockContract = AssertContract<
 
 export type CalloutBlockContract = AssertContract<
   SameContract<z.output<typeof calloutBlock>, CalloutBlock>
+>;
+export type CatalogCardsBlockContract = AssertContract<
+  SameContract<z.output<typeof catalogCardsBlock>, CatalogCardsBlock>
 >;

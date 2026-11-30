@@ -1,0 +1,66 @@
+// @vitest-environment node
+import { expect, it, vi } from "vitest";
+
+vi.mock("./projects", () => ({
+  projectRecords: [
+    { id: 1, content: [] },
+    { id: 2, content: [] },
+  ],
+  projects: [{ id: 1 }],
+}));
+vi.mock("./services", () => ({
+  services: { items: [{ id: "service", article: { content: [] } }] },
+  visibleServices: [{ id: "service" }],
+  publishedServices: [],
+}));
+vi.mock("./pricing", () => ({
+  pricing: { items: [{ id: "price" }] },
+  visiblePricingExamples: [{ id: "price" }],
+  publishedPricingExamples: [],
+}));
+vi.mock("./businessSolutions", () => ({
+  businessSolutions: { items: [{ id: "solution" }] },
+}));
+
+import { assertCatalogReferences, resolveCatalogCard } from "./catalogCards";
+
+it.each([
+  ["project", "1"],
+  ["service", "service"],
+  ["pricing", "price"],
+  ["business-solution", "solution"],
+] as const)("resolves visible %s references", (catalog, recordId) => {
+  expect(
+    resolveCatalogCard(
+      { type: "catalog-cards", catalog, recordIds: [recordId] },
+      recordId,
+      "test",
+    ),
+  ).toBe(true);
+});
+
+it("hides known drafts and reports unknown references with their source", () => {
+  expect(
+    resolveCatalogCard(
+      { type: "catalog-cards", catalog: "project", recordIds: ["2"] },
+      "2",
+      "project 3",
+    ),
+  ).toBe(false);
+  expect(() =>
+    assertCatalogReferences(
+      [{ type: "catalog-cards", catalog: "project", recordIds: ["1", "99"] }],
+      "project 3",
+    ),
+  ).toThrow("project 3: project 99");
+});
+
+it("rejects demo cards in published articles", () => {
+  expect(() =>
+    assertCatalogReferences(
+      [{ type: "catalog-cards", catalog: "pricing", recordIds: ["price"] }],
+      "project 1",
+      true,
+    ),
+  ).toThrow("Demo catalog reference in published project 1: pricing price");
+});

@@ -117,6 +117,12 @@ export interface CalloutBlock extends ContentBlockMeta {
   text: string;
 }
 
+export interface CatalogCardsBlock extends ContentBlockMeta {
+  type: "catalog-cards";
+  catalog: "project" | "service" | "pricing" | "business-solution";
+  recordIds: string[];
+}
+
 export interface QuoteBlock extends ContentBlockMeta {
   type: "quote";
   text: string;
@@ -145,4 +151,5 @@ export type ContentBlock =
   | OrderFormBlock
   | QuoteBlock
   | CalloutBlock
+  | CatalogCardsBlock
   | FootnoteBlock;

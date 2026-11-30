@@ -48,6 +48,15 @@ for (const path of mdxPaths) {
   const { content } = await compileMdx(await readFile(path, "utf8"), path);
   contentBlocksSchema.parse(content);
 }
+const catalogMdxPath = "tests/fixtures/content/articles/catalog-cards.mdx";
+const catalogJson = JSON.parse(
+  await readFile("tests/fixtures/content/catalogCards.json", "utf8"),
+);
+const catalogMdx = await compileMdx(
+  await readFile(catalogMdxPath, "utf8"),
+  catalogMdxPath,
+);
+assert.deepEqual(contentBlocksSchema.parse(catalogMdx.content), [catalogJson]);
 // Authored MDX cannot execute code or bypass block validation.
 for (const body of [
   'import Evil from "evil";\n\nHello.',

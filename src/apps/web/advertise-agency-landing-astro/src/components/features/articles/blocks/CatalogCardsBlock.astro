@@ -1,0 +1,79 @@
+---
+// Show one catalog's visible records with their existing card components.
+import type { CatalogCardsBlock } from "@/types/contentBlocks";
+import CardCarousel from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
+import ProjectCard from "@/components/features/projects/ProjectCard.astro";
+import ServiceCard from "@/components/features/services/ServiceCard.astro";
+import PricingExample from "@/components/sections/pricing/PricingExample.astro";
+import BusinessSolutionCard from "@/components/sections/business-solutions/BusinessSolutionCard.astro";
+import { resolveCatalogCard } from "@/content/catalogCards";
+import { projects } from "@/content/projects";
+import { visibleServices } from "@/content/services";
+import { pricing, visiblePricingExamples } from "@/content/pricing";
+import { businessSolutions } from "@/content/businessSolutions";
+
+interface Props {
+  block: CatalogCardsBlock;
+}
+const { block } = Astro.props;
+const ids = block.recordIds.filter((id) =>
+  resolveCatalogCard(block, id, "article"),
+);
+const projectItems = ids.flatMap((id) => {
+  const project = projects.find((item) => String(item.id) === id);
+  return project ? [{ project }] : [];
+});
+const serviceItems = ids.flatMap((id) => {
+  const service = visibleServices.find((item) => item.id === id);
+  return service ? [{ service }] : [];
+});
+const pricingItems = ids.flatMap((id) => {
+  const example = visiblePricingExamples.find((item) => item.id === id);
+  return example
+    ? [
+        {
+          example,
+          demoPriceLabel: pricing.demoPriceLabel,
+          inquiry: pricing.inquiry,
+        },
+      ]
+    : [];
+});
+const solutionItems = ids.flatMap((id) => {
+  const item = businessSolutions.items.find((entry) => entry.id === id);
+  return item ? [{ item }] : [];
+});
+---
+
+{block.catalog === "project" && projectItems.length > 0 && (
+  <CardCarousel
+    Item={ProjectCard}
+    items={projectItems}
+    label="Проекты"
+    showControls
+  />
+)}
+{block.catalog === "service" && serviceItems.length > 0 && (
+  <CardCarousel
+    Item={ServiceCard}
+    items={serviceItems}
+    label="Услуги"
+    showControls
+  />
+)}
+{block.catalog === "pricing" && pricingItems.length > 0 && (
+  <CardCarousel
+    Item={PricingExample}
+    items={pricingItems}
+    label="Примеры стоимости"
+    showControls
+  />
+)}
+{block.catalog === "business-solution" && solutionItems.length > 0 && (
+  <CardCarousel
+    Item={BusinessSolutionCard}
+    items={solutionItems}
+    label="Решения для бизнеса"
+    showControls
+  />
+)}

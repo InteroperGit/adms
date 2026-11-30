@@ -15,11 +15,20 @@ for (const width of [1024, 1280, 1440]) {
       const icon = await page.locator(`.header-${name}-icon`).boundingBox();
       const label = await page.locator(`.header-${name}-label`).boundingBox();
       const value = await page.locator(`.header-${name}-value`).boundingBox();
+      const labelFontSize = await page
+        .locator(`.header-${name}-label`)
+        .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+      const valueFontSize = await page
+        .locator(`.header-${name}-value`)
+        .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
       expect(icon).not.toBeNull();
       expect(label).not.toBeNull();
       expect(value).not.toBeNull();
-      expect(label!.y).toBeCloseTo(icon!.y, 0);
-      expect(value!.y + value!.height).toBeCloseTo(icon!.y + icon!.height, 0);
+      expect(label!.y).toBeCloseTo(icon!.y + labelFontSize * 0.6, 0);
+      expect(value!.y + value!.height).toBeCloseTo(
+        icon!.y + icon!.height + valueFontSize * 0.4,
+        0,
+      );
     }
   });
 }

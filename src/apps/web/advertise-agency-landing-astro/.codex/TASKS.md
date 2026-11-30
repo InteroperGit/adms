@@ -20,7 +20,7 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
-- Блоки статей: [299–307](../docs/codex/tasks/backlog/299-article-inline-formatting.md) в порядке реализации и [308–312](../docs/codex/tasks/backlog/308-article-key-metrics.md) с условиями старта. Все карточки в [backlog](../docs/codex/tasks/backlog/).
+- Блоки статей: [299–300, 302–307](../docs/codex/tasks/backlog/299-article-inline-formatting.md) в порядке реализации и [308–312](../docs/codex/tasks/backlog/308-article-key-metrics.md) с условиями старта. Все карточки в [backlog](../docs/codex/tasks/backlog/).
 
 - [298 - Единые границы адаптивных режимов](../docs/codex/tasks/fixed/2026/11/30/298-unify-responsive-breakpoints.md):
   fixed; pnpm verify passed (565 E2E passed, 8 skipped).
@@ -45,6 +45,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [301 - Карточки из каталогов](../docs/codex/tasks/fixed/2026/12/01/301-article-catalog-cards.md): выполнена; карточки статей показаны в карусели.
 
 - [293 - Pricing carousel E2E reliability](../docs/codex/tasks/fixed/2026/11/29/293-pricing-carousel-e2e-reliability.md): archived at user request; full verification remains open.
 

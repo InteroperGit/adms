@@ -9,6 +9,7 @@ import {
   hasDemoBlocks,
 } from "@/validation/policies/blockPublication";
 import CalloutBlock from "./blocks/CalloutBlock.astro";
+import CatalogCardsBlock from "./blocks/CatalogCardsBlock.astro";
 import ChartBlock from "./blocks/ChartBlock.astro";
 import FootnoteBlock from "./blocks/FootnoteBlock.astro";
 import HeadingBlock from "./blocks/HeadingBlock.astro";
@@ -148,6 +149,7 @@ const wrapperId = (block: ContentBlock) =>
       )}
       {block.type === "quote" && <QuoteBlock block={block} />}
       {block.type === "callout" && <CalloutBlock block={block} />}
+      {block.type === "catalog-cards" && <CatalogCardsBlock block={block} />}
       {block.type === "footnote" && <FootnoteBlock block={block} />}
     </div>
   ))}
@@ -225,33 +227,33 @@ const wrapperId = (block: ContentBlock) =>
   }
 
   /* Use a comfortable line height for both narrative and inquiry paragraphs. */
-  .content-block :global(p) {
+  .content-block:not([data-block-type="catalog-cards"]) :global(p) {
     line-height: 1.7;
   }
 
   /* Separate consecutive paragraphs within an authored prose block. */
-  .content-block :global(p + p) {
+  .content-block:not([data-block-type="catalog-cards"]) :global(p + p) {
     margin-top: 0.45rem;
   }
 
   /* Make native list semantics visible despite the site's CSS reset. */
-  .content-block :global(ul),
-  .content-block :global(ol) {
+  .content-block:not([data-block-type="catalog-cards"]) :global(ul),
+  .content-block:not([data-block-type="catalog-cards"]) :global(ol) {
     padding-left: 1.5rem;
   }
 
   /* Give unordered content its expected markers. */
-  .content-block :global(ul) {
+  .content-block:not([data-block-type="catalog-cards"]) :global(ul) {
     list-style: disc;
   }
 
   /* Preserve authored numbering for ordered content. */
-  .content-block :global(ol) {
+  .content-block:not([data-block-type="catalog-cards"]) :global(ol) {
     list-style: decimal;
   }
 
   /* Keep media qualifications legible beneath their images. */
-  .content-block :global(figcaption) {
+  .content-block:not([data-block-type="catalog-cards"]) :global(figcaption) {
     margin-top: var(--content-block-caption-gap);
     color: var(--content-block-caption);
   }

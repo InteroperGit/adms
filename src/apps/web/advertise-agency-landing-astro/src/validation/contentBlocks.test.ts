@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import f from "../../tests/fixtures/content/contentBlockBoundaries.json";
 import type { ContentBlock } from "../types/contentBlocks";
 import {
+  catalogCardsBlock,
   calloutBlock,
   chartBlock,
   contentBlockSchema,
@@ -27,6 +28,43 @@ import {
 const blocks = f as ContentBlock[];
 
 describe("content block contracts", () => {
+  it("validates catalog references as restricted data", () => {
+    expect(
+      catalogCardsBlock.safeParse({
+        type: "catalog-cards",
+        catalog: "project",
+        recordIds: ["1"],
+      }).success,
+    ).toBe(true);
+    expect(
+      catalogCardsBlock.safeParse({
+        type: "catalog-cards",
+        catalog: "other",
+        recordIds: ["1"],
+      }).success,
+    ).toBe(false);
+    expect(
+      catalogCardsBlock.safeParse({
+        type: "catalog-cards",
+        catalog: "project",
+        recordIds: [],
+      }).success,
+    ).toBe(false);
+    expect(
+      catalogCardsBlock.safeParse({
+        type: "catalog-cards",
+        catalog: "project",
+        recordIds: ["1", "1"],
+      }).success,
+    ).toBe(false);
+    expect(
+      catalogCardsBlock.safeParse({
+        type: "catalog-cards",
+        catalog: "project",
+        recordIds: [{ catalog: "service", id: "1" }],
+      }).success,
+    ).toBe(false);
+  });
   it("accepts the versioned fixture through the discriminated union", () => {
     expect(contentBlocksSchema.parse(blocks)).toEqual(blocks);
   });

@@ -1,6 +1,12 @@
 // Each discriminant must keep its own payload contract.
 import type * as Domain from "@/types/contentBlocks";
 
+export const CatalogCardsBlock = {
+  type: "catalog-cards",
+  catalog: "project",
+  recordIds: ["2", "3"],
+} satisfies Domain.CatalogCardsBlock;
+
 export const HeadingBlock = {
   type: "heading",
   id: "intro",
