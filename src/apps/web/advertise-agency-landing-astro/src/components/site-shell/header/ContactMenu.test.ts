@@ -1,3 +1,7 @@
+import {
+  DESKTOP_MIN_WIDTH_PX,
+  viewportQueries,
+} from "@/styles/viewportBreakpoints.mjs";
 // Verify contact choices and the separate disabled callback modal.
 // @vitest-environment node
 import { readFileSync } from "node:fs";
@@ -60,7 +64,14 @@ async function setup() {
   if (!script) {
     throw new Error("Contact menu script was not found");
   }
-  dom.window.eval(transpile(script));
+  dom.window.eval(
+    transpile(
+      script.replace(
+        /import \{ viewportQueries \} from [^;]+;/,
+        `const viewportQueries = ${JSON.stringify(viewportQueries)};`,
+      ),
+    ),
+  );
   return { dom, dialog, callbackDialog, openers };
 }
 
@@ -110,7 +121,9 @@ it("renders five contact choices with local social assets", async () => {
 it("opens a separate disabled callback modal", async () => {
   const { dom, dialog, callbackDialog, openers } = await setup();
   const opener = openers[0]!;
-  Object.defineProperty(dom.window, "innerWidth", { value: 1024 });
+  Object.defineProperty(dom.window, "innerWidth", {
+    value: DESKTOP_MIN_WIDTH_PX,
+  });
   Object.defineProperty(opener, "getBoundingClientRect", {
     value: () => ({ bottom: 120, right: 200 }),
   });

@@ -71,7 +71,7 @@ const { items } = Astro.props;
   }
 
   /* Show navigation on tablet and desktop layouts. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     .desktop-navigation {
       display: block;
     }

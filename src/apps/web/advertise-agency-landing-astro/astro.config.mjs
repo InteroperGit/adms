@@ -6,6 +6,7 @@ import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import remarkContentBlocks from "./src/content/mdxBlocks.mjs";
 import { contentPaths } from "./src/content/contentPaths.mjs";
+import { viewportMediaPlugin } from "./src/styles/viewportBreakpoints.mjs";
 
 const productionUrl = process.env.PUBLIC_SITE_URL?.trim();
 const siteSettings = JSON.parse(
@@ -42,6 +43,7 @@ export default defineConfig({
   output: "static",
   server: { host: "127.0.0.1", port: 4340 },
   vite: {
+    css: { postcss: { plugins: [viewportMediaPlugin] } },
     resolve: {
       alias: [
         {

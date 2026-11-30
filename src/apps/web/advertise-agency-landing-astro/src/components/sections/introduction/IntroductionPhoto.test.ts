@@ -1,3 +1,4 @@
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // @vitest-environment node
 import { expect, it } from "vitest";
 import type { IntroductionPhoto as PhotoData } from "@/types/introduction";
@@ -48,7 +49,10 @@ it("renders bundled media through the responsive image pipeline", async () => {
 
   expect(image).toHaveAttribute("alt", bundledPhoto.alt);
   expect(image).toHaveAttribute("srcset");
-  expect(image).toHaveAttribute("sizes", "(min-width: 64rem) 46vw, 100vw");
+  expect(image).toHaveAttribute(
+    "sizes",
+    `${viewportQueries.desktop} 46vw, 100vw`,
+  );
   expect(image).toHaveAttribute("loading", "eager");
   expect(image).toHaveAttribute("fetchpriority", "high");
 });

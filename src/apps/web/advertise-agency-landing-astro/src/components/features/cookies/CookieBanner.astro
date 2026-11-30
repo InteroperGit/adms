@@ -153,7 +153,7 @@ import Link from "@/components/ui/Link.astro";
     display: none;
   }
 
-  @media (max-width: 37.999rem) {
+  @media (--viewport-mobile) {
     .cookie-banner {
       right: 0.5rem;
       bottom: var(--cookie-bottom-offset, 0.5rem);
@@ -176,6 +176,7 @@ import Link from "@/components/ui/Link.astro";
 </style>
 
 <script>
+  import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
   const banner = document.querySelector<HTMLElement>("#cookie-banner");
 
   if (banner) {
@@ -188,7 +189,7 @@ import Link from "@/components/ui/Link.astro";
     }
     banner.hidden = Boolean(consent);
     const footer = document.querySelector<HTMLElement>(".site-footer");
-    const mobileQuery = window.matchMedia?.("(max-width: 37.999rem)");
+    const mobileQuery = window.matchMedia?.(viewportQueries.mobile);
     const isMobile = () => mobileQuery?.matches ?? false;
 
     // Keep the mobile panel inside the footer's lower edge without extending

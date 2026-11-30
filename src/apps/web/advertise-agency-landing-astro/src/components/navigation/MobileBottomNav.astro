@@ -47,7 +47,7 @@ const items = [
     display: none;
   }
 
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Keep page content scrollable above the fixed bottom navigation. */
     :global(body) {
       padding-block-end: var(--site-mobile-bottom-nav-clearance);

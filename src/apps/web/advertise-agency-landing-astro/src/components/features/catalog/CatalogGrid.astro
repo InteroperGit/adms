@@ -52,14 +52,14 @@ const { Item, items, page, pageSize, resultsId, resultsLabel } = Astro.props;
   }
 
   /* Add columns only after cards have enough room to remain readable. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     .catalog-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   /* Use three columns on wide screens while preserving stable card widths. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     .catalog-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

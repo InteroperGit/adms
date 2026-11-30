@@ -135,7 +135,7 @@ const { items, label, ordered: isOrdered } = props;
   }
 
   /* Preserve card space and swipe scrolling on mobile. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Keep mobile swipe unobstructed and leave buttons out of the layout. */
     .card-carousel-controls {
       display: none;

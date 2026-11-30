@@ -1,3 +1,4 @@
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getImageMetadata } from "@/components/ui/media/resolveImage";
@@ -61,7 +62,7 @@ it("selects the mobile artwork below the tablet breakpoint", async () => {
 
   expect(picture?.querySelector("source")).toHaveAttribute(
     "media",
-    "(max-width: 47.999rem)",
+    viewportQueries.mobile,
   );
   expect(picture?.querySelector("source")).toHaveAttribute(
     "srcset",

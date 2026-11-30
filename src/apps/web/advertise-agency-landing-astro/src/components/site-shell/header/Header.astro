@@ -63,7 +63,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     flex: none;
   }
 
-  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
     .header-layout :global(.settings-trigger:hover .settings-surface) {
       border-color: var(--color-primary);
       color: var(--color-primary-content);
@@ -79,7 +79,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
   }
 
   /* Show compact header controls from tablet width upward. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     .header-layout {
       --header-contact-spacing: 0.5rem;
       min-height: 5rem;
@@ -117,7 +117,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
   }
 
   /* Reserve room for settings and the mobile opener on narrow screens. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Keep the scroll-aware header attached only on mobile screens. */
     .site-header {
       position: sticky;
@@ -145,15 +145,10 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
       justify-content: flex-start;
       margin-inline-end: auto;
     }
-
-    /* Break long brand labels instead of forcing horizontal overflow. */
-    :global(.header-brand) {
-      overflow-wrap: anywhere;
-    }
   }
 
   /* Give desktop controls room for the full address. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Give desktop controls one aligned row above the separate navigation. */
     .header-layout {
       --header-contact-spacing: 1.5rem;
@@ -189,10 +184,11 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
 </style>
 
 <script>
+  import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
   const header = document.querySelector<HTMLElement>("[data-auto-hide-header]");
   if (header) {
     const overlaySelector = "dialog[open], [data-settings-open]";
-    const mobileViewport = window.matchMedia("(max-width: 47.999rem)");
+    const mobileViewport = window.matchMedia(viewportQueries.mobile);
     const hideThreshold = 24;
     const revealThreshold = 48;
     const hasOpenOverlay = () =>

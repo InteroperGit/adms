@@ -1,8 +1,12 @@
+import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Browser contracts for the project gallery dialog and focus return.
 import { expect, test } from "../fixtures";
 
 test.describe("touch gallery", () => {
-  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+  test.use({
+    hasTouch: true,
+    viewport: { width: viewportWidths.mobile, height: viewportHeights.phone },
+  });
 
   test("image taps do not open the lightbox or navigate", async ({ page }) => {
     await page.goto("/projects/1/");
@@ -27,7 +31,10 @@ test.describe("touch gallery", () => {
 });
 
 test("large gallery shows only tiles on mobile", async ({ page }) => {
-  await page.setViewportSize({ width: 767, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileMax,
+    height: viewportHeights.standard,
+  });
   await page.goto("/projects/2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   const tiles = gallery.locator(".media-gallery-view-tiles");
@@ -40,7 +47,10 @@ test("large gallery shows only tiles on mobile", async ({ page }) => {
   await expect(carousel).toBeHidden();
   await expect(switcher).toBeHidden();
 
-  await page.setViewportSize({ width: 768, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.standard,
+  });
   await expect(tiles).toBeHidden();
   await expect(carousel).toBeVisible();
   await expect(switcher).toBeVisible();
@@ -49,13 +59,19 @@ test("large gallery shows only tiles on mobile", async ({ page }) => {
 test("closes the lightbox when the viewport becomes mobile", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 768, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.standard,
+  });
   await page.goto("/projects/1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
   const dialog = gallery.locator("[data-gallery-dialog]");
   await expect(dialog).toBeVisible();
-  await page.setViewportSize({ width: 767, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileMax,
+    height: viewportHeights.standard,
+  });
   await expect(dialog).toBeHidden();
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
@@ -90,7 +106,10 @@ test("gallery navigation wraps and returns focus to the first tile", async ({
 test("thumbnail panel fits its contents up to the maximum width", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.standard,
+  });
   await page.goto("/projects/1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
@@ -131,7 +150,10 @@ test("double-clicking image navigation does not select the image", async ({
 test("rounds the visible image after resizing and navigation", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.standard,
+  });
   await page.goto("/projects/1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
@@ -159,7 +181,10 @@ test("rounds the visible image after resizing and navigation", async ({
   await dialog.locator("[data-gallery-next]").click();
   await expect(image).toHaveAttribute("alt", "Two");
   await expect.poll(clipMatchesImage).toBe(true);
-  await page.setViewportSize({ width: 768, height: 812 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.phone,
+  });
   await expect.poll(clipMatchesImage).toBe(true);
 });
 
@@ -258,12 +283,15 @@ test("gallery tiles highlight when hovered by a mouse", async ({ page }) => {
 });
 
 for (const scenario of [
-  { name: "three columns", width: 1280, columns: 3 },
-  { name: "two columns", width: 720, columns: 2 },
-  { name: "one column", width: 390, columns: 1 },
+  { name: "three columns", width: viewportWidths.desktopSample, columns: 3 },
+  { name: "two columns", width: viewportWidths.galleryTwoColumns, columns: 2 },
+  { name: "one column", width: viewportWidths.mobileWide, columns: 1 },
 ]) {
   test(`article tile gallery uses ${scenario.name}`, async ({ page }) => {
-    await page.setViewportSize({ width: scenario.width, height: 900 });
+    await page.setViewportSize({
+      width: scenario.width,
+      height: viewportHeights.desktop,
+    });
     await page.goto("/projects/2/");
     const gallery = page.locator('[data-gallery-layout="tiles"]').first();
     const switcher = gallery.locator('[data-gallery-view-button="tiles"]');
@@ -322,8 +350,20 @@ test("gallery keyboard controls keep focus inside the native dialog", async ({
 });
 
 for (const scenario of [
-  { name: "desktop", viewport: { width: 1280, height: 800 } },
-  { name: "tablet reduced motion", viewport: { width: 768, height: 800 } },
+  {
+    name: "desktop",
+    viewport: {
+      width: viewportWidths.desktopSample,
+      height: viewportHeights.standard,
+    },
+  },
+  {
+    name: "tablet reduced motion",
+    viewport: {
+      width: viewportWidths.tablet,
+      height: viewportHeights.standard,
+    },
+  },
 ]) {
   test(`first gallery tile works at ${scenario.name}`, async ({ page }) => {
     await page.setViewportSize(scenario.viewport);
@@ -350,7 +390,10 @@ for (const scenario of [
 test("lightbox carousel reveals and selects overflowing thumbnails", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 768, height: 812 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.phone,
+  });
   await page.goto("/projects/2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery.locator('[data-gallery-view-button="tiles"]').click();
@@ -389,7 +432,10 @@ test("lightbox carousel reveals and selects overflowing thumbnails", async ({
 test("lightbox desktop thumbnails use the full carousel width", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.standard,
+  });
   await page.goto("/projects/2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery
@@ -415,7 +461,10 @@ test("lightbox desktop thumbnails use the full carousel width", async ({
 test("lightbox controls remain reachable in a short tablet viewport", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 768, height: 360 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.short,
+  });
   await page.goto("/projects/2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery.locator('[data-gallery-view-button="tiles"]').click();

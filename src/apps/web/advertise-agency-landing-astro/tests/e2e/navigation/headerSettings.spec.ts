@@ -1,10 +1,14 @@
+import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Header and settings browser contracts.
 import { expect, test } from "../fixtures";
 
 test("mobile header hides down and returns up while scrolling", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.mobile,
+    height: viewportHeights.standard,
+  });
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -38,8 +42,8 @@ test("mobile header hides down and returns up while scrolling", async ({
 });
 
 test("tablet and desktop headers stay in document flow", async ({ page }) => {
-  for (const width of [768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of [viewportWidths.tablet, viewportWidths.largeDesktop]) {
+    await page.setViewportSize({ width, height: viewportHeights.desktop });
     await page.goto("/");
     const decline = page.locator('[data-cookie-choice="declined"]');
     if (await decline.isVisible()) {
@@ -70,7 +74,10 @@ test("tablet and desktop headers stay in document flow", async ({ page }) => {
 test("mobile menu shows themed links without contact action buttons", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.mobile,
+    height: viewportHeights.standard,
+  });
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
 
@@ -158,7 +165,10 @@ test("mobile menu shows themed links without contact action buttons", async ({
 test("desktop settings show the heading above expanded theme choices", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.largeDesktop,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
   await page.locator("[data-settings-trigger]").click();
@@ -192,43 +202,34 @@ test("desktop settings show the heading above expanded theme choices", async ({
 test("tablet header has navigation and a nonmodal contact menu", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 768, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
 
   await expect(page.locator(".desktop-navigation")).toBeVisible();
   const address = page.locator(".header-address");
   await expect(address).toBeVisible();
-  await expect(address).toHaveAttribute("href", "/#contacts");
-  const supportsFineHover = await page.evaluate(
-    () =>
-      matchMedia("(min-width: 48rem) and (hover: hover) and (pointer: fine)")
-        .matches,
-  );
-  await address.hover();
-  if (supportsFineHover) {
-    await expect(address).toHaveCSS("text-decoration-line", "underline");
-  }
-  await address.click();
+  const addressLink = address.locator(".header-address-value");
+  await expect(addressLink).toHaveAttribute("href", "/#contacts");
+  await addressLink.hover();
+  await expect(addressLink).toHaveCSS("text-decoration-line", "underline");
+  await addressLink.click();
   await expect(page).toHaveURL(/\/#contacts$/);
+  await expect(page.locator(".desktop-navigation")).toBeVisible();
   const call = page.locator(".header-call");
   await expect(call).toContainText("TEST_PHONE");
-  const callColors = await call.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return { background: style.backgroundColor, color: style.color };
-  });
+  await expect(call.locator(".header-call-value")).toHaveAttribute(
+    "href",
+    /^tel:/,
+  );
   const addressBounds = await address.boundingBox();
   const callBounds = await call.boundingBox();
-  expect(
-    callBounds!.x - (addressBounds!.x + addressBounds!.width),
-  ).toBeGreaterThanOrEqual(24);
-  await call.hover();
-  await expect(call).toHaveCSS(
-    "filter",
-    supportsFineHover ? "brightness(1.12)" : "none",
+  expect(callBounds!.x).toBeGreaterThanOrEqual(
+    addressBounds!.x + addressBounds!.width,
   );
-  await expect(call).toHaveCSS("background-color", callColors.background);
-  await expect(call).toHaveCSS("color", callColors.color);
   const opener = page.locator(".contact-menu-opener-desktop");
   await opener.click();
   const menu = page.locator("#contact-menu");

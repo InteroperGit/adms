@@ -42,6 +42,11 @@ import Tooltip from "@/components/ui/Tooltip.astro";
   </div>
 </div>
 <style>
+  /* Keep inactive tooltip bubbles from widening the page. */
+  .theme-settings :global(.tooltip:not(:hover):not(:focus-within)::before) {
+    display: none;
+  }
+
   /* Reserve settings space beside the navigation controls. */
   .theme-settings {
     flex: none;
@@ -80,7 +85,7 @@ import Tooltip from "@/components/ui/Tooltip.astro";
     height: 1.25rem;
   }
   /* Invert the settings control only where a desktop pointer is available. */
-  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
     /* Use primary contrast for pointer feedback on the compact gear. */
     .settings-trigger:hover .settings-surface {
       background: var(--color-primary);
@@ -90,7 +95,7 @@ import Tooltip from "@/components/ui/Tooltip.astro";
   }
 
   /* Preserve the mobile control colors during pointer hover and press. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Keep the settings surface at its normal colors on mobile. */
     .settings-trigger:hover .settings-surface,
     .settings-trigger:active .settings-surface {

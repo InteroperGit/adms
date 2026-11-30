@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 import { getImage } from "astro:assets";
 import type { CarouselItem, CarouselOptions } from "@/types/imageCarousel";
 import type { Offer } from "@/types/offer";
@@ -61,7 +62,7 @@ const loadEagerly = index === 0 && options.eagerFirst;
   <picture>
     {item.mobileImage && (
       <source
-        media="(max-width: 47.999rem)"
+        media={viewportQueries.mobile}
         srcset={mobileImage?.srcSet.attribute ?? item.mobileImage}
         sizes={mobileImage ? sizes : undefined}
         width={item.mobileImageWidth}
@@ -189,7 +190,7 @@ const loadEagerly = index === 0 && options.eagerFirst;
   }
 
   /* Keep the tablet and desktop offer action above the dots at lower left. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Align all offer copy and actions consistently at the lower left. */
     .offers-track-card[data-horizontal] .offers-track-copy {
       justify-items: start;
@@ -203,7 +204,7 @@ const loadEagerly = index === 0 && options.eagerFirst;
     }
   }
 
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Keep only artwork and its action visible on compact screens. */
     .offers-track-copy p {
       display: none;

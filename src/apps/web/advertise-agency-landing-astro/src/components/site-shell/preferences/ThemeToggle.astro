@@ -198,7 +198,7 @@ const themes = [
   }
 
   /* Expand the desktop choices into the space freed by their heading. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Keep all options within the viewport while providing room to expand. */
     fieldset {
       align-items: stretch;
@@ -227,7 +227,7 @@ const themes = [
   }
 
   /* Stack and name all theme choices for comfortable mobile selection. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Give the preference label its own readable row above the choices. */
     fieldset {
       align-items: stretch;

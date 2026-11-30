@@ -1,14 +1,121 @@
+import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Browser contracts for responsive routes and failed image geometry.
 import { expect, test } from "./fixtures";
+import { viewportQueries } from "../../src/styles/viewportBreakpoints.mjs";
 
 const routes = ["/", "/projects/", "/projects/1/", "/services/neon/"];
-const widths = [320, 375, 1440];
+const widths = [
+  viewportWidths.narrow,
+  viewportWidths.mobile,
+  viewportWidths.largeDesktop,
+];
 const themes = ["light", "dark"] as const;
 const CENTER_ALIGNMENT_TOLERANCE_PX = 1;
 
+for (const [width, mode, columns] of [
+  [viewportWidths.legacyTablet, "mobile", 1],
+  [viewportWidths.mobileMax, "mobile", 1],
+  [viewportWidths.tablet, "tablet", 2],
+  [viewportWidths.tabletMax, "tablet", 3],
+  [viewportWidths.desktop, "desktop", 3],
+  [viewportWidths.desktopMax, "desktop", 3],
+  [viewportWidths.desktopWide, "desktop", 3],
+] as const) {
+  test(`viewport mode at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: viewportHeights.standard });
+    await page.goto("/");
+    const matches = await page.evaluate(
+      (queries) =>
+        Object.fromEntries(
+          Object.entries(queries).map(([name, query]) => [
+            name,
+            matchMedia(query).matches,
+          ]),
+        ),
+      viewportQueries,
+    );
+    expect(
+      [matches.mobile, matches.tablet, matches.desktop].filter(Boolean),
+    ).toHaveLength(1);
+    expect(matches[mode]).toBe(true);
+    expect(matches.desktopWide).toBe(width >= viewportWidths.desktopWide);
+    await expect(page.locator(".projects-grid")).toHaveCSS(
+      "grid-template-columns",
+      new RegExp(`^(?:[^ ]+ ){${columns - 1}}[^ ]+$`),
+    );
+    if (mode === "tablet") {
+      const project = await page
+        .locator("#projects .catalog-card")
+        .first()
+        .boundingBox();
+      const service = await page
+        .locator("#services .catalog-card")
+        .first()
+        .boundingBox();
+      expect(project).not.toBeNull();
+      expect(service).not.toBeNull();
+      expect(Math.abs(project!.width - service!.width)).toBeLessThan(1);
+    }
+    await expect(page.locator(".desktop-navigation")).toBeVisible({
+      visible: mode !== "mobile",
+    });
+  });
+}
+
+test("fractional viewport widths partition modes and apply CSS", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const results = await page.evaluate(
+    async (queries) => {
+      const frame = document.createElement("iframe");
+      frame.style.border = "0";
+      document.body.append(frame);
+      const style = frame.contentDocument!.createElement("style");
+      style.textContent = `@media ${queries.media.mobile} { body { color: rgb(1, 2, 3); } }`;
+      frame.contentDocument!.head.append(style);
+      const values = [];
+      for (const width of [
+        queries.tabletMin - 0.75,
+        queries.tabletMin,
+        queries.desktopMin - 0.75,
+        queries.desktopMin,
+      ]) {
+        frame.style.width = `${width}px`;
+        const win = frame.contentWindow!;
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => resolve()),
+        );
+        values.push([
+          win.matchMedia(queries.media.mobile).matches,
+          win.matchMedia(queries.media.tablet).matches,
+          win.matchMedia(queries.media.desktop).matches,
+          win.getComputedStyle(win.document.body).color === "rgb(1, 2, 3)",
+        ]);
+      }
+      frame.remove();
+      return values;
+    },
+    {
+      media: viewportQueries,
+      tabletMin: viewportWidths.tablet,
+      desktopMin: viewportWidths.desktop,
+    },
+  );
+  expect(results).toEqual([
+    [true, false, false, true],
+    [false, true, false, false],
+    [false, true, false, false],
+    [false, false, true, false],
+  ]);
+});
+
 for (const colorScheme of themes) {
   test(`article reflows at 200% text in ${colorScheme}`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
+    await page.setViewportSize({
+      width: viewportWidths.narrow,
+      height: viewportHeights.standard,
+    });
     await page.emulateMedia({ colorScheme });
     await page.goto("/projects/1/");
     await page.evaluate(() => {
@@ -27,7 +134,7 @@ for (const route of routes) {
   for (const width of widths) {
     for (const colorScheme of themes) {
       test(`${route} at ${width}px ${colorScheme}`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 800 });
+        await page.setViewportSize({ width, height: viewportHeights.standard });
         await page.emulateMedia({
           colorScheme,
           reducedMotion: "reduce",
@@ -44,7 +151,9 @@ for (const route of routes) {
           const columns = await stats.evaluate((list) =>
             getComputedStyle(list).gridTemplateColumns.split(" "),
           );
-          expect(columns).toHaveLength(width === 1440 ? 3 : 1);
+          expect(columns).toHaveLength(
+            width === viewportWidths.largeDesktop ? 3 : 1,
+          );
 
           const action = page.locator("#projects .projects-catalog-link");
           const button = action.locator('a[href="/projects/"]');
@@ -88,7 +197,10 @@ for (const route of routes) {
 test("homepage keeps alternating surfaces and shared action spacing", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.desktop,
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
@@ -129,7 +241,10 @@ test("homepage keeps alternating surfaces and shared action spacing", async ({
 });
 
 test("failed service image preserves loaded geometry", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
+  await page.setViewportSize({
+    width: viewportWidths.mobile,
+    height: viewportHeights.standard,
+  });
   await page.emulateMedia({
     colorScheme: "light",
     reducedMotion: "reduce",
@@ -153,7 +268,10 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
   expect(failedBox.x + failedBox.width).toBeLessThanOrEqual(376);
 
   const cleanPage = await page.context().newPage();
-  await cleanPage.setViewportSize({ width: 375, height: 800 });
+  await cleanPage.setViewportSize({
+    width: viewportWidths.mobile,
+    height: viewportHeights.standard,
+  });
   await cleanPage.emulateMedia({
     colorScheme: "light",
     reducedMotion: "reduce",
@@ -224,9 +342,12 @@ test.describe("responsive images without JavaScript", () => {
 test.describe("pricing images at high pixel density", () => {
   test.use({ deviceScaleFactor: 2 });
 
-  for (const width of [768, 1440]) {
+  for (const width of [
+    viewportWidths.legacyTablet,
+    viewportWidths.largeDesktop,
+  ]) {
     test(`chooses a suitable candidate at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
+      await page.setViewportSize({ width, height: viewportHeights.desktop });
       await page.goto("/");
       const image = page.locator(".pricing-photo img[srcset]").first();
       await image.scrollIntoViewIfNeeded();

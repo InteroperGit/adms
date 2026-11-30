@@ -102,7 +102,7 @@ const { address } = Astro.props;
   }
 
   /* Show the address alongside the contact actions on tablets and desktops. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Keep the address group close to the actions that follow it. */
     :global(.header-address) {
       display: inline-flex;
@@ -116,7 +116,7 @@ const { address } = Astro.props;
   }
 
   /* Restore the larger address text when the desktop header has more room. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Keep the desktop address at its original size. */
     :global(.header-address-value) {
       font-size: 1.125rem;

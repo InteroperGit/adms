@@ -1,3 +1,4 @@
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Check header composition and its scroll, focus, and history-event behavior.
 // @vitest-environment node
 import { readFileSync } from "node:fs";
@@ -76,7 +77,15 @@ async function fixture(hash = "", mobile = true) {
   section.id = "contacts";
   section.scrollIntoView = vi.fn();
   document.body.append(section);
-  dom.window.eval(transpile(script, { target: 9 }));
+  dom.window.eval(
+    transpile(
+      script.replace(
+        /import \{ viewportQueries \} from [^;]+;/,
+        `const viewportQueries = ${JSON.stringify(viewportQueries)};`,
+      ),
+      { target: 9 },
+    ),
+  );
 
   return {
     dom,

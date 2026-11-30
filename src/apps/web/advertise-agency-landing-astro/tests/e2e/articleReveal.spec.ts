@@ -1,3 +1,4 @@
+import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Article reveal preserves initial content and reveals blocks once on scroll.
 import { expect, test } from "./fixtures";
 
@@ -45,7 +46,10 @@ test("article remains visible with reduced motion", async ({ page }) => {
 for (const path of ["/projects/2/", "/services/svetovye-bukvy/"]) {
   for (const effect of ["fade", "slide-up", "off"]) {
     test(`${path} supports ${effect} reveal`, async ({ page }) => {
-      await page.setViewportSize({ width: 800, height: 300 });
+      await page.setViewportSize({
+        width: viewportWidths.tablet,
+        height: viewportHeights.veryShort,
+      });
       await page.route(`**${path}`, async (route) => {
         const response = await route.fetch();
         const body = (await response.text()).replace(

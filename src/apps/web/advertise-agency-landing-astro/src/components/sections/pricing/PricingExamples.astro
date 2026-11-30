@@ -84,15 +84,8 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
     flex-basis: 100%;
   }
 
-  /* Keep a partial next card visible at tablet widths. */
-  @media (min-width: 48rem) {
-    .pricing-examples :global(.card-carousel-track > *) {
-      flex-basis: calc((100% - 1rem) / 2.2);
-    }
-  }
-
-  /* Show two cards and part of the third on wide screens. */
-  @media (min-width: 75rem) {
+  /* Show two cards and part of the third from tablet widths upwards. */
+  @media (--viewport-tablet-up) {
     .pricing-examples :global(.card-carousel-track > *) {
       flex-basis: calc((100% - 2rem) / 2.5);
     }
@@ -122,7 +115,7 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
   }
 
   /* Pair the questions only when each has a useful reading width. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Share space equally between cost factors and next-step guidance. */
     .pricing-guidance {
       grid-template-columns: repeat(2, minmax(0, 1fr));

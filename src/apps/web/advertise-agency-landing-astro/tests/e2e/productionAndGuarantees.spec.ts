@@ -1,3 +1,4 @@
+import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Browser contracts for publication gates and guidance card states.
 import { expect, test } from "./fixtures";
 // prettier-ignore
@@ -18,7 +19,10 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
   browserName,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
 
   const section = page.locator("#production-and-guarantees");
@@ -169,8 +173,8 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
     await viewport.evaluate((node) => getComputedStyle(node).scrollBehavior),
   ).toBe("auto");
 
-  for (const width of [800, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of [viewportWidths.tablet, viewportWidths.desktopSample]) {
+    await page.setViewportSize({ width, height: viewportHeights.desktop });
     await expect(viewport).toBeVisible();
     await expect(controls).toBeHidden();
     expect(
@@ -188,7 +192,10 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
 test("outer carousel cards leave room for their keyboard outline", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   const carousel = page.locator("#production-and-guarantees .card-carousel");
   const viewport = carousel.locator(".card-carousel-viewport");

@@ -1,3 +1,4 @@
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Check the persistent action rail markup and its browser interaction.
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
@@ -97,7 +98,15 @@ it("keeps rail visible across collapse and focus", async () => {
     value: () => viewport,
   });
   dom.window.scrollTo = vi.fn();
-  dom.window.eval(transpile(script, { target: 9 }));
+  dom.window.eval(
+    transpile(
+      script.replace(
+        /import \{ viewportQueries \} from [^;]+;/,
+        `const viewportQueries = ${JSON.stringify(viewportQueries)};`,
+      ),
+      { target: 9 },
+    ),
+  );
 
   expect(host.hidden).toBe(false);
   expect(host.inert).toBe(true);
@@ -182,7 +191,15 @@ it("shows the rail when a desktop header scrolls out of view", async () => {
   Object.defineProperty(dom.window, "matchMedia", {
     value: () => ({ matches: false, addEventListener: vi.fn() }),
   });
-  dom.window.eval(transpile(script, { target: 9 }));
+  dom.window.eval(
+    transpile(
+      script.replace(
+        /import \{ viewportQueries \} from [^;]+;/,
+        `const viewportQueries = ${JSON.stringify(viewportQueries)};`,
+      ),
+      { target: 9 },
+    ),
+  );
 
   expect(host.inert).toBe(true);
   setScrollY(100);

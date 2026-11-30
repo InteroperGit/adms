@@ -114,7 +114,7 @@ const { document, title, showMobileBackLink = false } = Astro.props;
   }
 
   /* Offer a clear return target where primary navigation is in the drawer. */
-  @media (max-width: 63.999rem) {
+  @media (--viewport-below-desktop) {
     /* Align the arrow with a readable, generously sized native link. */
     .legal-back {
       display: inline-flex;

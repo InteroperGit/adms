@@ -70,7 +70,7 @@ const path = direction === "previous" ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7";
   }
 
   /* Use a subdued primary circle for tablet and desktop arrow controls. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     .carousel-control {
       border-radius: 50%;
       background: var(--color-primary);

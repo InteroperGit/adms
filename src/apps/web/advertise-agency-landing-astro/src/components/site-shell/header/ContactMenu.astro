@@ -203,6 +203,11 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
 </div>
 
 <style>
+  /* Hidden tooltip bubbles must not extend the page before interaction. */
+  .contact-menu :global(.tooltip:not(:hover):not(:focus-within)::before) {
+    display: none;
+  }
+
   /* Keep the contact opener square and aligned with the shared controls. */
   .contact-menu-opener {
     display: grid;
@@ -356,7 +361,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
   }
 
   /* Keep the direct-call action exclusive to the mobile contact sheet. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Hide the phone-specific trigger and option on larger layouts. */
     .contact-menu-opener-mobile,
     [data-contact-options] .mobile-call-option {
@@ -534,7 +539,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
   }
 
   /* Use a full-width bottom sheet only in the mobile layout. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     dialog {
       inset: auto 0 0;
       width: 100%;
@@ -582,6 +587,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
 </style>
 
 <script>
+  import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
   const dialog = document.querySelector<HTMLDialogElement>("#contact-menu");
   const callbackDialog =
     document.querySelector<HTMLDialogElement>("#callback-dialog");
@@ -610,7 +616,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       if (!activeOpener || !dialog.open) {
         return;
       }
-      if (window.matchMedia("(max-width: 47.999rem)").matches) {
+      if (window.matchMedia(viewportQueries.mobile).matches) {
         dialog.style.removeProperty("top");
         dialog.style.removeProperty("right");
         return;
@@ -636,7 +642,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
     handle?.addEventListener("pointerdown", (event: PointerEvent) => {
       if (
         event.pointerType === "touch" ||
-        window.matchMedia("(max-width: 47.999rem)").matches
+        window.matchMedia(viewportQueries.mobile).matches
       ) {
         swipeStartY = event.clientY;
       }
@@ -688,7 +694,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
         document
           .querySelector("header")
           ?.setAttribute("data-contact-menu-open", "");
-        if (window.matchMedia("(max-width: 47.999rem)").matches) {
+        if (window.matchMedia(viewportQueries.mobile).matches) {
           dialog.showModal();
         } else {
           dialog.show();

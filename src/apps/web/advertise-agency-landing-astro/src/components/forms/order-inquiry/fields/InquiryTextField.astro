@@ -123,7 +123,7 @@ const id = `inquiry-${name}`;
   }
 
   /* The message occupies the full desktop row. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Long answers need the complete writing width. */
     .inquiry-message {
       grid-column: 1 / -1;

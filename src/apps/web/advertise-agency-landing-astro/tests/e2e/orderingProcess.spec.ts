@@ -1,3 +1,4 @@
+import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Browser contracts for the ordered process and its keyboard states.
 import { blockExternalRequests, expect, test } from "./fixtures";
 
@@ -13,7 +14,10 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
   browserName,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
 
   const carousel = page.locator("#ordering-process .card-carousel");
@@ -32,8 +36,17 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
     page.locator('#ordering-process a[href="/#order-inquiry"]'),
   ).toBeVisible();
 
-  for (const width of [390, 767, 768, 1199, 1200, 1440]) {
-    await page.setViewportSize({ width, height: 844 });
+  for (const width of [
+    viewportWidths.mobileWide,
+    viewportWidths.mobileMax,
+    viewportWidths.tablet,
+    viewportWidths.tabletMax,
+    viewportWidths.desktop,
+    viewportWidths.desktopMax,
+    viewportWidths.desktopWide,
+    viewportWidths.largeDesktop,
+  ]) {
+    await page.setViewportSize({ width, height: viewportHeights.tallPhone });
     const geometry = await viewport.evaluate((node) => {
       const bounds = node.getBoundingClientRect();
       const cardElements = [
@@ -63,6 +76,7 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
           (card) => Math.abs(card.width - cards[0].width) < 1,
         ),
         hasNextPreview: visible.length > fullyVisible.length,
+        fullyVisibleCount: fullyVisible.length,
         iconsAlign: icons.every(
           (icon) =>
             Math.abs(icon.left - icons[0].left) < 1 &&
@@ -78,11 +92,17 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
     expect(geometry.firstCardFits, `first card at ${width}px`).toBe(true);
     expect(geometry.equalWidths, `equal cards at ${width}px`).toBe(true);
     expect(geometry.hasNextPreview, `next preview at ${width}px`).toBe(true);
+    expect(geometry.fullyVisibleCount, `full cards at ${width}px`).toBe(
+      width >= viewportWidths.tablet ? 2 : 1,
+    );
     expect(geometry.iconsAlign, `step icons at ${width}px`).toBe(true);
     expect(geometry.overflowsPage, `page width at ${width}px`).toBe(false);
   }
 
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.desktop,
+  });
   const firstCard = items.first().locator("article");
   const resting = await firstCard.evaluate((card) => {
     const { backgroundColor, borderTopColor, boxShadow } =
@@ -127,7 +147,10 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
   await viewport.press("Home");
   await expect.poll(() => viewport.evaluate((node) => node.scrollLeft)).toBe(0);
 
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.keyboard.press("Tab");
   await viewport.focus();
   await expect(viewport).toBeFocused();
@@ -285,7 +308,10 @@ test("ordering steps remain natively scrollable without JavaScript", async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   await blockExternalRequests(context);
   const page = await context.newPage();
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
 
   const viewport = page.locator("#ordering-process .card-carousel-viewport");

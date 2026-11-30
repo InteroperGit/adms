@@ -1,3 +1,4 @@
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Enhance native gallery links with modal navigation and focus restoration.
 
 interface GalleryItem {
@@ -123,7 +124,7 @@ function initializeGallery(gallery: HTMLElement): void {
   });
 
   const items = tiles.map(readItem);
-  const mobileViewport = window.matchMedia?.("(max-width: 47.999rem)");
+  const mobileViewport = window.matchMedia?.(viewportQueries.mobile);
   let currentIndex = 0;
   let opener: HTMLElement | null = null;
   let previousOverflow = "";

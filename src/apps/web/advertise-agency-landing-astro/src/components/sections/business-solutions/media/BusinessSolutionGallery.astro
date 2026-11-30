@@ -60,7 +60,7 @@ const SOLUTION_GALLERY_ASPECT_RATIO = 2.9;
   }
 
   /* Give mobile solution photos twice their previous displayed height. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Halve the ratio so height doubles at the same available width. */
     .solution-gallery
       :global(.image-carousel[data-layout="panel"] .carousel-slide) {

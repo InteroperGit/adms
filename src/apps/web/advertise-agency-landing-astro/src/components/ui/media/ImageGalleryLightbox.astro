@@ -300,7 +300,7 @@ const firstImage = images[0]?.image;
   }
 
   /* Keep controls beside the image on narrow screens. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     .gallery-lightbox {
       --gallery-thumbnail-width: 5rem;
       padding-right: 0.5rem;

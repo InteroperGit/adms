@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Render optimized responsive media from caller-provided display data.
 import { Image } from "astro:assets";
 import ImageSkeleton from "./ImageSkeleton.astro";
@@ -14,6 +15,13 @@ interface Props extends MediaImage {
   priority?: boolean;
   sizes?: string;
 }
+
+const CARD_WIDE_MIN_WIDTH = "80rem";
+const CARD_WIDE_IMAGE_SIZE = "368px";
+const CARD_TABLET_IMAGE_SIZE = "45vw";
+const CARD_MOBILE_IMAGE_SIZE = "92vw";
+const DEFAULT_DESKTOP_IMAGE_SIZE = "896px";
+const DEFAULT_MOBILE_IMAGE_SIZE = "94vw";
 
 const {
   src,
@@ -32,8 +40,11 @@ const widths = original ? getResponsiveWidths(original.width) : undefined;
 const sizes =
   requestedSizes ??
   (crop === "cover-3:2"
-    ? "(min-width: 80rem) 368px, (min-width: 48rem) 45vw, 92vw"
-    : "(min-width: 64rem) 896px, 94vw");
+    ? `(min-width: ${CARD_WIDE_MIN_WIDTH}) ${CARD_WIDE_IMAGE_SIZE}, ` +
+      `${viewportQueries.tabletUp} ${CARD_TABLET_IMAGE_SIZE}, ` +
+      CARD_MOBILE_IMAGE_SIZE
+    : `${viewportQueries.desktop} ${DEFAULT_DESKTOP_IMAGE_SIZE}, ` +
+      DEFAULT_MOBILE_IMAGE_SIZE);
 const focal = focalPoint ?? { x: 50, y: 50 };
 const mobile = mobileFocalPoint ?? focal;
 const attributes = {

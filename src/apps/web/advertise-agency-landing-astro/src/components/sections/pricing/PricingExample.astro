@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Present one validated scope with image, price context and native actions.
 // The section supplies disclosure/action text; approval filtering happens
 // in the content loader. Local image keys resolve through Astro assets.
@@ -15,12 +16,18 @@ export interface Props {
   inquiry: PricingContent["inquiry"];
 }
 
+const PRICING_WIDE_IMAGE_SIZE = "34vw";
+const PRICING_TABLET_IMAGE_SIZE = "44vw";
+const PRICING_MOBILE_IMAGE_SIZE = "80vw";
+
 const { example, demoPriceLabel, inquiry } = Astro.props;
 const { image, price } = example;
 const headingId = `pricing-${example.id}`;
 // Match image requests to one card in the responsive carousel.
 const sizes =
-  "auto, (min-width: 75rem) 34vw, " + "(min-width: 48rem) 44vw, 80vw";
+  `auto, ${viewportQueries.desktopWide} ${PRICING_WIDE_IMAGE_SIZE}, ` +
+  `${viewportQueries.tabletUp} ${PRICING_TABLET_IMAGE_SIZE}, ` +
+  PRICING_MOBILE_IMAGE_SIZE;
 // Genuine prices keep their reference date and context next to the amount.
 const priceContext =
   price.context === "historical"
@@ -272,7 +279,7 @@ const referenceDate = price.asOf
   }
 
   /* Pair work lists only when a carousel card has enough reading width. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Make scope comparisons compact without shortening their copy. */
     .pricing-scope {
       grid-template-columns: repeat(2, minmax(0, 1fr));

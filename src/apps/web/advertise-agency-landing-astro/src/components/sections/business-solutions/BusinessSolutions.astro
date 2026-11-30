@@ -41,21 +41,21 @@ import { businessSolutions } from "@/content/businessSolutions";
   }
 
   /* Show one card and a preview on phones. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     :global(#business-solutions .card-carousel-list) {
       grid-auto-columns: calc(100% / 1.15);
     }
   }
 
-  /* Match tablet card width to standard desktop and show two full cards. */
-  @media (min-width: 48rem) {
+  /* Show two full cards and part of the next on tablets. */
+  @media (--viewport-tablet-up) {
     :global(#business-solutions .card-carousel-list) {
-      grid-auto-columns: calc((100% - 1rem) / 2.2);
+      grid-auto-columns: calc((100% - 2rem) / 2.5);
     }
   }
 
-  /* Fit three cards and part of the next across wide desktop screens. */
-  @media (min-width: 75rem) {
+  /* Fit three cards and part of the next across desktop screens. */
+  @media (--viewport-desktop) {
     :global(#business-solutions .card-carousel-list) {
       grid-auto-columns: calc((100% - 2rem) / 3.2);
     }

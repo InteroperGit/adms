@@ -163,7 +163,7 @@ const { item } = Astro.props;
   }
 
   /* Compact mobile spacing and preserve complete copy and the bottom gap. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Reduce top padding without changing the gallery's aligned edge. */
     .solution-item {
       --solution-card-vertical-padding: 0.5rem;

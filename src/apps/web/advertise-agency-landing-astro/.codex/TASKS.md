@@ -20,6 +20,9 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Deferred tasks
 
+- [298 - Единые границы адаптивных режимов](../docs/codex/tasks/fixed/2026/11/30/298-unify-responsive-breakpoints.md):
+  fixed; pnpm verify passed (565 E2E passed, 8 skipped).
+
 - [296 - Ошибки SITE_MODE в тестах](../docs/codex/tasks/fixed/2026/11/30/296-site-mode-test-failures.md): выполнена; проверки и браузерная матрица прошли.
 
 - [295 - Инвентаризация daisyUI и задачи на постепенный отказ](../docs/codex/tasks/backlog/295-inventory-daisyui-migration.md): backlog; инвентаризация и подготовка задач миграции.

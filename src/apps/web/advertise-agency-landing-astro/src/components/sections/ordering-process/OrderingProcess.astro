@@ -78,15 +78,8 @@ import OrderingStepCard from "./OrderingStepCard.astro";
     margin-top: var(--site-section-action-space);
   }
 
-  /* Show one full tablet card and a larger preview of the next step. */
-  @media (min-width: 48rem) {
-    :global(.ordering-process .card-carousel-list > li) {
-      flex-basis: calc((100% - 1rem) / 1.8);
-    }
-  }
-
-  /* Show two full desktop cards and a preview of the next step. */
-  @media (min-width: 75rem) {
+  /* Show two full cards and a preview from tablet widths upwards. */
+  @media (--viewport-tablet-up) {
     :global(.ordering-process .card-carousel-list > li) {
       flex-basis: calc((100% - 2rem) / 2.5);
     }

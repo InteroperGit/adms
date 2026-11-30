@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Render configured introduction media with its approved focal points.
 
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
@@ -8,7 +9,13 @@ interface Props {
   photo: PhotoData;
 }
 
+const INTRO_DESKTOP_IMAGE_SIZE = "46vw";
+const INTRO_MOBILE_IMAGE_SIZE = "100vw";
+
 const { photo } = Astro.props;
+const imageSizes =
+  `${viewportQueries.desktop} ${INTRO_DESKTOP_IMAGE_SIZE}, ` +
+  INTRO_MOBILE_IMAGE_SIZE;
 ---
 
 <div class="introduction-photo">
@@ -20,7 +27,7 @@ const { photo } = Astro.props;
     focalPoint={photo.desktopFocalPoint}
     mobileFocalPoint={photo.mobileFocalPoint}
     crop="cover-4:3"
-    sizes="(min-width: 64rem) 46vw, 100vw"
+    sizes={imageSizes}
     priority
   />
 </div>
@@ -43,7 +50,7 @@ const { photo } = Astro.props;
   }
 
   /* Keep the mobile crop active across the stacked tablet layout. */
-  @media (max-width: 63.999rem) {
+  @media (--viewport-below-desktop) {
     .introduction-photo :global(.responsive-image) {
       object-position: var(--mobile-media-position);
     }

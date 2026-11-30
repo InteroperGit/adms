@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Adapt validated service metadata to the shared catalog card presentation.
 // Local service imagery must exist; approval and demo policy stay in content.
 
@@ -11,10 +12,18 @@ export interface Props {
   service: Service;
 }
 
+const SERVICE_WIDE_IMAGE_SIZE = "352px";
+const SERVICE_DESKTOP_IMAGE_SIZE = "30vw";
+const SERVICE_GRID_MIN_WIDTH = "42rem";
+const SERVICE_GRID_IMAGE_SIZE = "46vw";
+const SERVICE_MOBILE_IMAGE_SIZE = "94vw";
+
 const { service } = Astro.props;
 const imageSizes =
-  "(min-width: 75rem) 352px, (min-width: 64rem) 30vw, " +
-  "(min-width: 42rem) 46vw, 94vw";
+  `${viewportQueries.desktopWide} ${SERVICE_WIDE_IMAGE_SIZE}, ` +
+  `${viewportQueries.desktop} ${SERVICE_DESKTOP_IMAGE_SIZE}, ` +
+  `(min-width: ${SERVICE_GRID_MIN_WIDTH}) ${SERVICE_GRID_IMAGE_SIZE}, ` +
+  SERVICE_MOBILE_IMAGE_SIZE;
 const image = service.image
   ? {
       type: "image" as const,

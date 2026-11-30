@@ -1,4 +1,5 @@
 ---
+import { TABLET_MIN_WIDTH_PX } from "@/styles/viewportBreakpoints.mjs";
 // Provide accessible controls and looping behavior for caller-rendered slides.
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { z } from "astro/zod";
@@ -53,7 +54,7 @@ const {
   controls = true,
   dots = true,
   gapPx = 16,
-  hidePreviewBelow = 768,
+  hidePreviewBelow = TABLET_MIN_WIDTH_PX,
 } = Astro.props;
 if (Astro.slots.has("default")) {
   throw new Error(
@@ -293,7 +294,7 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   }
 
   /* Reveal controls only with a desktop pointer or keyboard focus. */
-  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
     /* Hide arrows until the pointer enters the carousel. */
     .cylinder-carousel:not(:hover) :global(.cylinder-arrow) {
       opacity: 0;

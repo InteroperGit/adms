@@ -123,7 +123,7 @@ const { content } = Astro.props;
   }
 
   /* Align the desktop action with the form's left edge. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Keep a stable action width on wider layouts. */
     .inquiry-submit {
       width: fit-content;

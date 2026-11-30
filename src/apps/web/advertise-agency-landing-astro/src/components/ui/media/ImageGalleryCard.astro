@@ -65,7 +65,7 @@ const { image, src } = galleryImage;
   }
 
   /* Mobile tiles do not activate image viewing. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     :global(.gallery-tile) {
       cursor: default;
     }

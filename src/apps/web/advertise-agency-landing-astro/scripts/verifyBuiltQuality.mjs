@@ -127,7 +127,7 @@ for (const file of files) {
       errors.push(`${route}: heading level jumps from h${headings[index]}`);
     }
   });
-  for (const tag of html.matchAll(/<img\b[^>]*>/g)) {
+  for (const tag of html.matchAll(/<img\b(?:"[^"]*"|'[^']*'|[^'">])*>/g)) {
     const image = tag[0];
     const label = attribute(image, "alt");
     const width = Number(attribute(image, "width"));

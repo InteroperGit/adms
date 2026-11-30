@@ -51,7 +51,7 @@ const inputs = [
   }
 
   /* Pair shorter contact fields when labels fit comfortably. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     /* Two columns preserve room for labels and validation text. */
     .inquiry-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));

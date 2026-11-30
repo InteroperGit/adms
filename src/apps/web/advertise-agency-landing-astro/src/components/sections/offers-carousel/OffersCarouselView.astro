@@ -88,7 +88,7 @@ const renderCarousel = options.enabled && items.length > 0;
   }
 
   /* Size tablet cards close to 4:3 while respecting viewport height. */
-  @media (min-width: 48rem) and (max-width: 63.999rem) {
+  @media (--viewport-tablet) {
     .offers-carousel {
       --cylinder-inset-y: 1.6667%;
       height: min(calc(73.174vw - 1.455rem), calc(100svh - 7rem));
@@ -96,14 +96,14 @@ const renderCarousel = options.enabled && items.length > 0;
   }
 
   /* Keep the desktop banner compact in a short viewport. */
-  @media (min-width: 64rem) and (max-height: 30rem) {
+  @media (--viewport-desktop) and (max-height: 30rem) {
     .offers-carousel {
       height: 26.4rem;
     }
   }
 
   /* Fit the carousel between the measured header and bottom navigation. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     .offers-carousel {
       --cylinder-inset-y: 0%;
       min-height: min(

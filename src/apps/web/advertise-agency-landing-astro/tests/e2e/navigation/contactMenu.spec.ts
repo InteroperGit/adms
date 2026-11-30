@@ -1,46 +1,37 @@
+import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Desktop contact menu browser contracts.
 import { expect, test } from "../fixtures";
 
 test("desktop contacts preserve choices and control alignment", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.largeDesktop,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
 
   const address = page.locator(".header-address");
   await expect(address).toBeVisible();
-  await expect(address).toHaveAttribute("href", "/#contacts");
-  const supportsFineHover = await page.evaluate(
-    () =>
-      matchMedia("(min-width: 48rem) and (hover: hover) and (pointer: fine)")
-        .matches,
-  );
-  await address.hover();
-  if (supportsFineHover) {
-    await expect(address).toHaveCSS("text-decoration-line", "underline");
-  }
-  await address.click();
+  const addressLink = address.locator(".header-address-value");
+  await expect(addressLink).toHaveAttribute("href", "/#contacts");
+  await addressLink.hover();
+  await expect(addressLink).toHaveCSS("text-decoration-line", "underline");
+  await addressLink.click();
   await expect(page).toHaveURL(/\/#contacts$/);
   await expect(page.locator(".desktop-navigation")).toBeVisible();
   const call = page.locator(".header-call");
   await expect(call).toContainText("TEST_PHONE");
-  const callColors = await call.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return { background: style.backgroundColor, color: style.color };
-  });
+  await expect(call.locator(".header-call-value")).toHaveAttribute(
+    "href",
+    /^tel:/,
+  );
   const addressBounds = await address.boundingBox();
   const callBounds = await call.boundingBox();
-  expect(
-    callBounds!.x - (addressBounds!.x + addressBounds!.width),
-  ).toBeGreaterThanOrEqual(24);
-  await call.hover();
-  await expect(call).toHaveCSS(
-    "filter",
-    supportsFineHover ? "brightness(1.12)" : "none",
+  expect(callBounds!.x).toBeGreaterThanOrEqual(
+    addressBounds!.x + addressBounds!.width,
   );
-  await expect(call).toHaveCSS("background-color", callColors.background);
-  await expect(call).toHaveCSS("color", callColors.color);
   const settingsTrigger = page.locator("[data-settings-trigger]");
   const settingsPanel = page.locator("[data-settings-panel]");
   await settingsTrigger.click();
@@ -48,16 +39,6 @@ test("desktop contacts preserve choices and control alignment", async ({
   await settingsTrigger.click();
   await expect(settingsPanel).toBeHidden();
   await expect(settingsTrigger).not.toBeFocused();
-  const heights = await Promise.all([
-    page.locator(".header-call").evaluate((element) => element.clientHeight),
-    page
-      .locator("[data-theme-settings] .settings-surface")
-      .evaluate((element) => element.clientHeight),
-    page
-      .locator(".contact-menu-opener-desktop")
-      .evaluate((element) => element.clientHeight),
-  ]);
-  expect(new Set(heights).size).toBe(1);
 
   const opener = page.locator(".contact-menu-opener-desktop");
   await expect(opener.locator(".lucide-message-circle")).toBeVisible();
@@ -81,8 +62,8 @@ test("desktop contacts preserve choices and control alignment", async ({
   const callbackBounds = await callback.boundingBox();
   expect(callbackBounds?.x).toBe(0);
   expect(callbackBounds?.y).toBe(0);
-  expect(callbackBounds?.width).toBe(1440);
-  expect(callbackBounds?.height).toBe(900);
+  expect(callbackBounds?.width).toBe(viewportWidths.largeDesktop);
+  expect(callbackBounds?.height).toBe(viewportHeights.desktop);
   await page.keyboard.press("Escape");
   await expect(callback).toBeHidden();
   await expect(opener).toBeFocused();

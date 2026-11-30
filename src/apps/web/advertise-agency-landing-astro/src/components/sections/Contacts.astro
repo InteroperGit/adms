@@ -20,8 +20,8 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
   background="dark"
   class="[overflow-wrap:anywhere]"
 >
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-    <div class="lg:col-span-1 min-w-0">
+  <div class="contacts-grid grid grid-cols-1 gap-6 items-stretch">
+    <div class="min-w-0">
       <div
         class:list={[
           "contact-panel rounded-[var(--radius-field)] bg-base-100",
@@ -40,7 +40,7 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
         />
       </div>
     </div>
-    <div class="lg:col-span-2 min-w-0">
+    <div class="contacts-map min-w-0">
       <ContactsMap
         enabled={site.integrations.yandexMap.enabled}
         src={site.integrations.yandexMap.src}
@@ -54,6 +54,17 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
 </Section>
 
 <style>
+  /* Place the map beside the contact panel on desktop. */
+  @media (--viewport-desktop) {
+    .contacts-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .contacts-map {
+      grid-column: span 2 / span 2;
+    }
+  }
+
   /* Pad contact details consistently within their panel. */
   .contact-panel {
     padding: clamp(1rem, 2vw, 1.5rem);

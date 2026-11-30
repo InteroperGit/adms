@@ -1,8 +1,9 @@
+import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Browser contracts for responsive pricing example cards.
 import { expect, test } from "./fixtures";
 
 const GEOMETRY_TOLERANCE_PX = 1;
-const DESKTOP_MIN_WIDTH_PX = 1200;
+const DESKTOP_MIN_WIDTH_PX = viewportWidths.desktopWide;
 const MOUSE_DRAG_DISTANCE_PX = 280;
 const MOUSE_DRAG_COUNT = 5;
 const TOUCH_DRAG_DISTANCE_PX = 280;
@@ -11,7 +12,10 @@ const TOUCH_POINTER_ID = 1;
 
 test("hovered pricing card stays inside the carousel", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   const carousel = page.locator("#pricing .card-carousel");
@@ -42,10 +46,21 @@ test("hovered pricing card stays inside the carousel", async ({ page }) => {
     .toBeGreaterThanOrEqual(0);
 });
 
-for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
+for (const width of [
+  viewportWidths.mobileWide,
+  viewportWidths.mobileMax,
+  viewportWidths.tablet,
+  viewportWidths.tabletMax,
+  viewportWidths.desktopMax,
+  DESKTOP_MIN_WIDTH_PX,
+  viewportWidths.largeDesktop,
+]) {
   test(`pricing carousel cards fit at ${width}px`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({
+      width: viewportWidths.mobileWide,
+      height: viewportHeights.tallPhone,
+    });
     await page.goto("/");
     await page
       .locator("#cookie-banner [data-cookie-choice='accepted']")
@@ -66,7 +81,7 @@ for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
     }));
     expect(textSurfaceColors.pricing).toBe(textSurfaceColors.project);
 
-    await page.setViewportSize({ width, height: 844 });
+    await page.setViewportSize({ width, height: viewportHeights.tallPhone });
     await page.mouse.move(0, 0);
     await expect
       .poll(() =>
@@ -120,7 +135,7 @@ for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
     );
     expect(geometry.firstCardFits, `first card at ${width}px`).toBe(true);
     expect(geometry.hasPreview, `next card at ${width}px`).toBe(true);
-    if (width >= DESKTOP_MIN_WIDTH_PX) {
+    if (width >= viewportWidths.tablet) {
       expect(geometry.hasPartialThird, `third card at ${width}px`).toBe(true);
     }
     expect(geometry.pageOverflows, `page width at ${width}px`).toBe(false);
@@ -183,7 +198,10 @@ for (const width of [390, 767, 768, 1199, DESKTOP_MIN_WIDTH_PX, 1440]) {
 
 test("pricing carousel supports keyboard navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   await page.mouse.move(0, 0);
@@ -206,7 +224,10 @@ test("pricing carousel supports keyboard navigation", async ({ page }) => {
 
 test("pricing carousel supports mouse navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   await page.mouse.move(0, 0);
@@ -216,7 +237,10 @@ test("pricing carousel supports mouse navigation", async ({ page }) => {
   const cards = carousel.locator(".pricing-example");
   await expect(cards).toHaveCount(5);
 
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await viewport.evaluate((node) => {
     node.style.scrollBehavior = "auto";
     node.style.scrollSnapType = "none";
@@ -268,7 +292,10 @@ test("pricing carousel supports touch navigation", async ({
 }) => {
   test.skip(browserName !== "chromium", "CDP touch requires Chromium");
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   await page.mouse.move(0, 0);
@@ -353,7 +380,10 @@ test("pricing card preserves hover and focus styles", async ({
   browserName,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   await page.mouse.move(0, 0);
@@ -424,7 +454,10 @@ test("pricing card preserves hover and focus styles", async ({
 });
 
 test("pricing cards remain readable with enlarged text", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.narrow,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
   await page.evaluate(() => {
@@ -449,7 +482,10 @@ test("pricing cards remain readable with enlarged text", async ({ page }) => {
 test("a single pricing card fills the carousel with reduced motion", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
@@ -495,7 +531,10 @@ test.describe("pricing without JavaScript", () => {
   test("the native pricing track scrolls without JavaScript", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({
+      width: viewportWidths.mobileWide,
+      height: viewportHeights.tallPhone,
+    });
     await page.goto("/");
 
     const carousel = page.locator("#pricing .card-carousel");

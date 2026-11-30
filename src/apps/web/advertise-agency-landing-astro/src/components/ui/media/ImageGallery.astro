@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Render neutral image data as native links with optional lightbox enhancement.
 import type { ImageCrop, MediaImage } from "./types";
 import { resolveImage } from "./resolveImage";
@@ -18,6 +19,9 @@ interface Props {
   layout?: "tiles" | "single";
   crop?: ImageCrop;
 }
+
+const GALLERY_TABLET_IMAGE_SIZE = "28rem";
+const GALLERY_MOBILE_IMAGE_SIZE = "86vw";
 
 const {
   images: sourceImages,
@@ -69,7 +73,9 @@ const defaultView =
             index,
             crop,
             priority: index === 0 && priority,
-            sizes: "(min-width: 48rem) 28rem, 86vw",
+            sizes:
+              `${viewportQueries.tabletUp} ${GALLERY_TABLET_IMAGE_SIZE}, ` +
+              GALLERY_MOBILE_IMAGE_SIZE,
           }))}
           label={caption ?? "Галерея изображений"}
           showControls
@@ -118,7 +124,7 @@ const defaultView =
   }
 
   /* Mobile galleries always show tiles without view controls. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     .media-gallery :global(.media-gallery-view-switcher),
     [data-gallery-view="carousel"] .media-gallery-view-carousel {
       display: none;

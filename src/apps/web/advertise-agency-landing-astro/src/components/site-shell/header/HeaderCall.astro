@@ -99,7 +99,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   }
 
   /* Show the call action from tablet width while keeping controls right-aligned. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     :global(.header-call) {
       display: inline-flex;
       justify-content: flex-start;
@@ -109,7 +109,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   }
 
   /* Restore the larger phone text when the desktop header has more room. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Keep the desktop phone number at its original size. */
     :global(.header-call-value) {
       font-size: 1.125rem;

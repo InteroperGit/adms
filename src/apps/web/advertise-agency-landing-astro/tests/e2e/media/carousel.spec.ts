@@ -1,3 +1,4 @@
+import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Verify the reusable carousel through the published offers section.
 import { blockExternalRequests, expect, test } from "../fixtures";
 
@@ -63,17 +64,26 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
       mediaRequests.add(url.pathname + url.search);
     }
   });
-  await page.setViewportSize({ width: 320, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.narrow,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   const carousel = page.locator("#offers cylinder-carousel");
   const slides = carousel.locator("[data-cylinder-slide]");
-  for (const width of [320, 375, 767, 768, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of [
+    viewportWidths.narrow,
+    viewportWidths.mobile,
+    viewportWidths.mobileMax,
+    viewportWidths.tablet,
+    viewportWidths.desktopSample,
+  ]) {
+    await page.setViewportSize({ width, height: viewportHeights.desktop });
     await expect(slides).toHaveCount(8);
     await expect(carousel).toHaveAttribute("data-ready", "true");
     const image = slides.first().locator("img");
     await expect(image).toHaveCSS("object-fit", "contain");
-    const variant = width < 768 ? "mobile" : "desktop";
+    const variant = width < viewportWidths.tablet ? "mobile" : "desktop";
 
     await expect
       .poll(() =>
@@ -136,7 +146,7 @@ test("keeps offer dots and caption plates visible in both themes", async ({
 
     expect(surfaces.dotColor).toBe(surfaces.primaryColor);
     expect(surfaces.arrowColor).toBe(
-      (page.viewportSize()?.width ?? 0) >= 768
+      (page.viewportSize()?.width ?? 0) >= viewportWidths.tablet
         ? "rgb(255, 255, 255)"
         : surfaces.primaryColor,
     );
@@ -150,8 +160,12 @@ test("keeps the mobile offer action above the wrapped dots", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [320, 375, 767]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of [
+    viewportWidths.narrow,
+    viewportWidths.mobile,
+    viewportWidths.mobileMax,
+  ]) {
+    await page.setViewportSize({ width, height: viewportHeights.desktop });
     await page.goto("/");
     const active = page.locator(
       '#offers [data-cylinder-slide][data-active="true"]',
@@ -185,11 +199,17 @@ test("keeps the mobile offer action above the wrapped dots", async ({
 test("keeps large text inside short desktop frames", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const viewports = [
-    { width: 768, height: 900 },
-    { width: 1280, height: 400 },
-    { width: 1440, height: 900 },
+    { width: viewportWidths.tablet, height: viewportHeights.desktop },
+    {
+      width: viewportWidths.desktopSample,
+      height: viewportHeights.shortDesktop,
+    },
+    { width: viewportWidths.largeDesktop, height: viewportHeights.desktop },
   ];
-  await page.setViewportSize({ width: 768, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   const decline = page.locator('[data-cookie-choice="declined"]');
   if (await decline.isVisible()) {
@@ -300,7 +320,10 @@ test("moves existing slides with keyboard and pointer controls", async ({
 
 test("hides desktop arrows outside the carousel", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.desktopSample,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/");
   const carousel = page.locator("#offers cylinder-carousel");
   const next = carousel.locator("[data-cylinder-next]");
@@ -318,7 +341,7 @@ test("hides desktop arrows outside the carousel", async ({ page }) => {
 
 test("touch users can advance to the next offer", async ({ browser }) => {
   const context = await browser.newContext({
-    viewport: { width: 375, height: 812 },
+    viewport: { width: viewportWidths.mobile, height: viewportHeights.phone },
     hasTouch: true,
   });
   await blockExternalRequests(context);
@@ -354,8 +377,13 @@ test("keeps mobile previews hidden and frame within the viewport", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const carousel = page.locator("#offers cylinder-carousel");
-  for (const width of [390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of [
+    viewportWidths.mobileWide,
+    viewportWidths.tablet,
+    viewportWidths.desktop,
+    viewportWidths.largeDesktop,
+  ]) {
+    await page.setViewportSize({ width, height: viewportHeights.desktop });
     await page.goto("/");
     await expect(carousel).toHaveAttribute("data-ready", "true");
     const measurements = await carousel.evaluate((root) => {
@@ -384,7 +412,7 @@ test("keeps mobile previews hidden and frame within the viewport", async ({
     expect(measurements.activeWidth).toBeGreaterThan(0);
     expect(measurements.activeTop).toBeGreaterThanOrEqual(0);
     expect(measurements.activeBottom).toBeLessThanOrEqual(10000);
-    if (width < 768) {
+    if (width < viewportWidths.tablet) {
       expect(measurements.activeWidth).toBe(measurements.frameWidth);
       expect(measurements.frameHeight).toBeLessThanOrEqual(
         measurements.viewportHeight -

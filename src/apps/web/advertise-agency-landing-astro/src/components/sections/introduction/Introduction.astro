@@ -93,7 +93,7 @@ const photo = content.photo;
   }
 
   /* Put supplied work alongside service lettering on larger screens. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Both columns can shrink without forcing long copy off-screen. */
     .introduction-layout.has-photo {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -101,6 +101,6 @@ const photo = content.photo;
   }
 
   /* Stack the photo below copy and use its inspected narrow crop. */
-  @media (max-width: 63.999rem) {
+  @media (--viewport-below-desktop) {
   }
 </style>

@@ -23,7 +23,7 @@ const { items, label } = Astro.props;
 
 <style>
   /* Restore the original guidance grid outside the mobile carousel layout. */
-  @media (min-width: 48rem) {
+  @media (--viewport-tablet-up) {
     .production-guidance :global(.card-carousel-viewport) {
       cursor: auto;
       overflow: visible;

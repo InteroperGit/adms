@@ -82,7 +82,7 @@ import { Menu, X } from "@lucide/astro";
   }
 
   /* Invert the menu trigger only where a desktop pointer is available. */
-  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
     /* Give desktop pointer users the shared inverted button feedback. */
     button:hover {
       border-color: var(--color-primary);
@@ -92,7 +92,7 @@ import { Menu, X } from "@lucide/astro";
   }
 
   /* Keep mobile burger colors steady while the pointer is over or on it. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     /* Prevent default button styles from changing mobile control colors. */
     button:hover,
     button:active {

@@ -20,7 +20,7 @@ const featuredProjects = projects.slice(0, 3);
   background="dark"
 >
   {featuredProjects.length > 0 ? (
-    <div class="grid min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="projects-grid grid min-w-0 grid-cols-1 gap-6">
       {featuredProjects.map((project) => (
         <ProjectCard project={project} />
       ))}
@@ -43,6 +43,21 @@ const featuredProjects = projects.slice(0, 3);
 </Section>
 
 <style>
+  /* Match service card widths and spacing throughout the tablet range. */
+  @media (--viewport-tablet) {
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: clamp(1.5rem, 3vw, 2rem);
+    }
+  }
+
+  /* Use three columns when the desktop layout has room. */
+  @media (--viewport-desktop) {
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   /* Separate the complete catalogue action from the featured cards. */
   .projects-catalog-link {
     display: flex;

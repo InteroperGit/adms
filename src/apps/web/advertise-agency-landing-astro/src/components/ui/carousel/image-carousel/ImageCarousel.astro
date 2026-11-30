@@ -170,7 +170,7 @@ const circles = multiple && options.circles;
   }
 
   /* Keep mobile controls inset while bringing them near the edges. */
-  @media (max-width: 63.999rem) {
+  @media (--viewport-below-desktop) {
     /* Preserve a small gap for the hit area and align its glyph outward. */
     .image-carousel {
       --arrow-inset: clamp(0.5rem, 1.25vw, 0.75rem);
@@ -189,7 +189,7 @@ const circles = multiple && options.circles;
   }
 
   /* Give tablet controls more breathing room than phone controls. */
-  @media (min-width: 30.01rem) and (max-width: 63.999rem) {
+  @media (min-width: 30.01rem) and (--viewport-below-desktop) {
     /* Use a medium inset between the phone and desktop sizes. */
     .image-carousel {
       --arrow-inset: clamp(1rem, 2vw, 1.25rem);

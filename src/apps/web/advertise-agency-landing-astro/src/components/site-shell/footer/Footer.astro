@@ -228,8 +228,9 @@ const footerServices = services.items;
 </footer>
 
 <script>
+  import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
   // Use disclosures only where the footer switches to a mobile stack.
-  const footerMobile = window.matchMedia("(max-width: 37.999rem)");
+  const footerMobile = window.matchMedia(viewportQueries.mobile);
   const footerGroups = document.querySelectorAll<HTMLDetailsElement>(
     "[data-footer-group]",
   );
@@ -392,7 +393,7 @@ const footerServices = services.items;
   }
 
   /* Center larger social controls where the footer stacks into one column. */
-  @media (max-width: 37.999rem) {
+  @media (--viewport-mobile) {
     /* Halve the total mobile gap from the footer edge to its brand. */
     .site-footer {
       padding-block-start: calc(var(--site-section-space) / 2 + 0.375rem);
@@ -570,7 +571,7 @@ const footerServices = services.items;
   }
 
   /* Give the brand, services, agency, and contacts clear columns. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Center the brand group against the neighboring desktop columns. */
     .footer-section:first-child {
       display: flex;
@@ -620,7 +621,7 @@ const footerServices = services.items;
   }
 
   /* Balance columns before the layout has room for the desktop arrangement. */
-  @media (min-width: 38rem) and (max-width: 63.999rem) {
+  @media (--viewport-tablet) {
     /* Add breathing room below the footer's top rule on tablet. */
     .site-footer {
       --footer-tablet-divider-space: 1rem;

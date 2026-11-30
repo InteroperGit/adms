@@ -96,7 +96,7 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
   }
 
   /* Introduce a right-hand image only when readable columns both fit. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* The text keeps slightly more width than the supporting artwork. */
     .opening-with-images {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);

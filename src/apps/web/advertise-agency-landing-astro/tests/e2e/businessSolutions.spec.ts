@@ -1,15 +1,28 @@
+import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Check business solution cards and their nested galleries in a real browser.
 import { expect, test } from "./fixtures";
 
-const WIDTHS = [390, 767, 768, 1199, 1200, 1440];
+const WIDTHS = [
+  viewportWidths.mobileWide,
+  viewportWidths.mobileMax,
+  viewportWidths.tablet,
+  viewportWidths.tabletMax,
+  viewportWidths.desktop,
+  viewportWidths.desktopMax,
+  viewportWidths.desktopWide,
+  viewportWidths.largeDesktop,
+];
 const GEOMETRY_TOLERANCE_PX = 1;
-const MOBILE_MAX_WIDTH_PX = 767;
-const STANDARD_DESKTOP_MAX_WIDTH_PX = 1199;
+const MOBILE_MAX_WIDTH_PX = viewportWidths.mobileMax;
+const TABLET_MAX_WIDTH_PX = viewportWidths.tabletMax;
 
 test("business solutions carousel fits and previews cards", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.mobileWide,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
 
   const carousel = page.locator("#business-solutions .card-carousel");
@@ -18,7 +31,7 @@ test("business solutions carousel fits and previews cards", async ({
   await expect(cards).toHaveCount(4);
 
   for (const width of WIDTHS) {
-    await page.setViewportSize({ width, height: 768 });
+    await page.setViewportSize({ width, height: viewportHeights.tablet });
     const geometry = await viewport.evaluate((node, tolerance) => {
       const viewportBounds = node.getBoundingClientRect();
       const cardBounds = [
@@ -76,11 +89,7 @@ test("business solutions carousel fits and previews cards", async ({
     );
     expect(geometry.hasPreview, `next solution at ${width}px`).toBe(true);
     const expectedCompleteCount =
-      width <= MOBILE_MAX_WIDTH_PX
-        ? 1
-        : width <= STANDARD_DESKTOP_MAX_WIDTH_PX
-          ? 2
-          : 3;
+      width <= MOBILE_MAX_WIDTH_PX ? 1 : width <= TABLET_MAX_WIDTH_PX ? 2 : 3;
     expect(geometry.completeCount, `complete cards at ${width}px`).toBe(
       expectedCompleteCount,
     );
@@ -136,8 +145,8 @@ test("business solution cards fit tablet and desktop viewports", async ({
   page,
 }) => {
   for (const viewportSize of [
-    { width: 1024, height: 768 },
-    { width: 1440, height: 700 },
+    { width: viewportWidths.desktop, height: viewportHeights.tablet },
+    { width: viewportWidths.largeDesktop, height: viewportHeights.compact },
   ]) {
     await page.setViewportSize(viewportSize);
     await page.goto("/");
@@ -170,7 +179,10 @@ test("business solution cards fit tablet and desktop viewports", async ({
 });
 
 test("business solution sections align across cards", async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({
+    width: viewportWidths.desktop,
+    height: viewportHeights.tablet,
+  });
   await page.goto("/");
 
   const alignment = await page
@@ -230,7 +242,10 @@ test("business solution sections align across cards", async ({ page }) => {
 test("nested photo controls stay within the current solution", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({
+    width: viewportWidths.desktop,
+    height: viewportHeights.tablet,
+  });
   await page.goto("/");
 
   const gallery = page.locator("#business-solutions .solution-gallery").first();
@@ -257,7 +272,10 @@ test("zooms inactive gallery artwork and settles the active crop", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({
+    width: viewportWidths.desktop,
+    height: viewportHeights.tablet,
+  });
   await page.goto("/");
 
   const gallery = page.locator("#business-solutions .solution-gallery").first();
@@ -290,7 +308,10 @@ test("zooms inactive gallery artwork and settles the active crop", async ({
 test("business gallery captions stay accessible and images are taller", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({
+    width: viewportWidths.desktop,
+    height: viewportHeights.tablet,
+  });
   await page.goto("/");
 
   const gallery = page.locator("#business-solutions .solution-gallery").first();
@@ -309,7 +330,10 @@ test("business gallery captions stay accessible and images are taller", async ({
 test("business inquiry buttons match the pricing CTA size", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({
+    width: viewportWidths.desktop,
+    height: viewportHeights.tablet,
+  });
   await page.goto("/");
 
   const businessButton = page
@@ -336,7 +360,10 @@ test("business inquiry buttons match the pricing CTA size", async ({
 test("business carousel supports keyboard and reduced motion", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({
+    width: viewportWidths.desktop,
+    height: viewportHeights.tablet,
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
@@ -360,7 +387,10 @@ test("business carousel supports keyboard and reduced motion", async ({
 test("business solution content stays inside narrow enlarged cards", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 844 });
+  await page.setViewportSize({
+    width: viewportWidths.narrow,
+    height: viewportHeights.tallPhone,
+  });
   await page.goto("/");
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
@@ -382,7 +412,10 @@ test.describe("business solutions without JavaScript", () => {
   test("native business carousel scrolls without JavaScript", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({
+      width: viewportWidths.mobileWide,
+      height: viewportHeights.tallPhone,
+    });
     await page.goto("/");
 
     const carousel = page.locator("#business-solutions .card-carousel");

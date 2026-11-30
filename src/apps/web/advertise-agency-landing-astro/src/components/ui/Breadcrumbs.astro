@@ -58,7 +58,7 @@ const { items, current } = Astro.props;
   }
 
   /* Give every breadcrumb its own row on narrow mobile layouts. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     ol {
       flex-direction: column;
       gap: 0;

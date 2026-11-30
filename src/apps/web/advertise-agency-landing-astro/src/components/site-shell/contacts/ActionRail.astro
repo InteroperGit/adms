@@ -118,9 +118,10 @@ const reminderInterval = actionRail.callReminderInterval + "s";
 </button>
 
 <script>
+  import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
   const host = document.querySelector<HTMLElement>("[data-action-rail-host]");
   const header = document.querySelector<HTMLElement>("[data-auto-hide-header]");
-  const mobileViewport = window.matchMedia("(max-width: 47.999rem)");
+  const mobileViewport = window.matchMedia(viewportQueries.mobile);
   const actionGroup = document.querySelector<HTMLElement>(
     "[data-action-rail] .action-rail-group",
   );
@@ -249,7 +250,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Keep the chat control above the persistent mobile section navigation. */
-  @media (max-width: 47.999rem) {
+  @media (--viewport-mobile) {
     .action-rail-host {
       bottom: calc(
         var(--site-mobile-bottom-nav-clearance, 4rem) +
@@ -495,7 +496,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Keep hover and focus labels off compact mobile and tablet screens. */
-  @media (max-width: 63.999rem) {
+  @media (--viewport-below-desktop) {
     /* Avoid sticky touch hover states and extra labels on narrow screens. */
     :global(.action-rail-button[data-tooltip]::after) {
       display: none;
@@ -548,7 +549,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Hide the phone action when desktop navigation takes over. */
-  @media (min-width: 64rem) {
+  @media (--viewport-desktop) {
     /* Remove the hidden link from the visual and keyboard focus order. */
     :global(.action-rail-button-call) {
       display: none;

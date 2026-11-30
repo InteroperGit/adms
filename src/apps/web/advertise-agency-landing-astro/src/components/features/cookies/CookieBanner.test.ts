@@ -1,3 +1,4 @@
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Exercise cookie choices, storage failures, and observer cleanup in jsdom.
 // @vitest-environment node
 import { readFileSync } from "node:fs";
@@ -60,7 +61,15 @@ async function setup(
   Object.defineProperty(dom.window, "ResizeObserver", {
     value: observerAvailable ? ResizeObserverMock : undefined,
   });
-  dom.window.eval(transpile(script, { target: 9 }));
+  dom.window.eval(
+    transpile(
+      script.replace(
+        /import \{ viewportQueries \} from [^;]+;/,
+        `const viewportQueries = ${JSON.stringify(viewportQueries)};`,
+      ),
+      { target: 9 },
+    ),
+  );
 
   return {
     dom,

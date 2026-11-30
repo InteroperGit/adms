@@ -1,4 +1,5 @@
 ---
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Provide the shared semantic structure and presentation for catalog cards.
 // Domain components pass validated copy, media, metadata and native routes.
 
@@ -23,14 +24,21 @@ export interface Props {
   actionAttributes?: HTMLAttributes<"a">;
 }
 
+const CATALOG_WIDE_IMAGE_SIZE = "363px";
+const CATALOG_DESKTOP_IMAGE_SIZE = "30vw";
+const CATALOG_TABLET_IMAGE_SIZE = "46vw";
+const CATALOG_MOBILE_IMAGE_SIZE = "94vw";
+
 const {
   title,
   titleId,
   description,
   href,
   image,
-  imageSizes = "(min-width: 75rem) 363px, (min-width: 64rem) 30vw, " +
-    "(min-width: 48rem) 46vw, 94vw",
+  imageSizes = `${viewportQueries.desktopWide} ${CATALOG_WIDE_IMAGE_SIZE}, ` +
+    `${viewportQueries.desktop} ${CATALOG_DESKTOP_IMAGE_SIZE}, ` +
+    `${viewportQueries.tabletUp} ${CATALOG_TABLET_IMAGE_SIZE}, ` +
+    CATALOG_MOBILE_IMAGE_SIZE,
   category,
   metadata,
   actionLabel = "Подробнее",

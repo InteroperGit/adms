@@ -9,6 +9,15 @@ to a shared token needs review across its consumers and both themes.
 
 ## Responsive and readable interfaces
 
+Use `src/styles/viewportBreakpoints.mjs` for viewport modes: mobile below 835px,
+tablet from 835px to below 1024px, and desktop from 1024px. Use
+`--viewport-mobile`, `--viewport-tablet`, `--viewport-desktop`,
+`--viewport-tablet-up` or `--viewport-below-desktop` in CSS media rules; the
+build expands these aliases. Import `viewportQueries` for browser logic and
+image attributes. Use `--viewport-desktop-wide` or `desktopWide` from 1200px for
+wide desktop layouts. Component-specific layout and image slot thresholds may
+remain local when they do not represent a viewport mode.
+
 Let content determine height. Support long and unbroken text, narrow and short
 viewports, enlarged text and browser zoom without clipping controls or hiding
 information. Use readable measures and consistent spacing; avoid truncation

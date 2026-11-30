@@ -1,3 +1,4 @@
+import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Comparison data has one accessible view and a keyboard scroll fallback.
 import { expect, test } from "../fixtures";
 
@@ -5,9 +6,13 @@ for (const javaScriptEnabled of [true, false]) {
   test.describe(`comparison with JavaScript ${javaScriptEnabled}`, () => {
     test.use({ javaScriptEnabled });
 
-    for (const width of [320, 768, 1440]) {
+    for (const width of [
+      viewportWidths.narrow,
+      viewportWidths.tablet,
+      viewportWidths.largeDesktop,
+    ]) {
       test(`one readable representation at ${width}px`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 900 });
+        await page.setViewportSize({ width, height: viewportHeights.desktop });
         await page.goto("/projects/1/");
         const block = page.locator(".content-table").first();
         const table = block.locator("table");
@@ -22,7 +27,7 @@ for (const javaScriptEnabled of [true, false]) {
           ...labels,
         ]);
 
-        if (width < 768) {
+        if (width < viewportWidths.tablet) {
           await expect(table).toBeHidden();
           await expect(stack).toBeVisible();
           await expect(block.getByRole("table")).toHaveCount(0);
@@ -34,7 +39,9 @@ for (const javaScriptEnabled of [true, false]) {
           await expect(block.getByRole("cell")).toHaveCount(16);
         }
 
-        const row = block.locator(width < 768 ? "dl" : "tbody tr").first();
+        const row = block
+          .locator(width < viewportWidths.tablet ? "dl" : "tbody tr")
+          .first();
         await row.focus();
         await expect(row).toBeFocused();
         await expect(row).toHaveCSS("outline-style", "solid");
@@ -57,7 +64,10 @@ for (const javaScriptEnabled of [true, false]) {
 test("wide comparison scrolls with native keyboard arrows", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 768, height: 900 });
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.desktop,
+  });
   await page.goto("/projects/1/");
   const region = page.locator(".content-table .table-scroll").first();
   expect(
