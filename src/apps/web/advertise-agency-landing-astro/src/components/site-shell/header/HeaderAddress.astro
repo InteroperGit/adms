@@ -84,7 +84,7 @@ const { address } = Astro.props;
   /* Emphasize the complete address without visual truncation. */
   :global(.header-address-value) {
     color: #151515;
-    font-size: 1.125rem;
+    font-size: 0.875rem;
     font-weight: 600;
   }
 
@@ -101,8 +101,8 @@ const { address } = Astro.props;
     outline-offset: 3px;
   }
 
-  /* Show the address only when the wide desktop row can fit its value. */
-  @media (min-width: 64rem) {
+  /* Show the address alongside the contact actions on tablets and desktops. */
+  @media (min-width: 48rem) {
     /* Keep the address group close to the actions that follow it. */
     :global(.header-address) {
       display: inline-flex;
@@ -112,6 +112,14 @@ const { address } = Astro.props;
       gap: 1rem;
       margin-inline-start: auto;
       margin-inline-end: var(--header-contact-spacing);
+    }
+  }
+
+  /* Restore the larger address text when the desktop header has more room. */
+  @media (min-width: 64rem) {
+    /* Keep the desktop address at its original size. */
+    :global(.header-address-value) {
+      font-size: 1.125rem;
     }
   }
 </style>

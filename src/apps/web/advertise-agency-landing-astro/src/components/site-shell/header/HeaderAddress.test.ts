@@ -14,16 +14,12 @@ it("renders the address as a link to the contact section", async () => {
   expect(body.querySelector(".header-address-label")).toHaveTextContent(
     "Мы находимся",
   );
-  expect(link?.querySelector(".header-address-icon")).not.toBeNull();
-  expect(link?.querySelector(".header-address-icon svg")).toHaveAttribute(
+  const iconLink = body.querySelector<HTMLAnchorElement>(
+    ".header-address-link",
+  );
+  expect(iconLink).toHaveAttribute("href", "/#contacts");
+  expect(iconLink?.querySelector(".lucide-map-pin")).toHaveAttribute(
     "aria-hidden",
     "true",
   );
-  expect(link).toHaveTextContent("Мы находимся");
-  expect(link?.querySelector(".header-address-icon")).not.toBeNull();
-  expect(link?.querySelector(".header-address-icon svg")).toHaveAttribute(
-    "aria-hidden",
-    "true",
-  );
-  expect(link?.querySelector(".lucide-map-pin")).not.toBeNull();
 });

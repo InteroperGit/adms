@@ -81,6 +81,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
   /* Show compact header controls from tablet width upward. */
   @media (min-width: 48rem) {
     .header-layout {
+      --header-contact-spacing: 0.5rem;
       min-height: 5rem;
     }
 
@@ -155,6 +156,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
   @media (min-width: 64rem) {
     /* Give desktop controls one aligned row above the separate navigation. */
     .header-layout {
+      --header-contact-spacing: 1.5rem;
       flex-wrap: nowrap;
     }
   }
