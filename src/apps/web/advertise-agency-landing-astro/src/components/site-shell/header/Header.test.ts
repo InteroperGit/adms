@@ -111,7 +111,7 @@ it("composes navigation, settings, menu, and brand children", async () => {
   expect(
     header?.querySelector(".header-address .lucide-map-pin"),
   ).not.toBeNull();
-  expect(header?.querySelector(".header-call")).toHaveAttribute(
+  expect(header?.querySelector(".header-call-value")).toHaveAttribute(
     "href",
     `tel:${site.company.contacts.phone.replace(/\s/g, "")}`,
   );

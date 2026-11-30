@@ -7,6 +7,8 @@ verification.
 
 ## Active tasks
 
+- [297 - Переделать блоки адреса и звонка](../docs/codex/tasks/todo/297-redesign-header-contact-components.md):
+  implementation complete; final verification in progress.
 
 
 

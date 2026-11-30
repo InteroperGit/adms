@@ -1,0 +1,46 @@
+---
+interface Props {
+  text: string;
+  position?: "top" | "bottom" | "left" | "right";
+}
+
+const { text, position = "top" } = Astro.props;
+---
+
+<div
+  class:list={["tooltip", `tooltip-${position}`]}
+  data-tip={text}
+  data-smart-tooltip
+  data-tooltip-position={position}
+>
+  <slot />
+</div>
+
+<script>
+  const TOOLTIP_VIEWPORT_MARGIN = 48;
+  const tooltips = document.querySelectorAll<HTMLElement>(
+    "[data-smart-tooltip]",
+  );
+
+  tooltips.forEach((tooltip) => {
+    const updatePlacement = () => {
+      if (tooltip.dataset.tooltipPosition !== "top") {
+        return;
+      }
+
+      const trigger = tooltip.firstElementChild;
+      if (!(trigger instanceof HTMLElement)) {
+        return;
+      }
+
+      const shouldFlip =
+        trigger.getBoundingClientRect().top < TOOLTIP_VIEWPORT_MARGIN;
+      tooltip.classList.toggle("tooltip-top", !shouldFlip);
+      tooltip.classList.toggle("tooltip-bottom", shouldFlip);
+    };
+
+    tooltip.addEventListener("pointerenter", updatePlacement);
+    tooltip.addEventListener("focusin", updatePlacement);
+    window.addEventListener("resize", updatePlacement);
+  });
+</script>

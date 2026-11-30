@@ -4,6 +4,7 @@
 // Keep popup positioning and focus dismissal within the header boundary.
 import ThemeToggle from "./ThemeToggle.astro";
 import { Settings as SettingsIcon } from "@lucide/astro";
+import Tooltip from "@/components/ui/Tooltip.astro";
 ---
 
 {/* Keep popup positioning and focus dismissal within the header boundary. */}
@@ -13,22 +14,23 @@ import { Settings as SettingsIcon } from "@lucide/astro";
   data-theme-control
   data-theme-settings
 >
-  <button
-    type="button"
-    class="settings-trigger"
-    aria-label="Настройки"
-    title="Настройки"
-    aria-expanded="false"
-    aria-controls="theme-settings-panel"
-    data-settings-trigger
-  >
-    <span class="settings-surface btn btn-sm site-button">
-      <SettingsIcon
-        size={20}
-        aria-hidden="true"
-      />
-    </span>
-  </button>
+  <Tooltip text="Настройки">
+    <button
+      type="button"
+      class="settings-trigger"
+      aria-label="Настройки"
+      aria-expanded="false"
+      aria-controls="theme-settings-panel"
+      data-settings-trigger
+    >
+      <span class="settings-surface btn btn-sm site-button">
+        <SettingsIcon
+          size={20}
+          aria-hidden="true"
+        />
+      </span>
+    </button>
+  </Tooltip>
   {/* Keep preferences hidden until the trigger expands this bounded popup. */}
   <div
     id="theme-settings-panel"
