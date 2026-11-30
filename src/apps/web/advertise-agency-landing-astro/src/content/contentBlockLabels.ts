@@ -14,5 +14,6 @@ export const contentBlockTypeLabels: Record<ContentBlock["type"], string> = {
   video: "Видео",
   "order-form": "Форма заказа",
   quote: "Цитата",
+  callout: "Врезка",
   footnote: "Сноска",
 };

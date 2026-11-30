@@ -111,6 +111,12 @@ export interface OrderFormBlock extends ContentBlockMeta {
   enabled?: boolean;
 }
 
+export interface CalloutBlock extends ContentBlockMeta {
+  type: "callout";
+  variant: "important" | "tip" | "warning" | "takeaway";
+  text: string;
+}
+
 export interface QuoteBlock extends ContentBlockMeta {
   type: "quote";
   text: string;
@@ -138,4 +144,5 @@ export type ContentBlock =
   | VideoBlock
   | OrderFormBlock
   | QuoteBlock
+  | CalloutBlock
   | FootnoteBlock;

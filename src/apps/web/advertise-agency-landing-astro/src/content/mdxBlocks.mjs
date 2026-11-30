@@ -13,6 +13,7 @@ export const blockComponentTypes = Object.freeze({
   VideoBlock: "video",
   OrderFormBlock: "order-form",
   QuoteBlock: "quote",
+  CalloutBlock: "callout",
   FootnoteBlock: "footnote",
 });
 
@@ -28,7 +29,9 @@ function plainText(node) {
 }
 
 function inlineFragments(node) {
-  if (node.type === "text") return [{ type: "text", text: node.value }];
+  if (node.type === "text") {
+    return [{ type: "text", text: node.value }];
+  }
   const type = { strong: "strong", emphasis: "em" }[node.type];
   if (type) {
     return [

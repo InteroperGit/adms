@@ -99,5 +99,11 @@
     "type": "table-of-contents",
     "id": "contents",
     "title": "Contents"
+  },
+  {
+    "type": "callout",
+    "id": "callout-example",
+    "variant": "important",
+    "text": "A key thought."
   }
 ]

@@ -160,3 +160,25 @@ it("omits the contents navigation without visible H2 or H3 headings", async () =
   });
   expect(body.querySelector("nav[aria-label='Содержание']")).toBeNull();
 });
+
+it("renders labelled callouts without adding headings to the contents", async () => {
+  const variants = ["important", "tip", "warning", "takeaway"] as const;
+  const body = await render(ContentBlocks, {
+    blocks: [
+      { type: "table-of-contents" },
+      { type: "heading", level: 2, text: "Overview" },
+      ...variants.map((variant) => ({
+        type: "callout" as const,
+        variant,
+        text: "Thought",
+      })),
+    ],
+  });
+  expect(
+    Array.from(body.querySelectorAll(".callout-label"), (item) =>
+      item.textContent?.trim(),
+    ),
+  ).toEqual(["Важно", "Совет", "Внимание", "Главная мысль"]);
+  expect(body.querySelectorAll("nav a")).toHaveLength(1);
+  expect(body.querySelectorAll(".callout [aria-hidden=true]")).toHaveLength(4);
+});

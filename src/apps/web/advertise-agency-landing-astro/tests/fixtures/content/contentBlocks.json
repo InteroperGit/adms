@@ -1,20 +1,47 @@
 [
-  { "type": "heading", "id": "intro", "level": 2, "text": "Fixture heading" },
-  { "type": "table-of-contents", "title": "Contents" },
+  {
+    "type": "heading",
+    "id": "intro",
+    "level": 2,
+    "text": "Fixture heading"
+  },
+  {
+    "type": "table-of-contents",
+    "title": "Contents"
+  },
   {
     "type": "paragraph",
     "paragraphs": ["Read https://example.test/guide and javascript:alert(1)."]
   },
-  { "type": "ordered-list", "items": ["First", "Second"] },
-  { "type": "unordered-list", "items": ["Alpha", "Beta"] },
+  {
+    "type": "ordered-list",
+    "items": ["First", "Second"]
+  },
+  {
+    "type": "unordered-list",
+    "items": ["Alpha", "Beta"]
+  },
   {
     "type": "table",
     "caption": "Fixture comparison",
     "columns": [
-      { "key": "name", "label": "Name" },
-      { "key": "amount", "label": "Amount" }
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "amount",
+        "label": "Amount"
+      }
     ],
-    "rows": [{ "cells": ["A", "12"] }, { "cells": ["B", "24"] }]
+    "rows": [
+      {
+        "cells": ["A", "12"]
+      },
+      {
+        "cells": ["B", "24"]
+      }
+    ]
   },
   {
     "type": "chart",
@@ -26,8 +53,14 @@
       {
         "name": "Reach",
         "points": [
-          { "label": "Jan", "value": 12 },
-          { "label": "Feb", "value": 24 }
+          {
+            "label": "Jan",
+            "value": 12
+          },
+          {
+            "label": "Feb",
+            "value": 24
+          }
         ]
       }
     ]
@@ -40,16 +73,32 @@
     "width": 800,
     "height": 450,
     "caption": "Fixture image caption",
-    "focalPoint": { "x": 20, "y": 30 },
-    "mobileFocalPoint": { "x": 40, "y": 50 }
+    "focalPoint": {
+      "x": 20,
+      "y": 30
+    },
+    "mobileFocalPoint": {
+      "x": 40,
+      "y": 50
+    }
   },
   {
     "type": "image-gallery",
     "id": "gallery",
     "caption": "Fixture gallery",
     "images": [
-      { "src": "/media/one.jpg", "alt": "One", "width": 400, "height": 300 },
-      { "src": "/media/two.jpg", "alt": "Two", "width": 400, "height": 300 }
+      {
+        "src": "/media/one.jpg",
+        "alt": "One",
+        "width": 400,
+        "height": 300
+      },
+      {
+        "src": "/media/two.jpg",
+        "alt": "Two",
+        "width": 400,
+        "height": 300
+      }
     ]
   },
   {
@@ -81,5 +130,10 @@
     "id": "form",
     "formId": "general-inquiry",
     "context": "project"
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "A useful tip."
   }
 ]

@@ -8,6 +8,7 @@ import {
   getVisibleBlocks,
   hasDemoBlocks,
 } from "@/validation/policies/blockPublication";
+import CalloutBlock from "./blocks/CalloutBlock.astro";
 import ChartBlock from "./blocks/ChartBlock.astro";
 import FootnoteBlock from "./blocks/FootnoteBlock.astro";
 import HeadingBlock from "./blocks/HeadingBlock.astro";
@@ -146,6 +147,7 @@ const wrapperId = (block: ContentBlock) =>
         />
       )}
       {block.type === "quote" && <QuoteBlock block={block} />}
+      {block.type === "callout" && <CalloutBlock block={block} />}
       {block.type === "footnote" && <FootnoteBlock block={block} />}
     </div>
   ))}

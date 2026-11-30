@@ -1,13 +1,39 @@
 [
-  { "type": "heading", "level": 2, "text": "Heading", "id": "heading" },
-  { "type": "table-of-contents", "title": "Contents" },
-  { "type": "paragraph", "paragraphs": ["Paragraph"] },
-  { "type": "ordered-list", "items": ["One"] },
-  { "type": "unordered-list", "items": ["One"] },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Heading",
+    "id": "heading"
+  },
+  {
+    "type": "table-of-contents",
+    "title": "Contents"
+  },
+  {
+    "type": "paragraph",
+    "paragraphs": ["Paragraph"]
+  },
+  {
+    "type": "ordered-list",
+    "items": ["One"]
+  },
+  {
+    "type": "unordered-list",
+    "items": ["One"]
+  },
   {
     "type": "table",
-    "columns": [{ "key": "name", "label": "Name" }],
-    "rows": [{ "cells": ["Value"] }]
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      }
+    ],
+    "rows": [
+      {
+        "cells": ["Value"]
+      }
+    ]
   },
   {
     "type": "chart",
@@ -15,7 +41,12 @@
     "series": [
       {
         "name": "Series",
-        "points": [{ "label": "Jan", "value": 1 }]
+        "points": [
+          {
+            "label": "Jan",
+            "value": 1
+          }
+        ]
       }
     ]
   },
@@ -44,7 +75,24 @@
     "width": 16,
     "height": 9
   },
-  { "type": "order-form", "formId": "general-inquiry", "context": "project" },
-  { "type": "quote", "text": "Quote" },
-  { "type": "footnote", "text": "Note", "targetId": "heading" }
+  {
+    "type": "order-form",
+    "formId": "general-inquiry",
+    "context": "project"
+  },
+  {
+    "type": "quote",
+    "text": "Quote"
+  },
+  {
+    "type": "footnote",
+    "text": "Note",
+    "targetId": "heading"
+  },
+  {
+    "type": "callout",
+    "id": "callout-example",
+    "variant": "important",
+    "text": "A key thought."
+  }
 ]

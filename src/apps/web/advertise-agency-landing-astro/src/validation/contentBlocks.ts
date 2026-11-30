@@ -1,5 +1,6 @@
-import { z } from "astro/zod";
+﻿import { z } from "astro/zod";
 import type {
+  CalloutBlock,
   ChartBlock,
   ContentBlock,
   ContentBlockProvenance,
@@ -60,6 +61,9 @@ const meta = {
   status: z.enum(["draft", "demo", "published"]).optional(),
 };
 
+const FIRST_PRINTABLE_ASCII = 32;
+const DELETE_ASCII = 127;
+
 const inlineFragment = z.discriminatedUnion("type", [
   z.object({ type: z.literal("text"), text }).strict(),
   z.object({ type: z.literal("strong"), text }).strict(),
@@ -75,7 +79,10 @@ const inlineFragment = z.discriminatedUnion("type", [
             ["http:", "https:"].includes(url.protocol) &&
             !url.username &&
             !url.password &&
-            !/[\u0000-\u001f\u007f]/u.test(value)
+            !Array.from(value).some((char) => {
+              const code = char.charCodeAt(0);
+              return code < FIRST_PRINTABLE_ASCII || code === DELETE_ASCII;
+            })
           );
         } catch {
           return false;
@@ -268,6 +275,15 @@ export const orderFormBlock = z
     }
   });
 
+export const calloutBlock = z
+  .object({
+    ...meta,
+    type: z.literal("callout"),
+    variant: z.enum(["important", "tip", "warning", "takeaway"]),
+    text,
+  })
+  .strict();
+
 export const quoteBlock = z
   .object({
     ...meta,
@@ -301,6 +317,7 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
   videoBlock,
   orderFormBlock,
   quoteBlock,
+  calloutBlock,
   footnoteBlock,
 ]);
 
@@ -388,4 +405,8 @@ export type QuoteBlockContract = AssertContract<
 >;
 export type FootnoteBlockContract = AssertContract<
   SameContract<z.output<typeof footnoteBlock>, FootnoteBlock>
+>;
+
+export type CalloutBlockContract = AssertContract<
+  SameContract<z.output<typeof calloutBlock>, CalloutBlock>
 >;

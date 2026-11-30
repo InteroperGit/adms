@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import f from "../../tests/fixtures/content/contentBlockBoundaries.json";
 import type { ContentBlock } from "../types/contentBlocks";
 import {
+  calloutBlock,
   chartBlock,
   contentBlockSchema,
   contentBlocksSchema,
@@ -49,6 +50,7 @@ describe("content block contracts", () => {
     ["video", videoBlock],
     ["order form", orderFormBlock],
     ["quote", quoteBlock],
+    ["callout", calloutBlock],
     ["footnote", footnoteBlock],
   ] as const)("accepts a valid %s", (_name, schema) => {
     const block = blocks.find((item) => schema.safeParse(item).success);
@@ -70,6 +72,8 @@ describe("content block boundaries", () => {
     { type: "video", src: "/a.txt", alt: "Video", width: 1, height: 1 },
     { type: "order-form", formId: "missing", context: "project" },
     { type: "quote", text: "" },
+    { type: "callout", variant: "important", text: " " },
+    { type: "callout", variant: "unknown", text: "Text" },
     { type: "footnote", text: "Note", targetId: "bad id" },
   ])("rejects an invalid block: $type", (block) => {
     expect(contentBlockSchema.safeParse(block).success).toBe(false);
@@ -214,3 +218,13 @@ describe("content block boundaries", () => {
     }
   });
 });
+
+it.each(["important", "tip", "warning", "takeaway"])(
+  "accepts callout variant %s",
+  (variant) => {
+    expect(
+      calloutBlock.safeParse({ type: "callout", variant, text: "Text" })
+        .success,
+    ).toBe(true);
+  },
+);

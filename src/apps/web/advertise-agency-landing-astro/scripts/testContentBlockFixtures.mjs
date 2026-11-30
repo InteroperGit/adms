@@ -74,6 +74,7 @@ const expected = new Set([
   "image-gallery",
   "order-form",
   "quote",
+  "callout",
   "footnote",
 ]);
 

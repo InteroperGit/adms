@@ -22,6 +22,7 @@ it("provides the expected Russian label for every fixture block type", () => {
     video: "Видео",
     "order-form": "Форма заказа",
     quote: "Цитата",
+    callout: "Врезка",
     footnote: "Сноска",
   });
 });
