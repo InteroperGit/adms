@@ -113,6 +113,11 @@ const { address } = Astro.props;
       margin-inline-start: auto;
       margin-inline-end: var(--header-contact-spacing);
     }
+
+    /* Keep the contact label compact on larger screens. */
+    :global(.header-address-label) {
+      font-size: 0.875rem;
+    }
   }
 
   /* Restore the larger address text when the desktop header has more room. */
@@ -129,9 +134,16 @@ const { address } = Astro.props;
       line-height: 1.2;
     }
 
+    /* Align the smaller label with the top edge of the icon. */
+    :global(.header-address-label) {
+      line-height: 1;
+      transform: translateY(0.6em);
+    }
+
     /* Keep the desktop address at its original size. */
     :global(.header-address-value) {
       font-size: 1.125rem;
+      transform: translateY(0.4em);
     }
   }
 </style>
