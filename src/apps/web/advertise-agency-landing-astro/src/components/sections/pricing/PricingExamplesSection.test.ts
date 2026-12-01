@@ -1,7 +1,7 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { visiblePricingExamples } from "@/content/pricing";
-import Component from "./PricingExamples.astro";
+import Component from "./PricingExamplesSection.astro";
 import { render } from "../../../../tests/helpers/render";
 
 vi.mock("@/content/pricing", () => ({

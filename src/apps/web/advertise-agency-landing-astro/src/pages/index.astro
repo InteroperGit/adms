@@ -1,35 +1,35 @@
----
+﻿---
 // Compose the homepage in editorial order inside the shared site layout.
 // Alternate surfaces by rendered section order, including optional offers.
 // Each section owns its content and any narrowly scoped browser behavior.
 
 import Layout from "@/layouts/Layout.astro";
 import { site } from "@/content/site";
-import About from "@/components/sections/about/About.astro";
-import Services from "@/components/sections/Services.astro";
+import About from "@/components/sections/about/AboutSection.astro";
+import Services from "@/components/sections/services/ServicesSection.astro";
 // prettier-ignore
 import Introduction from
-  "@/components/sections/introduction/Introduction.astro";
+  "@/components/sections/introduction/IntroductionSection.astro";
 // prettier-ignore
 import OffersCarousel from
-  "@/components/sections/offers-carousel/OffersCarousel.astro";
-import Projects from "@/components/sections/Projects.astro";
+  "@/components/sections/offers-carousel/OffersCarouselSection.astro";
+import Projects from "@/components/sections/projects/ProjectsSection.astro";
 // prettier-ignore
 import PricingExamples
-  from "@/components/sections/pricing/PricingExamples.astro";
+  from "@/components/sections/pricing/PricingExamplesSection.astro";
 // prettier-ignore
 import OrderingProcess from
-  "@/components/sections/ordering-process/OrderingProcess.astro";
+  "@/components/sections/ordering-process/OrderingProcessSection.astro";
 // prettier-ignore
 import ProductionAndGuarantees from
-"@/components/sections/production-and-guarantees/ProductionAndGuarantees.astro";
-import Reviews from "@/components/sections/Reviews.astro";
+"@/components/sections/production-and-guarantees/ProductionAndGuaranteesSection.astro";
+import Reviews from "@/components/sections/reviews/ReviewsSection.astro";
 import FaqSection from "@/components/sections/faq/FaqSection.astro";
 // prettier-ignore
 import BusinessSolutions from
-  "@/components/sections/business-solutions/BusinessSolutions.astro";
-import Contacts from "@/components/sections/Contacts.astro";
-import OrderInquiry from "@/components/sections/OrderInquiry.astro";
+  "@/components/sections/business-solutions/BusinessSolutionsSection.astro";
+import Contacts from "@/components/sections/contacts/ContactsSection.astro";
+import OrderInquiry from "@/components/sections/order-inquiry/OrderInquirySection.astro";
 import { homeSections } from "@/content/home";
 
 const sectionComponents = {

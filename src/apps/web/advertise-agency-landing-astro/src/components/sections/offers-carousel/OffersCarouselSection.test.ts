@@ -1,6 +1,6 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
-import Component from "./OffersCarousel.astro";
+import Component from "./OffersCarouselSection.astro";
 import { render } from "../../../../tests/helpers/render";
 
 const visibility = vi.hoisted(() => ({ enabled: true }));

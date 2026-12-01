@@ -1,7 +1,7 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./About.astro";
+import Component from "./AboutSection.astro";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders agency copy, actions and supplied statistics", async () => {
@@ -38,7 +38,8 @@ it.each([
     vi.resetModules();
 
     try {
-      const { default: AboutWithoutImages } = await import("./About.astro");
+      const { default: AboutWithoutImages } =
+        await import("./AboutSection.astro");
       const body = await render(AboutWithoutImages, {});
       const row = body.querySelector(".opening-row");
 
@@ -79,7 +80,7 @@ it("renders enabled media regardless of publication status", async () => {
   }));
   vi.resetModules();
   try {
-    const { default: About } = await import("./About.astro");
+    const { default: About } = await import("./AboutSection.astro");
     const body = await render(About, {});
     expect(body.querySelector('[data-item-id="1"]')).not.toBeNull();
     expect(body.querySelector('[data-item-id="2"]')).not.toBeNull();
