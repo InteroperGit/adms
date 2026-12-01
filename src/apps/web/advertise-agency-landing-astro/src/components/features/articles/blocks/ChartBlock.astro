@@ -1,6 +1,7 @@
 ---
 // Render a responsive chart with a semantic, expandable data fallback.
 import type { ChartBlock as ChartBlockType } from "@/types/contentBlocks";
+import ArticleSource from "../common/ArticleSource.astro";
 
 interface Props {
   block: ChartBlockType;
@@ -100,6 +101,7 @@ const labels = [
       </table>
     </div>
   </details>
+  {block.source && <ArticleSource source={block.source} />}
   {block.caption && <figcaption>{block.caption}</figcaption>}
 </figure>
 

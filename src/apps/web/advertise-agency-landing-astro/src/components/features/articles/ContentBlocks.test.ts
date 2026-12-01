@@ -9,6 +9,36 @@ import { render } from "../../../../tests/helpers/render";
 
 const blocks = fixture as ContentBlock[];
 
+it("links a table marker to its matching footnote and back", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      {
+        type: "table",
+        id: "dimensions",
+        columns: [{ key: "size", label: "Size" }],
+        rows: [{ cells: ["12"] }],
+      },
+      {
+        type: "footnote",
+        id: "dimensions-note",
+        reference: "1",
+        text: "Measured from the project sketch.",
+        targetId: "dimensions",
+      },
+    ],
+  });
+  const marker = body.querySelector("th .table-footnote");
+  const mobileMarker = body.querySelector("dt .table-footnote");
+
+  expect(marker).toHaveAttribute("href", "#dimensions-note");
+  expect(marker).toHaveAccessibleName("Сноска 1");
+  expect(marker).toHaveTextContent("1");
+  expect(mobileMarker).toHaveAttribute("href", "#dimensions-note");
+  expect(
+    body.querySelector("#dimensions-note .footnote-backlink"),
+  ).toHaveAttribute("href", "#dimensions");
+});
+
 it("renders every block with semantic output and safe links", async () => {
   const body = await render(ContentBlocks, { blocks });
 

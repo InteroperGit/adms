@@ -86,6 +86,17 @@ const formContext =
 const firstMediaIndex = visibleBlocks.findIndex(
   (block) => block.type === "image" || block.type === "image-gallery",
 );
+const footnoteForTable = (id?: string) => {
+  if (!id) {
+    return undefined;
+  }
+  const note = visibleBlocks.find(
+    (block) => block.type === "footnote" && block.targetId === id,
+  );
+  return note?.type === "footnote" && note.id && note.reference
+    ? { reference: note.reference, href: `#${note.id}` }
+    : undefined;
+};
 // Renderer-owned IDs already identify headings and media; reserving the
 // wrapper anchor for text-only blocks prevents duplicate fragment targets.
 const wrapperId = (block: ContentBlock) =>
@@ -124,7 +135,12 @@ const wrapperId = (block: ContentBlock) =>
       {(block.type === "ordered-list" || block.type === "unordered-list") && (
         <ListBlock block={block} />
       )}
-      {block.type === "table" && <TableBlock block={block} />}
+      {block.type === "table" && (
+        <TableBlock
+          block={block}
+          footnote={footnoteForTable(block.id)}
+        />
+      )}
       {block.type === "chart" && <ChartBlock block={block} />}
       {block.type === "image" && (
         <ImageBlock
@@ -226,7 +242,7 @@ const wrapperId = (block: ContentBlock) =>
   }
 
   /* Briefly identify a fragment target after returning from a footnote. */
-  .content-block:target {
+  .content-block:target:not([data-block-type="table"]) {
     outline: 2px solid
       color-mix(in srgb, var(--content-block-accent) 55%, transparent);
     outline-offset: 0.5rem;

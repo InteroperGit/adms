@@ -52,6 +52,7 @@ export interface UnorderedListBlock extends ContentBlockMeta {
 export interface TableBlock extends ContentBlockMeta {
   type: "table";
   caption?: string;
+  source?: ContentSource;
   columns: { key: string; label: string }[];
   rows: { cells: string[] }[];
 }
@@ -60,11 +61,17 @@ export interface ChartBlock extends ContentBlockMeta {
   type: "chart";
   caption?: string;
   unit?: string;
+  source?: ContentSource;
   chartType: "bar" | "line" | "pie";
   series: {
     name: string;
     points: { label: string; value: number }[];
   }[];
+}
+
+export interface ContentSource {
+  label: string;
+  url: string;
 }
 
 export interface ContentImage extends ContentBlockMeta {

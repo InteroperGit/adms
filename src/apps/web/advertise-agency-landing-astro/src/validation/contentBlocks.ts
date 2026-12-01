@@ -147,12 +147,30 @@ export const unorderedListBlock = z
   .strict();
 
 const column = z.object({ key: blockId.unwrap(), label: text }).strict();
+const dataSource = z
+  .object({
+    label: text,
+    url: text.refine((value) => {
+      try {
+        const url = new URL(value);
+        return (
+          ["http:", "https:"].includes(url.protocol) &&
+          !url.username &&
+          !url.password
+        );
+      } catch {
+        return false;
+      }
+    }, "Source URL must be a safe HTTP(S) URL"),
+  })
+  .strict();
 
 export const tableBlock = z
   .object({
     ...meta,
     type: z.literal("table"),
     caption: text.optional(),
+    source: dataSource.optional(),
     columns: z.array(column).min(1),
     rows: z.array(z.object({ cells: z.array(text).min(1) }).strict()),
   })
@@ -183,6 +201,7 @@ export const chartBlock = z
     type: z.literal("chart"),
     caption: text.optional(),
     unit: text.optional(),
+    source: dataSource.optional(),
     chartType: z.enum(["bar", "line", "pie"]),
     series: z
       .array(

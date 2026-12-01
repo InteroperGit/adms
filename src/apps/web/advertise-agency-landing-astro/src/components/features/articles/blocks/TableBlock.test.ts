@@ -21,6 +21,21 @@ it("renders captioned columns and row values", async () => {
   expect(body.querySelector("tbody")).toHaveTextContent("12");
 });
 
+it("renders an optional source link beside table data", async () => {
+  const body = await render(TableBlock, {
+    block: {
+      type: "table",
+      columns: [{ key: "value", label: "Value, units" }],
+      rows: [{ cells: ["12"] }],
+      source: { label: "Report", url: "https://example.com/report" },
+    },
+  });
+  expect(body.querySelector(".article-source a")).toHaveAttribute(
+    "href",
+    "https://example.com/report",
+  );
+});
+
 it("keeps empty cells, numeric labels and escaped values", async () => {
   const body = await render(TableBlock, {
     block: {

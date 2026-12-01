@@ -24,6 +24,10 @@
     "type": "table",
     "id": "fixture-table",
     "caption": "Fixture table",
+    "source": {
+      "label": "Fixture report",
+      "url": "https://example.com/report"
+    },
     "columns": [
       {
         "key": "name",
@@ -44,6 +48,12 @@
     "type": "chart",
     "id": "fixture-chart",
     "chartType": "bar",
+    "caption": "Fixture chart",
+    "unit": "units",
+    "source": {
+      "label": "Fixture report",
+      "url": "https://example.com/report"
+    },
     "series": [
       {
         "name": "Fixture series",

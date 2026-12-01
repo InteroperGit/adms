@@ -1,13 +1,15 @@
 ---
 // Render comparison data on desktop and labeled row groups on small screens.
 import type { TableBlock as Table } from "@/types/contentBlocks";
+import ArticleSource from "../common/ArticleSource.astro";
 
 interface Props {
   // Callers validate that each row has exactly one cell per column.
   block: Table;
+  footnote?: { reference: string; href: string };
 }
 
-const { block } = Astro.props as Props;
+const { block, footnote } = Astro.props as Props;
 // Infer only wholly numeric columns, including grouped decimals and percents.
 // Mixed text, dates and units stay left aligned; authored strings never change.
 const numberPattern =
@@ -38,6 +40,15 @@ const tableLabel =
               class:list={{ numeric: numericColumns[index] }}
             >
               {column.label}
+              {footnote && index === block.columns.length - 1 && (
+                <a
+                  class="table-footnote"
+                  href={footnote.href}
+                  aria-label={`Сноска ${footnote.reference}`}
+                >
+                  <sup>{footnote.reference}</sup>
+                </a>
+              )}
             </th>
           ))}
         </tr>
@@ -53,6 +64,7 @@ const tableLabel =
       </tbody>
     </table>
   </div>
+  {block.source && <ArticleSource source={block.source} />}
 
   {/* Display:none removes the inactive tree from reading and tab order.
       Native dt/dd labels occur once per value, without generated text. */}
@@ -65,7 +77,18 @@ const tableLabel =
       >
         {row.cells.map((cell, index) => (
           <div class="stack-pair">
-            <dt>{block.columns[index].label}</dt>
+            <dt>
+              {block.columns[index].label}
+              {footnote && index === block.columns.length - 1 && (
+                <a
+                  class="table-footnote"
+                  href={footnote.href}
+                  aria-label={`Сноска ${footnote.reference}`}
+                >
+                  <sup>{footnote.reference}</sup>
+                </a>
+              )}
+            </dt>
             <dd class:list={{ numeric: numericColumns[index] }}>{cell}</dd>
           </div>
         ))}
@@ -81,6 +104,22 @@ const tableLabel =
     max-inline-size: 100%;
     color: var(--color-base-content);
     line-height: 1.6;
+  }
+
+  /* Keep the note marker beside its heading without changing row height. */
+  .table-footnote {
+    margin-inline-start: 0.15em;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: top;
+    color: var(--content-block-accent);
+    text-decoration: none;
+  }
+
+  /* Preserve a clear focus cue without adding a permanent visual frame. */
+  .table-footnote:focus-visible {
+    outline: var(--content-block-focus-ring);
+    outline-offset: -2px;
   }
 
   /* Overflow belongs to this keyboard-accessible region, never the page. */
@@ -178,7 +217,7 @@ const tableLabel =
       border-block-end: 1px solid var(--content-block-border);
     }
 
-    /* Outline unshaded records so their boundaries remain clear on mobile. */
+    /* Keep alternating mobile records distinct without framing the table. */
     .stack-row:nth-of-type(odd) {
       border: 1px solid var(--content-block-border);
     }

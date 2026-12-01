@@ -228,6 +228,34 @@ describe("content block boundaries", () => {
     ).toBe(false);
   });
 
+  it("accepts safe data sources and rejects unsafe source URLs", () => {
+    const source = { label: "Report", url: "https://example.com/report" };
+    expect(
+      tableBlock.safeParse({
+        type: "table",
+        source,
+        columns: [{ key: "one", label: "One" }],
+        rows: [{ cells: ["Value"] }],
+      }).success,
+    ).toBe(true);
+    expect(
+      chartBlock.safeParse({
+        type: "chart",
+        source: { label: "Bad", url: "javascript:alert(1)" },
+        chartType: "bar",
+        series: [{ name: "Series", points: [{ label: "A", value: 1 }] }],
+      }).success,
+    ).toBe(false);
+    expect(
+      chartBlock.safeParse({
+        type: "chart",
+        source: { label: "Bad", url: "https://user:pass@example.com" },
+        chartType: "bar",
+        series: [{ name: "Series", points: [{ label: "A", value: 1 }] }],
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejects duplicate IDs and malformed media status", () => {
     expect(
       contentBlocksSchema.safeParse([

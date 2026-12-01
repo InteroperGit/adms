@@ -37,6 +37,7 @@ export const UnorderedListBlock = {
 export const TableBlock = {
   type: "table",
   caption: "Fixture comparison",
+  source: { label: "Report", url: "https://example.com/report" },
   columns: [
     {
       key: "name",
@@ -62,6 +63,7 @@ export const ChartBlock = {
   chartType: "bar",
   unit: "%",
   caption: "Fixture chart",
+  source: { label: "Report", url: "https://example.com/report" },
   series: [
     {
       name: "Reach",

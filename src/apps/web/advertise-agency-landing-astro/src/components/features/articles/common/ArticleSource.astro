@@ -1,0 +1,52 @@
+---
+// Render a compact provenance link shared by data-oriented article blocks.
+import type { ContentSource } from "@/types/contentBlocks";
+
+interface Props {
+  source: ContentSource;
+}
+
+const { source } = Astro.props as Props;
+---
+
+<p class="article-source">
+  <small>
+    <span class="source-label">Источник:</span>
+    <a href={source.url}>{source.label}</a>
+  </small>
+</p>
+
+<style>
+  /* Keep provenance adjacent to the data it supports. */
+  .article-source {
+    margin-block: var(--content-block-caption-gap);
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--content-block-border);
+    color: var(--content-block-caption);
+    line-height: 1.5;
+  }
+
+  /* Keep provenance quieter than the data while retaining readable type. */
+  .article-source small {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    gap: 0.35em;
+    font-size: 0.875rem;
+  }
+
+  /* Keep the source link quiet until a precise pointer hovers it. */
+  .article-source a {
+    color: var(--content-block-accent);
+    white-space: normal;
+    text-underline-offset: 0.15em;
+    text-decoration: none;
+  }
+
+  /* Only a mouse-like pointer gets the underline while hovering. */
+  @media (hover: hover) and (pointer: fine) {
+    .article-source a:hover {
+      text-decoration: underline;
+    }
+  }
+</style>

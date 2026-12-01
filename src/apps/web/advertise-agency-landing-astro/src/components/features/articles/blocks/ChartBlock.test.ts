@@ -24,6 +24,21 @@ it("renders chart legend, bars and an accessible data table", async () => {
   expect(body.querySelector("table")).toHaveTextContent("Jan");
 });
 
+it("renders an optional source as a native link", async () => {
+  const body = await render(ChartBlock, {
+    block: {
+      type: "chart",
+      chartType: "bar",
+      source: { label: "Report", url: "https://example.com/report" },
+      series: [{ name: "Views", points: [{ label: "Jan", value: 24 }] }],
+    },
+  });
+  expect(body.querySelector(".article-source a")).toHaveAttribute(
+    "href",
+    "https://example.com/report",
+  );
+});
+
 it("renders series columns and em dashes for missing points", async () => {
   const body = await render(ChartBlock, {
     block: {
