@@ -144,6 +144,12 @@
           ]
         }
       ]
+    },
+    {
+      "type": "catalog-cards",
+      "id": "e2e-catalog-cards",
+      "catalog": "project",
+      "recordIds": ["2", "3"]
     }
   ]
 }
