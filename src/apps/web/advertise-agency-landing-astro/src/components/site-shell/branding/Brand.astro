@@ -3,14 +3,22 @@
 import { site } from "@/content/site";
 import Logo from "@/components/site-shell/branding/Logo.astro";
 import Link from "@/components/ui/Link.astro";
+interface Props {
+  variant?: "header" | "footer";
+}
+const { variant = "header" } = Astro.props;
 ---
 
-<div class="header-brand-wrap">
+<div class:list={["header-brand-wrap", variant]}>
   <Link
     href="/"
-    class="header-brand text-2xl font-bold"
+    class:list={[
+      "header-brand font-bold",
+      variant === "header" && "text-2xl",
+      variant === "footer" && "footer-brand",
+    ]}
   >
-    <Logo />
+    <Logo size={variant} />
     <span>{site.logoText}</span>
   </Link>
 </div>
@@ -46,5 +54,10 @@ import Link from "@/components/ui/Link.astro";
   /* Keep the logo link unadorned on pointer hover. */
   .header-brand:hover {
     text-decoration: none;
+  }
+  /* Match the footer brand geometry and inherited link color. */
+  .footer .header-brand {
+    width: fit-content;
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
   }
 </style>

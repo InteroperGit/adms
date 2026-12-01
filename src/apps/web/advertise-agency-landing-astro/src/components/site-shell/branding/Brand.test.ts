@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { site } from "@/content/site";
-import Component from "./HeaderBrand.astro";
+import Component from "./Brand.astro";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders the configured brand name and decorative logo", async () => {
@@ -12,4 +12,9 @@ it("renders the configured brand name and decorative logo", async () => {
   expect(link).toHaveAttribute("href", "/");
   expect(link).toHaveTextContent(site.logoText);
   expect(link?.querySelector("img")).toHaveAttribute("alt", "");
+});
+
+it("renders the footer logo size", async () => {
+  const body = await render(Component, { variant: "footer" });
+  expect(body.querySelector("img")).toHaveClass("footer");
 });

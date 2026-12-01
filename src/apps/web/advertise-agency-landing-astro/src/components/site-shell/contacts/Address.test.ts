@@ -1,7 +1,7 @@
 // Verify the address component preserves its map link and accessible icon.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./HeaderAddress.astro";
+import Component from "./Address.astro";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders the address as a link to the contact section", async () => {
@@ -23,4 +23,12 @@ it("renders the address as a link to the contact section", async () => {
     "aria-hidden",
     "true",
   );
+});
+
+it("renders the compact variant", async () => {
+  const body = await render(Component, {
+    address: "A very long address",
+    variant: "compact",
+  });
+  expect(body.querySelector(".header-address")).toHaveClass("compact");
 });

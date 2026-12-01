@@ -5,13 +5,14 @@ import Link from "@/components/ui/Link.astro";
 
 interface Props {
   phone: string;
+  variant?: "standard" | "compact";
 }
 
-const { phone } = Astro.props;
+const { phone, variant = "standard" } = Astro.props;
 const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
 ---
 
-<div class="header-call">
+<div class:list={["header-call", { compact: variant === "compact" }]}>
   <Link
     class="header-call-link"
     href={phoneHref}
@@ -39,13 +40,12 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
 <style>
   /* Keep the call action hidden until the header has room for its label. */
   .header-call {
-    display: none;
+    display: inline-flex;
     flex: none;
     width: max-content;
     min-width: 0;
     align-items: center;
     margin-inline-start: 0;
-    margin-inline-end: var(--header-contact-spacing, 1.5rem);
     gap: 1rem;
     color: var(--color-base-content);
   }
@@ -136,5 +136,16 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
       font-size: 1.125rem;
       transform: translateY(0.4em);
     }
+  }
+  /* Compact contacts remain usable in narrow containers. */
+  .compact {
+    gap: 0.5rem;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .compact .header-call-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 </style>

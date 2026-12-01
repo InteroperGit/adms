@@ -1,7 +1,7 @@
 ﻿// Verify the call component keeps its phone links and accessible icon.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./HeaderCall.astro";
+import Component from "./Call.astro";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders a direct call link with the supplied phone number", async () => {
@@ -18,4 +18,12 @@ it("renders a direct call link with the supplied phone number", async () => {
     "true",
   );
   expect(body.querySelector(".header-call-icon .lucide-phone")).not.toBeNull();
+});
+
+it("renders the compact variant", async () => {
+  const body = await render(Component, {
+    phone: "+7 900 123-45-67",
+    variant: "compact",
+  });
+  expect(body.querySelector(".header-call")).toHaveClass("compact");
 });

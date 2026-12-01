@@ -238,7 +238,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Keep chat fixed at the viewport edge outside rail visibility rules. */
-  .action-rail-chat-fixed {
+  .action-rail-button.action-rail-chat-fixed {
     position: fixed;
     z-index: 40;
     right: max(0.75rem, env(safe-area-inset-right));
@@ -258,7 +258,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
       );
     }
 
-    .action-rail-chat-fixed {
+    .action-rail-button.action-rail-chat-fixed {
       bottom: calc(var(--site-mobile-bottom-nav-clearance, 4rem) + 0.5rem);
     }
   }
@@ -548,19 +548,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     pointer-events: auto;
   }
 
-  /* Hide the phone action when desktop navigation takes over. */
-  @media (--viewport-desktop) {
-    /* Remove the hidden link from the visual and keyboard focus order. */
-    .action-rail-button-call {
-      display: none;
-    }
-
-    /* Avoid a collapse-only upper group when desktop has no contact action. */
-    .action-rail-button-collapse {
-      display: none;
-    }
-  }
-
   /* Keep all controls inside narrow viewports with smaller edge spacing. */
   @media (max-width: 30rem) {
     /* Keep the tall rail inside compact and notched screen edges. */
@@ -569,7 +556,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     }
 
     /* Keep chat aligned with the rail on compact and notched screens. */
-    .action-rail-chat-fixed {
+    .action-rail-button.action-rail-chat-fixed {
       right: max(0.5rem, env(safe-area-inset-right));
     }
   }

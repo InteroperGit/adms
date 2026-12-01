@@ -1,4 +1,4 @@
-import { viewportWidths, viewportHeights } from "../viewportSizes";
+﻿import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Header and settings browser contracts.
 import { expect, test } from "../fixtures";
 
@@ -13,6 +13,9 @@ test("mobile header hides down and returns up while scrolling", async ({
   await page.locator('[data-cookie-choice="declined"]').click();
   await page.emulateMedia({ reducedMotion: "reduce" });
 
+  const chat = page.locator("[data-action-rail-chat]");
+  await expect(chat).toBeInViewport();
+  await expect(chat).toHaveCSS("position", "fixed");
   const header = page.locator(".site-header");
   const rail = page.locator("[data-action-rail-host]");
   await expect(header).toHaveCSS("position", "sticky");
@@ -50,6 +53,9 @@ test("tablet and desktop headers stay in document flow", async ({ page }) => {
       await decline.click();
     }
 
+    const chat = page.locator("[data-action-rail-chat]");
+    await expect(chat).toBeInViewport();
+    await expect(chat).toHaveCSS("position", "fixed");
     const header = page.locator(".site-header");
     const rail = page.locator("[data-action-rail-host]");
     await expect(header).toHaveCSS("position", "static");
@@ -61,6 +67,8 @@ test("tablet and desktop headers stay in document flow", async ({ page }) => {
       .toBe("true");
     await expect(rail).not.toHaveAttribute("inert", "");
     await expect(rail).toHaveCSS("visibility", "visible");
+    await expect(rail.locator("[data-action-rail-collapse]")).toBeVisible();
+    await expect(rail.locator(".action-rail-button-call")).toBeVisible();
 
     await page.mouse.wheel(0, -1000);
     await expect.poll(() => header.getAttribute("data-hidden")).toBe("false");

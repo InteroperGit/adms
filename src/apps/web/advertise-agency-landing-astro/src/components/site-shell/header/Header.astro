@@ -6,11 +6,11 @@
 import { site } from "@/content/site";
 import DesktopNavigation from "@/components/navigation/DesktopNavigation.astro";
 import ContactMenu from "./ContactMenu.astro";
-import HeaderAddress from "./HeaderAddress.astro";
-import HeaderCall from "./HeaderCall.astro";
+import Address from "../contacts/Address.astro";
+import Call from "../contacts/Call.astro";
 import MobileMenuDialog from "./MobileMenuDialog.astro";
 import Settings from "../preferences/Settings.astro";
-import HeaderBrand from "./HeaderBrand.astro";
+import Brand from "../branding/Brand.astro";
 import HeaderMenuOpener from "./HeaderMenuOpener.astro";
 ---
 
@@ -20,9 +20,9 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
   class="site-header z-40"
 >
   <div class="header-layout site-container">
-    <HeaderBrand />
-    <HeaderAddress address={site.company.contacts.address} />
-    <HeaderCall phone={site.company.contacts.phone} />
+    <Brand />
+    <Address address={site.company.contacts.address} />
+    <Call phone={site.company.contacts.phone} />
     <ContactMenu phone={site.company.contacts.phone} />
     <Settings />
     <HeaderMenuOpener />
@@ -57,6 +57,12 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     padding-block: 0.625rem;
   }
 
+  /* Place contact details only where the header has room. */
+  .header-layout :global(.header-address),
+  .header-layout :global(.header-call) {
+    display: none;
+  }
+
   /* Keep contact actions alongside settings at every header width. */
   .header-layout :global(.contact-menu) {
     display: block;
@@ -85,6 +91,17 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
 
   /* Show compact header controls from tablet width upward. */
   @media (--viewport-tablet-up) {
+    .header-layout :global(.header-address),
+    .header-layout :global(.header-call) {
+      display: inline-flex;
+      margin-inline-end: var(--header-contact-spacing);
+    }
+
+    .header-layout :global(.header-address) {
+      flex: 0 1 28rem;
+      margin-inline-start: auto;
+    }
+
     .header-layout {
       --header-contact-spacing: 0.5rem;
       min-height: 5rem;

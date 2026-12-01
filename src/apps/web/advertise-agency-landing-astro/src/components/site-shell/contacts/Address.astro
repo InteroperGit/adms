@@ -5,12 +5,13 @@ import Link from "@/components/ui/Link.astro";
 
 interface Props {
   address: string;
+  variant?: "standard" | "compact";
 }
 
-const { address } = Astro.props;
+const { address, variant = "standard" } = Astro.props;
 ---
 
-<div class="header-address">
+<div class:list={["header-address", { compact: variant === "compact" }]}>
   <Link
     class="header-address-link"
     href="/#contacts"
@@ -37,9 +38,10 @@ const { address } = Astro.props;
 <style>
   /* Reserve the address for layouts with room beside the brand. */
   .header-address {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
     min-width: 0;
-    margin-inline-start: auto;
     color: var(--color-base-content);
     --link-color: var(--color-base-content);
     overflow-wrap: anywhere;
@@ -104,10 +106,7 @@ const { address } = Astro.props;
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      flex: 0 1 28rem;
       gap: 1rem;
-      margin-inline-start: auto;
-      margin-inline-end: var(--header-contact-spacing);
     }
 
     /* Keep the contact label compact on larger screens. */
@@ -141,5 +140,16 @@ const { address } = Astro.props;
       font-size: 1.125rem;
       transform: translateY(0.4em);
     }
+  }
+  /* Compact contacts remain usable in narrow containers. */
+  .compact {
+    gap: 0.5rem;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .compact .header-address-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 </style>
