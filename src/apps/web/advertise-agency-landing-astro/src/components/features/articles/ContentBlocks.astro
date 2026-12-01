@@ -16,6 +16,7 @@ import HeadingBlock from "./blocks/HeadingBlock.astro";
 import TableOfContentsBlock from "./blocks/TableOfContentsBlock.astro";
 import ImageBlock from "./blocks/ImageBlock.astro";
 import ImageGalleryBlock from "./blocks/ImageGalleryBlock.astro";
+import CtaCard from "./blocks/CtaCard.astro";
 import ListBlock from "./blocks/ListBlock.astro";
 import OrderFormBlock from "./blocks/OrderFormBlock.astro";
 import ParagraphBlock from "./blocks/ParagraphBlock.astro";
@@ -150,6 +151,7 @@ const wrapperId = (block: ContentBlock) =>
       {block.type === "quote" && <QuoteBlock block={block} />}
       {block.type === "callout" && <CalloutBlock block={block} />}
       {block.type === "catalog-cards" && <CatalogCardsBlock block={block} />}
+      {block.type === "link-card" && <CtaCard block={block} />}
       {block.type === "footnote" && <FootnoteBlock block={block} />}
     </div>
   ))}

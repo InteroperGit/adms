@@ -123,6 +123,15 @@ export interface CatalogCardsBlock extends ContentBlockMeta {
   recordIds: string[];
 }
 
+export interface LinkCardBlock extends ContentBlockMeta {
+  type: "link-card";
+  title: string;
+  heading?: string;
+  description?: string;
+  href: string;
+  variant: "link" | "cta";
+}
+
 export interface QuoteBlock extends ContentBlockMeta {
   type: "quote";
   text: string;
@@ -152,4 +161,5 @@ export type ContentBlock =
   | QuoteBlock
   | CalloutBlock
   | CatalogCardsBlock
+  | LinkCardBlock
   | FootnoteBlock;

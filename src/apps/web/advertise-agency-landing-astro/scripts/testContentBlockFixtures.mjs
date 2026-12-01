@@ -57,6 +57,34 @@ const catalogMdx = await compileMdx(
   catalogMdxPath,
 );
 assert.deepEqual(contentBlocksSchema.parse(catalogMdx.content), [catalogJson]);
+const linkMdxPath = "tests/fixtures/content/articles/link-card.mdx";
+const linkMdx = await compileMdx(
+  await readFile(linkMdxPath, "utf8"),
+  linkMdxPath,
+);
+const linkJson = JSON.parse(
+  await readFile("tests/fixtures/content/linkCard.json", "utf8"),
+);
+assert.deepEqual(contentBlocksSchema.parse(linkMdx.content), [linkJson]);
+for (const href of [
+  "https://example.com",
+  "//example.com",
+  "/\\evil",
+  "javascript:alert(1)",
+  "#",
+]) {
+  assert.equal(
+    contentBlocksSchema.safeParse([{ ...linkJson, href }]).success,
+    false,
+  );
+}
+for (const href of ["/contacts/", "#order-form"]) {
+  assert.equal(
+    contentBlocksSchema.safeParse([{ ...linkJson, href, variant: "cta" }])
+      .success,
+    true,
+  );
+}
 // Authored MDX cannot execute code or bypass block validation.
 for (const body of [
   'import Evil from "evil";\n\nHello.',

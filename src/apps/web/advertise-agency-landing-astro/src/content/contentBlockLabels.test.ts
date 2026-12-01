@@ -2,11 +2,14 @@
 import { expect, it } from "vitest";
 import { buildContentBlocks } from "../../tests/helpers/fixtures";
 import { contentBlockTypeLabels } from "./contentBlockLabels";
+import linkCard from "../../tests/fixtures/content/linkCard.json";
 import catalogCard from "../../tests/fixtures/content/catalogCards.json";
 
 it("provides the expected Russian label for every fixture block type", () => {
   expect(Object.keys(contentBlockTypeLabels).sort()).toEqual(
-    [...buildContentBlocks(), catalogCard].map((block) => block.type).sort(),
+    [...buildContentBlocks(), catalogCard, linkCard]
+      .map((block) => block.type)
+      .sort(),
   );
   expect(contentBlockTypeLabels).toEqual({
     "table-of-contents": "Содержание",
@@ -23,6 +26,7 @@ it("provides the expected Russian label for every fixture block type", () => {
     quote: "Цитата",
     callout: "Врезка",
     "catalog-cards": "Карточка каталога",
+    "link-card": "????????-??????",
     footnote: "Сноска",
   });
 });

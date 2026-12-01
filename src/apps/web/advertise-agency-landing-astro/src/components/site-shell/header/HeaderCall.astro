@@ -61,10 +61,11 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
     place-items: center;
     width: 3rem;
     height: 3rem;
+    border: 1px solid var(--site-contact-icon-border);
     flex: none;
     border-radius: 50%;
-    color: #c74416;
-    background: #fbf0e9;
+    color: var(--color-primary);
+    background: var(--color-base-200);
   }
 
   /* Keep the local phone glyph sized within its circular frame. */
@@ -80,11 +81,11 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
     min-width: 0;
   }
   :global(.header-call-label) {
-    color: #8a817c;
+    color: var(--site-muted);
     font-size: 1rem;
   }
   :global(.header-call-value) {
-    color: #151515;
+    color: var(--color-base-content);
     font-size: 0.875rem;
     font-weight: 600;
     white-space: nowrap;

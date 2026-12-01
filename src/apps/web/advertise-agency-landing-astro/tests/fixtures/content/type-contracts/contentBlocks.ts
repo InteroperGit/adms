@@ -176,3 +176,10 @@ const missingLevel = {
 };
 // @ts-expect-error A heading cannot omit its level.
 export const missing = missingLevel satisfies Domain.ContentBlock;
+
+export const LinkCardBlock = {
+  type: "link-card",
+  title: "Contact",
+  href: "/contacts/",
+  variant: "cta",
+} satisfies Domain.LinkCardBlock;

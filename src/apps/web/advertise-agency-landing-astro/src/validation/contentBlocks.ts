@@ -2,6 +2,7 @@
 import type {
   CalloutBlock,
   CatalogCardsBlock,
+  LinkCardBlock,
   ChartBlock,
   ContentBlock,
   ContentBlockProvenance,
@@ -19,6 +20,7 @@ import type {
   UnorderedListBlock,
   VideoBlock,
 } from "../types/contentBlocks";
+import { safeCarouselUrl } from "./imageCarousel";
 import { mediaSource, text } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 import { isValidOrderFormTuple } from "./policies/orderFormRegistry";
@@ -300,6 +302,23 @@ export const catalogCardsBlock = z
   })
   .strict();
 
+export const linkCardBlock = z
+  .object({
+    ...meta,
+    type: z.literal("link-card"),
+    title: text,
+    heading: text.optional(),
+    description: text.optional(),
+    href: text.refine(
+      (value) =>
+        (value.startsWith("/") || value.startsWith("#")) &&
+        safeCarouselUrl(value, true),
+      "Link must be a safe internal URL",
+    ),
+    variant: z.enum(["link", "cta"]),
+  })
+  .strict();
+
 export const quoteBlock = z
   .object({
     ...meta,
@@ -335,6 +354,7 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
   quoteBlock,
   calloutBlock,
   catalogCardsBlock,
+  linkCardBlock,
   footnoteBlock,
 ]);
 
@@ -429,4 +449,8 @@ export type CalloutBlockContract = AssertContract<
 >;
 export type CatalogCardsBlockContract = AssertContract<
   SameContract<z.output<typeof catalogCardsBlock>, CatalogCardsBlock>
+>;
+
+export type LinkCardBlockContract = AssertContract<
+  SameContract<z.output<typeof linkCardBlock>, LinkCardBlock>
 >;

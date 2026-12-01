@@ -55,9 +55,10 @@ const { address } = Astro.props;
     flex: none;
     width: 3rem;
     height: 3rem;
+    border: 1px solid var(--site-contact-icon-border);
     border-radius: 50%;
-    color: #c74416;
-    background: #fbf0e9;
+    color: var(--color-primary);
+    background: var(--color-base-200);
   }
 
   /* Keep the map mark at the specified size. */
@@ -76,14 +77,14 @@ const { address } = Astro.props;
 
   /* Use muted text for the descriptive contact label. */
   :global(.header-address-label) {
-    color: #8a817c;
+    color: var(--site-muted);
     font-size: 1rem;
     font-weight: 400;
   }
 
   /* Emphasize the complete address without visual truncation. */
   :global(.header-address-value) {
-    color: #151515;
+    color: var(--color-base-content);
     font-size: 0.875rem;
     font-weight: 600;
   }

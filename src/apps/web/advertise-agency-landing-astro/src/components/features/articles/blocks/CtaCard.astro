@@ -1,0 +1,125 @@
+---
+import type { LinkCardBlock } from "@/types/contentBlocks";
+import Link from "@/components/ui/Link.astro";
+import Button from "@/components/ui/Button.astro";
+
+interface Props {
+  block: LinkCardBlock;
+}
+const { block } = Astro.props;
+---
+
+{block.variant === "cta" ? (
+  <div class="link-card link-card--cta">
+    <p class="heading">{block.heading ?? block.title}</p>
+    {block.description && <p class="description">{block.description}</p>}
+    <Button
+      href={block.href}
+      class="cta-button"
+    >
+      {block.title}
+      <span aria-hidden="true">→</span>
+    </Button>
+  </div>
+) : (
+  <div class="link-card link-card--link">
+    {block.description && <p class="description">{block.description}</p>}
+    <Link
+      href={block.href}
+      class="card-link"
+    >
+      {block.title}
+    </Link>
+  </div>
+)}
+
+<style>
+  .link-card {
+    overflow-wrap: anywhere;
+  }
+  .link-card--cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    justify-items: center;
+    max-width: 27.33rem;
+    margin-inline: auto;
+    padding: 2rem 1rem;
+    border-radius: 1rem;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+    text-align: center;
+  }
+  .link-card--cta::before,
+  .link-card--cta::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 10.67rem;
+    aspect-ratio: 1;
+    border: 3px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .link-card--cta::before {
+    top: -4.67rem;
+    right: -3.33rem;
+  }
+  .link-card--cta::after {
+    bottom: -7.33rem;
+    left: -4rem;
+  }
+  .heading {
+    margin: 0;
+    font-size: clamp(1.35rem, 5vw, 1.5rem);
+    line-height: 1.1;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .description {
+    margin: 0;
+  }
+  .link-card--cta .description {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+  .link-card--cta :global(.cta-button) {
+    display: inline-flex;
+    gap: 0.67rem;
+    height: auto;
+    min-height: 44px;
+    margin-top: 1.33rem;
+    padding: 0.67rem 1.33rem;
+    border: 0;
+    border-radius: 0.67rem;
+    background: var(--color-primary-content);
+    color: var(--color-primary);
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .link-card--cta :global(.cta-button:hover) {
+    opacity: 0.9;
+  }
+  .link-card--link {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+  .link-card :global(.card-link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  .link-card :global(a:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  .link-card--cta :global(a:focus-visible) {
+    outline-color: var(--color-primary-content);
+  }
+</style>

@@ -16,5 +16,6 @@ export const contentBlockTypeLabels: Record<ContentBlock["type"], string> = {
   quote: "Цитата",
   callout: "Врезка",
   "catalog-cards": "Карточка каталога",
+  "link-card": "????????-??????",
   footnote: "Сноска",
 };
