@@ -21,9 +21,10 @@ const { href, class: className, ...attributes } = Astro.props;
 <style>
   /* Place default text underlines below glyphs at inherited font sizes. */
   a {
-    text-underline-offset: calc(0.2em + 1px);
+    text-underline-offset: calc(0.25em + 1px);
     text-decoration-skip-ink: auto;
     text-decoration: none;
+    color: var(--color-base-content);
   }
 
   /* Reveal link underlines only during precise pointer interaction. */

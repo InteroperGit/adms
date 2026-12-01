@@ -38,7 +38,7 @@ const { image, src } = galleryImage;
 
 <style>
   /* Keep each shared card a stable lightbox target. */
-  :global(.gallery-tile) {
+  .gallery-tile {
     position: relative;
     display: block;
     min-width: 0;
@@ -59,14 +59,14 @@ const { image, src } = galleryImage;
   }
 
   /* Preserve a visible keyboard target in either presentation. */
-  :global(.gallery-tile:focus-visible) {
+  .gallery-tile:focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
   }
 
   /* Mobile tiles do not activate image viewing. */
   @media (--viewport-mobile) {
-    :global(.gallery-tile) {
+    .gallery-tile {
       cursor: default;
     }
   }

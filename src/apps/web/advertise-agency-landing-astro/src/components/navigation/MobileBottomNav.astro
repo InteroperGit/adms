@@ -35,24 +35,12 @@ const items = [
 </nav>
 
 <style>
-  /* Reserve a stable clearance for the bar and the device safe area. */
-  :global(:root) {
-    --site-mobile-bottom-nav-clearance: calc(
-      3.75rem + max(0.25rem, env(safe-area-inset-bottom))
-    );
-  }
-
   /* Hide the bar whenever wider site navigation is present. */
   .mobile-bottom-nav {
     display: none;
   }
 
   @media (--viewport-mobile) {
-    /* Keep page content scrollable above the fixed bottom navigation. */
-    :global(body) {
-      padding-block-end: var(--site-mobile-bottom-nav-clearance);
-    }
-
     /* Match the reference bar while respecting notched-device insets. */
     .mobile-bottom-nav {
       position: fixed;

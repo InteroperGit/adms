@@ -6,6 +6,7 @@ const checks = [
   "format:check",
   "lint",
   "verify:boundaries",
+  "verify:css",
   "verify:content",
   "check",
   "test:types",

@@ -141,7 +141,7 @@ const mobileIcons = {
   }
 
   /* Keep section links wrappable with generous native targets. */
-  :global(.section-link) {
+  .section-link {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -157,7 +157,7 @@ const mobileIcons = {
   }
 
   /* Align the Макс mark and label as a single compact contact action. */
-  :global(.max-contact) {
+  .max-contact {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -174,7 +174,7 @@ const mobileIcons = {
   /* Invert the Max action colors only for a mouse pointer. */
   @media (hover: hover) and (pointer: fine) {
     /* Keep the hover state shadow-free while reversing its contrast. */
-    :global(.max-contact:hover) {
+    .max-contact:hover {
       background-color: var(--site-messenger-hover);
       border-color: var(--site-messenger-hover);
       color: var(--site-messenger-hover-content);
@@ -183,7 +183,7 @@ const mobileIcons = {
   }
 
   /* Retain a clear keyboard focus ring without adding a shadow. */
-  :global(.max-contact:focus-visible) {
+  .max-contact:focus-visible {
     outline: 2px solid var(--site-messenger-focus);
     outline-offset: 3px;
     box-shadow: none;

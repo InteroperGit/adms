@@ -39,6 +39,13 @@ and explicit context, not infer permissions from visible markup.
 
 ## Composition and styles
 
+Keep component selectors on their own markup. When styling a slot or child
+component, anchor `:global()` to a scoped container or use a component that
+forwards Astro's scope attribute to its root. Put document defaults in the
+shared entry under `src/styles/`. Keep document styles tied to the site shell in
+`Layout.astro`. `pnpm verify:css` checks each branch of the compiled component
+selectors.
+
 Use native semantics and existing shared components before introducing another
 abstraction or client dependency. Preserve public props, slots, accessible names
 and observable behavior when refactoring. Keep data preparation, rendering and

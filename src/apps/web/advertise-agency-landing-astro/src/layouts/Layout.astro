@@ -126,7 +126,7 @@ const canonicalURL = Astro.site
       }
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-base-100 scroll-smooth">
+  <body class="site-body min-h-screen flex flex-col bg-base-100 scroll-smooth">
     {/* Shared navigation precedes the page-owned main slot. */}
     <Header />
     <main class="flex-1">
@@ -139,3 +139,20 @@ const canonicalURL = Astro.site
     <MobileBottomNav />
   </body>
 </html>
+
+<style>
+  @media (--viewport-mobile) {
+    /* Keep the end of the page reachable above the fixed navigation. */
+    .site-body {
+      padding-block-end: var(--site-mobile-bottom-nav-clearance);
+    }
+  }
+
+  /* Lock the document while a contact dialog is modal. */
+  .site-body:has(
+    :global(#contact-menu:modal),
+    :global(#callback-dialog:modal)
+  ) {
+    overflow: hidden;
+  }
+</style>

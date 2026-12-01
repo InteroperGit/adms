@@ -11,7 +11,7 @@ it("renders the sequence, responsibilities and inquiry action", async () => {
   expect(getByRole(body, "heading", { level: 2 })).toBeInTheDocument();
   expect(body.querySelector(".card-carousel")).toHaveAttribute(
     "aria-label",
-    "РљР°Рє РїСЂРѕС…РѕРґРёС‚ Р·Р°РєР°Р·",
+    "Как проходит заказ",
   );
   expect(
     body.querySelector(".card-carousel ol.card-carousel-list"),
@@ -25,7 +25,8 @@ it("renders the sequence, responsibilities and inquiry action", async () => {
   expect(body.querySelectorAll(".ordering-card h3").length).toBe(
     body.querySelectorAll("ol.card-carousel-list > li").length,
   );
-  expect(
-    getByRole(body, "link", { name: /РѕР±СЃСѓРґРёС‚СЊ Р·Р°РґР°С‡Сѓ/i }),
-  ).toHaveAttribute("href", "/#order-inquiry");
+  expect(getByRole(body, "link", { name: /обсудить задачу/i })).toHaveAttribute(
+    "href",
+    "/#order-inquiry",
+  );
 });

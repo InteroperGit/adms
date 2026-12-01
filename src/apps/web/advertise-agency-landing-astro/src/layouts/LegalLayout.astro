@@ -187,7 +187,7 @@ const { document, title, showMobileBackLink = false } = Astro.props;
   }
 
   /* Retain a persistent underline and room to target native links. */
-  :global(a) {
+  .legal-document :global(a) {
     color: var(--color-primary);
     text-decoration: underline;
     text-underline-offset: 0.2em;

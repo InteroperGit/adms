@@ -26,6 +26,7 @@ The command runs these gates in order:
 pnpm format:check
 pnpm lint
 pnpm verify:boundaries
+pnpm verify:css
 pnpm verify:content
 pnpm check
 pnpm test:types

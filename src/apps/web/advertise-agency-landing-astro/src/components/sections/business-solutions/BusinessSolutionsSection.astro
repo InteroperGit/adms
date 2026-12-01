@@ -25,7 +25,7 @@ import { businessSolutions } from "@/content/businessSolutions";
 
 <style>
   /* Share section row heights while keeping the horizontal card track. */
-  :global(#business-solutions .card-carousel-list) {
+  #business-solutions :global(.card-carousel-list) {
     --solution-section-count: 8;
     display: grid;
     grid-auto-flow: column;
@@ -34,7 +34,7 @@ import { businessSolutions } from "@/content/businessSolutions";
   }
 
   /* Let every list item inherit the shared eight section tracks. */
-  :global(#business-solutions .card-carousel-list > li) {
+  #business-solutions :global(.card-carousel-list > li) {
     display: grid;
     grid-row: 1 / span var(--solution-section-count);
     grid-template-rows: subgrid;
@@ -42,21 +42,21 @@ import { businessSolutions } from "@/content/businessSolutions";
 
   /* Show one card and a preview on phones. */
   @media (--viewport-mobile) {
-    :global(#business-solutions .card-carousel-list) {
+    #business-solutions :global(.card-carousel-list) {
       grid-auto-columns: calc(100% / 1.15);
     }
   }
 
   /* Show two full cards and part of the next on tablets. */
   @media (--viewport-tablet-up) {
-    :global(#business-solutions .card-carousel-list) {
+    #business-solutions :global(.card-carousel-list) {
       grid-auto-columns: calc((100% - 2rem) / 2.5);
     }
   }
 
   /* Fit three cards and part of the next across desktop screens. */
   @media (--viewport-desktop) {
-    :global(#business-solutions .card-carousel-list) {
+    #business-solutions :global(.card-carousel-list) {
       grid-auto-columns: calc((100% - 2rem) / 3.2);
     }
   }

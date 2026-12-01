@@ -1,6 +1,7 @@
 ---
 // Render native article navigation without requiring browser scripting.
 import type { HeadingBlock } from "@/types/contentBlocks";
+import Link from "@/components/ui/Link.astro";
 
 type TocHeading = HeadingBlock & { anchor: string; parent?: string };
 interface TocItem {
@@ -40,7 +41,7 @@ for (const heading of headings) {
             <ol>
               {children.map((child) => (
                 <li>
-                  <a href={`#${child.anchor}`}>{child.text}</a>
+                  <Link href={`#${child.anchor}`}>{child.text}</Link>
                 </li>
               ))}
             </ol>
@@ -74,6 +75,14 @@ for (const heading of headings) {
     display: inline-block;
     min-height: 44px;
     padding: 0.65rem 0;
+    color: var(--color-base-content);
+    text-decoration: none;
+  }
+
+  /* Show the underline when visitors point to or focus an entry. */
+  .table-of-contents a:hover,
+  .table-of-contents a:focus-visible {
+    text-decoration: underline;
   }
 
   /* Keep keyboard focus visible against either theme. */

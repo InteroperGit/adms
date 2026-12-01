@@ -52,29 +52,11 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
     column-count: auto;
   }
 
-  /* Make each whole tile a large, stable target for lightbox activation. */
-  :global(.gallery-tile) {
-    position: relative;
-    display: block;
+  /* Keep each tile together and separate masonry rows. */
+  .gallery-grid :global(.gallery-tile) {
     break-inside: avoid;
     margin-bottom: 0.875rem;
-    min-width: 0;
     min-height: 0;
-    overflow: hidden;
-    border-radius: var(--radius-field);
-    background: transparent;
-    color: inherit;
-    cursor: zoom-in;
-    text-decoration: none;
-  }
-
-  /* Keep every gallery image at one shared responsive height. */
-  .gallery-tile :global(.responsive-image-frame) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    background: transparent;
-    border-radius: inherit;
   }
 
   /* Let single-image links follow the intrinsic media dimensions. */
@@ -83,7 +65,7 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
   }
 
   /* Keep the single image uncropped within its original proportions. */
-  .gallery-grid-single .gallery-tile :global(.responsive-image-frame) {
+  .gallery-grid-single :global(.gallery-tile .responsive-image-frame) {
     height: auto;
     aspect-ratio: var(--media-ratio);
     background: transparent;
@@ -91,23 +73,16 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 
   /* Animate optional tile zoom without changing the masonry geometry. */
   .gallery-grid:not(.gallery-grid-single)
-    .gallery-tile
-    :global(.responsive-image) {
+    :global(.gallery-tile .responsive-image) {
     transition:
       transform 180ms ease,
       filter 180ms ease;
   }
 
-  /* Keep the image target clear during keyboard navigation. */
-  :global(.gallery-tile:focus-visible) {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-
   /* Highlight tiles only on devices that can hover precisely. */
   @media (hover: hover) and (pointer: fine) {
     /* Zoom the image inside its clipped frame without changing tile bounds. */
-    :global(.gallery-tile:hover .responsive-image) {
+    .gallery-grid :global(.gallery-tile:hover .responsive-image) {
       transform: scale(1.035);
       filter: brightness(0.92);
     }
@@ -115,7 +90,7 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
 
   /* Remove hover animation when visitors prefer reduced motion. */
   @media (prefers-reduced-motion: reduce) {
-    :global(.gallery-tile .responsive-image) {
+    .gallery-grid :global(.gallery-tile .responsive-image) {
       transition: none;
     }
   }

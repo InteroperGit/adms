@@ -63,6 +63,11 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     flex: none;
   }
 
+  /* Keep header link spacing consistent on routes with or without crumbs. */
+  :where(.site-header) :global(a) {
+    padding-block: 0.5rem;
+  }
+
   @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
     .header-layout :global(.settings-trigger:hover .settings-surface) {
       border-color: var(--color-primary);
@@ -111,7 +116,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
       display: block;
     }
 
-    :global(.header-menu-wrap) {
+    .header-layout :global(.header-menu-wrap) {
       display: none;
     }
   }
@@ -138,7 +143,7 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     }
 
     /* Allow the brand column to contract beside the mobile controls. */
-    :global(.header-brand-wrap) {
+    .header-layout :global(.header-brand-wrap) {
       flex: 1 1 8rem;
       min-width: 0;
       display: flex;

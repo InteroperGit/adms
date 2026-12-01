@@ -179,8 +179,8 @@ const firstImage = images[0]?.image;
   }
 
   /* Keep close and image navigation controls easy to locate. */
-  :global(.gallery-close),
-  :global(.gallery-navigation) {
+  .gallery-lightbox :global(.gallery-close),
+  .gallery-lightbox :global(.gallery-navigation) {
     width: 2.75rem;
     height: 2.75rem;
     min-width: 2.75rem;
@@ -195,14 +195,14 @@ const firstImage = images[0]?.image;
   }
 
   /* Give pointer and keyboard users a clear, polished control response. */
-  :global(.gallery-close):focus-visible,
-  :global(.gallery-navigation):focus-visible {
+  .gallery-lightbox :global(.gallery-close):focus-visible,
+  .gallery-lightbox :global(.gallery-navigation):focus-visible {
     background: white;
     color: #111827;
   }
 
   /* Place the close action in the upper-right corner. */
-  :global(.gallery-close) {
+  .gallery-lightbox :global(.gallery-close) {
     position: absolute;
     z-index: 3;
     top: 1rem;
@@ -210,7 +210,7 @@ const firstImage = images[0]?.image;
   }
 
   /* Hide side navigation until hover or keyboard focus reveals it. */
-  :global(.gallery-navigation) {
+  .gallery-lightbox :global(.gallery-navigation) {
     position: absolute;
     top: 50%;
     z-index: 2;
@@ -220,12 +220,12 @@ const firstImage = images[0]?.image;
   }
 
   /* Align the previous control beside the selected image. */
-  :global(.gallery-previous) {
+  .gallery-lightbox :global(.gallery-previous) {
     left: 1rem;
   }
 
   /* Keep the next control opposite the previous control. */
-  :global(.gallery-next) {
+  .gallery-lightbox :global(.gallery-next) {
     right: 1rem;
   }
 
@@ -282,14 +282,14 @@ const firstImage = images[0]?.image;
 
   /* Keep side controls visible on touch screens without hover. */
   @media (hover: none) {
-    :global(.gallery-navigation) {
+    .gallery-lightbox :global(.gallery-navigation) {
       opacity: 1;
     }
   }
 
   /* Remove fades for people who request reduced motion. */
   @media (prefers-reduced-motion: reduce) {
-    :global(.gallery-navigation) {
+    .gallery-lightbox :global(.gallery-navigation) {
       transition: none;
     }
 
@@ -307,11 +307,11 @@ const firstImage = images[0]?.image;
       padding-left: 0.5rem;
     }
 
-    :global(.gallery-previous) {
+    .gallery-lightbox :global(.gallery-previous) {
       left: 0.5rem;
     }
 
-    :global(.gallery-next) {
+    .gallery-lightbox :global(.gallery-next) {
       right: 0.5rem;
     }
   }

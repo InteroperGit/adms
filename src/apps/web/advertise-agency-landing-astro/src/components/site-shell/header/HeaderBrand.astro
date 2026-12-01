@@ -1,4 +1,5 @@
 ---
+// Keep the brand link and its decorative logo aligned in the header.
 import { site } from "@/content/site";
 import Logo from "@/components/site-shell/branding/Logo.astro";
 import Link from "@/components/ui/Link.astro";
@@ -15,26 +16,36 @@ import Link from "@/components/ui/Link.astro";
 </div>
 
 <style>
+  /* Allow the brand to contract within the header row. */
   .header-brand-wrap {
     flex: 0 1 auto;
     min-width: 0;
   }
 
-  :global(.header-brand) {
+  /* Align the logo and brand name as a single link. */
+  .header-brand {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     max-width: 100%;
-    color: var(--color-primary);
+    color: var(--color-base-content);
   }
 
-  :global(.header-brand span) {
+  /* Let the brand text wrap within its available space. */
+  .header-brand span {
     min-width: 0;
   }
 
+  /* Fit the brand beside the controls on the narrowest screens. */
   @media (max-width: 374px) {
-    :global(.header-brand) {
+    /* Keep the brand text legible beside the compact logo. */
+    .header-brand {
       font-size: 1.125rem;
     }
+  }
+
+  /* Keep the logo link unadorned on pointer hover. */
+  .header-brand:hover {
+    text-decoration: none;
   }
 </style>

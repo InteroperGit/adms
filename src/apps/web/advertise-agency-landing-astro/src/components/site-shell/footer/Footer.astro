@@ -482,7 +482,7 @@ const footerServices = services.items;
   }
 
   /* Let the cookie settings command match the neighboring legal links. */
-  :global(.footer-cookie-settings) {
+  .footer-cookie-settings {
     border: 0;
     padding: 0;
     background: transparent;
@@ -493,7 +493,12 @@ const footerServices = services.items;
   }
 
   /* Keep the home link and butterfly within the available width. */
-  :global(.footer-brand) {
+  .footer-brand:hover {
+    text-decoration: none;
+  }
+
+  /* Align the logo and name as a single footer link. */
+  .footer-brand {
     width: fit-content;
     max-width: 100%;
     font-size: clamp(1.5rem, 2.5vw, 1.875rem);
@@ -552,7 +557,7 @@ const footerServices = services.items;
   }
 
   /* Retain the footer links' generous targets and underline affordance. */
-  :global(.footer-link) {
+  .footer-link {
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -560,12 +565,12 @@ const footerServices = services.items;
   }
 
   /* Limit these navigation links' pointer targets to their text width. */
-  .footer-group :global(.footer-link) {
+  .footer-group .footer-link {
     display: inline-flex;
   }
 
   /* Reinforce hover without changing the readable foreground. */
-  :global(.footer-link:hover) {
+  .footer-link:hover {
     text-decoration: underline;
     text-underline-offset: calc(0.2em + 1px);
   }

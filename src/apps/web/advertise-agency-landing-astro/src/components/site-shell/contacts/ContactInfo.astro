@@ -101,7 +101,7 @@ const {
 
 <style>
   /* Keep native contact links readable and easy to target. */
-  :global(.contact-action) {
+  .contact-action {
     display: flex;
     align-items: center;
     min-width: 0;
@@ -113,12 +113,12 @@ const {
   }
 
   /* Provide pointer feedback while retaining the themed foreground. */
-  :global(.contact-action:hover) {
+  .contact-action:hover {
     text-decoration-thickness: 2px;
   }
 
   /* Keep keyboard focus visible above adjacent controls and surfaces. */
-  :global(.contact-action:focus-visible) {
+  .contact-action:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }

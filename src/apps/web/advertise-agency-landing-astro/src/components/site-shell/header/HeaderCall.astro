@@ -38,7 +38,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
 
 <style>
   /* Keep the call action hidden until the header has room for its label. */
-  :global(.header-call) {
+  .header-call {
     display: none;
     flex: none;
     width: max-content;
@@ -51,12 +51,12 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   }
 
   /* Keep the icon link aligned with the phone text. */
-  :global(.header-call-link) {
+  .header-call-link {
     display: grid;
   }
 
   /* Circle the phone glyph with the shared light contact background. */
-  :global(.header-call-icon) {
+  .header-call-icon {
     display: grid;
     place-items: center;
     width: 3rem;
@@ -69,39 +69,39 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   }
 
   /* Keep the local phone glyph sized within its circular frame. */
-  :global(.header-call-icon svg) {
+  .header-call-icon :global(svg) {
     width: 1.5rem;
     height: 1.5rem;
   }
 
   /* Stack the call label and complete phone number. */
-  :global(.header-call-text) {
+  .header-call-text {
     display: grid;
     gap: 0.125rem;
     min-width: 0;
   }
-  :global(.header-call-label) {
+  .header-call-label {
     color: var(--site-muted);
     font-size: 1rem;
   }
-  :global(.header-call-value) {
+  .header-call-value {
     color: var(--color-base-content);
     font-size: 0.875rem;
     font-weight: 600;
     white-space: nowrap;
   }
-  :global(.header-call-value:hover) {
+  .header-call-value:hover {
     text-decoration: underline;
   }
-  :global(.header-call-link:focus-visible),
-  :global(.header-call-value:focus-visible) {
+  .header-call-link:focus-visible,
+  .header-call-value:focus-visible {
     outline: var(--site-focus-ring);
     outline-offset: 3px;
   }
 
   /* Show the call action from tablet width while keeping controls right-aligned. */
   @media (--viewport-tablet-up) {
-    :global(.header-call) {
+    .header-call {
       display: inline-flex;
       justify-content: flex-start;
       width: max-content;
@@ -109,7 +109,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
     }
 
     /* Keep the contact label compact on larger screens. */
-    :global(.header-call-label) {
+    .header-call-label {
       font-size: 0.875rem;
     }
   }
@@ -117,25 +117,25 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   /* Restore the larger phone text when the desktop header has more room. */
   @media (--viewport-desktop) {
     /* Align the text group with the top of the phone icon. */
-    :global(.header-call) {
+    .header-call {
       align-items: flex-start;
     }
 
     /* Place the label and number at the icon's upper and lower edges. */
-    :global(.header-call-text) {
+    .header-call-text {
       min-height: 3rem;
       align-content: space-between;
       line-height: 1.2;
     }
 
-    /* Align the smaller label with the top edge of the icon. */
-    :global(.header-call-label) {
+    /* Set the label slightly below the top edge of the icon. */
+    .header-call-label {
       line-height: 1;
-      transform: translateY(0.6em);
+      transform: translateY(calc(0.6em + 0.125rem));
     }
 
     /* Keep the desktop phone number at its original size. */
-    :global(.header-call-value) {
+    .header-call-value {
       font-size: 1.125rem;
       transform: translateY(0.4em);
     }

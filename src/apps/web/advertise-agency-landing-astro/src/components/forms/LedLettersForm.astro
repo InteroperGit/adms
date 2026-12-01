@@ -361,7 +361,12 @@ const groups = [
           {orderFormSubmissionEnabled ? "" : feedback.unavailable}
         </p>
       </div>
-      <Link href="/#contacts">Связаться с агентством</Link>
+      <Link
+        class="letter-contact-link"
+        href="/#contacts"
+      >
+        Связаться с агентством
+      </Link>
       <noscript>
         Для отправки включите JavaScript или свяжитесь с агентством.
       </noscript>
@@ -560,7 +565,14 @@ const groups = [
   }
 
   /* Underlines identify native destinations without JavaScript. */
-  :global(a) {
+  .legal-links :global(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Retain the same native contact action when scripts are disabled. */
+  .letter-contact-link {
     color: var(--color-primary);
     text-decoration: underline;
     text-underline-offset: 0.2em;

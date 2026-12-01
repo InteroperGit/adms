@@ -45,7 +45,7 @@ import OrderingStepCard from "./OrderingStepCard.astro";
 
 <style>
   /* Keep the heading readable above the five process cards. */
-  :global(.ordering-introduction) {
+  .ordering-process :global(.ordering-introduction) {
     max-width: 60ch;
     margin-inline: auto;
     margin-bottom: 2rem;
@@ -54,12 +54,12 @@ import OrderingStepCard from "./OrderingStepCard.astro";
   }
 
   /* Keep the process introduction distinct from the card details. */
-  :global(.ordering-introduction .site-section-subtitle) {
+  .ordering-process :global(.ordering-introduction .site-section-subtitle) {
     margin-bottom: 0;
   }
 
   /* Show one full mobile card and a preview of the next step. */
-  :global(.ordering-process .card-carousel-list > li) {
+  .ordering-process :global(.card-carousel-list > li) {
     box-sizing: border-box;
     flex: 0 0 calc(100% / 1.2);
     scroll-snap-align: start;
@@ -67,7 +67,7 @@ import OrderingStepCard from "./OrderingStepCard.astro";
   }
 
   /* Align the end of the carousel with the final process card. */
-  :global(.ordering-process .card-carousel-list > li:last-child) {
+  .ordering-process :global(.card-carousel-list > li:last-child) {
     scroll-snap-align: end;
   }
 
@@ -80,7 +80,7 @@ import OrderingStepCard from "./OrderingStepCard.astro";
 
   /* Show two full cards and a preview from tablet widths upwards. */
   @media (--viewport-tablet-up) {
-    :global(.ordering-process .card-carousel-list > li) {
+    .ordering-process :global(.card-carousel-list > li) {
       flex-basis: calc((100% - 2rem) / 2.5);
     }
   }

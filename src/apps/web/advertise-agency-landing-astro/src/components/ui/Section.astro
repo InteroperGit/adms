@@ -26,6 +26,7 @@ const {
   ariaLabel,
   container = true,
   bare = false,
+  ...attributes
 } = Astro.props;
 
 // Map the public background variants to existing shared theme utilities.
@@ -53,6 +54,7 @@ const sectionClasses = [
   class={sectionClasses}
   aria-label={ariaLabel}
   aria-labelledby={!ariaLabel && title && id ? `${id}-heading` : undefined}
+  {...attributes}
 >
   <div class:list={{ "site-container": container }}>
     {(title || subtitle) && (

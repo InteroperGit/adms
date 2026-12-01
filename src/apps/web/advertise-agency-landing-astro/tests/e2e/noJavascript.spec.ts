@@ -69,7 +69,7 @@ test.describe("without JavaScript", () => {
     await expect(page).toHaveURL(/\/favicon\.svg$/);
 
     await page.goto("/projects/1/");
-    const article = page.locator("article");
+    const article = page.locator("article.project-detail");
     const chart = page.locator('[data-chart-figure="chart-e2e-chart"]');
     await expect(article).toContainText("Synthetic copy");
     await expect(

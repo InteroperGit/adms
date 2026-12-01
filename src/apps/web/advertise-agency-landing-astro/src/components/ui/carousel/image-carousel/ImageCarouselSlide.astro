@@ -124,26 +124,20 @@ const sizes =
     }
 
     /* Zoom only artwork; the slide clips it without moving text or controls. */
-    :global(
-      .image-carousel[data-ready][data-animation="true"]
-        .carousel-slide
-        .responsive-image
-    ) {
+    :global(.image-carousel[data-ready][data-animation="true"])
+      .carousel-slide
+      :global(.responsive-image) {
       transform: scale(1.035);
       transition: transform 1200ms cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
     /* Selected and outgoing artwork settle at their natural crop. */
-    :global(
-      .image-carousel[data-ready][data-animation="true"]
-        .carousel-slide:not([aria-hidden])
-        .responsive-image
-    ),
-    :global(
-      .image-carousel[data-ready][data-animation="true"]
-        .carousel-slide[data-exiting]
-        .responsive-image
-    ) {
+    :global(.image-carousel[data-ready][data-animation="true"])
+      .carousel-slide:not([aria-hidden])
+      :global(.responsive-image),
+    :global(.image-carousel[data-ready][data-animation="true"])
+      .carousel-slide[data-exiting]
+      :global(.responsive-image) {
       transform: scale(1);
     }
   }
@@ -168,7 +162,7 @@ const sizes =
   }
 
   /* Cover the slide with the configured image crop. */
-  :global(.carousel-slide .responsive-image-frame) {
+  .carousel-slide :global(.responsive-image-frame) {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -179,7 +173,7 @@ const sizes =
   }
 
   /* Match each image to the carousel's configured fit and focal point. */
-  :global(.carousel-slide .responsive-image) {
+  .carousel-slide :global(.responsive-image) {
     object-fit: cover;
     object-position: var(--media-position);
   }
@@ -313,7 +307,7 @@ const sizes =
     }
 
     /* Apply the mobile focal-point override to the image. */
-    :global(.carousel-slide .responsive-image) {
+    .carousel-slide :global(.responsive-image) {
       object-position: var(--mobile-media-position);
     }
 
@@ -339,7 +333,7 @@ const sizes =
     }
   }
   /* Fit can preserve artwork or crop to its configured focal point. */
-  :global(.image-carousel) .responsive-image {
+  .carousel-slide :global(.responsive-image) {
     object-fit: var(--image-fit);
   }
 

@@ -12,7 +12,8 @@ for (const width of [1024, 1280, 1440]) {
       element.textContent = "г. Череповец, ул. Металлургов, д. 9";
     });
     for (const name of ["address", "call"]) {
-      const icon = await page.locator(`.header-${name}-icon`).boundingBox();
+      const iconLink = await page.locator(`.header-${name}-link`).boundingBox();
+      const text = await page.locator(`.header-${name}-text`).boundingBox();
       const label = await page.locator(`.header-${name}-label`).boundingBox();
       const value = await page.locator(`.header-${name}-value`).boundingBox();
       const labelFontSize = await page
@@ -21,12 +22,20 @@ for (const width of [1024, 1280, 1440]) {
       const valueFontSize = await page
         .locator(`.header-${name}-value`)
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
-      expect(icon).not.toBeNull();
+      const rootFontSize = await page.locator("html").evaluate((element) => {
+        return parseFloat(getComputedStyle(element).fontSize);
+      });
+      expect(iconLink).not.toBeNull();
+      expect(text).not.toBeNull();
       expect(label).not.toBeNull();
       expect(value).not.toBeNull();
-      expect(label!.y).toBeCloseTo(icon!.y + labelFontSize * 0.6, 0);
+      expect(text!.y).toBeCloseTo(iconLink!.y, 0);
+      expect(label!.y).toBeCloseTo(
+        text!.y + labelFontSize * 0.6 + rootFontSize * 0.125,
+        0,
+      );
       expect(value!.y + value!.height).toBeCloseTo(
-        icon!.y + icon!.height + valueFontSize * 0.4,
+        text!.y + text!.height + valueFontSize * 0.4,
         0,
       );
     }

@@ -51,7 +51,7 @@ const { block } = Astro.props as Props;
   }
 
   /* Keep the native return link discoverable without requiring a script. */
-  :global(.footnote-backlink) {
+  .footnote-backlink {
     flex-shrink: 0;
     color: var(--content-block-accent);
     text-decoration: underline;

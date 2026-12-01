@@ -13,6 +13,7 @@ const { block } = Astro.props;
   class="download"
   href={block.href}
   download
+  tabindex="0"
 >
   <span>{block.title}</span>
   <span class="download-format">{block.format}</span>

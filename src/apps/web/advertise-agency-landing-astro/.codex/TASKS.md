@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-11-17
+Updated: 2026-12-01
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -45,6 +45,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [315 - Изолировать стили Astro-компонентов](../docs/codex/tasks/fixed/2026/12/01/315-scope-astro-component-styles.md): выполнена; полный `pnpm verify` прошёл, включая 584 E2E-теста в трёх браузерах.
 
 - [304 - Article download](../docs/codex/tasks/fixed/2026/12/01/304-article-download.md): completed; verification recorded in task.
 

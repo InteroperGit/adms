@@ -35,7 +35,7 @@ const { address } = Astro.props;
 
 <style>
   /* Reserve the address for layouts with room beside the brand. */
-  :global(.header-address) {
+  .header-address {
     display: none;
     min-width: 0;
     margin-inline-start: auto;
@@ -44,12 +44,12 @@ const { address } = Astro.props;
   }
 
   /* Keep the link underline limited to the address value. */
-  :global(.header-address-link) {
+  .header-address-link {
     display: grid;
   }
 
   /* Keep the map mark centered in its fixed cream circle. */
-  :global(.header-address-icon) {
+  .header-address-icon {
     display: grid;
     place-items: center;
     flex: none;
@@ -62,42 +62,42 @@ const { address } = Astro.props;
   }
 
   /* Keep the map mark at the specified size. */
-  :global(.header-address-icon svg) {
+  .header-address-icon :global(svg) {
     flex: none;
     width: 1.5rem;
     height: 1.5rem;
   }
 
   /* Stack the descriptive label and complete address value. */
-  :global(.header-address-text) {
+  .header-address-text {
     display: grid;
     gap: 0.125rem;
     min-width: 0;
   }
 
   /* Use muted text for the descriptive contact label. */
-  :global(.header-address-label) {
+  .header-address-label {
     color: var(--site-muted);
     font-size: 1rem;
     font-weight: 400;
   }
 
   /* Emphasize the complete address without visual truncation. */
-  :global(.header-address-value) {
+  .header-address-value {
     color: var(--color-base-content);
     font-size: 0.875rem;
     font-weight: 600;
   }
 
   /* Identify the address itself during pointer interaction. */
-  :global(.header-address-value:hover) {
+  .header-address-value:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
   /* Keep keyboard focus visible around the complete address action. */
-  :global(.header-address-link:focus-visible),
-  :global(.header-address-value:focus-visible) {
+  .header-address-link:focus-visible,
+  .header-address-value:focus-visible {
     outline: var(--site-focus-ring);
     outline-offset: 3px;
   }
@@ -105,7 +105,7 @@ const { address } = Astro.props;
   /* Show the address alongside the contact actions on tablets and desktops. */
   @media (--viewport-tablet-up) {
     /* Keep the address group close to the actions that follow it. */
-    :global(.header-address) {
+    .header-address {
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
@@ -116,7 +116,7 @@ const { address } = Astro.props;
     }
 
     /* Keep the contact label compact on larger screens. */
-    :global(.header-address-label) {
+    .header-address-label {
       font-size: 0.875rem;
     }
   }
@@ -124,25 +124,25 @@ const { address } = Astro.props;
   /* Restore the larger address text when the desktop header has more room. */
   @media (--viewport-desktop) {
     /* Keep long address text below the top of the map icon. */
-    :global(.header-address) {
+    .header-address {
       align-items: flex-start;
     }
 
     /* Match the icon height while allowing a long address to wrap. */
-    :global(.header-address-text) {
+    .header-address-text {
       min-height: 3rem;
       align-content: space-between;
       line-height: 1.2;
     }
 
-    /* Align the smaller label with the top edge of the icon. */
-    :global(.header-address-label) {
+    /* Set the label slightly below the top edge of the icon. */
+    .header-address-label {
       line-height: 1;
-      transform: translateY(0.6em);
+      transform: translateY(calc(0.6em + 0.125rem));
     }
 
     /* Keep the desktop address at its original size. */
-    :global(.header-address-value) {
+    .header-address-value {
       font-size: 1.125rem;
       transform: translateY(0.4em);
     }

@@ -213,16 +213,12 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   }
 
   /* Keep the first caller slide available before its browser enhancement. */
-  :global(
-    cylinder-carousel:not([data-ready]) [data-cylinder-slide]:not(:first-child)
-  ) {
+  cylinder-carousel:not([data-ready]) [data-cylinder-slide]:not(:first-child) {
     display: none;
   }
 
   /* Size the initial slide so server-rendered content remains visible. */
-  :global(
-    cylinder-carousel:not([data-ready]) [data-cylinder-slide]:first-child
-  ) {
+  cylinder-carousel:not([data-ready]) [data-cylinder-slide]:first-child {
     width: 100%;
     height: 100%;
   }
@@ -252,22 +248,18 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
     display: none;
   }
 
-  /* Keep navigation targets large enough for touch and pointer use. */
-  :global(.cylinder-arrow),
-  :global(.cylinder-dot) {
-    display: grid;
-    place-items: center;
+  /* Keep slide selection targets large enough inside the controls. */
+  .cylinder-controls :global(.cylinder-dot) {
     min-width: 44px;
     min-height: 44px;
-    border: 0;
-    background: transparent;
-    color: #fff;
-    cursor: pointer;
+  }
+
+  .cylinder-controls :global(button.cylinder-dot) {
     pointer-events: auto;
   }
 
   /* Center previous navigation over the left edge. */
-  :global(.cylinder-arrow[data-cylinder-prev]) {
+  .cylinder-controls :global(.cylinder-arrow[data-cylinder-prev]) {
     position: absolute;
     top: 50%;
     left: 8px;
@@ -275,7 +267,7 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   }
 
   /* Center next navigation over the right edge. */
-  :global(.cylinder-arrow[data-cylinder-next]) {
+  .cylinder-controls :global(.cylinder-arrow[data-cylinder-next]) {
     position: absolute;
     top: 50%;
     right: 8px;
@@ -296,18 +288,20 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   /* Reveal controls only with a desktop pointer or keyboard focus. */
   @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
     /* Hide arrows until the pointer enters the carousel. */
-    .cylinder-carousel:not(:hover) :global(.cylinder-arrow) {
+    .cylinder-carousel:not(:hover) .cylinder-controls :global(.cylinder-arrow) {
       opacity: 0;
     }
 
     /* Dim controls inside the carousel until an arrow is directly hovered. */
-    .cylinder-carousel:hover :global(.cylinder-arrow) {
+    .cylinder-carousel:hover .cylinder-controls :global(.cylinder-arrow) {
       opacity: 0.55;
     }
 
     /* Keep a hovered or keyboard-focused arrow fully visible. */
-    .cylinder-carousel :global(.cylinder-arrow:hover),
-    .cylinder-carousel :global(.cylinder-arrow:focus-visible) {
+    .cylinder-carousel .cylinder-controls :global(.cylinder-arrow:hover),
+    .cylinder-carousel
+      .cylinder-controls
+      :global(.cylinder-arrow:focus-visible) {
       opacity: 1;
     }
   }

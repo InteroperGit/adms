@@ -276,7 +276,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Make every icon control a stable, generously sized target. */
-  :global(.action-rail-button) {
+  .action-rail-button {
     --action-color: var(--color-base-content);
     --action-content: var(--color-base-100);
     position: relative;
@@ -303,49 +303,49 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Use a lighter green accent for the outlined chat control. */
-  :global(.action-rail-button-chat) {
+  .action-rail-button-chat {
     --action-color: #0f766e;
     --action-content: #fff;
     --chat-typing-interval: 3.6s;
   }
 
   /* Keep the fixed chat button visually distinct from the compact rail. */
-  :global(.action-rail-button.action-rail-chat-fixed) {
+  .action-rail-button.action-rail-chat-fixed {
     --action-color: #0f766e;
     --action-content: #fff;
   }
 
   /* Keep the collapse action black against the page. */
-  :global(.action-rail-button-collapse) {
+  .action-rail-button-collapse {
     --action-color: #000;
     --action-content: #fff;
   }
 
   /* Mark the phone action with a contrasting green fill. */
-  :global(.action-rail-button-call) {
+  .action-rail-button-call {
     --action-color: #166534;
     --action-content: #fff;
     --call-reminder-interval: var(--action-rail-reminder-interval);
   }
 
   /* Give return-to-top a separate dark orange fill. */
-  :global(.action-rail-button-top) {
+  .action-rail-button-top {
     --action-color: #9a3412;
     --action-content: #fff;
   }
 
   /* Increase green contrast against the dark page surface. */
-  :global([data-theme="dark"] .action-rail-button-chat) {
+  :global([data-theme="dark"]) .action-rail-button-chat {
     --action-color: #0d9488;
     --action-content: #fff;
   }
 
-  :global([data-theme="dark"] .action-rail-button-call) {
+  :global([data-theme="dark"]) .action-rail-button-call {
     --action-color: #4ade80;
     --action-content: #18212b;
   }
 
-  :global([data-theme="dark"] .action-rail-button-top) {
+  :global([data-theme="dark"]) .action-rail-button-top {
     --action-color: #fb923c;
     --action-content: #18212b;
   }
@@ -386,13 +386,13 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Keep the persistent chat colors inverted in its default state. */
-  :global(.action-rail-button.action-rail-chat-fixed) {
+  .action-rail-button.action-rail-chat-fixed {
     background: var(--action-color);
     color: var(--action-content);
   }
 
   /* Highlight the persistent chat action with a color spray only. */
-  :global(.action-rail-chat-fixed:hover) {
+  .action-rail-chat-fixed:hover {
     box-shadow:
       0 0 0 0.375rem color-mix(in srgb, var(--action-color) 24%, transparent),
       var(--shadow-panel);
@@ -427,46 +427,46 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Pause reminder motion while the caller control is actively targeted. */
-  :global(.action-rail-button-call:hover) .action-rail-call-wave {
+  .action-rail-button-call:hover .action-rail-call-wave {
     animation: none;
     opacity: 0;
   }
 
   /* Stop the icon shake while the phone action is hovered. */
-  :global(.action-rail-button-call:hover) .action-rail-call-icon {
+  .action-rail-button-call:hover .action-rail-call-icon {
     animation: none;
   }
 
   /* Match each action icon to its assigned hover fill before interaction. */
-  :global(.action-rail-button-chat),
-  :global(.action-rail-button-collapse),
-  :global(.action-rail-button-call),
-  :global(.action-rail-button-top) {
+  .action-rail-button-chat,
+  .action-rail-button-collapse,
+  .action-rail-button-call,
+  .action-rail-button-top {
     color: var(--action-color);
   }
 
   /* Keep collapse and restore icons white against dark-theme surfaces. */
-  :global([data-theme="dark"] .action-rail-button-collapse),
-  :global([data-theme="dark"] .action-rail-restore) {
+  :global([data-theme="dark"]) .action-rail-button-collapse,
+  :global([data-theme="dark"]) .action-rail-restore {
     color: #fff;
     border-color: #fff;
   }
 
   /* Apply the assigned action color only while the pointer hovers. */
-  :global(.action-rail-button:hover) {
+  .action-rail-button:hover {
     border-color: var(--action-color);
     background: var(--action-color);
     color: var(--action-content);
   }
 
   /* Preserve the white edge of collapse controls during dark-theme hover. */
-  :global([data-theme="dark"] .action-rail-button-collapse:hover),
-  :global([data-theme="dark"] .action-rail-restore:hover) {
+  :global([data-theme="dark"]) .action-rail-button-collapse:hover,
+  :global([data-theme="dark"]) .action-rail-restore:hover {
     border-color: #fff;
   }
 
   /* Keep each button's label hidden until pointer or keyboard interaction. */
-  :global(.action-rail-button[data-tooltip]::after) {
+  .action-rail-button[data-tooltip]::after {
     position: absolute;
     top: 50%;
     right: calc(100% + 0.5rem);
@@ -489,8 +489,8 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Show the action name beside its hovered or keyboard-focused control. */
-  :global(.action-rail-button[data-tooltip]:hover::after),
-  :global(.action-rail-button[data-tooltip]:focus-visible::after) {
+  .action-rail-button[data-tooltip]:hover::after,
+  .action-rail-button[data-tooltip]:focus-visible::after {
     opacity: 1;
     visibility: visible;
   }
@@ -498,20 +498,20 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   /* Keep hover and focus labels off compact mobile and tablet screens. */
   @media (--viewport-below-desktop) {
     /* Avoid sticky touch hover states and extra labels on narrow screens. */
-    :global(.action-rail-button[data-tooltip]::after) {
+    .action-rail-button[data-tooltip]::after {
       display: none;
     }
   }
 
   /* Match the caption to its assigned button color during hover. */
-  :global(.action-rail-button[data-tooltip]:hover::after) {
+  .action-rail-button[data-tooltip]:hover::after {
     border-color: var(--action-color);
     background: var(--action-color);
     color: var(--action-content);
   }
 
   /* Keep a clear focus ring visible beyond each compact control. */
-  :global(.action-rail-button:focus-visible) {
+  .action-rail-button:focus-visible {
     z-index: 1;
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
@@ -532,7 +532,7 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   }
 
   /* Keep the reopen border visible on dark surfaces after base styling. */
-  :global([data-theme="dark"] .action-rail-restore) {
+  :global([data-theme="dark"]) .action-rail-restore {
     color: #fff;
     border-color: #fff;
   }
@@ -551,12 +551,12 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   /* Hide the phone action when desktop navigation takes over. */
   @media (--viewport-desktop) {
     /* Remove the hidden link from the visual and keyboard focus order. */
-    :global(.action-rail-button-call) {
+    .action-rail-button-call {
       display: none;
     }
 
     /* Avoid a collapse-only upper group when desktop has no contact action. */
-    :global(.action-rail-button-collapse) {
+    .action-rail-button-collapse {
       display: none;
     }
   }
@@ -578,11 +578,11 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   @media (prefers-reduced-motion: reduce) {
     /* Make collapse and restore immediate under reduced-motion settings. */
     .action-rail-restore,
-    :global(.action-rail-button[data-tooltip]::after),
+    .action-rail-button[data-tooltip]::after,
     .action-rail-chat-typing span,
     .action-rail-call-wave,
     .action-rail-call-icon,
-    :global(.action-rail-button) {
+    .action-rail-button {
       transition: none;
       animation: none;
     }
