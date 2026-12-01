@@ -205,3 +205,20 @@ it("requires independent media evidence before publication", async () => {
     }),
   ).toBe(true);
 });
+
+it("requires rights for a published download", () => {
+  const block: ContentBlock = {
+    type: "download",
+    href: "/example.pdf",
+    title: "Example",
+    format: "PDF",
+    status: "published",
+    provenance: { ...approved, rights: null },
+  };
+  expect(getPublicationIssues([block], "demo")).toEqual([
+    { block: 0, message: "Download needs rights" },
+  ]);
+  expect(
+    getPublicationIssues([{ ...block, provenance: approved }], "demo"),
+  ).toEqual([]);
+});

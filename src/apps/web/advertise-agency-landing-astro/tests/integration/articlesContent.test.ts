@@ -8,6 +8,7 @@ import ContentBlocks from
 import ServiceArticle
   from "@/components/features/services/ServiceArticle.astro";
 import fixture from "../fixtures/content/contentBlocks.json";
+import download from "../fixtures/content/download.json";
 import type { ContentBlock } from "../../src/types/contentBlocks";
 import type { Project } from "../../src/types/project";
 import type { ServicesContent } from "../../src/types/services";
@@ -544,3 +545,13 @@ it.each(["project", "service"] as const)(
     ).toBeInTheDocument();
   },
 );
+
+it("renders the JSON download through the article block stream", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [download] as ContentBlock[],
+  });
+  const link = body.querySelector('a[href="/files/example.pdf"]');
+  expect(link).toHaveAttribute("download");
+  expect(link).toHaveTextContent("Example document");
+  expect(link).toHaveTextContent("PDF");
+});

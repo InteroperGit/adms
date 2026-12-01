@@ -3,6 +3,7 @@ import type {
   CalloutBlock,
   CatalogCardsBlock,
   LinkCardBlock,
+  DownloadBlock,
   ChartBlock,
   ContentBlock,
   ContentBlockProvenance,
@@ -311,6 +312,19 @@ export const catalogCardsBlock = z
   })
   .strict();
 
+export const downloadBlock = z
+  .object({
+    ...meta,
+    type: z.literal("download"),
+    href: text.refine(
+      (value) => value.startsWith("/") && safeCarouselUrl(value, false),
+      "Download must use a safe local public path",
+    ),
+    title: text,
+    format: text,
+  })
+  .strict();
+
 export const linkCardBlock = z
   .object({
     ...meta,
@@ -365,6 +379,7 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
   faqBlock,
   catalogCardsBlock,
   linkCardBlock,
+  downloadBlock,
   footnoteBlock,
 ]);
 
@@ -466,4 +481,8 @@ export type CatalogCardsBlockContract = AssertContract<
 
 export type LinkCardBlockContract = AssertContract<
   SameContract<z.output<typeof linkCardBlock>, LinkCardBlock>
+>;
+
+export type DownloadBlockContract = AssertContract<
+  SameContract<z.output<typeof downloadBlock>, DownloadBlock>
 >;

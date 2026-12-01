@@ -2,7 +2,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./ProjectsSection.astro";
-import { render } from "../../../tests/helpers/render";
+import { render } from "../../../../tests/helpers/render";
 
 const collection = vi.hoisted(() => ({ empty: false }));
 
@@ -32,9 +32,10 @@ it("shows the first three projects with their named detail links", async () => {
       /^\/projects\/\d+\/$/,
     );
   });
-  expect(
-    getByRole(body, "link", { name: /РІСЃРµ РїСЂРѕРµРєС‚С‹/i }),
-  ).toHaveAttribute("href", "/projects/");
+  expect(getByRole(body, "link", { name: /все проекты/i })).toHaveAttribute(
+    "href",
+    "/projects/",
+  );
 });
 
 it("handles an empty project collection", async () => {
@@ -42,9 +43,7 @@ it("handles an empty project collection", async () => {
   const body = await render(Component, {});
   const section = body.querySelector("section#projects")!;
 
-  expect(section).toHaveTextContent(
-    "РљРµР№СЃС‹ РїРѕРєР° РЅРµ РѕРїСѓР±Р»РёРєРѕРІР°РЅС‹.",
-  );
+  expect(section).toHaveTextContent("Кейсы пока не опубликованы.");
   expect(section.querySelector(".grid")).toBeNull();
   expect(section.querySelector('a[href="/projects/"]')).toBeInTheDocument();
 });

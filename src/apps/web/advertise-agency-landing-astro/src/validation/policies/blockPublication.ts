@@ -97,14 +97,14 @@ export function getPublicationIssues(
     if (block.status === "draft") {
       return;
     }
-    if (block.type === "video") {
+    if (block.type === "video" || block.type === "download") {
       const needsRights =
         block.status === "published" ||
         block.status === "demo" ||
-        block.kind === "demo" ||
+        (block.type === "video" && block.kind === "demo") ||
         pageStatus === "published";
       if (needsRights && !block.provenance?.rights?.trim()) {
-        issue("Video needs rights");
+        issue(`${block.type === "video" ? "Video" : "Download"} needs rights`);
       }
     }
     mediaItems(block).forEach((image, imageIndex) => {

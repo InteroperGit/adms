@@ -17,6 +17,7 @@ export const blockComponentTypes = Object.freeze({
   FaqBlock: "faq",
   CatalogCardsBlock: "catalog-cards",
   LinkCardBlock: "link-card",
+  DownloadBlock: "download",
   FootnoteBlock: "footnote",
 });
 

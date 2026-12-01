@@ -5,6 +5,7 @@ import f from "../../tests/fixtures/content/contentBlockBoundaries.json";
 import type { ContentBlock } from "../types/contentBlocks";
 import {
   catalogCardsBlock,
+  downloadBlock,
   calloutBlock,
   chartBlock,
   contentBlockSchema,
@@ -29,6 +30,21 @@ import {
 const blocks = f as ContentBlock[];
 
 describe("content block contracts", () => {
+  it("accepts only safe local download paths", () => {
+    const block = { type: "download", title: "File", format: "PDF" };
+    expect(
+      downloadBlock.safeParse({ ...block, href: "/files/demo.pdf" }).success,
+    ).toBe(true);
+    for (const href of [
+      "https://example.com/a",
+      "//example.com/a",
+      "/\\evil",
+      "javascript:alert(1)",
+      "/a b",
+    ]) {
+      expect(downloadBlock.safeParse({ ...block, href }).success).toBe(false);
+    }
+  });
   it("requires complete, nonempty FAQ pairs", () => {
     const item = { question: "Question?", answer: "Answer." };
     expect(faqBlock.safeParse({ type: "faq", items: [item] }).success).toBe(

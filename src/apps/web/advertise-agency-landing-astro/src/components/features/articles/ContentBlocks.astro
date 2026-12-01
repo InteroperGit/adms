@@ -11,6 +11,7 @@ import {
 import CalloutBlock from "./blocks/CalloutBlock.astro";
 import CatalogCardsBlock from "./blocks/CatalogCardsBlock.astro";
 import ChartBlock from "./blocks/ChartBlock.astro";
+import DownloadBlock from "./blocks/DownloadBlock.astro";
 import FootnoteBlock from "./blocks/FootnoteBlock.astro";
 import FaqBlock from "./blocks/FaqBlock.astro";
 import HeadingBlock from "./blocks/HeadingBlock.astro";
@@ -153,6 +154,7 @@ const wrapperId = (block: ContentBlock) =>
       {block.type === "callout" && <CalloutBlock block={block} />}
       {block.type === "faq" && <FaqBlock block={block} />}
       {block.type === "catalog-cards" && <CatalogCardsBlock block={block} />}
+      {block.type === "download" && <DownloadBlock block={block} />}
       {block.type === "link-card" && <CtaCard block={block} />}
       {block.type === "footnote" && <FootnoteBlock block={block} />}
     </div>

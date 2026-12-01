@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./ServicesSection.astro";
 import { services } from "@/content/services";
-import { render } from "../../../tests/helpers/render";
+import { render } from "../../../../tests/helpers/render";
 
 it("renders the visible service collection in source order", async () => {
   const body = await render(Component, {
@@ -21,9 +21,10 @@ it("renders the visible service collection in source order", async () => {
   expect(getByRole(body, "heading", { level: 2 })).toBeInTheDocument();
   expect(body.querySelectorAll(".catalog-card")).toHaveLength(2);
   expect(body.querySelector(".services-demo")).toBeNull();
-  expect(
-    getByRole(body, "link", { name: "Р—Р°РєР°Р·Р°С‚СЊ СѓСЃР»СѓРіСѓ" }),
-  ).toHaveAttribute("href", "/#order-inquiry");
+  expect(getByRole(body, "link", { name: "Заказать услугу" })).toHaveAttribute(
+    "href",
+    "/#order-inquiry",
+  );
   expect(body.querySelectorAll(".catalog-title a")[0]).toHaveAttribute(
     "href",
     "/one/",

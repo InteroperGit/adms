@@ -12,6 +12,10 @@ export default mergeConfig(config, {
       hooks: {
         "astro:config:setup": ({ injectRoute }) => {
           injectRoute({
+            pattern: "/__e2e/download/",
+            entrypoint: resolve("tests/fixtures/pages/download.astro"),
+          });
+          injectRoute({
             pattern: "/__e2e/review/",
             entrypoint: resolve("tests/fixtures/pages/review.astro"),
           });

@@ -1,7 +1,7 @@
 ﻿// @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./OrderInquirySection.astro";
-import { render } from "../../../tests/helpers/render";
+import { render } from "../../../../tests/helpers/render";
 
 it("composes the inquiry section around its protected form", async () => {
   const body = await render(Component, {});

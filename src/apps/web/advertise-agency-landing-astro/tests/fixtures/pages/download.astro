@@ -1,0 +1,30 @@
+---
+// Isolated synthetic download for responsive and keyboard verification.
+import DownloadBlock from "@/components/features/articles/blocks/DownloadBlock.astro";
+import "@/styles/global.css";
+import download from "../content/download.json";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="robots"
+      content="noindex, nofollow"
+    />
+    <title>Download fixture</title>
+  </head>
+  <body>
+    <main class="site-container site-section">
+      <DownloadBlock
+        block={{
+          ...download,
+          type: "download",
+          title:
+            "An exceptionally long synthetic document title intended to verify wrapping on a narrow mobile screen without clipping the link or its format",
+        }}
+      />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+---
+// Render a same-site file with its name and format visible before download.
+import type { DownloadBlock } from "@/types/contentBlocks";
+
+interface Props {
+  block: DownloadBlock;
+}
+const { block } = Astro.props;
+---
+
+{/* Native link remains keyboard accessible without JavaScript. */}
+<a
+  class="download"
+  href={block.href}
+  download
+>
+  <span>{block.title}</span>
+  <span class="download-format">{block.format}</span>
+</a>
+
+<style>
+  /* Give the existing file link a distinct surface in the article flow. */
+  .download {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 1.5rem;
+    padding: 1rem 1.25rem;
+    min-height: 44px;
+    max-width: 100%;
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--content-block-accent) 35%,
+        var(--content-block-border)
+      );
+    border-inline-start: 4px solid var(--content-block-accent);
+    border-radius: 0.75rem;
+    background: color-mix(
+      in srgb,
+      var(--content-block-accent) 4%,
+      var(--content-block-surface)
+    );
+    box-shadow: 0 0.25rem 0.75rem
+      color-mix(in srgb, var(--content-block-accent) 8%, transparent);
+    overflow-wrap: anywhere;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  /* Set the format apart so the link remains easy to scan. */
+  .download-format {
+    color: var(--content-block-caption);
+    font-size: 0.9rem;
+  }
+
+  /* Preserve a clear focus indicator against the link surface. */
+  .download:focus-visible {
+    outline: 3px solid var(--content-block-accent);
+    outline-offset: 3px;
+  }
+
+  /* Give pointer users immediate feedback without changing the link target. */
+  .download:hover {
+    transform: translateY(-2px);
+    border-color: var(--content-block-accent);
+    box-shadow: 0 0.5rem 1.25rem
+      color-mix(in srgb, var(--content-block-accent) 18%, transparent);
+  }
+
+  /* Remove movement for users who request reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .download {
+      transition: none;
+    }
+  }
+</style>

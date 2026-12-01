@@ -46,6 +46,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [304 - Article download](../docs/codex/tasks/fixed/2026/12/01/304-article-download.md): completed; verification recorded in task.
+
 - [303 - Вопросы и ответы в статье](../docs/codex/tasks/fixed/2026/12/01/303-article-faq.md): выполнена; проверки и просмотр страницы записаны в задаче.
 
 - [301 - Карточки из каталогов](../docs/codex/tasks/fixed/2026/12/01/301-article-catalog-cards.md): выполнена; карточки статей показаны в карусели.
