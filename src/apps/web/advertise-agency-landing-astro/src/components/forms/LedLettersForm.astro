@@ -564,18 +564,9 @@ const groups = [
     margin-top: 0.25rem;
   }
 
-  /* Underlines identify native destinations without JavaScript. */
+  /* Distinguish legal destinations without relying on their color. */
   .legal-links :global(a) {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  /* Retain the same native contact action when scripts are disabled. */
-  .letter-contact-link {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    font-weight: 600;
   }
 
   /* A long action label stays legible at mobile widths. */

@@ -58,18 +58,9 @@ const { block } = Astro.props as Props;
     margin-block-start: clamp(0.75rem, 2vw, 1rem);
   }
 
-  /* Keep prose links distinct by color until interaction. */
+  /* Wrap long link text within the article measure. */
   .content-paragraph :global(a) {
-    color: var(--content-block-accent);
-    text-decoration: none;
-    text-underline-offset: 0.2em;
     overflow-wrap: anywhere;
-  }
-
-  /* Strengthen hover feedback without moving surrounding text. */
-  .content-paragraph :global(a:hover) {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
   }
 
   /* Keep multiline URL links visible during keyboard navigation. */

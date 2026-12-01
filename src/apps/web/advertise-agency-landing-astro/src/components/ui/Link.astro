@@ -24,11 +24,12 @@ const { href, class: className, ...attributes } = Astro.props;
     text-underline-offset: calc(0.25em + 1px);
     text-decoration-skip-ink: auto;
     text-decoration: none;
-    color: var(--color-base-content);
+    color: var(--link-color, var(--color-primary));
   }
 
   /* Reveal link underlines only during precise pointer interaction. */
   @media (hover: hover) and (pointer: fine) {
+    /* Underline the active destination during pointer hover. */
     a:hover {
       text-decoration: underline;
     }

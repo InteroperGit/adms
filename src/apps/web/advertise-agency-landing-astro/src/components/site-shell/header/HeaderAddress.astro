@@ -14,6 +14,7 @@ const { address } = Astro.props;
   <Link
     class="header-address-link"
     href="/#contacts"
+    aria-label="Перейти к контактам"
   >
     <span class="header-address-icon">
       <MapPin
@@ -40,6 +41,7 @@ const { address } = Astro.props;
     min-width: 0;
     margin-inline-start: auto;
     color: var(--color-base-content);
+    --link-color: var(--color-base-content);
     overflow-wrap: anywhere;
   }
 
@@ -84,15 +86,8 @@ const { address } = Astro.props;
 
   /* Emphasize the complete address without visual truncation. */
   .header-address-value {
-    color: var(--color-base-content);
     font-size: 0.875rem;
     font-weight: 600;
-  }
-
-  /* Identify the address itself during pointer interaction. */
-  .header-address-value:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 
   /* Keep keyboard focus visible around the complete address action. */

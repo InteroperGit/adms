@@ -79,6 +79,42 @@ test("explicit light and dark choices persist after reload", async ({
   await expectThemeStyles(page, "dark");
 });
 
+test("links follow the active theme and pointer state", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const link = page.locator(".header-address-value");
+  const headerBrand = page.locator(".header-brand");
+  const footerBrand = page.locator(".footer-brand");
+  const footerLink = page.locator("a.footer-link").first();
+  const navLink = page.locator(".desktop-navigation a").first();
+
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const baseContent =
+      theme === "light" ? "rgb(24, 34, 45)" : "rgb(237, 242, 247)";
+    const primary =
+      theme === "light" ? "rgb(178, 56, 10)" : "rgb(255, 160, 77)";
+    await expect(link).toHaveCSS("color", baseContent);
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+    await link.hover();
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+    await expect(link).toHaveCSS("text-decoration-skip-ink", "auto");
+    await expect(headerBrand).toHaveCSS("color", primary);
+    await headerBrand.hover();
+    await expect(headerBrand).toHaveCSS("text-decoration-line", "none");
+    await expect(navLink).toHaveCSS(
+      "color",
+      theme === "light" ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)",
+    );
+    await expect(footerLink).toHaveCSS("color", "rgb(255, 160, 77)");
+    await expect(footerBrand).toHaveCSS("color", "rgb(255, 160, 77)");
+    await footerBrand.hover();
+    await expect(footerBrand).toHaveCSS("text-decoration-line", "none");
+  }
+});
+
 test("system theme follows media changes until an explicit choice", async ({
   page,
 }) => {

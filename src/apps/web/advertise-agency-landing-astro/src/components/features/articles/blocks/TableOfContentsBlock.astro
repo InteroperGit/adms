@@ -36,7 +36,7 @@ for (const heading of headings) {
     <ol>
       {items.map(({ heading, children }) => (
         <li>
-          <a href={`#${heading.anchor}`}>{heading.text}</a>
+          <Link href={`#${heading.anchor}`}>{heading.text}</Link>
           {children.length > 0 && (
             <ol>
               {children.map((child) => (
@@ -71,22 +71,15 @@ for (const heading of headings) {
   }
 
   /* Make each link comfortable to target with touch or keyboard. */
-  .table-of-contents a {
+  .table-of-contents :global(a) {
     display: inline-block;
     min-height: 44px;
     padding: 0.65rem 0;
-    color: var(--color-base-content);
-    text-decoration: none;
-  }
-
-  /* Show the underline when visitors point to or focus an entry. */
-  .table-of-contents a:hover,
-  .table-of-contents a:focus-visible {
-    text-decoration: underline;
   }
 
   /* Keep keyboard focus visible against either theme. */
-  .table-of-contents a:focus-visible {
+  .table-of-contents :global(a:focus-visible) {
+    text-decoration: underline;
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }

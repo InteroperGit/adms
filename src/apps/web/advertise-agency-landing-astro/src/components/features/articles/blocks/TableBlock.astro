@@ -1,5 +1,6 @@
 ---
 // Render comparison data on desktop and labeled row groups on small screens.
+import Link from "@/components/ui/Link.astro";
 import type { TableBlock as Table } from "@/types/contentBlocks";
 import ArticleSource from "../common/ArticleSource.astro";
 
@@ -41,13 +42,13 @@ const tableLabel =
             >
               {column.label}
               {footnote && index === block.columns.length - 1 && (
-                <a
+                <Link
                   class="table-footnote"
                   href={footnote.href}
                   aria-label={`Сноска ${footnote.reference}`}
                 >
                   <sup>{footnote.reference}</sup>
-                </a>
+                </Link>
               )}
             </th>
           ))}
@@ -80,13 +81,13 @@ const tableLabel =
             <dt>
               {block.columns[index].label}
               {footnote && index === block.columns.length - 1 && (
-                <a
+                <Link
                   class="table-footnote"
                   href={footnote.href}
                   aria-label={`Сноска ${footnote.reference}`}
                 >
                   <sup>{footnote.reference}</sup>
-                </a>
+                </Link>
               )}
             </dt>
             <dd class:list={{ numeric: numericColumns[index] }}>{cell}</dd>
@@ -112,14 +113,17 @@ const tableLabel =
     font-size: 0.75em;
     line-height: 0;
     vertical-align: top;
-    color: var(--content-block-accent);
-    text-decoration: none;
   }
 
   /* Preserve a clear focus cue without adding a permanent visual frame. */
   .table-footnote:focus-visible {
     outline: var(--content-block-focus-ring);
     outline-offset: -2px;
+  }
+
+  /* Use the inverted foreground for focus inside the colored header. */
+  th .table-footnote:focus-visible {
+    outline-color: var(--link-color);
   }
 
   /* Overflow belongs to this keyboard-accessible region, never the page. */
@@ -156,6 +160,7 @@ const tableLabel =
 
   /* Strong theme-aware contrast distinguishes headers from authored values. */
   .content-table th {
+    --link-color: var(--color-primary-content);
     background: var(--content-block-accent);
     color: var(--color-primary-content);
     font-weight: 700;

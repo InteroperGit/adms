@@ -18,6 +18,7 @@ it("renders the address as a link to the contact section", async () => {
     ".header-address-link",
   );
   expect(iconLink).toHaveAttribute("href", "/#contacts");
+  expect(iconLink).toHaveAccessibleName("Перейти к контактам");
   expect(iconLink?.querySelector(".lucide-map-pin")).toHaveAttribute(
     "aria-hidden",
     "true",

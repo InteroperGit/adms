@@ -1,5 +1,6 @@
 ---
 // Render a same-site file with its name and format visible before download.
+import Link from "@/components/ui/Link.astro";
 import type { DownloadBlock } from "@/types/contentBlocks";
 
 interface Props {
@@ -9,7 +10,7 @@ const { block } = Astro.props;
 ---
 
 {/* Native link remains keyboard accessible without JavaScript. */}
-<a
+<Link
   class="download"
   href={block.href}
   download
@@ -17,7 +18,7 @@ const { block } = Astro.props;
 >
   <span>{block.title}</span>
   <span class="download-format">{block.format}</span>
-</a>
+</Link>
 
 <style>
   /* Give the existing file link a distinct surface in the article flow. */
@@ -47,7 +48,6 @@ const { block } = Astro.props;
       color-mix(in srgb, var(--content-block-accent) 8%, transparent);
     overflow-wrap: anywhere;
     color: inherit;
-    text-decoration: none;
     transition:
       transform 180ms ease,
       border-color 180ms ease,
@@ -68,6 +68,7 @@ const { block } = Astro.props;
 
   /* Give pointer users immediate feedback without changing the link target. */
   .download:hover {
+    text-decoration: none;
     transform: translateY(-2px);
     border-color: var(--content-block-accent);
     box-shadow: 0 0.5rem 1.25rem

@@ -27,6 +27,7 @@ const { items } = Astro.props;
   .desktop-navigation {
     display: none;
     min-height: 3rem;
+    --link-color: var(--site-navigation-content);
     color: var(--site-navigation-content);
     background: var(--site-navigation-background);
   }
@@ -50,18 +51,10 @@ const { items } = Astro.props;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    color: inherit;
     font-weight: 700;
     font-size: 1.125rem;
     text-transform: uppercase;
     overflow-wrap: anywhere;
-    text-decoration: none;
-  }
-
-  .desktop-navigation :global(a:hover) {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
   }
 
   /* Maintain a strong focus indicator on the inverted row. */

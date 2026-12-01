@@ -337,10 +337,8 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
     padding: 0.5rem;
     border: 0;
     border-top: 1px solid var(--color-base-300);
-    color: inherit;
     background: transparent;
     text-align: start;
-    text-decoration: none;
     cursor: pointer;
     font-size: 1.125rem;
   }
@@ -522,13 +520,8 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
   }
 
   /* Keep the policy destination recognizable in every link state. */
-  #callback-consent-text :global(.callback-consent-policy),
-  #callback-consent-text :global(.callback-consent-policy:hover),
-  #callback-consent-text :global(.callback-consent-policy:visited),
-  #callback-consent-text :global(.callback-consent-policy:focus-visible),
-  #callback-consent-text :global(.callback-consent-policy:active) {
-    color: var(--color-primary);
-    text-decoration: underline;
+  .callback-consent-policy {
+    font-weight: 600;
   }
 
   /* Keep the checkbox itself a comfortable pointer target. */

@@ -24,7 +24,7 @@ const footerServices = services.items;
           <div class="footer-brand-copy">
             <Link
               href="/"
-              class="footer-brand flex items-center gap-2 font-bold text-brand"
+              class="footer-brand flex items-center gap-2 font-bold"
             >
               <Logo size="footer" />
               <span class="min-w-0">{site.logoText}</span>
@@ -265,6 +265,7 @@ const footerServices = services.items;
     --footer-text: #edf2f7;
     --footer-muted: #bdc8d4;
     --footer-link: #ffa04d;
+    --link-color: var(--footer-link);
     --footer-divider: #354555;
     --footer-focus: var(--footer-link);
     padding-block: var(--site-section-space) 2rem;
@@ -492,7 +493,7 @@ const footerServices = services.items;
     cursor: pointer;
   }
 
-  /* Keep the home link and butterfly within the available width. */
+  /* Keep the brand name unadorned on pointer hover. */
   .footer-brand:hover {
     text-decoration: none;
   }
@@ -507,22 +508,6 @@ const footerServices = services.items;
   /* Cover muted utilities inside the shared contact component too. */
   .site-footer :global(.text-muted) {
     color: var(--footer-muted);
-  }
-
-  /* Override inherited light-theme contact actions on the dark surface. */
-  .site-footer :global(a:not(.footer-brand)) {
-    color: var(--footer-link);
-  }
-
-  /* Keep footer contact links plain until the visitor hovers them. */
-  .site-footer :global(.contact-action) {
-    text-decoration: none;
-  }
-
-  /* Retain the contact underline as a clear pointer affordance. */
-  .site-footer :global(.contact-action:hover) {
-    text-decoration: underline;
-    text-underline-offset: calc(0.2em + 1px);
   }
 
   /* Make keyboard focus visible independently of link and brand colors. */
@@ -561,18 +546,11 @@ const footerServices = services.items;
     display: flex;
     align-items: center;
     min-height: 44px;
-    text-decoration: none;
   }
 
   /* Limit these navigation links' pointer targets to their text width. */
   .footer-group .footer-link {
     display: inline-flex;
-  }
-
-  /* Reinforce hover without changing the readable foreground. */
-  .footer-link:hover {
-    text-decoration: underline;
-    text-underline-offset: calc(0.2em + 1px);
   }
 
   /* Give the brand, services, agency, and contacts clear columns. */
