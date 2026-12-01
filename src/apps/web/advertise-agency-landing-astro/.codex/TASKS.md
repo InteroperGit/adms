@@ -46,6 +46,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [318 - Декомпозировать Footer](../docs/codex/tasks/fixed/2026/12/02/318-decompose-footer.md): fixed по запросу; базовые проверки прошли, полная браузерная матрица не завершена.
+
 - [315 - Изолировать стили Astro-компонентов](../docs/codex/tasks/fixed/2026/12/01/315-scope-astro-component-styles.md): выполнена; полный `pnpm verify` прошёл, включая 584 E2E-теста в трёх браузерах.
 
 - [304 - Article download](../docs/codex/tasks/fixed/2026/12/01/304-article-download.md): completed; verification recorded in task.
