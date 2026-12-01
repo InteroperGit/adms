@@ -1,0 +1,13 @@
+---
+// Adapt validated article questions to the shared FAQ presentation.
+import Faq from "@/components/features/faq/Faq.astro";
+import type { FaqBlock } from "@/types/contentBlocks";
+
+interface Props {
+  block: FaqBlock;
+}
+
+const { block } = Astro.props;
+---
+
+<Faq items={block.items} />

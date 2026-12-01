@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
-import Component from "./Faq.astro";
+import Component from "./FaqSection.astro";
 import { render } from "../../../../tests/helpers/render";
 
 const visibility = vi.hoisted(() => ({

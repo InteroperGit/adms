@@ -1,0 +1,62 @@
+---
+// Compose the homepage FAQ with its editorial context and inquiry link.
+import Section from "@/components/ui/Section.astro";
+import Button from "@/components/ui/Button.astro";
+import Faq from "@/components/features/faq/Faq.astro";
+import { faq } from "@/content/faq";
+import { siteMode } from "@/content/siteMode";
+---
+
+{faq.items.length > 0 && (
+  <Section
+    id="faq"
+    title={faq.heading}
+    ariaLabel={faq.heading}
+  >
+    <div class="faq-content">
+      {siteMode === "development" && <p class="faq-notice">{faq.demoNotice}</p>}
+      <div class="faq-questions">
+        <Faq items={faq.items} />
+      </div>
+      <div
+        slot="action"
+        class="faq-inquiry"
+      >
+        <Button
+          href={faq.inquiry.href}
+          size="lg"
+        >
+          {faq.inquiry.label}
+        </Button>
+      </div>
+    </div>
+  </Section>
+)}
+
+<style>
+  /* Bound the homepage notice and action to the reading measure. */
+  .faq-content {
+    min-width: 0;
+    max-width: var(--site-reading-width);
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep preliminary-answer context readable in either theme. */
+  .faq-notice {
+    color: var(--site-muted);
+    line-height: 1.6;
+  }
+
+  /* Separate questions from the section introduction. */
+  .faq-questions {
+    margin-top: 2rem;
+  }
+
+  /* Center the project inquiry action below all answers. */
+  .faq-inquiry {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--site-section-action-space);
+  }
+</style>

@@ -57,6 +57,12 @@ const catalogMdx = await compileMdx(
   catalogMdxPath,
 );
 assert.deepEqual(contentBlocksSchema.parse(catalogMdx.content), [catalogJson]);
+const faqMdxPath = "tests/fixtures/content/articles/faq.mdx";
+const faqMdx = await compileMdx(await readFile(faqMdxPath, "utf8"), faqMdxPath);
+const faqJson = JSON.parse(
+  await readFile("tests/fixtures/content/faq.json", "utf8"),
+);
+assert.deepEqual(contentBlocksSchema.parse(faqMdx.content), [faqJson]);
 const linkMdxPath = "tests/fixtures/content/articles/link-card.mdx";
 const linkMdx = await compileMdx(
   await readFile(linkMdxPath, "utf8"),

@@ -1,54 +1,28 @@
 ---
 // Show FAQ copy using native, independent disclosure controls.
 // Keep complete answers in document order without client-side JavaScript.
-// Explicit demo mode exposes drafts without changing agency approvals.
-
-import Section from "@/components/ui/Section.astro";
-import Button from "@/components/ui/Button.astro";
 import Disclosure from "@/components/ui/Disclosure.astro";
-import { faq } from "@/content/faq";
-import { siteMode } from "@/content/siteMode";
 
-const items = faq.items;
+interface Props {
+  items: { id?: string; question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
 ---
 
-{/* Omit empty sections; identify preliminary copy in explicit demo mode. */}
-{items.length > 0 && (
-  <Section
-    id="faq"
-    title={faq.heading}
-    ariaLabel={faq.heading}
-  >
-    <div class="faq-content">
-      {/* Explain that these answers remain subject to order-specific terms. */}
-      {siteMode === "development" && <p class="faq-notice">{faq.demoNotice}</p>}
-      {/* Native disclosures keep every full answer after its question. */}
-      <div class="faq-list">
-        {items.map((item) => (
-          <Disclosure
-            id={`faq-${item.id}`}
-            class="faq-item"
-            summary={item.question}
-          >
-            <p class="faq-answer">{item.answer}</p>
-          </Disclosure>
-        ))}
-      </div>
-      {/* A native inquiry link offers a project-specific conversation. */}
-      <div
-        slot="action"
-        class="faq-inquiry"
+<div class="faq-content">
+  <div class="faq-list">
+    {items.map((item) => (
+      <Disclosure
+        id={item.id ? `faq-${item.id}` : undefined}
+        class="faq-item"
+        summary={item.question}
       >
-        <Button
-          href={faq.inquiry.href}
-          size="lg"
-        >
-          {faq.inquiry.label}
-        </Button>
-      </div>
-    </div>
-  </Section>
-)}
+        <p class="faq-answer">{item.answer}</p>
+      </Disclosure>
+    ))}
+  </div>
+</div>
 
 <style>
   /* Bound the reading measure while allowing long copy to wrap on mobile. */
@@ -59,24 +33,10 @@ const items = faq.items;
     overflow-wrap: anywhere;
   }
 
-  /* Keep preliminary-answer context readable in either theme. */
-  .faq-notice {
-    color: var(--site-muted);
-    line-height: 1.6;
-  }
-
   /* Separate questions without fixed heights or multi-column reading order. */
   .faq-list {
     display: grid;
     gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  /* Center the project inquiry action below all answers. */
-  .faq-inquiry {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--site-section-action-space);
   }
 
   /* Theme tokens distinguish each disclosure from the section surface. */
@@ -115,7 +75,7 @@ const items = faq.items;
   /* Highlight a question under a precise pointer without affecting touch. */
   @media (hover: hover) and (pointer: fine) {
     /* Use the raised surface token to distinguish the hovered question. */
-    .faq-list :global(.faq-item > summary:hover) {
+    .faq-list :global(.faq-item:has(> summary:hover)) {
       background: var(--color-base-200);
     }
   }

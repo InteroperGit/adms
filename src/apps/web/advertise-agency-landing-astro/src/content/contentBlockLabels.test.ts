@@ -4,10 +4,11 @@ import { buildContentBlocks } from "../../tests/helpers/fixtures";
 import { contentBlockTypeLabels } from "./contentBlockLabels";
 import linkCard from "../../tests/fixtures/content/linkCard.json";
 import catalogCard from "../../tests/fixtures/content/catalogCards.json";
+import faq from "../../tests/fixtures/content/faq.json";
 
 it("provides the expected Russian label for every fixture block type", () => {
   expect(Object.keys(contentBlockTypeLabels).sort()).toEqual(
-    [...buildContentBlocks(), catalogCard, linkCard]
+    [...buildContentBlocks(), catalogCard, linkCard, faq]
       .map((block) => block.type)
       .sort(),
   );
@@ -25,6 +26,7 @@ it("provides the expected Russian label for every fixture block type", () => {
     "order-form": "Форма заказа",
     quote: "Цитата",
     callout: "Врезка",
+    faq: "Вопросы и ответы",
     "catalog-cards": "Карточка каталога",
     "link-card": "????????-??????",
     footnote: "Сноска",

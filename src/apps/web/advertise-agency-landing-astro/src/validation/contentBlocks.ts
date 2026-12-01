@@ -8,6 +8,7 @@ import type {
   ContentBlockProvenance,
   ContentImage,
   FootnoteBlock,
+  FaqBlock,
   HeadingBlock,
   ImageBlock,
   ImageGalleryBlock,
@@ -287,6 +288,14 @@ export const calloutBlock = z
   })
   .strict();
 
+export const faqBlock = z
+  .object({
+    ...meta,
+    type: z.literal("faq"),
+    items: z.array(z.object({ question: text, answer: text }).strict()).min(1),
+  })
+  .strict();
+
 export const catalogCardsBlock = z
   .object({
     ...meta,
@@ -353,6 +362,7 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
   orderFormBlock,
   quoteBlock,
   calloutBlock,
+  faqBlock,
   catalogCardsBlock,
   linkCardBlock,
   footnoteBlock,
@@ -446,6 +456,9 @@ export type FootnoteBlockContract = AssertContract<
 
 export type CalloutBlockContract = AssertContract<
   SameContract<z.output<typeof calloutBlock>, CalloutBlock>
+>;
+export type FaqBlockContract = AssertContract<
+  SameContract<z.output<typeof faqBlock>, FaqBlock>
 >;
 export type CatalogCardsBlockContract = AssertContract<
   SameContract<z.output<typeof catalogCardsBlock>, CatalogCardsBlock>

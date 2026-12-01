@@ -79,6 +79,7 @@ export type {
   ContentBlockProvenance,
   ContentImage,
   FootnoteBlock,
+  FaqBlock,
   ImageBlock,
   ImageGalleryBlock,
   OrderedListBlock,

@@ -11,6 +11,7 @@ import {
   contentBlocksSchema,
   contentImage,
   footnoteBlock,
+  faqBlock,
   headingBlock,
   imageBlock,
   imageGalleryBlock,
@@ -28,6 +29,19 @@ import {
 const blocks = f as ContentBlock[];
 
 describe("content block contracts", () => {
+  it("requires complete, nonempty FAQ pairs", () => {
+    const item = { question: "Question?", answer: "Answer." };
+    expect(faqBlock.safeParse({ type: "faq", items: [item] }).success).toBe(
+      true,
+    );
+    for (const items of [
+      [],
+      [{ ...item, question: " " }],
+      [{ ...item, answer: "" }],
+    ]) {
+      expect(faqBlock.safeParse({ type: "faq", items }).success).toBe(false);
+    }
+  });
   it("validates catalog references as restricted data", () => {
     expect(
       catalogCardsBlock.safeParse({
