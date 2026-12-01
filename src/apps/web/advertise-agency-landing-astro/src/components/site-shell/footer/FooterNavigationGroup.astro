@@ -1,0 +1,169 @@
+---
+// Render one footer navigation disclosure with its supplied links.
+import { ChevronDown } from "@lucide/astro";
+import Link from "@/components/ui/Link.astro";
+interface Props {
+  title: string;
+  links: { href: string | undefined; label: string }[];
+}
+const { title, links } = Astro.props;
+---
+
+<hr class="footer-separator" />
+<details
+  class="footer-group"
+  data-footer-group
+>
+  <summary class="footer-summary">
+    <h2 class="text-base font-semibold">{title}</h2>
+    <ChevronDown
+      class="footer-chevron"
+      size={18}
+      aria-hidden="true"
+    />
+  </summary>
+  <nav
+    class="min-w-0"
+    aria-label={title}
+  >
+    <ul class="footer-link-list space-y-1">
+      {links.map((item) => (
+        <li>
+          <Link
+            href={item.href}
+            class="footer-link"
+          >
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<style>
+  /* Disable disclosure animation for reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Remove the content transition. */
+
+    .footer-group::details-content {
+      transition: none;
+    }
+  }
+  /* Align the disclosure title and icon. */
+  .footer-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  /* Hide the browser marker so the same icon works across platforms. */
+  .footer-summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Make keyboard focus on the disclosure heading visible in both themes. */
+  .footer-summary:focus-visible {
+    outline: 2px solid var(--footer-focus);
+    outline-offset: 4px;
+  }
+  /* Animate the disclosure indicator. */
+  .footer-chevron {
+    flex: 0 0 auto;
+    transition: transform 160ms ease;
+  }
+  /* Point the disclosure icon upward when its links are visible. */
+  .footer-group[open] .footer-chevron {
+    transform: rotate(180deg);
+  }
+  /* Animate disclosures in the mobile stack. */
+  @media (--viewport-mobile) {
+    /* Allow transitions between intrinsic and fixed sizes. */
+    .footer-group {
+      interpolate-size: allow-keywords;
+    }
+
+    /* Collapse hidden disclosure content. */
+
+    .footer-group::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 220ms ease,
+        content-visibility 220ms allow-discrete;
+    }
+
+    /* Expand open disclosure content. */
+
+    .footer-group[open]::details-content {
+      block-size: auto;
+    }
+  }
+  /* Retain the footer links' generous targets and underline affordance. */
+  .footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* Limit these navigation links' pointer targets to their text width. */
+  .footer-group .footer-link {
+    display: inline-flex;
+  }
+  /* Keep desktop disclosures expanded and visually static. */
+  @media (--viewport-desktop) {
+    /* Align the group at the top of its column. */
+    .footer-group {
+      align-self: start;
+    }
+    /* Preserve compact desktop heading spacing. */
+    .footer-summary {
+      min-height: 0;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    /* Hide the disclosure indicator on desktop. */
+    .footer-chevron {
+      display: none;
+    }
+    /* Remove the pointer affordance on desktop. */
+    .footer-summary {
+      cursor: default;
+    }
+  }
+  /* Keep tablet disclosures expanded and split their links into columns. */
+  @media (--viewport-tablet) {
+    /* Align the group at the start of its section. */
+    .footer-group {
+      align-self: start;
+    }
+
+    /* Split links into two columns. */
+
+    .footer-link-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+
+    /* Allow list items to shrink within their columns. */
+
+    .footer-link-list li {
+      min-width: 0;
+    }
+    /* Preserve compact tablet heading spacing. */
+    .footer-summary {
+      min-height: 0;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    /* Keep tablet navigation lists expanded without disclosure affordances. */
+    .footer-chevron {
+      display: none;
+    }
+    /* Keep expanded tablet headings visually static. */
+    .footer-summary {
+      cursor: default;
+    }
+  }
+</style>

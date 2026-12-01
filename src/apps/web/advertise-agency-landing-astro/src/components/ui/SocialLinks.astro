@@ -1,0 +1,78 @@
+---
+// Render a labelled group of externally hosted social destinations.
+import Link from "@/components/ui/Link.astro";
+
+interface Props {
+  label: string;
+  links: { label: string; href: string; icon: string }[];
+  class?: string;
+}
+
+const { label, links, class: className } = Astro.props;
+---
+
+{/* Each icon is decorative because its link supplies the accessible name. */}
+<ul
+  class:list={["social-links", className]}
+  aria-label={label}
+>
+  {links.map((link) => (
+    <li>
+      <Link
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={link.label}
+      >
+        <img
+          src={link.icon}
+          alt=""
+          width="24"
+          height="24"
+          loading="lazy"
+        />
+      </Link>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* Keep the icon links together while allowing narrow groups to wrap. */
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Provide a generous target around each social icon. */
+  .social-links :global(a) {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    padding: 0;
+  }
+
+  /* Give each mark a consistent size. */
+  .social-links img {
+    width: 56px;
+    height: 56px;
+    transition: filter 160ms ease;
+  }
+
+  /* Indicate hover only where a precise pointer is available. */
+  @media (hover: hover) and (pointer: fine) {
+    /* Brighten the icon when its link is hovered. */
+    .social-links :global(a:hover) img {
+      filter: brightness(1.22);
+    }
+  }
+
+  /* Avoid decorative animation when motion is reduced. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Remove the icon transition. */
+    .social-links img {
+      transition: none;
+    }
+  }
+</style>

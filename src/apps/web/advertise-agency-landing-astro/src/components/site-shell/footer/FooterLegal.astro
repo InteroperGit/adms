@@ -1,0 +1,150 @@
+---
+// Render the footer disclaimer, copyright and legal actions.
+import { site } from "@/content/site";
+import type { LegalItem } from "@/types";
+import Link from "@/components/ui/Link.astro";
+---
+
+{/* End the shared footer with supplied copyright and the build year. */}
+<div class="footer-copyright border-t mt-10 pt-6 text-sm text-muted">
+  <p class="footer-disclaimer">
+    Информация на сайте носит справочный характер. Итоговая стоимость услуг
+    уточняется после консультации менеджера.
+  </p>
+  <p>
+    © {new Date().getFullYear()} {site.logoText}. {site.footer.copyright}.
+  </p>
+  <nav
+    aria-label="Правовая информация"
+    class="footer-legal"
+  >
+    <ul>
+      {site.legal.map((item: LegalItem) => (
+        <li>
+          <Link
+            href={item.href}
+            class="footer-link"
+          >
+            {item.label}
+          </Link>
+        </li>
+      ))}
+      <li>
+        <button
+          type="button"
+          class="footer-link footer-cookie-settings"
+          data-cookie-settings-trigger
+        >
+          Настройки cookie
+        </button>
+      </li>
+      <li>
+        <Link
+          href="/sitemap.xml"
+          class="footer-link"
+        >
+          Карта сайта
+        </Link>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<style>
+  /* Adapt footer presentation to this display condition. */
+  @media (--viewport-mobile) {
+    /* Keep the legal row from forcing the copyright into a narrow measure. */
+
+    .footer-legal {
+      width: 100%;
+    }
+    /* Keep legal actions together at the right of the copyright row. */
+    .footer-legal ul {
+      width: 100%;
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* Keep this footer layout consistent at this viewport. */
+
+    .footer-legal li {
+      width: 100%;
+    }
+  }
+  /* Keep legal actions together at the right of the copyright row. */
+  .footer-legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    justify-content: flex-end;
+  }
+  /* Let the cookie settings command match the neighboring legal links. */
+  .footer-cookie-settings {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--footer-link);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* Separate the copyright without introducing a light-theme border. */
+  .footer-copyright {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    border-color: var(--footer-divider);
+  }
+
+  /* Keep this footer layout consistent at this viewport. */
+
+  .footer-disclaimer {
+    flex-basis: 100%;
+  }
+  /* Keep the legal row from forcing the copyright into a narrow measure. */
+  .footer-legal {
+    min-width: 0;
+  }
+  /* Retain the footer links' generous targets and underline affordance. */
+  .footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* Adapt footer presentation to this display condition. */
+  @media (--viewport-tablet) {
+    /* Keep the legal row from forcing the copyright into a narrow measure. */
+
+    .footer-legal {
+      width: 100%;
+    }
+
+    /* Keep legal actions together at the right of the copyright row. */
+
+    .footer-legal ul {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0 0.75rem;
+    }
+
+    /* Keep this footer layout consistent at this viewport. */
+
+    .footer-legal li {
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    /* Separate the copyright without introducing a light-theme border. */
+
+    .footer-copyright {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-top: var(--footer-tablet-divider-space);
+      padding-top: var(--footer-tablet-divider-space);
+    }
+  }
+</style>
