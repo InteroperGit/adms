@@ -59,17 +59,18 @@ const markerDigits = Math.max(2, String(block.items.length).length);
     padding-inline-end: 0;
     list-style-position: outside;
     line-height: 1.7;
+    padding-left: 1.5rem;
   }
 
   /* Bullets use a compact gutter for supporting facts rather than steps. */
   .content-list ul {
-    padding-inline-start: 1.5em;
+    padding-inline-start: 1.5rem;
     list-style-type: disc;
   }
 
   /* A quiet guide connects numbered steps without enclosing the list. */
   .content-list ol {
-    padding-inline-start: calc(var(--list-marker-digits) * 1ch + 1.5em);
+    padding-inline-start: 1.5rem;
     border-inline-start: 2px solid var(--content-block-border);
     list-style-type: decimal;
   }

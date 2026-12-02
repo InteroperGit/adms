@@ -38,6 +38,12 @@ const { block, priority = false } = Astro.props as Props;
     margin-inline: auto;
   }
 
+  /* Keep the gallery caption distinct from its image tiles. */
+  .image-gallery-block :global(.media-gallery-caption) {
+    margin-top: var(--content-block-caption-gap);
+    color: var(--content-block-caption);
+  }
+
   /* Keep the chart-like surface comfortable on narrow screens. */
   @media (max-width: 42rem) {
     .image-gallery-block {

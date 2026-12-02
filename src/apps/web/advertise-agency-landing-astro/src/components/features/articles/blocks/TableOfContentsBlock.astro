@@ -36,12 +36,22 @@ for (const heading of headings) {
     <ol>
       {items.map(({ heading, children }) => (
         <li>
-          <Link href={`#${heading.anchor}`}>{heading.text}</Link>
+          <Link
+            class="toc-link"
+            href={`#${heading.anchor}`}
+          >
+            {heading.text}
+          </Link>
           {children.length > 0 && (
             <ol>
               {children.map((child) => (
                 <li>
-                  <Link href={`#${child.anchor}`}>{child.text}</Link>
+                  <Link
+                    class="toc-link"
+                    href={`#${child.anchor}`}
+                  >
+                    {child.text}
+                  </Link>
                 </li>
               ))}
             </ol>
@@ -71,14 +81,14 @@ for (const heading of headings) {
   }
 
   /* Make each link comfortable to target with touch or keyboard. */
-  .table-of-contents :global(a) {
+  .table-of-contents .toc-link {
     display: inline-block;
     min-height: 44px;
     padding: 0.65rem 0;
   }
 
   /* Keep keyboard focus visible against either theme. */
-  .table-of-contents :global(a:focus-visible) {
+  .table-of-contents .toc-link:focus-visible {
     text-decoration: underline;
     outline: 2px solid currentColor;
     outline-offset: 2px;

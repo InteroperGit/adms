@@ -94,6 +94,7 @@ const {
 <style>
   /* Stack the catalog image and copy within a single grid item. */
   .catalog-card {
+    --image-radius: 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -101,9 +102,8 @@ const {
     overflow-wrap: anywhere;
   }
 
-  /* Keep the image flush with the top of the shared card. */
+  /* Preserve the card's media backdrop while the image loads. */
   .catalog-card :global(.responsive-image-frame) {
-    border-radius: 0;
     background: var(--color-base-300);
   }
 

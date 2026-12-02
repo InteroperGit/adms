@@ -8,6 +8,7 @@ verification.
 ## Active tasks
 
 
+
 - [297 - Переделать блоки адреса и звонка](../docs/codex/tasks/todo/297-redesign-header-contact-components.md):
   implementation complete; final verification in progress.
 
@@ -49,6 +50,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [342 — Оформление статей, каталога и форм](../docs/codex/tasks/fixed/2026/12/02/342-article-prose-styles.md): архивирована по запросу; приёмка и E2E не завершены.
 
 - [328 — Карусель карточек, цены и миниатюры](../docs/codex/tasks/fixed/2026/12/02/328-card-carousel-styles.md): архивирована по запросу; полная проверка и визуальная приёмка не завершены.
 

@@ -122,11 +122,13 @@ const id = `inquiry-${name}`;
     font-weight: 600;
   }
 
-  /* The message occupies the full desktop row. */
-  @media (--viewport-tablet-up) {
-    /* Long answers need the complete writing width. */
-    .inquiry-message {
-      grid-column: 1 / -1;
-    }
+  /* The field group supplies responsive placement for long rows. */
+  .inquiry-message {
+    grid-column: var(--inquiry-message-column, auto);
+  }
+
+  /* The phone control follows the parent group's column layout. */
+  .inquiry-phone {
+    grid-column: var(--inquiry-phone-column, auto);
   }
 </style>

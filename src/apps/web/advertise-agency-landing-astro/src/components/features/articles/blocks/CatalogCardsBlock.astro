@@ -45,39 +45,48 @@ const solutionItems = ids.flatMap((id) => {
 });
 ---
 
-{block.catalog === "project" && projectItems.length > 0 && (
-  <CardCarousel
-    Item={ProjectCard}
-    items={projectItems}
-    label="Проекты"
-    ordered
-    showControls
-  />
-)}
-{block.catalog === "service" && serviceItems.length > 0 && (
-  <CardCarousel
-    Item={ServiceCard}
-    items={serviceItems}
-    label="Услуги"
-    ordered
-    showControls
-  />
-)}
-{block.catalog === "pricing" && pricingItems.length > 0 && (
-  <CardCarousel
-    Item={PricingExample}
-    items={pricingItems}
-    label="Примеры стоимости"
-    ordered
-    showControls
-  />
-)}
-{block.catalog === "business-solution" && solutionItems.length > 0 && (
-  <CardCarousel
-    Item={BusinessSolutionCard}
-    items={solutionItems}
-    label="Решения для бизнеса"
-    ordered
-    showControls
-  />
-)}
+<div class="catalog-cards">
+  {block.catalog === "project" && projectItems.length > 0 && (
+    <CardCarousel
+      Item={ProjectCard}
+      items={projectItems}
+      label="Проекты"
+      ordered
+      showControls
+    />
+  )}
+  {block.catalog === "service" && serviceItems.length > 0 && (
+    <CardCarousel
+      Item={ServiceCard}
+      items={serviceItems}
+      label="Услуги"
+      ordered
+      showControls
+    />
+  )}
+  {block.catalog === "pricing" && pricingItems.length > 0 && (
+    <CardCarousel
+      Item={PricingExample}
+      items={pricingItems}
+      label="Примеры стоимости"
+      ordered
+      showControls
+    />
+  )}
+  {block.catalog === "business-solution" && solutionItems.length > 0 && (
+    <CardCarousel
+      Item={BusinessSolutionCard}
+      items={solutionItems}
+      label="Решения для бизнеса"
+      ordered
+      showControls
+    />
+  )}
+</div>
+
+<style>
+  /* Keep ordered carousel cards flush with their scrolling track. */
+  .catalog-cards :global(.card-carousel-list) {
+    padding: 0;
+  }
+</style>

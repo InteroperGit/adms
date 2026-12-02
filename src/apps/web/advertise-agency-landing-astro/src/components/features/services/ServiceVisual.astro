@@ -57,27 +57,23 @@ const mobileFocalPoint = `${mobilePoint.x}% ${mobilePoint.y}%`;
 <style>
   /* Reserve consistent space for category and demonstration images. */
   .service-photo {
+    --image-position: var(--desktop-focal-point);
+    --image-ratio: auto;
+    --image-radius: var(--radius-field);
     min-width: 0;
   }
 
   /* Keep the shared responsive frame within the configured service crop. */
   .service-photo :global(.responsive-image-frame) {
     height: 100%;
-    aspect-ratio: auto;
-    border-radius: var(--radius-field);
     background: var(--color-base-300);
-  }
-
-  /* Keep the configured desktop subject inside the reserved frame. */
-  .service-photo :global(.responsive-image) {
-    object-position: var(--desktop-focal-point);
   }
 
   /* Apply the separately reviewed crop to narrow layouts. */
   @media (max-width: 41.999rem) {
     /* Preserve the configured mobile subject position. */
-    .service-photo :global(.responsive-image) {
-      object-position: var(--mobile-focal-point);
+    .service-photo {
+      --image-position: var(--mobile-focal-point);
     }
   }
 </style>

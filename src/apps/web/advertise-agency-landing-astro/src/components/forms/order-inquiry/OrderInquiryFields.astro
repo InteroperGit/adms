@@ -42,6 +42,8 @@ const inputs = [
 <style>
   /* Protect the complete input group until submission handlers are ready. */
   .inquiry-fields {
+    --inquiry-phone-column: auto;
+    --inquiry-message-column: auto;
     min-width: 0;
     display: grid;
     gap: 1.5rem;
@@ -54,12 +56,9 @@ const inputs = [
   @media (--viewport-tablet-up) {
     /* Two columns preserve room for labels and validation text. */
     .inquiry-fields {
+      --inquiry-phone-column: 1 / -1;
+      --inquiry-message-column: 1 / -1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Keep the phone control from leaving a half-empty row. */
-    .inquiry-phone {
-      grid-column: 1 / -1;
     }
   }
 </style>

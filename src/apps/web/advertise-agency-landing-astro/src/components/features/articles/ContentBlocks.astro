@@ -30,8 +30,10 @@ interface Props {
   blocks: ContentBlock[];
   /** Omitted context uses general inquiry and full-image framing. */
   context?: ArticleContext;
+  /** Service articles introduce their first block with larger text. */
+  serviceIntro?: boolean;
 }
-const { blocks, context } = Astro.props as Props;
+const { blocks, context, serviceIntro = false } = Astro.props as Props;
 // Filter before choosing eager media so hidden drafts never take its priority.
 const visibleBlocks = getVisibleBlocks(blocks);
 const used = new Set(
@@ -110,6 +112,7 @@ const wrapperId = (block: ContentBlock) =>
 {/* Block IDs identify article targets, including standalone headings. */}
 <div
   class="content-blocks"
+  data-service-intro={serviceIntro ? "true" : undefined}
   data-article-reveal={site.articleReveal.effect}
   style={`--article-reveal-delay: ${site.articleReveal.delayMs}ms`}
 >
@@ -249,33 +252,60 @@ const wrapperId = (block: ContentBlock) =>
   }
 
   /* Use a comfortable line height for both narrative and inquiry paragraphs. */
-  .content-block:not([data-block-type="catalog-cards"]) :global(p) {
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="paragraph"]
+    )
+    :global(p) {
     line-height: 1.7;
   }
 
+  /* Service articles lead with the first block's introductory text. */
+  [data-service-intro="true"] .content-block:first-child :global(p) {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+  }
+
   /* Separate consecutive paragraphs within an authored prose block. */
-  .content-block:not([data-block-type="catalog-cards"]) :global(p + p) {
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="paragraph"]
+    )
+    :global(p + p) {
     margin-top: 0.45rem;
   }
 
   /* Make native list semantics visible despite the site's CSS reset. */
-  .content-block:not([data-block-type="catalog-cards"]) :global(ul),
-  .content-block:not([data-block-type="catalog-cards"]) :global(ol) {
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="unordered-list"]
+    ):not([data-block-type="ordered-list"])
+    :global(ul),
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="unordered-list"]
+    ):not([data-block-type="ordered-list"])
+    :global(ol) {
     padding-left: 1.5rem;
   }
 
   /* Give unordered content its expected markers. */
-  .content-block:not([data-block-type="catalog-cards"]) :global(ul) {
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="unordered-list"]
+    )
+    :global(ul) {
     list-style: disc;
   }
 
   /* Preserve authored numbering for ordered content. */
-  .content-block:not([data-block-type="catalog-cards"]) :global(ol) {
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="ordered-list"]
+    )
+    :global(ol) {
     list-style: decimal;
   }
 
   /* Keep media qualifications legible beneath their images. */
-  .content-block:not([data-block-type="catalog-cards"]) :global(figcaption) {
+  .content-block:not([data-block-type="catalog-cards"]):not(
+      [data-block-type="image-gallery"]
+    )
+    :global(figcaption) {
     margin-top: var(--content-block-caption-gap);
     color: var(--content-block-caption);
   }
@@ -283,10 +313,5 @@ const wrapperId = (block: ContentBlock) =>
   /* Keep the lightbox caption legible on its fixed dark backdrop. */
   .content-block :global(.gallery-caption) {
     color: white;
-  }
-
-  /* Contain wide tables without causing document-level horizontal overflow. */
-  .content-block :global(.table-scroll) {
-    overflow-x: auto;
   }
 </style>

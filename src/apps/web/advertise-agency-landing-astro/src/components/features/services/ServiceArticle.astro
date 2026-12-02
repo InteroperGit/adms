@@ -57,6 +57,7 @@ const catalogLabel = visibleServices.length ? "Все услуги" : "На гл
     <div class="service-reading">
       <ContentBlocks
         blocks={article.content}
+        serviceIntro
         context={{
           kind: "service",
           serviceId: service.id,
@@ -68,7 +69,12 @@ const catalogLabel = visibleServices.length ? "Все услуги" : "На гл
         class="service-actions"
         aria-label="Действия по услуге"
       >
-        <Button href="/#order-inquiry">Обсудить проект</Button>
+        <Button
+          class="service-action"
+          href="/#order-inquiry"
+        >
+          Обсудить проект
+        </Button>
         <Link
           class="service-back"
           href={catalogHref}
@@ -107,12 +113,6 @@ const catalogLabel = visibleServices.length ? "Все услуги" : "На гл
     font-weight: 700;
   }
 
-  /* Introduce the category with the first authored paragraph block. */
-  .service-reading :global(.content-block:first-child p) {
-    margin-top: 1.25rem;
-    font-size: 1.25rem;
-  }
-
   /* Identify sample content without mimicking an action button. */
   .service-demo {
     margin-top: 1rem;
@@ -136,7 +136,7 @@ const catalogLabel = visibleServices.length ? "Все услуги" : "На гл
   }
 
   /* Keep the inquiry button readable when its label wraps. */
-  .service-actions :global(.btn) {
+  .service-actions .service-action {
     height: auto;
     max-width: 100%;
     min-height: 2.75rem;
