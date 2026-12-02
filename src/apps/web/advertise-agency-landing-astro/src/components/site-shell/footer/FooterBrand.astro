@@ -18,7 +18,9 @@ const socials = [
 <div class="footer-brand-row">
   <div class="footer-brand-copy">
     <Brand variant="footer" />
-    <p class="text-sm text-muted max-w-xs mt-2">{site.footer.description}</p>
+    <p class="footer-brand-description text-sm max-w-xs mt-2">
+      {site.footer.description}
+    </p>
   </div>
   <SocialLinks
     class="footer-socials"
@@ -28,6 +30,11 @@ const socials = [
 </div>
 
 <style>
+  /* Use the muted color from the footer surface. */
+  .footer-brand-description {
+    color: var(--footer-muted);
+  }
+
   /* Space the social group beneath the brand. */
   .footer-brand-row :global(.footer-socials) {
     margin-top: 1rem;
@@ -54,11 +61,6 @@ const socials = [
     /* Allow the brand text to shrink. */
     .footer-brand-copy {
       min-width: 0;
-    }
-
-    /* Preserve the description spacing. */
-    .footer-brand-copy p {
-      margin-top: 0.5rem;
     }
 
     /* Align the links with the brand on tablet. */

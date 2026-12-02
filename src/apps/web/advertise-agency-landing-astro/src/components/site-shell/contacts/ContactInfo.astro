@@ -2,6 +2,8 @@
 // Render supplied contact fields with native telephone and email links.
 // All fields are optional; absent details render no empty rows.
 // The class prop adds caller styling; icons are decorative, not labels.
+// Callers can set --contact-row-gap, --contact-row-min-height,
+// --contact-row-min-width and --contact-muted-color on an ancestor.
 
 import { icons } from "@/content/icons";
 import Link from "@/components/ui/Link.astro";
@@ -27,10 +29,10 @@ const {
 ---
 
 {/* The class prop adds caller styling; icons are decorative, not labels. */}
-<div class={`contact-info space-y-3 ${className}`}>
+<div class={`contact-info ${className}`}>
   {/* Omit the location row when no address is supplied. */}
   {address && (
-    <div class="flex items-center gap-3">
+    <div class="contact-row flex items-center gap-3">
       <i
         class:list={[
           "fas",
@@ -44,7 +46,7 @@ const {
   )}
   {/* Strip display spaces only; preserve the telephone destination. */}
   {phone && (
-    <div class="flex items-center gap-3">
+    <div class="contact-row flex items-center gap-3">
       <i
         class:list={[
           "fas",
@@ -63,7 +65,7 @@ const {
   )}
   {/* Use a native mail link without intercepting its behavior. */}
   {email && (
-    <div class="flex items-center gap-3">
+    <div class="contact-row flex items-center gap-3">
       <i
         class:list={[
           "fas",
@@ -82,7 +84,7 @@ const {
   )}
   {/* Keep weekend details subordinate to the supplied opening hours. */}
   {workHours && (
-    <div class="flex items-center gap-3">
+    <div class="contact-row flex items-center gap-3">
       <i
         class:list={[
           "far",
@@ -93,13 +95,31 @@ const {
       ></i>
       <div class="min-w-0 [overflow-wrap:anywhere]">
         <p>{workHours}</p>
-        {workHoursWeekend && <p class="text-muted">{workHoursWeekend}</p>}
+        {workHoursWeekend && (
+          <p class="contact-hours-note">{workHoursWeekend}</p>
+        )}
       </div>
     </div>
   )}
 </div>
 
 <style>
+  /* Allow surfaces to tune row density without selecting internal markup. */
+  .contact-row {
+    min-height: var(--contact-row-min-height, auto);
+    min-width: var(--contact-row-min-width, auto);
+  }
+
+  /* Keep the last visible row flush with the list edge. */
+  .contact-row:not(:last-child) {
+    margin-block-end: var(--contact-row-gap, calc(var(--spacing) * 3));
+  }
+
+  /* Inherit surface-specific secondary text color when supplied. */
+  .contact-hours-note {
+    color: var(--contact-muted-color, var(--color-muted));
+  }
+
   /* Keep native contact links readable and easy to target. */
   .contact-action {
     display: flex;

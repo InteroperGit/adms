@@ -24,25 +24,39 @@ if (serviceLinks.length > 0) {
 <footer class="site-footer border-t [overflow-wrap:anywhere]">
   <div class="site-container">
     <div class="footer-grid">
-      <div class="footer-section min-w-0">
+      <div class="footer-section footer-section--brand">
         <FooterBrand />
       </div>
-      <div class="footer-section">
+      <div
+        class:list={[
+          "footer-section",
+          "footer-section--divided",
+          "footer-section--nav",
+        ]}
+      >
+        <hr class="footer-separator" />
         <FooterNavigationGroup
           title="Услуги"
           links={serviceLinks}
         />
       </div>
-      <div class="footer-section">
+      <div
+        class:list={[
+          "footer-section",
+          "footer-section--divided",
+          "footer-section--nav",
+        ]}
+      >
+        <hr class="footer-separator" />
         <FooterNavigationGroup
           title="Агентство"
           links={agencyLinks}
         />
       </div>
-      <div class="footer-section">
+      <div class="footer-section footer-section--divided">
         <hr class="footer-separator" />
-        <div class="min-w-0">
-          <h2 class="text-base font-semibold mb-3">Контакты</h2>
+        <div class="footer-contacts min-w-0">
+          <h2 class="footer-contact-title text-base font-semibold">Контакты</h2>
           {/* Keep shared contact markup on the footer surface. */}
           <ContactInfo
             phone={site.company.contacts.phone}
@@ -128,20 +142,23 @@ if (serviceLinks.length > 0) {
     min-width: 0;
   }
   /* Keep this footer layout consistent at this viewport. */
-  .footer-section > :global(.footer-separator) {
+  .footer-separator {
     display: none;
     width: 100%;
     margin: 0 0 0.25rem;
     border: 0;
     border-top: 1px solid var(--footer-divider);
   }
-  /* Keep footer contact rows evenly spaced and aligned across the column. */
-  .site-footer :global(.footer-contact-info > div) {
-    min-height: 56px;
+  /* Share the heading rhythm with the navigation sections. */
+  .footer-contact-title {
+    margin: 0 0 0.75rem;
   }
-  /* Halve the shared vertical gap between footer contact rows. */
-  .site-footer :global(.footer-contact-info > :not(:last-child)) {
-    margin-block-end: 0.375rem;
+
+  /* Set contact row density and secondary text color on the footer surface. */
+  .footer-contacts {
+    --contact-row-min-height: 56px;
+    --contact-row-gap: 0.375rem;
+    --contact-muted-color: var(--footer-muted);
   }
   /* Adapt footer presentation to this display condition. */
   @media (--viewport-mobile) {
@@ -158,30 +175,20 @@ if (serviceLinks.length > 0) {
       padding-block: 0.25rem;
     }
     /* Keep brand copy left and social controls right in one row. */
-    .footer-section:first-child {
+    .footer-section--brand {
       padding-top: 0.75rem;
       padding-bottom: 1.5rem;
     }
     /* Align the contact title below its rule like the other section titles. */
-    .footer-section > div > h2 {
+    .footer-contact-title {
       display: flex;
       min-height: 44px;
       align-items: center;
-      margin: 0 0 0.75rem;
     }
     /* Keep this footer layout consistent at this viewport. */
-    .footer-section > :global(.footer-separator) {
+    .footer-separator {
       display: block;
     }
-    /* Keep this footer layout consistent at this viewport. */
-    .site-footer :global(.footer-copyright) {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-  }
-  /* Cover muted utilities inside the shared contact component too. */
-  .site-footer :global(.text-muted) {
-    color: var(--footer-muted);
   }
   /* Make keyboard focus visible independently of link and brand colors. */
   .site-footer :global(a:focus-visible) {
@@ -196,20 +203,15 @@ if (serviceLinks.length > 0) {
   /* Adapt footer presentation to this display condition. */
   @media (--viewport-desktop) {
     /* Keep brand copy left and social controls right in one row. */
-    .footer-section:first-child {
+    .footer-section--brand {
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     /* Divide desktop footer columns with restrained theme-aware rules. */
-    .footer-section + .footer-section {
+    .footer-section--divided {
       border-inline-start: 1px solid var(--footer-divider);
       padding-inline-start: 1.5rem;
-    }
-    /* Keep the services and agency navigation in one visual group. */
-    .footer-grid > .footer-section:nth-child(3) {
-      border-inline-start: 0;
-      padding-inline-start: 0;
     }
     /* Stack each tablet section while keeping its content compact. */
     .footer-grid {
@@ -231,61 +233,30 @@ if (serviceLinks.length > 0) {
       gap: 0;
     }
 
-    /* Give each stacked section the same breathing room. */
-
-    .footer-section {
-      padding-block: 0;
-    }
-
-    /* Keep brand copy left and social controls right in one row. */
-
-    .footer-section:first-child {
-      padding-bottom: 0;
-    }
-
     /* Keep this footer layout consistent at this viewport. */
 
-    .footer-section > :global(.footer-separator) {
+    .footer-separator {
       display: block;
       margin-block: var(--footer-tablet-divider-space);
     }
 
-    /* Keep this footer layout consistent at this viewport. */
-
-    .footer-section:nth-child(2) > :global(.footer-group),
-    .footer-section:nth-child(3) > :global(.footer-group),
-    .footer-section:nth-child(4) > div {
+    /* Align navigation and contacts with the tablet section inset. */
+    .footer-section--nav > :global(.footer-group),
+    .footer-contacts {
       margin-inline-start: var(--footer-tablet-content-inset);
     }
-    /* Keep brand copy left and social controls right in one row. */
-    .footer-section:first-child {
-      padding-block: 0;
+
+    /* Lay out contacts in two columns with rows aligned across the grid. */
+    .footer-contacts {
+      --contact-row-gap: 0;
+      --contact-row-min-width: 0;
     }
 
-    /* Keep this footer layout consistent at this viewport. */
-
-    .site-footer :global(.footer-contact-info) {
+    /* The caller class exposes the contact list root for footer layout. */
+    .footer-contacts :global(.footer-contact-info) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 1.5rem;
-    }
-
-    /* Keep footer contact rows evenly spaced and aligned across the column. */
-
-    .site-footer :global(.footer-contact-info > div) {
-      min-width: 0;
-    }
-
-    /* Keep this footer layout consistent at this viewport. */
-
-    .site-footer :global(.footer-contact-info > :not(:first-child)) {
-      margin-block-start: 0;
-    }
-
-    /* Halve the shared vertical gap between footer contact rows. */
-
-    .site-footer :global(.footer-contact-info > :not(:last-child)) {
-      margin-block-end: 0;
     }
   }
 </style>
