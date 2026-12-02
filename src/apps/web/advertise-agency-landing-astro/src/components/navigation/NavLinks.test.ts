@@ -38,7 +38,7 @@ it.each([
     );
     if (hasContactActions) {
       expect(buttonLink).toHaveTextContent(phone);
-      expect(buttonLink).toHaveClass("btn-outline", "btn-sm");
+      expect(buttonLink).toHaveClass("site-button--outline", "site-button--sm");
       expect(buttonLink).toHaveAttribute("href", phoneHref);
 
       const maxLink = links.at(-1);

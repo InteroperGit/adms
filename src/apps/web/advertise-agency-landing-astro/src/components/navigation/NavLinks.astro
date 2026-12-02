@@ -29,9 +29,7 @@ const phoneHref = phone ? `tel:${phone.replace(/\s/g, "")}` : "#";
       <li class="nav-item">
         <Link
           href={item.href}
-          class:list={[
-            { "section-link link link-hover": isDesktop, "bar-link": isBar },
-          ]}
+          class:list={[{ "section-link": isDesktop, "bar-link": isBar }]}
         >
           <span>{item.label}</span>
         </Link>
@@ -53,7 +51,7 @@ const phoneHref = phone ? `tel:${phone.replace(/\s/g, "")}` : "#";
         <li class="nav-item">
           <Link
             href="https://max.ru/"
-            class="max-contact btn btn-sm"
+            class="max-contact"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Написать в Макс"
@@ -131,7 +129,7 @@ const phoneHref = phone ? `tel:${phone.replace(/\s/g, "")}` : "#";
   .desktop-nav :global(.header-phone) {
     white-space: normal;
     height: auto;
-    min-height: var(--size);
+    min-height: 2.75rem;
     padding-block: 0.25rem;
   }
 
@@ -139,10 +137,15 @@ const phoneHref = phone ? `tel:${phone.replace(/\s/g, "")}` : "#";
   .max-contact {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-field);
+    font-size: 0.875rem;
+    font-weight: 600;
     white-space: normal;
     height: auto;
-    min-height: var(--size);
+    min-height: 2.75rem;
     padding-block: 0.25rem;
     background-color: var(--site-messenger-surface);
     border: 1px solid var(--site-messenger-border);

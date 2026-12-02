@@ -30,5 +30,5 @@ it("renders the projects action with outline styling", async () => {
   const link = body.querySelector('a[href="/#projects"]');
 
   expect(link).toHaveTextContent("Our projects");
-  expect(link).toHaveClass("btn-outline");
+  expect(link).toHaveClass("site-button--outline");
 });

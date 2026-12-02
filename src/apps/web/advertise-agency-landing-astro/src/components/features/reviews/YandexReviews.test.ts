@@ -27,8 +27,8 @@ it("embeds the live reviews widget and keeps its direct link", async () => {
     "https://yandex.ru/maps/org/123456/reviews/",
   );
   expect(body.querySelector(".yandex-reviews-link a")).toHaveClass(
-    "btn-primary",
-    "btn-lg",
+    "site-button--primary",
+    "site-button--lg",
   );
 });
 

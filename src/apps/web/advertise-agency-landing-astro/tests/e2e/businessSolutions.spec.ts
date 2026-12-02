@@ -351,7 +351,6 @@ test("business inquiry buttons match the pricing CTA size", async ({
       };
     });
 
-  await expect(businessButton).toHaveClass(/btn-md/);
   expect(await readMetrics(businessButton)).toEqual(
     await readMetrics(pricingButton),
   );

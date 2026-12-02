@@ -51,6 +51,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [346 - Shared UI without DaisyUI](../docs/codex/tasks/fixed/2026/12/02/346-daisyui-ui-components.md): completed; full verification passed.
+
 - [345 - Собственные foundation-токены вместо DaisyUI](../docs/codex/tasks/fixed/2026/12/02/345-daisyui-foundations.md): completed; first-party semantic theme tokens, no-JS fallback, and 16 Chromium E2E checks passed.
 
 - [342 — Оформление статей, каталога и форм](../docs/codex/tasks/fixed/2026/12/02/342-article-prose-styles.md): архивирована по запросу; приёмка и E2E не завершены.

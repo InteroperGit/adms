@@ -9,7 +9,11 @@ it("defaults to a native primary medium button with slot content", async () => {
   const body = await render(Button, {}, { default: "<strong>Send</strong>" });
   const button = getByRole(body, "button", { name: "Send" });
   expect(button).toHaveAttribute("type", "button");
-  expect(button).toHaveClass("btn-primary", "btn-md", "site-button");
+  expect(button).toHaveClass(
+    "site-button--primary",
+    "site-button--md",
+    "site-button",
+  );
   expect(button.querySelector("strong")).toHaveTextContent("Send");
   expect(body.querySelector("a")).toBeNull();
 });
@@ -35,7 +39,7 @@ it.each(["primary", "secondary", "outline", "ghost", "link"])(
     expect(link).toHaveAttribute("data-action", "contact");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener");
-    expect(link).toHaveClass(`btn-${variant}`, "custom");
+    expect(link).toHaveClass(`site-button--${variant}`, "custom");
     expect(link).not.toHaveAttribute("type");
     expect(body.querySelector("button")).toBeNull();
   },
@@ -44,7 +48,7 @@ it.each(["primary", "secondary", "outline", "ghost", "link"])(
 it.each(["sm", "md", "lg"])("supports size %s", async (size) => {
   const body = await render(Button, { size, type: "submit", disabled: true });
   const button = body.querySelector("button");
-  expect(button).toHaveClass(`btn-${size}`);
+  expect(button).toHaveClass(`site-button--${size}`);
   expect(button).toHaveAttribute("type", "submit");
   expect(button).toBeDisabled();
 });

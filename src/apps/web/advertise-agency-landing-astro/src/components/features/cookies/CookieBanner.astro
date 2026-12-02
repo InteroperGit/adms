@@ -39,21 +39,21 @@ import Link from "@/components/ui/Link.astro";
       <button
         type="button"
         data-cookie-choice="accepted"
-        class="btn btn-success site-button cookie-choice--accepted"
+        class="cookie-choice--accepted"
       >
         Все куки
       </button>
       <button
         type="button"
         data-cookie-choice="site"
-        class="btn site-button cookie-choice--site"
+        class="cookie-choice--site"
       >
         Только куки сайта
       </button>
       <button
         type="button"
         data-cookie-choice="declined"
-        class="btn btn-error site-button cookie-choice--declined"
+        class="cookie-choice--declined"
       >
         Отказаться
       </button>
@@ -122,7 +122,11 @@ import Link from "@/components/ui/Link.astro";
     min-height: 44px;
     height: auto;
     white-space: normal;
-    padding-block: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-field);
+    font-weight: 600;
+    cursor: pointer;
   }
 
   /* Keep the site-only choice on a theme-matched neutral surface. */

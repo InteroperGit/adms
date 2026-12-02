@@ -10,9 +10,9 @@ const { text, position = "top", hideWhenInactive = false } = Astro.props;
 
 <div
   class:list={[
-    "tooltip",
-    `tooltip-${position}`,
-    { "tooltip-hide-inactive": hideWhenInactive },
+    "site-tooltip",
+    `site-tooltip-${position}`,
+    { "site-tooltip-hide-inactive": hideWhenInactive },
   ]}
   data-tip={text}
   data-smart-tooltip
@@ -22,8 +22,67 @@ const { text, position = "top", hideWhenInactive = false } = Astro.props;
 </div>
 
 <style>
+  /* Anchor the label to its interactive content. */
+  .site-tooltip {
+    display: inline-block;
+    position: relative;
+  }
+
+  /* Keep the label hidden until its trigger is used. */
+  .site-tooltip::before {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 2;
+    width: max-content;
+    max-width: 20rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-field);
+    background: var(--color-neutral);
+    color: var(--color-neutral-content);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Reveal nonempty labels for pointer and keyboard users. */
+  .site-tooltip[data-tip]:not([data-tip=""]):hover::before,
+  .site-tooltip[data-tip]:not([data-tip=""]):has(:focus-visible)::before {
+    opacity: 1;
+  }
+
+  /* Center labels above the trigger. */
+  .site-tooltip-top::before {
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Center labels below the trigger. */
+  .site-tooltip-bottom::before {
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Center labels to the left of the trigger. */
+  .site-tooltip-left::before {
+    right: calc(100% + 0.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Center labels to the right of the trigger. */
+  .site-tooltip-right::before {
+    left: calc(100% + 0.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   /* Prevent inactive bubbles from widening the page. */
-  .tooltip-hide-inactive:not(:hover):not(:focus-within)::before {
+  .site-tooltip-hide-inactive:not(:hover):not(:focus-within)::before {
     display: none;
   }
 </style>
@@ -47,8 +106,8 @@ const { text, position = "top", hideWhenInactive = false } = Astro.props;
 
       const shouldFlip =
         trigger.getBoundingClientRect().top < TOOLTIP_VIEWPORT_MARGIN;
-      tooltip.classList.toggle("tooltip-top", !shouldFlip);
-      tooltip.classList.toggle("tooltip-bottom", shouldFlip);
+      tooltip.classList.toggle("site-tooltip-top", !shouldFlip);
+      tooltip.classList.toggle("site-tooltip-bottom", shouldFlip);
     };
 
     tooltip.addEventListener("pointerenter", updatePlacement);

@@ -52,6 +52,6 @@ it("styles the catalogue link as a large primary action", async () => {
   const body = await render(Component, {});
   const link = body.querySelector('a[href="/projects/"]');
 
-  expect(link).toHaveClass("btn-primary", "btn-lg");
-  expect(link).not.toHaveClass("btn-outline");
+  expect(link).toHaveClass("site-button--primary", "site-button--lg");
+  expect(link).not.toHaveClass("site-button--outline");
 });
