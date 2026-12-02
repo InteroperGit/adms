@@ -98,12 +98,15 @@ export async function expectThemeStyles(page: Page, theme: SiteTheme) {
         muted: palette.muted,
         boundary: palette.boundary,
         radius: "16px",
-        // Preserve the existing light compile-time utility shadow recipes.
         shadow: expect.stringMatching(
-          /rgba\(24, 34, 45, 0\.08\) 0px 4px 16px 0px$/,
+          theme === "light"
+            ? /rgba\(24, 34, 45, 0\.08\) 0px 4px 16px 0px$/
+            : /rgba\(0, 0, 0, 0\.18\) 0px 4px 16px 0px$/,
         ),
         elevated: expect.stringMatching(
-          /rgba\(24, 34, 45, 0\.12\) 0px 8px 28px 0px$/,
+          theme === "light"
+            ? /rgba\(24, 34, 45, 0\.12\) 0px 8px 28px 0px$/
+            : /rgba\(0, 0, 0, 0\.24\) 0px 8px 28px 0px$/,
         ),
       },
       directShadow: palette.panel,

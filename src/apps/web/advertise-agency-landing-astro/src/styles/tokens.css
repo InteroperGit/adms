@@ -7,8 +7,22 @@
 
 /* Resolve semantic utilities at their element; retain the public aliases. */
 @theme static inline {
+  --color-primary: var(--site-primary);
+  --color-primary-content: var(--site-primary-content);
+  --color-secondary: var(--site-secondary);
+  --color-secondary-content: var(--site-secondary-content);
+  --color-accent: var(--site-accent);
+  --color-accent-content: var(--site-accent-content);
+  --color-neutral: var(--site-neutral);
+  --color-neutral-content: var(--site-neutral-content);
+  --color-base-100: var(--site-base-100);
+  --color-base-200: var(--site-base-200);
+  --color-base-300: var(--site-base-300);
+  --color-base-content: var(--site-base-content);
   --color-muted: var(--site-muted);
   --color-control-border: var(--site-control-border);
+  --shadow-panel: var(--site-shadow-panel);
+  --shadow-elevated: var(--site-shadow-elevated);
 }
 
 /* Unlayered geometry keeps precedence over DaisyUI's theme field radii. */

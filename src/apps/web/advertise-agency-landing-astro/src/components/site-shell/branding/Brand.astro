@@ -13,9 +13,10 @@ const { variant = "header" } = Astro.props;
   <Link
     href="/"
     class:list={[
-      "header-brand font-bold",
-      variant === "header" && "text-2xl",
+      variant === "header" && "header-brand",
       variant === "footer" && "footer-brand",
+      "font-bold",
+      variant === "header" && "text-2xl",
     ]}
   >
     <Logo size={variant} />
@@ -52,11 +53,16 @@ const { variant = "header" } = Astro.props;
   }
 
   /* Keep the logo link unadorned on pointer hover. */
-  .header-brand:hover {
+  .header-brand:hover,
+  .footer-brand:hover {
     text-decoration: none;
   }
   /* Match the footer brand geometry and inherited link color. */
-  .footer .header-brand {
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
     width: fit-content;
     font-size: clamp(1.5rem, 2.5vw, 1.875rem);
   }
