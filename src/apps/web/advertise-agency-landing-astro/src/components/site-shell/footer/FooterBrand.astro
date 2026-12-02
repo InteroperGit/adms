@@ -2,15 +2,18 @@
 // Render the footer brand, description and social links.
 import { site } from "@/content/site";
 import Brand from "@/components/site-shell/branding/Brand.astro";
+import MaxIcon from "@/components/ui/icons/social/MaxIcon.astro";
+import VkIcon from "@/components/ui/icons/social/VkIcon.astro";
+import TelegramIcon from "@/components/ui/icons/social/TelegramIcon.astro";
 import SocialLinks from "@/components/ui/SocialLinks.astro";
 
 const socials = [
-  { label: "ВКонтакте", href: "https://vk.com/", icon: "/icons/social/vk.svg" },
-  { label: "MAX", href: "https://max.ru/", icon: "/icons/social/max.svg" },
+  { label: "ВКонтакте", href: "https://vk.com/", icon: VkIcon },
+  { label: "MAX", href: "https://max.ru/", icon: MaxIcon },
   {
     label: "Telegram",
     href: "https://t.me/",
-    icon: "/icons/social/telegram.svg",
+    icon: TelegramIcon,
   },
 ];
 ---

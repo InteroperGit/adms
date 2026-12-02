@@ -2,8 +2,8 @@
 // Render supplied desktop destinations in a semantic navigation list.
 
 import type { MenuItem } from "@/types";
+import MaxIcon from "@/components/ui/icons/social/MaxIcon.astro";
 import Button from "@/components/ui/Button.astro";
-import MaxLogo from "@/components/site-shell/contacts/MaxLogo.astro";
 import Link from "@/components/ui/Link.astro";
 // Caller-supplied data and presentation options for this component.
 type Props =
@@ -58,7 +58,7 @@ const phoneHref = phone ? `tel:${phone.replace(/\s/g, "")}` : "#";
             rel="noopener noreferrer"
             aria-label="Написать в Макс"
           >
-            <MaxLogo />
+            <MaxIcon />
             <span>Написать в Макс</span>
           </Link>
         </li>

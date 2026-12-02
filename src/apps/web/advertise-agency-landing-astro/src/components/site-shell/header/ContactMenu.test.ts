@@ -104,18 +104,16 @@ it("renders five contact choices with local social assets", async () => {
   expect(
     callbackDialog.querySelector('.callback-consent a[href="/privacy-policy"]'),
   ).toHaveTextContent("политикой конфиденциальности");
-  expect(dialog.querySelector('a[href="https://vk.com/"] img')).toHaveAttribute(
-    "src",
-    "/icons/social/vk.svg",
-  );
-  expect(dialog.querySelector('a[href="https://max.ru/"] img')).toHaveAttribute(
-    "src",
-    "/icons/social/max.svg",
-  );
-  expect(dialog.querySelector('a[href="https://t.me/"] img')).toHaveAttribute(
-    "src",
-    "/icons/social/telegram.svg",
-  );
+  for (const [href, icon] of [
+    ["https://vk.com/", "vk"],
+    ["https://max.ru/", "max"],
+    ["https://t.me/", "telegram"],
+  ]) {
+    expect(dialog.querySelector(`a[href="${href}"] svg`)).toHaveAttribute(
+      "data-social-icon",
+      icon,
+    );
+  }
 });
 
 it("opens a separate disabled callback modal", async () => {

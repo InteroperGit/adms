@@ -1,10 +1,11 @@
 ---
 // Render a labelled group of externally hosted social destinations.
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import Link from "@/components/ui/Link.astro";
 
 interface Props {
   label: string;
-  links: { label: string; href: string; icon: string }[];
+  links: { label: string; href: string; icon: AstroComponentFactory }[];
   class?: string;
 }
 
@@ -16,24 +17,21 @@ const { label, links, class: className } = Astro.props;
   class:list={["social-links", className]}
   aria-label={label}
 >
-  {links.map((link) => (
-    <li>
-      <Link
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={link.label}
-      >
-        <img
-          src={link.icon}
-          alt=""
-          width="24"
-          height="24"
-          loading="lazy"
-        />
-      </Link>
-    </li>
-  ))}
+  {links.map((link) => {
+    const Icon = link.icon;
+    return (
+      <li>
+        <Link
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={link.label}
+        >
+          <Icon size={56} />
+        </Link>
+      </li>
+    );
+  })}
 </ul>
 
 <style>
@@ -54,7 +52,7 @@ const { label, links, class: className } = Astro.props;
   }
 
   /* Give each mark a consistent size. */
-  .social-links img {
+  .social-links :global(svg) {
     width: 56px;
     height: 56px;
     transition: filter 160ms ease;
@@ -63,7 +61,7 @@ const { label, links, class: className } = Astro.props;
   /* Indicate hover only where a precise pointer is available. */
   @media (hover: hover) and (pointer: fine) {
     /* Brighten the icon when its link is hovered. */
-    .social-links :global(a:hover) img {
+    .social-links :global(a:hover svg) {
       filter: brightness(1.22);
     }
   }
@@ -71,7 +69,7 @@ const { label, links, class: className } = Astro.props;
   /* Avoid decorative animation when motion is reduced. */
   @media (prefers-reduced-motion: reduce) {
     /* Remove the icon transition. */
-    .social-links img {
+    .social-links :global(svg) {
       transition: none;
     }
   }

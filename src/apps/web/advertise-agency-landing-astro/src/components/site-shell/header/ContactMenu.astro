@@ -3,6 +3,9 @@
 import { homeContent } from "@/content/home";
 import { orderInquiry } from "@/content/orderInquiry";
 import { MessageCircle, PhoneCall, Phone, X } from "@lucide/astro";
+import MaxIcon from "@/components/ui/icons/social/MaxIcon.astro";
+import VkIcon from "@/components/ui/icons/social/VkIcon.astro";
+import TelegramIcon from "@/components/ui/icons/social/TelegramIcon.astro";
 import Link from "@/components/ui/Link.astro";
 import Tooltip from "@/components/ui/Tooltip.astro";
 
@@ -103,13 +106,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img
-          src="/icons/social/vk.svg"
-          alt=""
-          width="24"
-          height="24"
-          loading="lazy"
-        />
+        <VkIcon />
         ВКонтакте
       </Link>
       <Link
@@ -118,13 +115,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img
-          src="/icons/social/max.svg"
-          alt=""
-          width="24"
-          height="24"
-          loading="lazy"
-        />
+        <MaxIcon />
         MAX
       </Link>
       <Link
@@ -133,13 +124,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img
-          src="/icons/social/telegram.svg"
-          alt=""
-          width="24"
-          height="24"
-          loading="lazy"
-        />
+        <TelegramIcon />
         Telegram
       </Link>
     </section>
