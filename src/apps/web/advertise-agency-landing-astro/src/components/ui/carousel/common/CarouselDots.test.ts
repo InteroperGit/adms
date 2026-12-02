@@ -9,6 +9,7 @@ it("groups manual dots in item order with matching slide targets", async () => {
   const body = await render(CarouselDots, {
     items,
     itemName: "photo",
+    groupLabel: "Выбор изображения",
     slideIdPrefix: "work",
     manualNavigation: true,
   });
@@ -29,6 +30,7 @@ it("hides passive dots from the accessibility tree", async () => {
   const body = await render(CarouselDots, {
     items,
     itemName: "photo",
+    groupLabel: "Выбор изображения",
     slideIdPrefix: "work",
     manualNavigation: false,
   });
@@ -45,6 +47,7 @@ it("renders an empty group when there are no items", async () => {
   const body = await render(CarouselDots, {
     items: [],
     itemName: "photo",
+    groupLabel: "Выбор изображения",
     slideIdPrefix: "work",
     manualNavigation: true,
   });

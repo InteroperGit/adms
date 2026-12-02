@@ -122,3 +122,20 @@ it("requires a complete and valid mobile image variant", () => {
     );
   }
 });
+
+it("requires both announcement placeholders and nonblank labels", () => {
+  for (const announcementTemplate of ["Slide {current}", "Slide {total}"]) {
+    expect(
+      offersSchema.safeParse({
+        ...fixtures.offers,
+        labels: { ...fixtures.offers.labels, announcementTemplate },
+      }).success,
+    ).toBe(false);
+  }
+  expect(
+    offersSchema.safeParse({
+      ...fixtures.offers,
+      labels: { ...fixtures.offers.labels, label: " " },
+    }).success,
+  ).toBe(false);
+});

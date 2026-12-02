@@ -215,5 +215,13 @@
       "linkLabel": "TEST_LINKLABEL",
       "href": "/#order-inquiry"
     }
-  ]
+  ],
+  "labels": {
+    "label": "Предложения",
+    "previousLabel": "Предыдущее предложение",
+    "nextLabel": "Следующее предложение",
+    "dotsLabel": "Выбор предложения",
+    "slideLabel": "Показать предложение",
+    "announcementTemplate": "Предложение {current} из {total}"
+  }
 }

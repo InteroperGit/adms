@@ -19,10 +19,20 @@ export interface Offer {
   href: string;
 }
 
+export interface OfferCarouselLabels {
+  label: string;
+  previousLabel: string;
+  nextLabel: string;
+  dotsLabel: string;
+  slideLabel: string;
+  announcementTemplate: string;
+}
+
 /** Validated settings include intervalMs after its default is applied. */
 export interface Offers {
   enabled: boolean;
   autoplay: boolean;
   intervalMs: number;
+  labels: OfferCarouselLabels;
   items: Offer[];
 }

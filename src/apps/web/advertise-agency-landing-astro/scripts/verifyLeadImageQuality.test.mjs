@@ -11,12 +11,17 @@ const gallery = (first, second) => `<figure data-gallery>
 
 test("accepts one lead or matching views of the same gallery image", () => {
   assert.equal(hasValidLeadImage(image("/one")), true);
+  assert.equal(hasValidLeadImage(image("/one") + image("/icon", "auto")), true);
   assert.equal(hasValidLeadImage(gallery(image("/one"), image("/one"))), true);
 });
 
 test("rejects missing, unrelated or low-priority lead images", () => {
   assert.equal(hasValidLeadImage(""), false);
   assert.equal(hasValidLeadImage(image("/one", "auto")), false);
+  assert.equal(
+    hasValidLeadImage('<img loading="lazy" fetchpriority="high">'),
+    false,
+  );
   assert.equal(hasValidLeadImage(gallery(image("/one"), image("/two"))), false);
   assert.equal(hasValidLeadImage(image("/one") + image("/one")), false);
 });

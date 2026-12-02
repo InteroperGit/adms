@@ -5,6 +5,14 @@ export const value = {
   enabled: false,
   autoplay: false,
   intervalMs: 7000,
+  labels: {
+    label: "Offers",
+    previousLabel: "Previous",
+    nextLabel: "Next",
+    dotsLabel: "Choose offer",
+    slideLabel: "Show offer",
+    announcementTemplate: "Offer {current} of {total}",
+  },
   items: [
     {
       id: 1,

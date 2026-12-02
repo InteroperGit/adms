@@ -10,13 +10,14 @@ import { offers, enabledOffers } from "@/content/offers";
   <Section
     id="offers"
     class="offers-section"
-    aria-label="Предложения"
+    aria-label={offers.labels.label}
     background="none"
     container={false}
     bare
   >
     <OffersCarouselView
       items={enabledOffers}
+      labels={offers.labels}
       options={{ autoplay: offers.autoplay, intervalMs: offers.intervalMs }}
     />
   </Section>

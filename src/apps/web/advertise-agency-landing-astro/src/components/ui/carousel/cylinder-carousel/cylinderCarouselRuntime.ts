@@ -1,13 +1,10 @@
+import { calculateGeometry } from "./cylinderCarouselGeometry";
+import { bindGestures } from "./cylinderCarouselGestures";
+
 // Keep each slide node mounted while moving it around the active position.
 
 const DEFAULT_INTERVAL_MS = 7000;
 const MINIMUM_SLIDES = 2;
-const DEFAULT_GAP_PX = 16;
-const MAX_PEEK_PERCENT = 45;
-const PERCENT_SCALE = 100;
-const HALF = 2;
-const SWIPE_INTENT_PX = 8;
-const SWIPE_COMMIT_PX = 30;
 const TRANSITION_DURATION_MS = 420;
 const TRANSITION_FALLBACK_MS = 460;
 const TRANSITION_TIMING = "cubic-bezier(0.22, 0.61, 0.36, 1)";
@@ -41,30 +38,8 @@ function initialize(element: HTMLElement): () => void {
     return () => {};
   }
 
-  const dotsContainer = element.querySelector<HTMLElement>(".cylinder-dots");
-  const dotTemplate = element.querySelector<HTMLTemplateElement>(
-    "[data-cylinder-dot-template]",
-  );
-  dotsContainer?.replaceChildren();
-  const manualNavigation = element.dataset.manual === "true";
-  const slideLabel = element.dataset.slideLabel || "Show slide";
-  if (dotsContainer) {
-    slides.forEach((_, index) => {
-      const templateDot = dotTemplate?.content.firstElementChild;
-      const dot = templateDot
-        ? (templateDot.cloneNode(true) as HTMLElement)
-        : document.createElement(manualNavigation ? "button" : "span");
-      dot.classList.add("cylinder-dot");
-      dot.dataset.cylinderIndex = String(index);
-      if (manualNavigation && dot instanceof HTMLButtonElement) {
-        dot.type = "button";
-        dot.setAttribute("aria-label", `${slideLabel} ${index + 1}`);
-      }
-      dotsContainer.append(dot);
-    });
-  }
   const dots = Array.from(
-    element.querySelectorAll<HTMLElement>("[data-cylinder-index]"),
+    element.querySelectorAll<HTMLElement>("[data-index]"),
   );
 
   const abort = new AbortController();
@@ -76,7 +51,6 @@ function initialize(element: HTMLElement): () => void {
   let index = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let transitionTimer: ReturnType<typeof setTimeout> | undefined;
-  let pointer: { id: number; x: number; y: number } | undefined;
   let hovered = element.matches(":hover");
   let moving = false;
   let announceMove = false;
@@ -86,33 +60,8 @@ function initialize(element: HTMLElement): () => void {
     dragOffset = 0,
     movement?: { previousIndex: number; direction: number },
   ) => {
-    const breakpoint = Number(element.dataset.previewBelow) || 0;
-    const preview =
-      element.dataset.preview === "true" &&
-      (!breakpoint || window.innerWidth >= breakpoint);
-    const showBoth = count > MINIMUM_SLIDES;
-    const configuredGap = Number.parseFloat(
-      getComputedStyle(element).getPropertyValue("--cylinder-gap"),
-    );
-    const gap = Number.isFinite(configuredGap) ? configuredGap : DEFAULT_GAP_PX;
-    const width = element.getBoundingClientRect().width;
-    const peek = Math.max(
-      0,
-      Math.min(MAX_PEEK_PERCENT, Number(element.dataset.peek) || 0),
-    );
-    const side = (width * peek) / PERCENT_SCALE;
-    const slideWidth = preview ? width - HALF * side - gap : width;
-
-    const offsetFrom = (itemIndex: number, activeIndex: number) => {
-      let offset = (itemIndex - activeIndex + count) % count;
-      if (offset > count / HALF) {
-        offset -= count;
-      }
-      if (count === MINIMUM_SLIDES && offset < 0) {
-        offset = 1;
-      }
-      return offset;
-    };
+    const { preview, showBoth, gap, side, slideWidth, offsetFrom } =
+      calculateGeometry(element, count);
 
     slides.forEach((slide, itemIndex) => {
       let offset = offsetFrom(itemIndex, index);
@@ -213,7 +162,7 @@ function initialize(element: HTMLElement): () => void {
       dot.addEventListener(
         "click",
         () => {
-          const target = Number(dot.dataset.cylinderIndex);
+          const target = Number(dot.dataset.index);
           const forward = (target - index + count) % count;
           const backward = forward - count;
           move(
@@ -285,85 +234,21 @@ function initialize(element: HTMLElement): () => void {
     },
     { signal: abort.signal },
   );
-  element.addEventListener(
-    "pointerdown",
-    (event: PointerEvent) => {
-      if (
-        !event.isPrimary ||
-        event.button !== 0 ||
-        (event.target instanceof Element &&
-          event.target.closest("a,button,input,textarea,select"))
-      ) {
-        return;
-      }
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      window.getSelection()?.removeAllRanges();
-      try {
-        element.setPointerCapture?.(event.pointerId);
-      } catch {
-        // Synthetic events do not have an active pointer to capture.
-      }
-      element.dataset.dragging = "true";
-      clearTimer();
+  bindGestures(
+    element,
+    abort.signal,
+    clearTimer,
+    (offset) => {
+      render(false, offset);
     },
-    { signal: abort.signal },
-  );
-  element.addEventListener(
-    "pointermove",
-    (event: PointerEvent) => {
-      if (!pointer || pointer.id !== event.pointerId) {
-        return;
-      }
-      const deltaX = event.clientX - pointer.x;
-      const deltaY = event.clientY - pointer.y;
-      if (
-        Math.abs(deltaX) > Math.abs(deltaY) &&
-        Math.abs(deltaX) > SWIPE_INTENT_PX
-      ) {
-        event.preventDefault();
-        element.dataset.swiping = "true";
-        window.getSelection()?.removeAllRanges();
-        render(false, deltaX);
-      }
-    },
-    { signal: abort.signal },
-  );
-  element.addEventListener(
-    "pointerup",
-    (event: PointerEvent) => {
-      if (!pointer || pointer.id !== event.pointerId) {
-        return;
-      }
-      const deltaX = event.clientX - pointer.x;
-      const deltaY = event.clientY - pointer.y;
-      pointer = undefined;
-      delete element.dataset.dragging;
-      delete element.dataset.swiping;
-      if (
-        Math.abs(deltaX) > SWIPE_COMMIT_PX &&
-        Math.abs(deltaX) > Math.abs(deltaY)
-      ) {
-        move(deltaX < 0 ? 1 : -1, true);
+    (step) => {
+      if (step) {
+        move(step, true);
       } else {
         render(true);
         schedule();
       }
     },
-    { signal: abort.signal },
-  );
-  element.addEventListener(
-    "pointercancel",
-    () => {
-      if (!pointer) {
-        return;
-      }
-      pointer = undefined;
-      delete element.dataset.dragging;
-      delete element.dataset.swiping;
-      render(true);
-      schedule();
-    },
-    { signal: abort.signal },
   );
   window.addEventListener("resize", () => render(false), {
     signal: abort.signal,

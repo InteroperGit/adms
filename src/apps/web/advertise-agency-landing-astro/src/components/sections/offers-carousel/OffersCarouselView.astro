@@ -1,7 +1,7 @@
 ---
 // Compose published offer cards inside the reusable cylinder carousel.
 import type { CarouselOptions } from "@/types/imageCarousel";
-import type { Offer } from "@/types/offer";
+import type { Offer, OfferCarouselLabels } from "@/types/offer";
 import { carouselOptionsSchema } from "@/validation/imageCarousel";
 // prettier-ignore
 import Carousel from
@@ -10,10 +10,11 @@ import CarouselCard from "./CarouselCard.astro";
 
 interface Props {
   items: Offer[];
+  labels: OfferCarouselLabels;
   options: Partial<CarouselOptions>;
 }
 
-const { items: suppliedItems, options: suppliedOptions } = Astro.props;
+const { items: suppliedItems, options: suppliedOptions, labels } = Astro.props;
 const options = carouselOptionsSchema.parse(suppliedOptions);
 const items = suppliedItems.filter((item) => item.enabled);
 const renderCarousel = options.enabled && items.length > 0;
@@ -27,12 +28,12 @@ const renderCarousel = options.enabled && items.length > 0;
     <Carousel
       Item={CarouselCard}
       items={items.map((item, index) => ({ item, index, options }))}
-      label="Предложения"
-      previousLabel="Предыдущее предложение"
-      nextLabel="Следующее предложение"
-      dotsLabel="Выбор предложения"
-      slideLabel="Показать предложение"
-      announcementTemplate="Предложение {current} из {total}"
+      label={labels.label}
+      previousLabel={labels.previousLabel}
+      nextLabel={labels.nextLabel}
+      dotsLabel={labels.dotsLabel}
+      slideLabel={labels.slideLabel}
+      announcementTemplate={labels.announcementTemplate}
       autoplay={options.autoplay}
       intervalMs={options.intervalMs}
       preview={items.length > 1}
@@ -40,7 +41,7 @@ const renderCarousel = options.enabled && items.length > 0;
       animation={options.animation}
       manualNavigation={options.manualNavigation}
       controls={items.length > 1 && options.manualNavigation && options.arrows}
-      dots={items.length > 1 && options.circles}
+      showIndicators={items.length > 1 && options.circles}
     />
   </div>
 )}
@@ -69,7 +70,7 @@ const renderCarousel = options.enabled && items.length > 0;
   }
 
   /* Keep slide dots distinguishable in the primary color. */
-  .offers-carousel :global(.cylinder-dot) {
+  .offers-carousel :global(.carousel-dot) {
     color: var(--color-primary);
   }
 

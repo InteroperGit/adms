@@ -126,7 +126,7 @@ test("keeps offer dots and caption plates visible in both themes", async ({
     }, theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const surfaces = await page.locator("#offers").evaluate((root) => {
-      const dot = root.querySelector<HTMLElement>(".cylinder-dot");
+      const dot = root.querySelector<HTMLElement>(".carousel-dot");
       const caption = root.querySelector<HTMLElement>(".offers-track-copy p");
       const probe = document.createElement("span");
       probe.style.color = "var(--color-primary)";
@@ -175,7 +175,7 @@ test("keeps the mobile offer action above the wrapped dots", async ({
       "none",
     );
     const action = active.locator(".offers-track-link");
-    const dots = page.locator("#offers .cylinder-dots");
+    const dots = page.locator("#offers .carousel-dots");
     const actionBounds = await action.boundingBox();
     const dotBounds = await dots.boundingBox();
 
@@ -232,7 +232,7 @@ test("keeps large text inside short desktop frames", async ({ page }) => {
         '[data-cylinder-slide][data-active="true"] .offers-track-card',
       );
       const action = card?.querySelector<HTMLElement>(".offers-track-link");
-      const dots = root.querySelector<HTMLElement>(".cylinder-dots");
+      const dots = root.querySelector<HTMLElement>(".carousel-dots");
       const rect = (element: HTMLElement | null | undefined) => {
         if (!element) {
           return undefined;
@@ -267,7 +267,7 @@ test("moves existing slides with keyboard and pointer controls", async ({
   const carousel = page.locator("#offers cylinder-carousel");
   const slides = carousel.locator("[data-cylinder-slide]");
   const next = carousel.locator("[data-cylinder-next]");
-  const dots = carousel.locator("[data-cylinder-index]");
+  const dots = carousel.locator("[data-index]");
   const firstSlide = slides.nth(0);
   await firstSlide.evaluate((slide) => {
     slide.dataset.testState = "preserved";
@@ -294,14 +294,7 @@ test("moves existing slides with keyboard and pointer controls", async ({
   await expect(slides.nth(7)).toHaveAttribute("data-active", "true");
   await expect(slides.nth(7)).toHaveCSS("transition", /^none/);
   await expect(next).toHaveCSS("opacity", "0.55");
-  const nextBounds = await next.boundingBox();
-  if (!nextBounds) {
-    throw new Error("The next carousel control should be visible");
-  }
-  await page.mouse.move(
-    nextBounds.x + nextBounds.width / 2,
-    nextBounds.y + nextBounds.height / 2,
-  );
+  await next.hover();
   await expect(next).toHaveCSS("opacity", "1");
   const primaryColor = await page.locator("#offers").evaluate((root) => {
     const probe = document.createElement("span");
@@ -469,6 +462,19 @@ test("wraps without shifting the image inside the active card", async ({
   const next = carousel.locator("[data-cylinder-next]");
   await expect(carousel).toHaveAttribute("data-ready", "true");
 
+  const geometry = async () =>
+    slides.nth(0).evaluate((slide) => {
+      const card = slide.querySelector<HTMLElement>(".offers-track-card")!;
+      const image = slide.querySelector<HTMLImageElement>("img")!;
+      const cardBounds = card.getBoundingClientRect();
+      const imageBounds = image.getBoundingClientRect();
+      return {
+        offset: imageBounds.x - cardBounds.x,
+        widthDifference: cardBounds.width - imageBounds.width,
+      };
+    });
+  const initial = await geometry();
+
   await previous.click();
   await expect(slides.nth(7)).toHaveAttribute("data-active", "true");
   await expect
@@ -480,18 +486,5 @@ test("wraps without shifting the image inside the active card", async ({
   await expect
     .poll(() => slides.nth(0).getAttribute("style"))
     .toContain("transition: none");
-  const geometry = await slides.nth(0).evaluate((slide) => {
-    const card = slide.querySelector<HTMLElement>(".offers-track-card");
-    const image = slide.querySelector<HTMLImageElement>("img");
-    const cardBounds = card?.getBoundingClientRect();
-    const imageBounds = image?.getBoundingClientRect();
-    return {
-      cardX: cardBounds?.x,
-      imageX: imageBounds?.x,
-      cardWidth: cardBounds?.width,
-      imageWidth: imageBounds?.width,
-    };
-  });
-  expect(geometry.imageX).toBe(geometry.cardX);
-  expect(geometry.imageWidth).toBe(geometry.cardWidth);
+  expect(await geometry()).toEqual(initial);
 });

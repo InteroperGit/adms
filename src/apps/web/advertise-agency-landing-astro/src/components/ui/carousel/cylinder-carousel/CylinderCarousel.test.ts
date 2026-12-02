@@ -19,7 +19,7 @@ it("renders factory items in order inside accessible slides", async () => {
     ...props,
     autoplay: false,
     controls: false,
-    dots: false,
+    showIndicators: false,
   });
 
   expect(body.querySelector("cylinder-carousel")).toHaveAttribute(
@@ -41,10 +41,10 @@ it("renders factory items in order inside accessible slides", async () => {
   expect(body.querySelectorAll("[data-cylinder-slide][inert]")).toHaveLength(1);
   expect(body.querySelector("[data-cylinder-prev]")).toBeNull();
   expect(body.querySelector("[data-cylinder-next]")).toBeNull();
-  expect(body.querySelector(".cylinder-dots")).toBeNull();
+  expect(body.querySelector(".carousel-dots")).toBeNull();
 });
 
-it("renders common controls with a browser-managed dot template", async () => {
+it("renders common controls with server-rendered dots", async () => {
   const body = await render(Component, props);
 
   expect(body.querySelector("[data-cylinder-prev]")).toHaveClass(
@@ -55,10 +55,11 @@ it("renders common controls with a browser-managed dot template", async () => {
     "carousel-control",
     "cylinder-arrow",
   );
-  const template = body.querySelector<HTMLTemplateElement>(
-    "[data-cylinder-dot-template]",
+  expect(body.querySelectorAll("button.carousel-dot")).toHaveLength(2);
+  expect(body.querySelector("button.carousel-dot")).toHaveAttribute(
+    "aria-label",
+    "Show image 1",
   );
-  expect(template?.content.querySelector(".carousel-dot")).not.toBeNull();
 });
 
 it("requires an Item and nonempty item records", async () => {

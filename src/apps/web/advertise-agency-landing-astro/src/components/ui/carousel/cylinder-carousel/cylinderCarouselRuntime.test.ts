@@ -16,9 +16,9 @@ it("moves slides and updates preview and selection state", async () => {
     <div class="cylinder-controls" hidden>
       <button data-cylinder-prev></button>
       <button data-cylinder-next></button>
-      <button data-cylinder-index="0"></button>
-      <button data-cylinder-index="1"></button>
-      <button data-cylinder-index="2"></button>
+      <button data-index="0"></button>
+      <button data-index="1"></button>
+      <button data-index="2"></button>
       <span role="status"></span>
     </div>
   `;
@@ -38,7 +38,7 @@ it("moves slides and updates preview and selection state", async () => {
   expect(slides[1].dataset.active).toBe("true");
   expect(slides[0].inert).toBe(true);
   expect(input.value).toBe("edited");
-  expect(carousel.querySelector('[data-cylinder-index="1"]')).toHaveAttribute(
+  expect(carousel.querySelector('[data-index="1"]')).toHaveAttribute(
     "aria-current",
     "true",
   );
@@ -60,6 +60,15 @@ it("moves slides and updates preview and selection state", async () => {
     secondCarousel.querySelector('[data-cylinder-slide][data-active="true"]'),
   ).toBe(secondCarousel.querySelectorAll("[data-cylinder-slide]")[1]);
 
+  carousel.remove();
+  document.body.append(carousel);
+  expect(slides[0].dataset.active).toBe("true");
+  next.click();
+  expect(slides[1].dataset.active).toBe("true");
+  expect(carousel.querySelector('[role="status"]')).toHaveTextContent(
+    "Slide 2 / 3",
+  );
+
   secondCarousel.remove();
   carousel.remove();
 });
@@ -73,14 +82,12 @@ it("pauses autoplay while a slide control has focus", async () => {
     <div data-cylinder-slide>One</div>
     <div data-cylinder-slide>Two</div>
     <div class="cylinder-controls">
-      <button data-cylinder-index="0"></button>
-      <button data-cylinder-index="1"></button>
+      <button data-index="0"></button>
+      <button data-index="1"></button>
     </div>
   `;
   document.body.append(carousel);
-  const dots = carousel.querySelectorAll<HTMLButtonElement>(
-    "[data-cylinder-index]",
-  );
+  const dots = carousel.querySelectorAll<HTMLButtonElement>("[data-index]");
 
   await vi.advanceTimersByTimeAsync(1000);
   expect(dots[1]).toHaveAttribute("aria-current", "true");

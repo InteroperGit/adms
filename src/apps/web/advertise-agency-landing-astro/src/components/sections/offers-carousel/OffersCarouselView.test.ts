@@ -1,5 +1,6 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { expect, it } from "vitest";
+import fixture from "@site-data/site/content/offers.json";
 import Component from "./OffersCarouselView.astro";
 import { render } from "../../../../tests/helpers/render";
 
@@ -27,6 +28,7 @@ const items = Array.from({ length: 10 }, (_, index) => ({
 it.each([0, 1, 2, 3, 10])("renders %i slides exactly once", async (count) => {
   const body = await render(Component, {
     items: items.slice(0, count),
+    labels: fixture.labels,
     options: {},
   });
   expect(body.querySelectorAll("[data-cylinder-slide]")).toHaveLength(count);
@@ -36,11 +38,48 @@ it.each([0, 1, 2, 3, 10])("renders %i slides exactly once", async (count) => {
 it("keeps preview controls independently configurable", async () => {
   const body = await render(Component, {
     items,
+    labels: fixture.labels,
     options: { autoplay: false, arrows: false, circles: false },
   });
   const carousel = body.querySelector("cylinder-carousel");
   expect(carousel).toHaveAttribute("data-autoplay", "false");
   expect(body.querySelector("[data-cylinder-prev]")).toBeNull();
   expect(body.querySelector("[data-cylinder-next]")).toBeNull();
-  expect(body.querySelectorAll("[data-cylinder-index]")).toHaveLength(0);
+  expect(body.querySelectorAll(".carousel-dot")).toHaveLength(0);
+});
+
+it("renders the configured carousel labels", async () => {
+  const labels = {
+    label: "Special offers",
+    previousLabel: "Earlier offer",
+    nextLabel: "Later offer",
+    dotsLabel: "Choose an offer",
+    slideLabel: "Open offer",
+    announcementTemplate: "Offer {current} of {total}",
+  };
+  const body = await render(Component, { items, options: {}, labels });
+  expect(body.querySelector("cylinder-carousel")).toHaveAttribute(
+    "aria-label",
+    labels.label,
+  );
+  expect(body.querySelector("[data-cylinder-prev]")).toHaveAttribute(
+    "aria-label",
+    labels.previousLabel,
+  );
+  expect(body.querySelector("[data-cylinder-next]")).toHaveAttribute(
+    "aria-label",
+    labels.nextLabel,
+  );
+  expect(body.querySelector(".carousel-dots")).toHaveAttribute(
+    "aria-label",
+    labels.dotsLabel,
+  );
+  expect(body.querySelector(".carousel-dot")).toHaveAttribute(
+    "aria-label",
+    "Open offer 1",
+  );
+  expect(body.querySelector("cylinder-carousel")).toHaveAttribute(
+    "data-announcement",
+    labels.announcementTemplate,
+  );
 });

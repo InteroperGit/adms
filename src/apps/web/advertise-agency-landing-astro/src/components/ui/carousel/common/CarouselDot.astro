@@ -9,37 +9,27 @@ interface Props {
   manualNavigation: boolean;
   // Associate each selectable dot with its corresponding slide.
   slideId?: string;
-  // Let browser-driven carousels supply the dot count after initialization.
-  runtimeManaged?: boolean;
+  labelPrefix?: string;
 }
 
-const {
-  index,
-  itemName,
-  manualNavigation,
-  slideId,
-  runtimeManaged = false,
-} = Astro.props;
-const marker = runtimeManaged
-  ? { "data-cylinder-index": index }
-  : { "data-index": index };
+const { index, itemName, manualNavigation, slideId, labelPrefix } = Astro.props;
 ---
 
 {/* Keep manual markers keyboard-accessible and passive markers inert. */}
 {manualNavigation ? (
   <button
     type="button"
-    class:list={["carousel-dot", runtimeManaged && "cylinder-dot"]}
-    {...marker}
-    aria-label={"Показать: " + itemName + " " + (index + 1)}
+    class="carousel-dot"
+    data-index={index}
+    aria-label={(labelPrefix ?? "Показать: " + itemName) + " " + (index + 1)}
     aria-controls={slideId}
   >
     <span aria-hidden="true"></span>
   </button>
 ) : (
   <span
-    class:list={["carousel-dot", runtimeManaged && "cylinder-dot"]}
-    {...marker}
+    class="carousel-dot"
+    data-index={index}
   >
     <span></span>
   </span>

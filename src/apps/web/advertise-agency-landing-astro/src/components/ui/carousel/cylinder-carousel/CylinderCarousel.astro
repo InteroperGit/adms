@@ -4,7 +4,7 @@ import { TABLET_MIN_WIDTH_PX } from "@/styles/viewportBreakpoints.mjs";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { z } from "astro/zod";
 import CarouselControl from "./CarouselControl.astro";
-import CarouselDot from "../common/CarouselDot.astro";
+import CarouselDots from "../common/CarouselDots.astro";
 interface Props {
   Item: AstroComponentFactory;
   items: Record<string, unknown>[];
@@ -29,7 +29,7 @@ interface Props {
   /** Render arrow buttons. Defaults to true. */
   controls?: boolean;
   /** Render slide selection dots. Defaults to true. */
-  dots?: boolean;
+  showIndicators?: boolean;
   /** Space between slides in pixels. Defaults to 16. */
   gapPx?: number;
   /** Hide previews below this viewport width in pixels; 0 disables it. */
@@ -52,7 +52,7 @@ const {
   animation = true,
   manualNavigation = true,
   controls = true,
-  dots = true,
+  showIndicators = true,
   gapPx = 16,
   hidePreviewBelow = TABLET_MIN_WIDTH_PX,
 } = Astro.props;
@@ -127,13 +127,14 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
         <span aria-hidden="true">‹</span>
       </CarouselControl>
     )}
-    {dots && (
-      <div
-        class="cylinder-dots"
-        role={manualNavigation ? "group" : undefined}
-        aria-label={dotsLabel}
-        aria-hidden={manualNavigation ? undefined : "true"}
-      ></div>
+    {showIndicators && (
+      <CarouselDots
+        items={items.map((_, index) => ({ id: index }))}
+        itemName={slideLabel}
+        labelPrefix={slideLabel}
+        groupLabel={dotsLabel}
+        manualNavigation={manualNavigation}
+      />
     )}
     {controls && manualNavigation && (
       <CarouselControl
@@ -145,14 +146,6 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
         <span aria-hidden="true">›</span>
       </CarouselControl>
     )}
-    <template data-cylinder-dot-template>
-      <CarouselDot
-        index={0}
-        itemName={slideLabel}
-        manualNavigation={manualNavigation}
-        runtimeManaged={true}
-      />
-    </template>
     <span
       class="sr-only"
       role="status"
@@ -249,12 +242,12 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   }
 
   /* Keep slide selection targets large enough inside the controls. */
-  .cylinder-controls :global(.cylinder-dot) {
+  .cylinder-controls :global(.carousel-dot) {
     min-width: 44px;
     min-height: 44px;
   }
 
-  .cylinder-controls :global(button.cylinder-dot) {
+  .cylinder-controls :global(button.carousel-dot) {
     pointer-events: auto;
   }
 
@@ -275,7 +268,7 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   }
 
   /* Center slide selection along the lower frame edge. */
-  .cylinder-dots {
+  .cylinder-controls :global(.carousel-dots) {
     position: absolute;
     right: 0;
     bottom: var(--cylinder-dots-bottom, 8px);

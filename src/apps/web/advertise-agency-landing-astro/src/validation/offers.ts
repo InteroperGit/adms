@@ -90,6 +90,19 @@ export const offersSchema = z
       .int()
       .min(5000, "Must be at least 5000 milliseconds")
       .default(7000),
+    labels: z
+      .object({
+        label: text,
+        previousLabel: text,
+        nextLabel: text,
+        dotsLabel: text,
+        slideLabel: text,
+        announcementTemplate: text.refine(
+          (value) => value.includes("{current}") && value.includes("{total}"),
+          "Announcement must include {current} and {total}",
+        ),
+      })
+      .strict(),
     items: z.array(offerSchema).superRefine(uniqueIds),
   })
   .strict();

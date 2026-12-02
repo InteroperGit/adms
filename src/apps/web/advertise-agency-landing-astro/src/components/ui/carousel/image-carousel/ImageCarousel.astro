@@ -112,6 +112,7 @@ const circles = multiple && options.circles;
           <CarouselDots
             items={items}
             itemName={itemName}
+            groupLabel="Выбор изображения"
             slideIdPrefix={slideIdPrefix}
             manualNavigation={options.manualNavigation}
           />
@@ -222,6 +223,20 @@ const circles = multiple && options.circles;
   /* Reveal navigation only when the script has initialized all slides. */
   .carousel-controls[hidden] {
     display: none;
+  }
+
+  /* Position image markers within the image overlay. */
+  .image-carousel :global(.carousel-dots) {
+    position: absolute;
+    bottom: var(--control-inset);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--control-inset));
+    pointer-events: auto;
   }
 
   /* Make arrows and dots comfortably reachable with pointer or touch. */
