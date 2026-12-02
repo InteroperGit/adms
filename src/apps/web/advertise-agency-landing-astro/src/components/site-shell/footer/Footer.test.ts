@@ -42,12 +42,12 @@ it("renders the configured footer content", async () => {
     socialLinks.map((link) => [
       link.getAttribute("aria-label"),
       link.getAttribute("href"),
-      link.querySelector("svg")?.getAttribute("data-social-icon"),
+      link.querySelector("img")?.getAttribute("src"),
     ]),
   ).toEqual([
-    ["ВКонтакте", "https://vk.com/", "vk"],
-    ["MAX", "https://max.ru/", "max"],
-    ["Telegram", "https://t.me/", "telegram"],
+    ["ВКонтакте", "https://vk.com/", "/icons/social/vk.svg"],
+    ["MAX", "https://max.ru/", "/icons/social/max.svg"],
+    ["Telegram", "https://t.me/", "/icons/social/telegram.svg"],
   ]);
   const servicesLink = footer?.querySelector('a[href="/#services"]');
   expect(servicesLink).not.toBeNull();

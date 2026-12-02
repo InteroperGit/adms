@@ -1,8 +1,8 @@
 // Check reusable social links with caller-supplied data.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../tests/helpers/render";
-import MaxIcon from "./icons/social/MaxIcon.astro";
+import { render } from "../../../../tests/helpers/render";
+import MaxIcon from "./MaxIcon.astro";
 import Component from "./SocialLinks.astro";
 
 it("renders labelled external links with decorative icons", async () => {
@@ -17,6 +17,9 @@ it("renders labelled external links with decorative icons", async () => {
   expect(link?.getAttribute("href")).toBe("https://example.com");
   expect(link?.getAttribute("target")).toBe("_blank");
   expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
-  expect(link?.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-  expect(link?.querySelector("svg")).toHaveAttribute("data-social-icon", "max");
+  expect(link?.querySelector("img")).toHaveAttribute("alt", "");
+  expect(link?.querySelector("img")).toHaveAttribute(
+    "src",
+    "/icons/social/max.svg",
+  );
 });

@@ -46,9 +46,9 @@ it.each([
       expect(maxLink).toHaveAttribute("target", "_blank");
       expect(maxLink).toHaveAttribute("rel", "noopener noreferrer");
       expect(maxLink).toHaveAccessibleName("Написать в Макс");
-      expect(maxLink?.querySelector("svg")).toHaveAttribute(
-        "data-social-icon",
-        "max",
+      expect(maxLink?.querySelector("img")).toHaveAttribute(
+        "src",
+        "/icons/social/max.svg",
       );
     } else {
       expect(buttonLink).toBeUndefined();

@@ -109,9 +109,9 @@ it("renders five contact choices with local social assets", async () => {
     ["https://max.ru/", "max"],
     ["https://t.me/", "telegram"],
   ]) {
-    expect(dialog.querySelector(`a[href="${href}"] svg`)).toHaveAttribute(
-      "data-social-icon",
-      icon,
+    expect(dialog.querySelector(`a[href="${href}"] img`)).toHaveAttribute(
+      "src",
+      `/icons/social/${icon}.svg`,
     );
   }
 });
