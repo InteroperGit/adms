@@ -5,5 +5,6 @@
 @import "./scrollbar.css";
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./themes.css";
+/* Change this import to select the theme package at build time. */
+@import "./themes/classic/index.css";
 @import "./foundations.css";

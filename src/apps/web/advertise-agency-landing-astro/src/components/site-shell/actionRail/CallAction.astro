@@ -62,14 +62,9 @@ const { phone, reminderInterval } = Astro.props;
 
   /* Mark the phone action with a contrasting green fill. */
   .action-rail-button-call {
-    --action-color: #166534;
-    --action-content: #fff;
+    --action-color: var(--site-action-call);
+    --action-content: var(--site-action-call-content);
     --call-reminder-interval: var(--action-rail-reminder-interval);
-  }
-
-  :global([data-theme="dark"]) .action-rail-button-call {
-    --action-color: #4ade80;
-    --action-content: #18212b;
   }
 
   /* Keep phone rings visible beyond the button surface during a pulse. */

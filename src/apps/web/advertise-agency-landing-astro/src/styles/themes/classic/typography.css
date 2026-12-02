@@ -1,0 +1,20 @@
+/* Tailwind preflight and site text share the Classic font stack. */
+@theme {
+  --font-sans: "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+  --site-body-leading: 1.6;
+  --site-heading-leading: 1.2;
+  --site-heading-weight: 700;
+  --site-h1-size: clamp(2rem, 4vw, 3rem);
+  --site-h3-size: clamp(1.15rem, 2vw, 1.5rem);
+  --site-h4-size: var(--site-h3-size);
+  --site-h5-size: var(--site-h3-size);
+  --site-h6-size: var(--site-h3-size);
+  --site-heading-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  --content-block-heading-size: clamp(1.25rem, 2vw, 1.5rem);
+  --site-section-title-weight: 700;
+  --site-section-subtitle-size: 1.125rem;
+  --site-button-weight: 600;
+}

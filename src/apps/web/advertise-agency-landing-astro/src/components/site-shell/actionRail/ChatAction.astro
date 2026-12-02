@@ -68,21 +68,9 @@ import { MessageCircle } from "@lucide/astro";
 
   /* Use a lighter green accent for the outlined chat control. */
   .action-rail-button-chat {
-    --action-color: #0f766e;
-    --action-content: #fff;
+    --action-color: var(--site-action-chat);
+    --action-content: var(--site-action-chat-content);
     --chat-typing-interval: 3.6s;
-  }
-
-  /* Keep the fixed chat button visually distinct from the compact rail. */
-  .action-rail-button.action-rail-chat-fixed {
-    --action-color: #0f766e;
-    --action-content: #fff;
-  }
-
-  /* Increase green contrast against the dark page surface. */
-  :global([data-theme="dark"]) .action-rail-button-chat {
-    --action-color: #0d9488;
-    --action-content: #fff;
   }
 
   /* Overlay three typing dots inside the chat bubble. */

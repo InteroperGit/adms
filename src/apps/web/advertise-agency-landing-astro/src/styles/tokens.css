@@ -1,7 +1,6 @@
-/* Register constant design tokens as reusable Tailwind utilities. */
+/* Register shared geometry and the public brand utility. */
 @theme {
-  --color-brand: #ea580c;
-  --font-sans: "Segoe UI", Arial, sans-serif;
+  --color-brand: var(--site-brand);
   --radius-panel: 1rem;
 }
 
@@ -25,13 +24,15 @@
   --shadow-elevated: var(--site-shadow-elevated);
 }
 
-/* Shared geometry tokens remain unlayered. */
+/* Shared aliases and geometry remain unlayered. */
 :root {
+  --shadow-panel: var(--site-shadow-panel);
+  --shadow-elevated: var(--site-shadow-elevated);
+
   --site-container: 75rem;
   --site-gutter: clamp(1rem, 3vw, 2rem);
   --site-section-space: clamp(3rem, 6vw, 5rem);
   --site-section-action-space: 2rem;
-  --site-heading-size: clamp(1.75rem, 2.8vw, 2.5rem);
   --site-reading-width: 68ch;
   --site-mobile-bottom-nav-clearance: calc(
     3.75rem + max(0.25rem, env(safe-area-inset-bottom))
@@ -44,7 +45,6 @@
   /* Shared content surfaces inherit the active site's semantic palette. */
   --content-block-gap: clamp(1.5rem, 3vw, 2.5rem);
   --content-block-padding: clamp(1rem, 2.5vw, 1.5rem);
-  --content-block-heading-size: clamp(1.25rem, 2vw, 1.5rem);
   --content-block-heading-gap: 1rem;
   --content-block-caption-gap: 0.75rem;
   --content-block-surface: var(--color-base-100);

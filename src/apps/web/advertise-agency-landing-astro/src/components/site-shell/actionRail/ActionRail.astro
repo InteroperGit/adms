@@ -208,33 +208,27 @@ import ScrollTopAction from "./ScrollTopAction.astro";
       transform 180ms ease;
   }
 
-  /* Keep the collapse action black against the page. */
+  /* Set the collapse action’s hover colors. */
   .action-rail-button-collapse {
-    --action-color: #000;
-    --action-content: #fff;
+    --action-color: var(--site-action-collapse);
+    --action-content: var(--site-action-collapse-content);
   }
 
-  /* Give return-to-top a separate dark orange fill. */
+  /* Give return-to-top its own action colors. */
   .action-rail-button-top {
-    --action-color: #9a3412;
-    --action-content: #fff;
+    --action-color: var(--site-action-top);
+    --action-content: var(--site-action-top-content);
   }
 
-  :global([data-theme="dark"]) .action-rail-button-top {
-    --action-color: #fb923c;
-    --action-content: #18212b;
-  }
-
-  /* Match each action icon to its assigned hover fill before interaction. */
-  .action-rail-button-collapse,
+  /* Match the return-to-top icon to its hover fill before interaction. */
   .action-rail-button-top {
     color: var(--action-color);
   }
 
-  /* Keep collapse and restore icons white against dark-theme surfaces. */
-  :global([data-theme="dark"]) .action-rail-button-collapse {
-    color: #fff;
-    border-color: #fff;
+  /* Keep the collapse icon and border legible against the page. */
+  .action-rail-button-collapse {
+    color: var(--site-action-collapse-edge);
+    border-color: var(--site-action-collapse-edge);
   }
 
   /* Apply the assigned action color only while the pointer hovers. */
@@ -244,10 +238,10 @@ import ScrollTopAction from "./ScrollTopAction.astro";
     color: var(--action-content);
   }
 
-  /* Preserve the white edge of collapse controls during dark-theme hover. */
-  :global([data-theme="dark"]) .action-rail-button-collapse:hover,
-  :global([data-theme="dark"]) .action-rail-restore:hover {
-    border-color: #fff;
+  /* Keep the edges of collapse controls visible during hover. */
+  .action-rail-button-collapse:hover,
+  .action-rail-restore:hover {
+    border-color: var(--site-action-collapse-edge);
   }
 
   /* Keep each button's label hidden until pointer or keyboard interaction. */
@@ -307,19 +301,14 @@ import ScrollTopAction from "./ScrollTopAction.astro";
     position: absolute;
     top: 0;
     right: 0.375rem;
-    --action-color: #000;
-    --action-content: #fff;
-    border: 1px solid var(--action-color);
+    --action-color: var(--site-action-collapse);
+    --action-content: var(--site-action-collapse-content);
+    border: 1px solid var(--site-action-collapse-edge);
     background: var(--color-base-100);
+    color: var(--site-action-restore-icon);
     box-shadow: var(--shadow-panel);
     opacity: 0;
     pointer-events: none;
-  }
-
-  /* Keep the reopen border visible on dark surfaces after base styling. */
-  :global([data-theme="dark"]) .action-rail-restore {
-    color: #fff;
-    border-color: #fff;
   }
 
   /* Keep the reopen control reachable after the main rail leaves the screen. */
