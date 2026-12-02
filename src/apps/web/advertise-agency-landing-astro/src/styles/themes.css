@@ -1,4 +1,4 @@
-/* Own semantic palettes independently from DaisyUI. */
+/* Define the semantic theme palettes. */
 :root {
   color-scheme: light;
   --site-primary: #b2380a;

@@ -32,7 +32,7 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 - [296 - Ошибки SITE_MODE в тестах](../docs/codex/tasks/fixed/2026/11/30/296-site-mode-test-failures.md): выполнена; проверки и браузерная матрица прошли.
 
-- [295 - Инвентаризация daisyUI и задачи на постепенный отказ](../docs/codex/tasks/backlog/295-inventory-daisyui-migration.md): backlog; инвентаризация и подготовка задач миграции.
+- [295 - Инвентаризация daisyUI и задачи на постепенный отказ](../docs/codex/tasks/fixed/2026/12/03/295-inventory-daisyui-migration.md): fixed; миграция завершена задачей 348.
 
 - [294 - Управление режимом сайта через окружение](../docs/codex/tasks/backlog/294-environment-driven-site-modes.md): backlog; унификация
   `development`/`production`, env-priority resolver и команды сборки.

@@ -1,8 +1,8 @@
 # Advertising agency landing site
 
 Russian-language website for Рекламастер, built with Astro, TypeScript, Tailwind
-CSS, and DaisyUI. The site generates static pages with browser scripts for the
-mobile menu and cookie preference banner.
+CSS. The site generates static pages with browser scripts for the mobile menu
+and cookie preference banner.
 
 ## Documentation
 

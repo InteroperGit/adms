@@ -7,8 +7,3 @@
 @import "./tokens.css";
 @import "./themes.css";
 @import "./foundations.css";
-
-/* themes.css customizes the built-in palettes without emitting them twice. */
-@plugin 'daisyui' {
-  themes: false;
-}
