@@ -11,6 +11,10 @@ it("keeps delivery disabled and provides live and no-JS feedback", async () => {
   expect(form).toHaveAttribute("method", "post");
   expect(form).toHaveAttribute("data-enabled", "false");
   expect(form.querySelector('[type="submit"]')).toBeDisabled();
+  expect(form.querySelector('[type="submit"]')).toHaveClass(
+    "site-button--primary",
+  );
+  expect(form.querySelector('[type="submit"]')).not.toHaveClass("btn");
   expect(form.querySelector('[role="status"]')).toHaveAttribute(
     "aria-live",
     "polite",

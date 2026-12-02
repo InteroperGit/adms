@@ -4,6 +4,7 @@
 import { orderInquiry } from "@/content/orderInquiry";
 import OrderFormContainer from "@/components/forms/OrderFormContainer.astro";
 import Link from "@/components/ui/Link.astro";
+import Button from "@/components/ui/Button.astro";
 
 const smartCaptchaSiteKey =
   import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
@@ -344,13 +345,12 @@ const groups = [
       )}
       {/* Initialization enables delivery only when a real endpoint is set. */}
       <div class="submit-block">
-        <button
-          class="btn btn-primary site-button"
+        <Button
           type="submit"
           disabled
         >
           Отправить заявку на световые буквы
-        </button>
+        </Button>
         <p
           id={statusId}
           class="form-status"
@@ -570,7 +570,7 @@ const groups = [
   }
 
   /* A long action label stays legible at mobile widths. */
-  button {
+  .submit-block :global(button) {
     width: fit-content;
     max-width: 100%;
     height: auto;
@@ -580,7 +580,7 @@ const groups = [
   }
 
   /* Unavailable sending stays readable without suggesting an active action. */
-  button:disabled {
+  .submit-block :global(button:disabled) {
     background: var(--color-base-200);
     color: var(--site-muted);
     border-color: var(--site-control-border);

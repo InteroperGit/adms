@@ -1,6 +1,7 @@
 ---
 import type { OrderInquiryContent } from "@/types/orderInquiry";
 import OrderInquiryFields from "./OrderInquiryFields.astro";
+import Button from "@/components/ui/Button.astro";
 
 interface Props {
   content: OrderInquiryContent;
@@ -27,14 +28,14 @@ const { content } = Astro.props;
       {content.requiredNote}
     </p>
     <OrderInquiryFields content={content} />
-    <button
-      class="btn btn-primary site-button inquiry-submit"
+    <Button
+      class="inquiry-submit"
       type="submit"
       disabled
       aria-describedby="inquiry-status"
     >
       {content.submitLabel}
-    </button>
+    </Button>
     <p
       id="inquiry-status"
       class="inquiry-status"
@@ -86,7 +87,7 @@ const { content } = Astro.props;
   }
 
   /* Keep the final action full width on narrow screens. */
-  .inquiry-submit {
+  .inquiry-form :global(.inquiry-submit) {
     width: 100%;
     max-width: 100%;
     height: auto;
@@ -97,7 +98,7 @@ const { content } = Astro.props;
   }
 
   /* Disabled sending remains legible and visibly unavailable. */
-  .inquiry-submit:disabled {
+  .inquiry-form :global(.inquiry-submit:disabled) {
     background: var(--color-base-300);
     color: var(--color-base-content);
     border-color: var(--site-control-border);
@@ -125,7 +126,7 @@ const { content } = Astro.props;
   /* Align the desktop action with the form's left edge. */
   @media (--viewport-tablet-up) {
     /* Keep a stable action width on wider layouts. */
-    .inquiry-submit {
+    .inquiry-form :global(.inquiry-submit) {
       width: fit-content;
       min-width: 14rem;
     }
