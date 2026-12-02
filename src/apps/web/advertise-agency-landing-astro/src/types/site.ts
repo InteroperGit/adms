@@ -9,6 +9,7 @@ export interface ArticleReveal {
 export interface MenuItem {
   label: string;
   href: string;
+  icon?: "users" | "tools" | "projects" | "star" | "location";
 }
 
 export interface LegalItem {

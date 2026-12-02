@@ -14,7 +14,10 @@ import Tooltip from "@/components/ui/Tooltip.astro";
   data-theme-control
   data-theme-settings
 >
-  <Tooltip text="Настройки">
+  <Tooltip
+    hideWhenInactive
+    text="Настройки"
+  >
     <button
       type="button"
       class="settings-trigger"
@@ -42,11 +45,6 @@ import Tooltip from "@/components/ui/Tooltip.astro";
   </div>
 </div>
 <style>
-  /* Keep inactive tooltip bubbles from widening the page. */
-  .theme-settings :global(.tooltip:not(:hover):not(:focus-within)::before) {
-    display: none;
-  }
-
   /* Reserve settings space beside the navigation controls. */
   .theme-settings {
     flex: none;

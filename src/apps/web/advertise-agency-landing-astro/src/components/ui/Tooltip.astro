@@ -1,20 +1,32 @@
 ---
 interface Props {
   text: string;
+  hideWhenInactive?: boolean;
   position?: "top" | "bottom" | "left" | "right";
 }
 
-const { text, position = "top" } = Astro.props;
+const { text, position = "top", hideWhenInactive = false } = Astro.props;
 ---
 
 <div
-  class:list={["tooltip", `tooltip-${position}`]}
+  class:list={[
+    "tooltip",
+    `tooltip-${position}`,
+    { "tooltip-hide-inactive": hideWhenInactive },
+  ]}
   data-tip={text}
   data-smart-tooltip
   data-tooltip-position={position}
 >
   <slot />
 </div>
+
+<style>
+  /* Prevent inactive bubbles from widening the page. */
+  .tooltip-hide-inactive:not(:hover):not(:focus-within)::before {
+    display: none;
+  }
+</style>
 
 <script>
   const TOOLTIP_VIEWPORT_MARGIN = 48;

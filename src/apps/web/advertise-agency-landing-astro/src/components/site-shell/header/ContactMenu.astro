@@ -1,4 +1,4 @@
----
+﻿---
 // Keep contact choices separate from the unavailable callback request.
 import { homeContent } from "@/content/home";
 import { orderInquiry } from "@/content/orderInquiry";
@@ -20,7 +20,10 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
 ---
 
 <div class="contact-menu">
-  <Tooltip text="Связаться с нами">
+  <Tooltip
+    hideWhenInactive
+    text="Связаться с нами"
+  >
     <button
       type="button"
       class="contact-menu-opener contact-menu-opener-desktop"
@@ -35,7 +38,10 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       />
     </button>
   </Tooltip>
-  <Tooltip text="Связаться с нами">
+  <Tooltip
+    hideWhenInactive
+    text="Связаться с нами"
+  >
     <button
       type="button"
       class="contact-menu-opener contact-menu-opener-mobile"
@@ -73,7 +79,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       <h2>{homeContent.sections.contacts.panelTitle}</h2>
       <Link
         href={phoneHref}
-        class="mobile-call-option"
+        class="contact-option mobile-call-option"
       >
         <Phone
           size={20}
@@ -93,6 +99,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       </button>
       <Link
         href="https://vk.com/"
+        class="contact-option"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -107,6 +114,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       </Link>
       <Link
         href="https://max.ru/"
+        class="contact-option"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -121,6 +129,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
       </Link>
       <Link
         href="https://t.me/"
+        class="contact-option"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -203,11 +212,6 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
 </div>
 
 <style>
-  /* Hidden tooltip bubbles must not extend the page before interaction. */
-  .contact-menu :global(.tooltip:not(:hover):not(:focus-within)::before) {
-    display: none;
-  }
-
   /* Keep the contact opener square and aligned with the shared controls. */
   .contact-menu-opener {
     display: grid;
@@ -326,7 +330,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
   }
 
   /* Keep actions easy to scan and large enough for touch input. */
-  [data-contact-options] :global(a),
+  [data-contact-options] :global(.contact-option),
   [data-contact-options] button,
   [data-callback-form] > button,
   [data-callback-form] form > button {
@@ -343,7 +347,7 @@ const callbackConsentLabel = orderInquiry.consent.label.replace(
     font-size: 1.125rem;
   }
 
-  [data-contact-options] :global(a:hover),
+  [data-contact-options] :global(.contact-option:hover),
   [data-contact-options] button:hover,
   [data-callback-form] > button:hover,
   [data-callback-form] form > button:hover {

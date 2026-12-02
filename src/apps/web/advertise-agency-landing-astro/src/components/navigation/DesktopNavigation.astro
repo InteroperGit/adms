@@ -1,6 +1,6 @@
 ---
 import type { MenuItem } from "@/types";
-import Link from "@/components/ui/Link.astro";
+import NavLinks from "./NavLinks.astro";
 
 interface Props {
   items: MenuItem[];
@@ -9,22 +9,16 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav
-  class="desktop-navigation"
-  aria-label="Основная навигация"
->
-  <ul>
-    {items.map((item) => (
-      <li>
-        <Link href={item.href}>{item.label}</Link>
-      </li>
-    ))}
-  </ul>
-</nav>
+<div class="desktop-navigation-container">
+  <NavLinks
+    items={items}
+    variant="bar"
+  />
+</div>
 
 <style>
   /* Keep desktop navigation orange with high-contrast white labels. */
-  .desktop-navigation {
+  .desktop-navigation-container :global(.desktop-navigation) {
     display: none;
     min-height: 3rem;
     --link-color: var(--site-navigation-content);
@@ -34,7 +28,7 @@ const { items } = Astro.props;
   }
 
   /* Constrain links to the same measure as the header content. */
-  .desktop-navigation ul {
+  .desktop-navigation-container :global(.bar-list) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,26 +41,9 @@ const { items } = Astro.props;
     list-style: none;
   }
 
-  /* Keep each configured destination a clear touch and focus target. */
-  .desktop-navigation :global(a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 700;
-    font-size: 1.125rem;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-  }
-
-  /* Maintain a strong focus indicator on the inverted row. */
-  .desktop-navigation :global(a:focus-visible) {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
   /* Show navigation on tablet and desktop layouts. */
   @media (--viewport-tablet-up) {
-    .desktop-navigation {
+    .desktop-navigation-container :global(.desktop-navigation) {
       display: block;
     }
   }

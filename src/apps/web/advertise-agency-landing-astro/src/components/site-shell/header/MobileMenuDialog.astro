@@ -1,6 +1,6 @@
 ---
 // Render a full-height mobile navigation drawer below the first header row.
-import NavLinks from "@/components/navigation/NavLinks.astro";
+import MobileNavLinks from "@/components/navigation/MobileNavLinks.astro";
 import type { MenuItem } from "@/types";
 
 interface Props {
@@ -15,10 +15,7 @@ const { items } = Astro.props;
   aria-label="Меню сайта"
   class="mobile-menu-dialog"
 >
-  <NavLinks
-    items={items}
-    variant="mobile"
-  />
+  <MobileNavLinks items={items} />
 </dialog>
 
 <style>

@@ -1,0 +1,21 @@
+---
+// Render the collapse control for the action rail.
+interface Props {
+  class?: string;
+}
+---
+
+<button
+  {...Astro.props}
+  type="button"
+  aria-label="Свернуть панель действий"
+  data-tooltip="Свернуть меню"
+  aria-controls="quick-actions"
+  aria-expanded="true"
+  data-action-rail-collapse
+>
+  <i
+    class="fas fa-chevron-right"
+    aria-hidden="true"
+  ></i>
+</button>

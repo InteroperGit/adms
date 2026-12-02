@@ -1,0 +1,19 @@
+---
+// Render the scrolltop control for the action rail.
+interface Props {
+  class?: string;
+}
+---
+
+<button
+  {...Astro.props}
+  type="button"
+  aria-label="Вернуться наверх"
+  data-tooltip="Вернуться наверх"
+  data-action-rail-top
+>
+  <i
+    class="fas fa-arrow-up"
+    aria-hidden="true"
+  ></i>
+</button>

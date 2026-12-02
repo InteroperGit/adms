@@ -1,0 +1,21 @@
+---
+// Render the restore control for the action rail.
+interface Props {
+  class?: string;
+}
+---
+
+<button
+  {...Astro.props}
+  type="button"
+  aria-label="Развернуть панель действий"
+  data-tooltip="Развернуть меню"
+  aria-controls="quick-actions"
+  aria-expanded="false"
+  data-action-rail-restore
+>
+  <i
+    class="fas fa-chevron-left"
+    aria-hidden="true"
+  ></i>
+</button>

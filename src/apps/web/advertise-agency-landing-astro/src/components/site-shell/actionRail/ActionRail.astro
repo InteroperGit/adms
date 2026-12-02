@@ -4,17 +4,16 @@
 
 import { site } from "@/content/site";
 import { actionRail } from "@/content/actionRail";
-import Link from "@/components/ui/Link.astro";
-import { MessageCircle } from "@lucide/astro";
-
-const reminderInterval = actionRail.callReminderInterval + "s";
+import CallAction from "./CallAction.astro";
+import CollapseAction from "./CollapseAction.astro";
+import RestoreAction from "./RestoreAction.astro";
+import ScrollTopAction from "./ScrollTopAction.astro";
 ---
 
 {/* Keep persistent actions in a named navigation landmark. */}
 <nav
   class="action-rail-host"
   aria-label="Быстрые действия"
-  style={`--action-rail-reminder-interval: ${reminderInterval}`}
   data-action-rail-host
 >
   {/* Group contact controls above the separated return-to-top action. */}
@@ -25,98 +24,21 @@ const reminderInterval = actionRail.callReminderInterval + "s";
   >
     <div class="action-rail-group">
       {/* Collapse actions without moving keyboard focus to hidden controls. */}
-      <button
-        class="action-rail-button action-rail-button-collapse"
-        type="button"
-        aria-label="Свернуть панель действий"
-        data-tooltip="Свернуть меню"
-        aria-controls="quick-actions"
-        aria-expanded="true"
-        data-action-rail-collapse
-      >
-        <i
-          class="fas fa-chevron-right"
-          aria-hidden="true"
-        ></i>
-      </button>
+      <CollapseAction class="action-rail-button action-rail-button-collapse" />
       {/* Let visitors start a callback by calling the configured phone. */}
-      <Link
-        class="action-rail-button action-rail-button-call"
-        href={`tel:${site.company.contacts.phone.replace(/\s/g, "")}`}
-        aria-label="Позвонить нам"
-        data-tooltip="Позвонить нам"
-      >
-        {/* Expand paired rings around the phone on each reminder cycle. */}
-        <span
-          class="action-rail-call-wave action-rail-call-wave-first"
-          aria-hidden="true"
-        ></span>
-        <span
-          class="action-rail-call-wave action-rail-call-wave-second"
-          aria-hidden="true"
-        ></span>
-        <i
-          class="fas fa-phone action-rail-call-icon"
-          aria-hidden="true"
-        ></i>
-      </Link>
+      <CallAction
+        phone={site.company.contacts.phone}
+        reminderInterval={actionRail.callReminderInterval}
+      />
     </div>
     {/* Separate page navigation from direct contact actions. */}
     <div class="action-rail-bottom">
-      <button
-        class="action-rail-button action-rail-button-top"
-        type="button"
-        aria-label="Вернуться наверх"
-        data-tooltip="Вернуться наверх"
-        data-action-rail-top
-      >
-        <i
-          class="fas fa-arrow-up"
-          aria-hidden="true"
-        ></i>
-      </button>
+      <ScrollTopAction class="action-rail-button action-rail-button-top" />
     </div>
   </div>
   {/* Keep a separate, reachable control when the main rail is collapsed. */}
-  <button
-    class="action-rail-button action-rail-restore"
-    type="button"
-    aria-label="Развернуть панель действий"
-    data-tooltip="Развернуть меню"
-    aria-controls="quick-actions"
-    aria-expanded="false"
-    data-action-rail-restore
-  >
-    <i
-      class="fas fa-chevron-left"
-      aria-hidden="true"
-    ></i>
-  </button>
+  <RestoreAction class="action-rail-button action-rail-restore" />
 </nav>
-{/* Keep chat reachable independently from rail visibility and collapse. */}
-<button
-  class="action-rail-button action-rail-button-chat action-rail-chat-fixed"
-  type="button"
-  aria-label="Чат"
-  data-tooltip="Чат"
-  data-action-rail-chat
->
-  <MessageCircle
-    class="action-rail-chat-icon"
-    size={32}
-    stroke-width="2.5"
-    aria-hidden="true"
-  />
-  <span
-    class="action-rail-chat-typing"
-    aria-hidden="true"
-  >
-    <span></span>
-    <span></span>
-    <span></span>
-  </span>
-</button>
-
 <script>
   import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
   const host = document.querySelector<HTMLElement>("[data-action-rail-host]");
@@ -237,18 +159,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     pointer-events: none;
   }
 
-  /* Keep chat fixed at the viewport edge outside rail visibility rules. */
-  .action-rail-button.action-rail-chat-fixed {
-    position: fixed;
-    z-index: 40;
-    right: max(0.75rem, env(safe-area-inset-right));
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-    width: 3.75rem;
-    height: 3.75rem;
-    border-radius: 50%;
-    pointer-events: auto;
-  }
-
   /* Keep the chat control above the persistent mobile section navigation. */
   @media (--viewport-mobile) {
     .action-rail-host {
@@ -256,10 +166,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
         var(--site-mobile-bottom-nav-clearance, 4rem) +
           max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem
       );
-    }
-
-    .action-rail-button.action-rail-chat-fixed {
-      bottom: calc(var(--site-mobile-bottom-nav-clearance, 4rem) + 0.5rem);
     }
   }
 
@@ -302,30 +208,10 @@ const reminderInterval = actionRail.callReminderInterval + "s";
       transform 180ms ease;
   }
 
-  /* Use a lighter green accent for the outlined chat control. */
-  .action-rail-button-chat {
-    --action-color: #0f766e;
-    --action-content: #fff;
-    --chat-typing-interval: 3.6s;
-  }
-
-  /* Keep the fixed chat button visually distinct from the compact rail. */
-  .action-rail-button.action-rail-chat-fixed {
-    --action-color: #0f766e;
-    --action-content: #fff;
-  }
-
   /* Keep the collapse action black against the page. */
   .action-rail-button-collapse {
     --action-color: #000;
     --action-content: #fff;
-  }
-
-  /* Mark the phone action with a contrasting green fill. */
-  .action-rail-button-call {
-    --action-color: #166534;
-    --action-content: #fff;
-    --call-reminder-interval: var(--action-rail-reminder-interval);
   }
 
   /* Give return-to-top a separate dark orange fill. */
@@ -334,120 +220,19 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     --action-content: #fff;
   }
 
-  /* Increase green contrast against the dark page surface. */
-  :global([data-theme="dark"]) .action-rail-button-chat {
-    --action-color: #0d9488;
-    --action-content: #fff;
-  }
-
-  :global([data-theme="dark"]) .action-rail-button-call {
-    --action-color: #4ade80;
-    --action-content: #18212b;
-  }
-
   :global([data-theme="dark"]) .action-rail-button-top {
     --action-color: #fb923c;
     --action-content: #18212b;
   }
 
-  /* Keep phone rings visible beyond the button surface during a pulse. */
-  .action-rail-call-wave {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    border: 2px solid var(--action-color);
-    border-radius: 50%;
-    animation: action-rail-call-wave var(--call-reminder-interval) ease-out
-      infinite;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* Offset the second ring to make each call reminder look like a wave. */
-  .action-rail-call-wave-second {
-    animation-delay: 150ms;
-  }
-
-  /* Overlay three typing dots inside the chat bubble. */
-  .action-rail-chat-icon {
-    display: block;
-    width: 2rem;
-    height: 2rem;
-  }
-
-  /* Place the typing cue over the outlined Lucide chat mark. */
-  .action-rail-chat-typing {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: flex;
-    gap: 1px;
-    transform: translate(-50%, -50%);
-  }
-
-  /* Keep the persistent chat colors inverted in its default state. */
-  .action-rail-button.action-rail-chat-fixed {
-    background: var(--action-color);
-    color: var(--action-content);
-  }
-
-  /* Highlight the persistent chat action with a color spray only. */
-  .action-rail-chat-fixed:hover {
-    box-shadow:
-      0 0 0 0.375rem color-mix(in srgb, var(--action-color) 24%, transparent),
-      var(--shadow-panel);
-  }
-
-  .action-rail-chat-typing span {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #fff;
-    animation: action-rail-chat-type-first var(--chat-typing-interval)
-      ease-in-out infinite;
-    opacity: 0;
-  }
-
-  /* Reveal each dot in sequence during the configured reminder cycle. */
-  .action-rail-chat-typing span:nth-child(2) {
-    animation-name: action-rail-chat-type-second;
-    animation-delay: 120ms;
-  }
-
-  .action-rail-chat-typing span:nth-child(3) {
-    animation-name: action-rail-chat-type-third;
-    animation-delay: 240ms;
-  }
-
-  /* Keep the phone icon above its expanding reminder rings. */
-  .action-rail-call-icon {
-    z-index: 1;
-    animation: action-rail-call-shake var(--call-reminder-interval) ease-in-out
-      infinite;
-  }
-
-  /* Pause reminder motion while the caller control is actively targeted. */
-  .action-rail-button-call:hover .action-rail-call-wave {
-    animation: none;
-    opacity: 0;
-  }
-
-  /* Stop the icon shake while the phone action is hovered. */
-  .action-rail-button-call:hover .action-rail-call-icon {
-    animation: none;
-  }
-
   /* Match each action icon to its assigned hover fill before interaction. */
-  .action-rail-button-chat,
   .action-rail-button-collapse,
-  .action-rail-button-call,
   .action-rail-button-top {
     color: var(--action-color);
   }
 
   /* Keep collapse and restore icons white against dark-theme surfaces. */
-  :global([data-theme="dark"]) .action-rail-button-collapse,
-  :global([data-theme="dark"]) .action-rail-restore {
+  :global([data-theme="dark"]) .action-rail-button-collapse {
     color: #fff;
     border-color: #fff;
   }
@@ -537,11 +322,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     border-color: #fff;
   }
 
-  /* Keep the restore target interactive while the main rail moves away. */
-  .action-rail-host[data-collapsed="true"] .action-rail-restore {
-    pointer-events: auto;
-  }
-
   /* Keep the reopen control reachable after the main rail leaves the screen. */
   .action-rail-host[data-collapsed="true"] .action-rail-restore {
     opacity: 1;
@@ -554,11 +334,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     .action-rail-host {
       right: max(0.5rem, env(safe-area-inset-right));
     }
-
-    /* Keep chat aligned with the rail on compact and notched screens. */
-    .action-rail-button.action-rail-chat-fixed {
-      right: max(0.5rem, env(safe-area-inset-right));
-    }
   }
 
   /* Remove rail motion when visitors request reduced animation. */
@@ -566,9 +341,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     /* Make collapse and restore immediate under reduced-motion settings. */
     .action-rail-restore,
     .action-rail-button[data-tooltip]::after,
-    .action-rail-chat-typing span,
-    .action-rail-call-wave,
-    .action-rail-call-icon,
     .action-rail-button {
       transition: none;
       animation: none;
@@ -577,97 +349,6 @@ const reminderInterval = actionRail.callReminderInterval + "s";
     /* Keep rail movement immediate when reduced motion is requested. */
     .action-rail-host {
       transition: none;
-    }
-
-    /* Leave a still typing indicator when motion is reduced. */
-    .action-rail-chat-typing span {
-      opacity: 1;
-    }
-  }
-
-  /* Ring outward and fade during a short portion of each configured cycle. */
-  @keyframes action-rail-call-wave {
-    0%,
-    0.5%,
-    100% {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-
-    1% {
-      opacity: 0.7;
-    }
-
-    3% {
-      opacity: 0;
-      transform: scale(1.55);
-    }
-  }
-
-  /* Give the phone a brief shake, then leave it still until the next cycle. */
-  @keyframes action-rail-call-shake {
-    0%,
-    1.5%,
-    100% {
-      transform: rotate(0);
-    }
-
-    0.25%,
-    0.75% {
-      transform: rotate(-14deg);
-    }
-
-    0.5%,
-    1% {
-      transform: rotate(14deg);
-    }
-  }
-
-  @keyframes action-rail-chat-type-first {
-    0%,
-    12%,
-    36%,
-    100% {
-      opacity: 0;
-      transform: translateY(0);
-    }
-
-    18%,
-    30% {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-  }
-
-  @keyframes action-rail-chat-type-second {
-    0%,
-    12%,
-    36%,
-    100% {
-      opacity: 0;
-      transform: translateY(0);
-    }
-
-    18%,
-    30% {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-  }
-
-  @keyframes action-rail-chat-type-third {
-    0%,
-    12%,
-    36%,
-    100% {
-      opacity: 0;
-      transform: translateY(0);
-    }
-
-    18%,
-    30% {
-      opacity: 1;
-      transform: translateY(-2px);
     }
   }
 </style>

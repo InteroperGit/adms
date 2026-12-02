@@ -3,6 +3,7 @@
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole } from "@testing-library/dom";
 import Component from "./NavLinks.astro";
+import MobileNavLinks from "./MobileNavLinks.astro";
 import { render } from "../../../tests/helpers/render";
 
 const items = [
@@ -18,7 +19,10 @@ it.each([
 ] as const)(
   "renders the %s navigation with its expected links",
   async (variant, itemCount, hasContactActions) => {
-    const body = await render(Component, { items, variant, phone });
+    const body = await render(
+      variant === "mobile" ? MobileNavLinks : Component,
+      { items, variant, phone },
+    );
     const nav = getByRole(body, "navigation", {
       name: "Основная навигация",
     });
@@ -50,7 +54,7 @@ it.each([
 );
 
 it("leaves mobile contacts to the drawer and escapes item labels", async () => {
-  const body = await render(Component, {
+  const body = await render(MobileNavLinks, {
     items: [{ label: "<script>alert(1)</script>", href: "/safe/" }],
     variant: "mobile",
     phone,

@@ -1,4 +1,4 @@
----
+﻿---
 // Render agency copy and configured section actions.
 
 import Button from "@/components/ui/Button.astro";
@@ -22,10 +22,18 @@ const { description1, description2, contacts, projects } = Astro.props;
   <p class="opening-lead">{description1}</p>
   <p class="opening-detail">{description2}</p>
   <div class="opening-actions">
-    {contacts && <Button href={contacts.href}>{contacts.label}</Button>}
+    {contacts && (
+      <Button
+        class="opening-action"
+        href={contacts.href}
+      >
+        {contacts.label}
+      </Button>
+    )}
     {projects && (
       <Button
         variant="outline"
+        class="opening-action"
         href={projects.href}
       >
         {projects.label}
@@ -65,7 +73,7 @@ const { description1, description2, contacts, projects } = Astro.props;
   }
 
   /* Allow action labels to grow without clipping. */
-  .opening-actions :global(a) {
+  .opening-actions :global(.opening-action) {
     height: auto;
     min-height: 3rem;
     padding-block: 0.75rem;

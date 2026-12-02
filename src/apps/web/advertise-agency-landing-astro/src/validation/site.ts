@@ -82,7 +82,13 @@ export const companyDataSchema = z
 
 export const navigationSchema = z
   .object({
-    menu: z.array(linkSchema),
+    menu: z.array(
+      linkSchema.extend({
+        icon: z
+          .enum(["users", "tools", "projects", "star", "location"])
+          .optional(),
+      }),
+    ),
     legal: z.array(linkSchema),
   })
   .strict();

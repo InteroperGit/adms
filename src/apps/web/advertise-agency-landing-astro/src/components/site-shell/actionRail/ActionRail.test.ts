@@ -16,7 +16,7 @@ const source = readFileSync(
 );
 const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 
-it("renders labeled chat, phone, collapse, and return actions", async () => {
+it("renders labeled phone, collapse, and return actions", async () => {
   const body = await render(ActionRail);
   const rail = body.querySelector<HTMLElement>("#quick-actions");
 
@@ -24,24 +24,6 @@ it("renders labeled chat, phone, collapse, and return actions", async () => {
   expect(body.querySelector("nav[data-action-rail-host]")).not.toHaveAttribute(
     "hidden",
   );
-  expect(body.querySelector("[data-action-rail-host]")).toHaveStyle(
-    "--action-rail-reminder-interval: 30s",
-  );
-  const chat = getByRole(body, "button", { name: "Чат" });
-  expect(chat).toHaveClass("action-rail-button-chat");
-  expect(chat).toHaveClass("action-rail-chat-fixed");
-  expect(chat).toHaveAttribute("data-action-rail-chat");
-  expect(chat.closest("nav")).toBeNull();
-  expect(chat.querySelector(".lucide-message-circle")).toHaveAttribute(
-    "stroke-width",
-    "2.5",
-  );
-  expect(chat.querySelectorAll(".action-rail-chat-typing span")).toHaveLength(
-    3,
-  );
-  expect(chat).not.toHaveAttribute("onclick");
-  expect(chat).not.toHaveAttribute("href");
-  expect(chat).toHaveAttribute("data-tooltip", "Чат");
   const call = getByRole(body, "link", { name: "Позвонить нам" });
   expect(call).toHaveClass("action-rail-button-call");
   expect(call).toHaveAttribute(

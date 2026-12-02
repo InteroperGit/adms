@@ -21,7 +21,7 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 ## Deferred tasks
 
 - [319–344 — Рефакторинг стилей Astro](../docs/codex/tasks/plan/20261202-component-style-refactoring.md)
-  26 карточек для 121 компонента. Начать с футера (319).
+  4 карточки по 8–9 правок CSS. Футер (319) и шапка (320) выполнены.
 
 - Блоки статей: [299–300, 302, 304–307](../docs/codex/tasks/backlog/299-article-inline-formatting.md) в порядке реализации и [308–312](../docs/codex/tasks/backlog/308-article-key-metrics.md) с условиями старта. Все карточки в [backlog](../docs/codex/tasks/backlog/).
 
@@ -48,6 +48,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [321 - Navigation and action rail](../docs/codex/tasks/fixed/2026/12/02/321-navigation-style-ownership.md): archived on request; full verification and visual acceptance remain incomplete.
 
 - [318 - Декомпозировать Footer](../docs/codex/tasks/fixed/2026/12/02/318-decompose-footer.md): fixed по запросу; базовые проверки прошли, полная браузерная матрица не завершена.
 
