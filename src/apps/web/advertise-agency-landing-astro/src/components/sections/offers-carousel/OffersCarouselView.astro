@@ -55,6 +55,9 @@ const renderCarousel = options.enabled && items.length > 0;
     );
     --arrow-size: clamp(44px, calc(30px + 5.66vw), 144px);
     --cylinder-inset-y: 1%;
+    --dot-size: 2.75rem;
+    --cylinder-dots-gap: 0px;
+    --cylinder-dots-bottom: calc(var(--cylinder-inset-y, 1%) + 8px);
     position: relative;
     display: block;
     width: 100%;
@@ -68,11 +71,6 @@ const renderCarousel = options.enabled && items.length > 0;
   /* Keep slide dots distinguishable in the primary color. */
   .offers-carousel :global(.cylinder-dot) {
     color: var(--color-primary);
-  }
-
-  /* Keep dot hit areas inside the vertically inset artwork frame. */
-  .offers-carousel :global(.cylinder-dots) {
-    bottom: calc(var(--cylinder-inset-y, 1%) + 8px);
   }
 
   /* Size tablet cards close to 4:3 while respecting viewport height. */

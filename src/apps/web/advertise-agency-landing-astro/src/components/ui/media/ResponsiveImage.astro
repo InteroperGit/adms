@@ -103,10 +103,10 @@ const optimizedAttributes = { ...attributes, sizes };
     position: relative;
     min-width: 0;
     width: 100%;
-    aspect-ratio: var(--media-ratio);
+    aspect-ratio: var(--image-ratio, var(--media-ratio));
     overflow: hidden;
     background: var(--color-base-200);
-    border-radius: var(--radius-field);
+    border-radius: var(--image-radius, var(--radius-field));
   }
 
   /* Keep failed media readable without collapsing its reserved frame. */
@@ -137,32 +137,35 @@ const optimizedAttributes = { ...attributes, sizes };
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: var(--image-object-fit, contain);
   }
 
   /* Use the shared three-to-two ratio for catalogue thumbnails. */
   .responsive-image-cover-3-2 {
-    aspect-ratio: 3 / 2;
-    border-radius: var(--radius-field) var(--radius-field) 0 0;
+    aspect-ratio: var(--image-ratio, 3 / 2);
+    border-radius: var(
+      --image-radius,
+      var(--radius-field) var(--radius-field) 0 0
+    );
   }
 
   /* Use the shared four-to-three ratio for service illustrations. */
   .responsive-image-cover-4-3 {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--image-ratio, 4 / 3);
   }
 
   /* Cropped images retain their authored subject coordinates. */
   .responsive-image-cover-3-2 .responsive-image,
   .responsive-image-cover-4-3 .responsive-image {
-    object-fit: cover;
-    object-position: var(--media-position);
+    object-fit: var(--image-object-fit, cover);
+    object-position: var(--image-position, var(--media-position));
   }
 
   /* Use the mobile crop where the content author supplied one. */
   @media (max-width: 41.999rem) {
     .responsive-image-cover-3-2 .responsive-image,
     .responsive-image-cover-4-3 .responsive-image {
-      object-position: var(--mobile-media-position);
+      object-position: var(--image-position, var(--mobile-media-position));
     }
   }
 </style>

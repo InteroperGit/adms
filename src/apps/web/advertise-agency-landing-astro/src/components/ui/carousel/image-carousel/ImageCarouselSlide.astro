@@ -174,7 +174,7 @@ const sizes =
 
   /* Match each image to the carousel's configured fit and focal point. */
   .carousel-slide :global(.responsive-image) {
-    object-fit: cover;
+    object-fit: var(--image-fit);
     object-position: var(--media-position);
   }
 
@@ -332,11 +332,6 @@ const sizes =
       min-height: min(clamp(33.734rem, 52.8vw, 49.866rem), calc(100svh - 7rem));
     }
   }
-  /* Fit can preserve artwork or crop to its configured focal point. */
-  .carousel-slide :global(.responsive-image) {
-    object-fit: var(--image-fit);
-  }
-
   /* Taller panels keep the configured width-to-height relationship. */
   :global(.image-carousel[data-layout="panel"]) .carousel-slide {
     min-height: 0;

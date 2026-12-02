@@ -1,4 +1,4 @@
----
+﻿---
 // Render one lightbox-compatible image link for every gallery presentation.
 import type { GalleryImage, ImageCrop } from "./types";
 import ResponsiveImage from "./ResponsiveImage.astro";
@@ -10,6 +10,7 @@ interface Props {
   priority?: boolean;
   crop?: ImageCrop;
   sizes?: string;
+  single?: boolean;
 }
 
 const {
@@ -18,12 +19,13 @@ const {
   priority = false,
   crop,
   sizes,
+  single = false,
 } = Astro.props;
 const { image, src } = galleryImage;
 ---
 
 <Link
-  class="gallery-tile"
+  class:list={["gallery-tile", { "gallery-tile-single": single }]}
   href={src}
   data-gallery-open={index}
   aria-current={index === 0 ? "true" : undefined}
@@ -39,6 +41,7 @@ const { image, src } = galleryImage;
 <style>
   /* Keep each shared card a stable lightbox target. */
   .gallery-tile {
+    --image-radius: var(--radius-field);
     position: relative;
     display: block;
     min-width: 0;
@@ -50,12 +53,46 @@ const { image, src } = galleryImage;
     text-decoration: none;
   }
 
-  /* Give tile and carousel images one consistent desktop frame. */
+  /* Crop multi-image tiles to a consistent ratio. */
+  .gallery-tile:not(.gallery-tile-single) {
+    --image-ratio: 3 / 2;
+  }
+
+  /* Keep gallery frames transparent. */
   .gallery-tile :global(.responsive-image-frame) {
-    width: 100%;
-    aspect-ratio: 3 / 2;
     background: transparent;
-    border-radius: inherit;
+  }
+
+  /* Preserve the original ratio for a single image. */
+  .gallery-tile-single {
+    height: auto;
+  }
+
+  /* Resolve intrinsic dimensions on the media root. */
+  .gallery-tile-single :global(.responsive-image-frame) {
+    --image-ratio: var(--media-ratio);
+  }
+
+  /* Animate tile artwork without changing its bounds. */
+  .gallery-tile:not(.gallery-tile-single) :global(.responsive-image) {
+    transition:
+      transform 180ms ease,
+      filter 180ms ease;
+  }
+
+  /* Highlight images on precise hover devices. */
+  @media (hover: hover) and (pointer: fine) {
+    .gallery-tile:hover :global(.responsive-image) {
+      transform: scale(1.035);
+      filter: brightness(0.92);
+    }
+  }
+
+  /* Respect reduced motion preferences. */
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-tile :global(.responsive-image) {
+      transition: none;
+    }
   }
 
   /* Preserve a visible keyboard target in either presentation. */

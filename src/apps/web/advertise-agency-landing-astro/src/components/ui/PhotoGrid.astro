@@ -48,13 +48,7 @@ const { photos, class: className, ...attributes } = Astro.props;
   /* Keep captions tied to their documentary image. */
   .photo-grid-item {
     margin: 0;
-  }
-
-  /* Keep responsive media within its photo grid column. */
-  .photo-grid-item :global(.responsive-image-frame) {
-    display: block;
-    width: 100%;
-    border-radius: var(--radius-panel);
+    --image-radius: var(--radius-panel);
   }
 
   /* Make image context available to every reader. */

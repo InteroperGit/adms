@@ -91,6 +91,7 @@ const circles = multiple && options.circles;
     style={{
       "--panel-ratio": panelRatio,
       "--image-fit": options.imageFit,
+      "--dot-transition": options.animation ? undefined : "none",
     }}
   >
     {/* Arrows and interactive/passive circles are independently optional. */}
@@ -233,10 +234,7 @@ const circles = multiple && options.circles;
     border-radius: 50%;
     color: inherit;
     cursor: pointer;
-  }
 
-  /* Keep arrow targets open while giving the controls a larger hit area. */
-  .image-carousel :global(.carousel-arrow) {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

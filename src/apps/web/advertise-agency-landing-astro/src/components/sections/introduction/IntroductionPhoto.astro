@@ -1,4 +1,4 @@
----
+﻿---
 import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Render configured introduction media with its approved focal points.
 
@@ -35,6 +35,8 @@ const imageSizes =
 <style>
   /* Reserve a stable frame only when an actual photo is configured. */
   .introduction-photo {
+    --image-ratio: auto;
+    --image-radius: var(--radius-field);
     min-width: 0;
     aspect-ratio: 4 / 3;
     overflow: hidden;
@@ -45,14 +47,12 @@ const imageSizes =
   /* Fill the introduction's stable frame with shared responsive media. */
   .introduction-photo :global(.responsive-image-frame) {
     height: 100%;
-    aspect-ratio: auto;
-    border-radius: inherit;
   }
 
   /* Keep the mobile crop active across the stacked tablet layout. */
   @media (--viewport-below-desktop) {
-    .introduction-photo :global(.responsive-image) {
-      object-position: var(--mobile-media-position);
+    .introduction-photo :global(.responsive-image-frame) {
+      --image-position: var(--mobile-media-position);
     }
   }
 </style>

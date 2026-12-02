@@ -27,6 +27,7 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
       image={image}
       index={index}
       crop={crop}
+      single={layout === "single"}
       priority={index === 0 && priority}
       sizes={
         layout === "single"
@@ -57,42 +58,6 @@ const tileSizes = "(min-width: 47.5rem) 22ch, (min-width: 30rem) 47vw, 94vw";
     break-inside: avoid;
     margin-bottom: 0.875rem;
     min-height: 0;
-  }
-
-  /* Let single-image links follow the intrinsic media dimensions. */
-  .gallery-grid-single :global(.gallery-tile) {
-    height: auto;
-  }
-
-  /* Keep the single image uncropped within its original proportions. */
-  .gallery-grid-single :global(.gallery-tile .responsive-image-frame) {
-    height: auto;
-    aspect-ratio: var(--media-ratio);
-    background: transparent;
-  }
-
-  /* Animate optional tile zoom without changing the masonry geometry. */
-  .gallery-grid:not(.gallery-grid-single)
-    :global(.gallery-tile .responsive-image) {
-    transition:
-      transform 180ms ease,
-      filter 180ms ease;
-  }
-
-  /* Highlight tiles only on devices that can hover precisely. */
-  @media (hover: hover) and (pointer: fine) {
-    /* Zoom the image inside its clipped frame without changing tile bounds. */
-    .gallery-grid :global(.gallery-tile:hover .responsive-image) {
-      transform: scale(1.035);
-      filter: brightness(0.92);
-    }
-  }
-
-  /* Remove hover animation when visitors prefer reduced motion. */
-  @media (prefers-reduced-motion: reduce) {
-    .gallery-grid :global(.gallery-tile .responsive-image) {
-      transition: none;
-    }
   }
 
   /* Switch the masonry wall to two columns at tablet content widths. */

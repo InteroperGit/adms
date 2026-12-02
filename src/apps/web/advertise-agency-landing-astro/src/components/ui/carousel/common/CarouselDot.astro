@@ -50,8 +50,8 @@ const marker = runtimeManaged
   .carousel-dot {
     display: grid;
     place-items: center;
-    width: var(--dot-size);
-    height: var(--dot-size);
+    width: var(--dot-size, 2.75rem);
+    height: var(--dot-size, 2.75rem);
     flex: 0 0 auto;
     border-radius: 50%;
     color: #fff;
@@ -68,9 +68,11 @@ const marker = runtimeManaged
     border-radius: 50%;
     opacity: 0.68;
     filter: drop-shadow(0 0 2px #000);
-    transition:
+    transition: var(
+      --dot-transition,
       opacity 220ms ease,
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1)
+    );
   }
 
   /* Emphasize the current marker without changing the hit-area geometry. */
@@ -83,13 +85,8 @@ const marker = runtimeManaged
   span.carousel-dot {
     cursor: default;
     pointer-events: none;
-    width: var(--dot-size);
-    height: var(--dot-size);
-  }
-
-  /* Disable indicator motion when the carousel animation option is off. */
-  :global(.image-carousel[data-animation="false"]) .carousel-dot span {
-    transition: none;
+    width: var(--dot-size, 2.75rem);
+    height: var(--dot-size, 2.75rem);
   }
 
   /* Honor reduced-motion preferences for indicator state changes. */

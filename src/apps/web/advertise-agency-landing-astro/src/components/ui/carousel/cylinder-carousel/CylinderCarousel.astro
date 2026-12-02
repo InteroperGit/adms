@@ -169,7 +169,7 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   /* Keep slides overlaid so preview width never changes the frame geometry. */
   .cylinder-carousel {
     --cylinder-gap: 1rem;
-    --dot-size: 2.75rem;
+
     position: relative;
     display: block;
     width: 100%;
@@ -278,11 +278,12 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   .cylinder-dots {
     position: absolute;
     right: 0;
-    bottom: 8px;
+    bottom: var(--cylinder-dots-bottom, 8px);
     left: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: var(--cylinder-dots-gap, 0px);
   }
 
   /* Reveal controls only with a desktop pointer or keyboard focus. */
