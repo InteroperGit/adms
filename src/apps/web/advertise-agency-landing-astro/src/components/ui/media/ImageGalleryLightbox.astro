@@ -67,6 +67,7 @@ const firstImage = images[0]?.image;
   {layout === "tiles" && images.length > 0 && (
     <div class="gallery-position">
       <CardCarousel
+        layout="gallery"
         Item={ImageGalleryThumbnail}
         items={images.map((item, index) => ({ ...item, index }))}
         label="Превью изображений"
@@ -260,24 +261,6 @@ const firstImage = images[0]?.image;
     border: 1px solid rgb(255 255 255 / 22%);
     border-radius: 0.75rem;
     background: rgb(20 20 24 / 72%);
-  }
-
-  /* Use the available width while leaving room for thumbnail outlines. */
-  .gallery-position :global(.card-carousel-viewport) {
-    margin-inline: 0;
-    padding-inline: 0.375rem;
-    scroll-padding-inline: 0.375rem;
-  }
-
-  /* Center previews when the available space exceeds their width. */
-  .gallery-position :global(.card-carousel-track) {
-    gap: 0.75rem;
-    justify-content: safe center;
-  }
-
-  /* Keep all thumbnail cards at the modal preview size. */
-  .gallery-position :global(.card-carousel-track > *) {
-    flex: 0 0 var(--gallery-thumbnail-width, 6rem);
   }
 
   /* Keep side controls visible on touch screens without hover. */

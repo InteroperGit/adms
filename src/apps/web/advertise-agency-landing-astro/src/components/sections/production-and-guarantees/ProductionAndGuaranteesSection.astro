@@ -81,6 +81,7 @@ const maintenanceReady =
   >
     <Button
       href={content.inquiry.href}
+      class="production-action-button"
       size="lg"
     >
       {content.inquiry.label}
@@ -109,7 +110,7 @@ const maintenanceReady =
   }
 
   /* Let the inquiry command wrap in enlarged narrow layouts. */
-  .production-action :global(.site-button) {
+  .production-action :global(.production-action-button) {
     max-width: 100%;
     white-space: normal;
   }

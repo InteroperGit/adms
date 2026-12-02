@@ -21,6 +21,7 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
     {/* Keep each complete scope and its inquiry link inside one card. */}
     <div class="pricing-examples">
       <CardCarousel
+        layout="pricing"
         Item={PricingExample}
         items={visiblePricingExamples.map((example) => ({
           example,
@@ -72,23 +73,6 @@ import { pricing, visiblePricingExamples } from "@/content/pricing";
     padding-top: 2.5rem;
     border-top: 1px solid var(--site-control-border);
     overflow-wrap: anywhere;
-  }
-
-  /* Show one mobile card and a preview of the next example. */
-  .pricing-examples :global(.card-carousel-track > *) {
-    flex-basis: calc(100% / 1.2);
-  }
-
-  /* Give a lone example the full region instead of reserving a preview. */
-  .pricing-examples :global(.card-carousel-track:has(> :only-child) > *) {
-    flex-basis: 100%;
-  }
-
-  /* Show two cards and part of the third from tablet widths upwards. */
-  @media (--viewport-tablet-up) {
-    .pricing-examples :global(.card-carousel-track > *) {
-      flex-basis: calc((100% - 2rem) / 2.5);
-    }
   }
 
   /* Make the two practical buyer questions easy to locate. */

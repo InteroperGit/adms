@@ -67,6 +67,20 @@ const path = direction === "previous" ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7";
     border: 1px solid var(--site-control-border);
     border-radius: 50%;
     background: var(--color-base-100);
+    opacity: 0.5;
+    transition: opacity 160ms ease;
+  }
+
+  /* Highlight an available carousel direction on hover or keyboard focus. */
+  .carousel-control-circle:hover,
+  .carousel-control-circle:focus-visible {
+    opacity: 1;
+  }
+
+  /* Keep unavailable directions visually distinct. */
+  .carousel-control-circle:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 
   .carousel-control-circle:hover {

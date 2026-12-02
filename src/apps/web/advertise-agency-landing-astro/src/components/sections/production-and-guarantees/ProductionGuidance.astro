@@ -15,32 +15,9 @@ const { items, label } = Astro.props;
 
 <div class="production-guidance">
   <CardCarousel
+    layout="guidance"
     Item={GuidanceCard}
     items={items}
     label={label}
   />
 </div>
-
-<style>
-  /* Restore the original guidance grid outside the mobile carousel layout. */
-  @media (--viewport-tablet-up) {
-    .production-guidance :global(.card-carousel-viewport) {
-      cursor: auto;
-      overflow: visible;
-      scroll-snap-type: none;
-    }
-
-    .production-guidance :global(.card-carousel-track) {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-      gap: 1rem;
-      min-width: 0;
-    }
-
-    .production-guidance :global(.card-carousel-track > *) {
-      flex: initial;
-      height: 100%;
-      scroll-snap-align: none;
-    }
-  }
-</style>

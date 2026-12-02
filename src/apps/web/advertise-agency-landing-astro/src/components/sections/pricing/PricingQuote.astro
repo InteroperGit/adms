@@ -1,0 +1,59 @@
+---
+// Present a validated price with its context, reference date and conditions.
+import { formatPricingPrice } from "@/validation/policies/pricingPublication";
+import type { PricingPrice } from "@/types/pricing";
+
+interface Props {
+  price: PricingPrice;
+  demoPriceLabel: string;
+}
+
+const { price, demoPriceLabel } = Astro.props;
+const priceContext =
+  price.context === "historical"
+    ? "Стоимость выполненного проекта"
+    : "Ориентировочная стоимость";
+// Keep the authored calendar date stable across server time zones.
+const referenceDate = price.asOf
+  ? new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(
+      new Date(`${price.asOf}T00:00:00Z`),
+    )
+  : null;
+---
+
+{/* Keep the price qualification and conditions beside the amount. */}
+<div class="pricing-quote">
+  <p class="pricing-amount">{formatPricingPrice(price)}</p>
+  {price.context === "demo" ? (
+    <p class="pricing-context">{demoPriceLabel}</p>
+  ) : (
+    <p class="pricing-context">
+      {priceContext}
+      {referenceDate && <time datetime={price.asOf!}> на {referenceDate}</time>}
+    </p>
+  )}
+  <p class="pricing-conditions">{price.conditions}</p>
+</div>
+
+<style>
+  /* Give budget comparison prominence without an extra promotional badge. */
+  .pricing-amount {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keep demo or dated price context adjacent to its numeric amount. */
+  .pricing-context {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  /* Explain conditions before visitors compare the included work. */
+  .pricing-conditions {
+    margin-top: 0.5rem;
+    color: var(--site-muted);
+  }
+</style>

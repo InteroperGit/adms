@@ -50,6 +50,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 
 ## Recent completed work
 
+- [328 — Карусель карточек, цены и миниатюры](../docs/codex/tasks/fixed/2026/12/02/328-card-carousel-styles.md): архивирована по запросу; полная проверка и визуальная приёмка не завершены.
+
 - [327 — Кадрирование изображений](../docs/codex/tasks/fixed/2026/12/02/327-responsive-image-styles.md): перенесена в fixed по запросу; полная проверка и приёмка не завершены.
 
 - [321 - Navigation and action rail](../docs/codex/tasks/fixed/2026/12/02/321-navigation-style-ownership.md): archived on request; full verification and visual acceptance remain incomplete.

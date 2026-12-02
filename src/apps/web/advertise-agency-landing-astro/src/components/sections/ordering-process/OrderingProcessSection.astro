@@ -20,6 +20,7 @@ import OrderingStepCard from "./OrderingStepCard.astro";
 >
   {/* Keep native list semantics inside the horizontal process carousel. */}
   <CardCarousel
+    layout="ordering"
     Item={OrderingStepCard}
     items={orderingProcess.steps.map((step, index) => ({
       step,
@@ -58,30 +59,10 @@ import OrderingStepCard from "./OrderingStepCard.astro";
     margin-bottom: 0;
   }
 
-  /* Show one full mobile card and a preview of the next step. */
-  .ordering-process :global(.card-carousel-list > li) {
-    box-sizing: border-box;
-    flex: 0 0 calc(100% / 1.2);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  /* Align the end of the carousel with the final process card. */
-  .ordering-process :global(.card-carousel-list > li:last-child) {
-    scroll-snap-align: end;
-  }
-
   /* Keep the inquiry action aligned with the section's reading container. */
   .ordering-action {
     display: flex;
     justify-content: center;
     margin-top: var(--site-section-action-space);
-  }
-
-  /* Show two full cards and a preview from tablet widths upwards. */
-  @media (--viewport-tablet-up) {
-    .ordering-process :global(.card-carousel-list > li) {
-      flex-basis: calc((100% - 2rem) / 2.5);
-    }
   }
 </style>

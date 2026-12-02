@@ -11,6 +11,8 @@ interface Props {
   ordered?: boolean;
   // Opt in to arrow buttons when the cards overflow on desktop.
   showControls?: boolean;
+  layout?:
+    "default" | "pricing" | "business" | "ordering" | "gallery" | "guidance";
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   label: suppliedLabel,
   ordered,
   showControls,
+  layout = "default",
 } = Astro.props;
 if (Astro.slots.has("default")) {
   throw new Error("CardCarousel accepts items and Item props, not slot cards");
@@ -40,7 +43,7 @@ const { items, label, ordered: isOrdered } = props;
 ---
 
 <section
-  class="card-carousel"
+  class:list={["card-carousel", `card-carousel-${layout}`]}
   role="region"
   aria-label={label}
   aria-roledescription="карусель"
@@ -145,22 +148,9 @@ const { items, label, ordered: isOrdered } = props;
   /* Keep each arrow targetable without blocking gestures across the panel. */
   .card-carousel :global(.card-carousel-arrow) {
     flex: 0 0 44px;
-    opacity: 0.5;
     pointer-events: auto;
-    transition: opacity 160ms ease;
     width: 44px;
     height: 44px;
-  }
-
-  .card-carousel :global(.card-carousel-arrow:hover),
-  .card-carousel :global(.card-carousel-arrow:focus-visible) {
-    opacity: 1;
-  }
-
-  /* Keep unavailable directions distinct while preserving their hit area. */
-  .card-carousel :global(.card-carousel-arrow:disabled) {
-    cursor: not-allowed;
-    opacity: 0.5;
   }
 
   /* Contain touch scrolling and preserve a keyboard focus destination. */
@@ -232,6 +222,89 @@ const { items, label, ordered: isOrdered } = props;
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+  }
+
+  /* Size section cards and preserve a full-width single pricing example. */
+  .card-carousel-pricing .card-carousel-track :global(> *),
+  .card-carousel-ordering .card-carousel-track :global(> *) {
+    flex-basis: calc(100% / 1.2);
+  }
+
+  .card-carousel-pricing .card-carousel-track :global(> :only-child) {
+    flex-basis: 100%;
+  }
+
+  /* Align the business card sections across the ordered grid. */
+  .card-carousel-business .card-carousel-list {
+    --solution-section-count: 8;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 1.15);
+    grid-template-rows: repeat(var(--solution-section-count), auto);
+  }
+
+  .card-carousel-business .card-carousel-list :global(> li) {
+    display: grid;
+    grid-row: 1 / span var(--solution-section-count);
+    grid-template-rows: subgrid;
+  }
+
+  /* Keep the thumbnail rail compact and centered in its modal panel. */
+  .card-carousel-gallery .card-carousel-viewport {
+    margin-inline: 0;
+    padding-inline: 0.375rem;
+    scroll-padding-inline: 0.375rem;
+  }
+
+  .card-carousel-gallery .card-carousel-track {
+    gap: 0.75rem;
+    justify-content: safe center;
+  }
+
+  .card-carousel-gallery .card-carousel-track :global(> *) {
+    flex: 0 0 var(--gallery-thumbnail-width, 6rem);
+  }
+
+  /* Expand section layouts when the viewport can show multiple cards. */
+  @media (--viewport-tablet-up) {
+    .card-carousel-pricing .card-carousel-track :global(> *),
+    .card-carousel-ordering .card-carousel-track :global(> *) {
+      flex-basis: calc((100% - 2rem) / 2.5);
+    }
+
+    .card-carousel-pricing .card-carousel-track :global(> :only-child) {
+      flex-basis: 100%;
+    }
+
+    .card-carousel-business .card-carousel-list {
+      grid-auto-columns: calc((100% - 2rem) / 2.5);
+    }
+
+    .card-carousel-guidance .card-carousel-viewport {
+      cursor: auto;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .card-carousel-guidance .card-carousel-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .card-carousel-guidance .card-carousel-track :global(> *) {
+      flex: initial;
+      height: 100%;
+      scroll-snap-align: none;
+    }
+  }
+
+  /* Fit more business cards on desktop. */
+  @media (--viewport-desktop) {
+    .card-carousel-business .card-carousel-list {
+      grid-auto-columns: calc((100% - 2rem) / 3.2);
+    }
   }
 
   /* Snap the final card to the original content edge. */

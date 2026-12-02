@@ -7,8 +7,8 @@ import Card from "@/components/ui/Card.astro";
 import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
-import { formatPricingPrice } from "@/validation/policies/pricingPublication";
 import type { PricingContent, PricingExample } from "@/types/pricing";
+import PricingQuote from "./PricingQuote.astro";
 
 export interface Props {
   example: PricingExample;
@@ -21,23 +21,13 @@ const PRICING_TABLET_IMAGE_SIZE = "44vw";
 const PRICING_MOBILE_IMAGE_SIZE = "80vw";
 
 const { example, demoPriceLabel, inquiry } = Astro.props;
-const { image, price } = example;
+const { image } = example;
 const headingId = `pricing-${example.id}`;
 // Match image requests to one card in the responsive carousel.
 const sizes =
   `auto, ${viewportQueries.desktopWide} ${PRICING_WIDE_IMAGE_SIZE}, ` +
   `${viewportQueries.tabletUp} ${PRICING_TABLET_IMAGE_SIZE}, ` +
   PRICING_MOBILE_IMAGE_SIZE;
-// Genuine prices keep their reference date and context next to the amount.
-const priceContext =
-  price.context === "historical"
-    ? "Стоимость выполненного проекта"
-    : "Ориентировочная стоимость";
-const referenceDate = price.asOf
-  ? new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(
-      new Date(`${price.asOf}T00:00:00Z`),
-    )
-  : null;
 ---
 
 <Card
@@ -81,20 +71,10 @@ const referenceDate = price.asOf
   </div>
   {/* Price and included/excluded work remain visible without interaction. */}
   <div class="pricing-details">
-    <div class="pricing-quote">
-      <p class="pricing-amount">{formatPricingPrice(price)}</p>
-      {price.context === "demo" ? (
-        <p class="pricing-context">{demoPriceLabel}</p>
-      ) : (
-        <p class="pricing-context">
-          {priceContext}
-          {referenceDate && (
-            <time datetime={price.asOf!}> на {referenceDate}</time>
-          )}
-        </p>
-      )}
-      <p class="pricing-conditions">{price.conditions}</p>
-    </div>
+    <PricingQuote
+      price={example.price}
+      demoPriceLabel={demoPriceLabel}
+    />
     <div class="pricing-scope">
       <div>
         <h4 class="pricing-scope-heading">Включено в пример</h4>
@@ -163,13 +143,6 @@ const referenceDate = price.asOf
     background: var(--color-base-300);
   }
 
-  /* Let shared responsive media fill the card's reserved photo area. */
-  .pricing-photo :global(.responsive-image-frame) {
-    height: 100%;
-    aspect-ratio: auto;
-    border-radius: inherit;
-  }
-
   /* Name the scope before its dimensions and materials. */
   .pricing-title {
     font-size: 1.5rem;
@@ -205,27 +178,6 @@ const referenceDate = price.asOf
     flex: 1;
     flex-direction: column;
     min-width: 0;
-  }
-
-  /* Give budget comparison prominence without an extra promotional badge. */
-  .pricing-amount {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Keep demo or dated price context adjacent to its numeric amount. */
-  .pricing-context {
-    margin-top: 0.5rem;
-    font-weight: 600;
-    color: var(--color-primary);
-  }
-
-  /* Explain conditions before visitors compare the included work. */
-  .pricing-conditions {
-    margin-top: 0.5rem;
-    color: var(--site-muted);
   }
 
   /* Group included and excluded work without concealing either list. */
@@ -277,14 +229,6 @@ const referenceDate = price.asOf
     .pricing-scope {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
-    }
-  }
-
-  /* Preserve the independently configured crop when the example stacks. */
-  @media (max-width: 41.999rem) {
-    /* Keep the relevant mobile image subject inside its reserved frame. */
-    .pricing-photo :global(.responsive-image) {
-      object-position: var(--mobile-media-position);
     }
   }
 </style>

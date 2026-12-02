@@ -16,48 +16,10 @@ import { businessSolutions } from "@/content/businessSolutions";
   ariaLabel={businessSolutions.heading}
 >
   <CardCarousel
+    layout="business"
     Item={SolutionCard}
     items={businessSolutions.items.map((item) => ({ item }))}
     label={businessSolutions.heading}
     ordered
   />
 </Section>
-
-<style>
-  /* Share section row heights while keeping the horizontal card track. */
-  #business-solutions :global(.card-carousel-list) {
-    --solution-section-count: 8;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc(100% / 1.15);
-    grid-template-rows: repeat(var(--solution-section-count), auto);
-  }
-
-  /* Let every list item inherit the shared eight section tracks. */
-  #business-solutions :global(.card-carousel-list > li) {
-    display: grid;
-    grid-row: 1 / span var(--solution-section-count);
-    grid-template-rows: subgrid;
-  }
-
-  /* Show one card and a preview on phones. */
-  @media (--viewport-mobile) {
-    #business-solutions :global(.card-carousel-list) {
-      grid-auto-columns: calc(100% / 1.15);
-    }
-  }
-
-  /* Show two full cards and part of the next on tablets. */
-  @media (--viewport-tablet-up) {
-    #business-solutions :global(.card-carousel-list) {
-      grid-auto-columns: calc((100% - 2rem) / 2.5);
-    }
-  }
-
-  /* Fit three cards and part of the next across desktop screens. */
-  @media (--viewport-desktop) {
-    #business-solutions :global(.card-carousel-list) {
-      grid-auto-columns: calc((100% - 2rem) / 3.2);
-    }
-  }
-</style>
