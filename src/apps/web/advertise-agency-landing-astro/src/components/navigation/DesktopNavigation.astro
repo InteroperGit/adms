@@ -30,19 +30,20 @@ const { items } = Astro.props;
     --link-color: var(--site-navigation-content);
     color: var(--site-navigation-content);
     background: var(--site-navigation-background);
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
   }
 
   /* Constrain links to the same measure as the header content. */
   .desktop-navigation ul {
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 0.25rem 0;
+    gap: 0.25rem 4rem;
     max-width: 80rem;
     min-height: 3rem;
     margin: 0 auto;
-    padding: 0.25rem 0;
+    padding: 0.25rem 2rem;
     list-style: none;
   }
 

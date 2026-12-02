@@ -62,7 +62,7 @@ const renderCarousel = options.enabled && items.length > 0;
     min-width: 0;
     overflow: hidden;
     container-type: inline-size;
-    background: #70938f;
+    background: #fff;
   }
 
   /* Keep slide dots distinguishable in the primary color. */
@@ -73,18 +73,6 @@ const renderCarousel = options.enabled && items.length > 0;
   /* Keep dot hit areas inside the vertically inset artwork frame. */
   .offers-carousel :global(.cylinder-dots) {
     bottom: calc(var(--cylinder-inset-y, 1%) + 8px);
-  }
-
-  /* Separate the frame from the lower section in the dark theme. */
-  :global(html[data-theme="dark"]) .offers-carousel {
-    background: #1c3b3b;
-  }
-
-  /* Match the dark frame before the theme script selects a palette. */
-  @media (prefers-color-scheme: dark) {
-    :global(html:not([data-theme])) .offers-carousel {
-      background: #1c3b3b;
-    }
   }
 
   /* Size tablet cards close to 4:3 while respecting viewport height. */

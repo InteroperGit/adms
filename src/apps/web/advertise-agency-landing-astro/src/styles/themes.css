@@ -35,7 +35,7 @@
   --site-navigation-button-glow: 0 0 10px
     color-mix(in srgb, var(--color-primary) 55%, transparent);
   --site-muted: #526170;
-  --site-contact-icon-border: transparent;
+  --site-contact-icon-border: var(--color-primary);
   --site-control-border: #687787;
   --site-messenger-mark: #1688f5;
   --site-messenger-mark-content: #ffffff;

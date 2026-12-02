@@ -57,12 +57,6 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     padding-block: 0.625rem;
   }
 
-  /* Place contact details only where the header has room. */
-  .header-layout :global(.header-address),
-  .header-layout :global(.header-call) {
-    display: none;
-  }
-
   /* Keep contact actions alongside settings at every header width. */
   .header-layout :global(.contact-menu) {
     display: block;
@@ -91,12 +85,6 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
 
   /* Show compact header controls from tablet width upward. */
   @media (--viewport-tablet-up) {
-    .header-layout :global(.header-address),
-    .header-layout :global(.header-call) {
-      display: inline-flex;
-      margin-inline-end: var(--header-contact-spacing);
-    }
-
     .header-layout :global(.header-address) {
       flex: 0 1 28rem;
       margin-inline-start: auto;
@@ -173,8 +161,16 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
   @media (--viewport-desktop) {
     /* Give desktop controls one aligned row above the separate navigation. */
     .header-layout {
-      --header-contact-spacing: 1.5rem;
       flex-wrap: nowrap;
+    }
+
+    /* Keep the address-call and call-menu gaps equal at three rem. */
+    .header-layout :global(.header-address) {
+      margin-inline-end: 2.5rem;
+    }
+
+    .header-layout :global(.header-call) {
+      margin-inline-end: 2.5rem;
     }
   }
 
