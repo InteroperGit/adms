@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss";
+@import "../../../../src/styles/core/tailwind.css";
+@import "../../../../src/styles/core/tokens.css";
+@import "../../../../src/styles/themes/classic/index.css";
+@import "../../../../src/styles/core/base.css";
+@import "../../../../src/styles/core/typography.css";
+
+body {
+  background: var(--color-base-100);
+}

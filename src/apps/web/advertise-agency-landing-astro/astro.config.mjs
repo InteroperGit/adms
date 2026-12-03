@@ -6,7 +6,10 @@ import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import remarkContentBlocks from "./src/content/mdxBlocks.mjs";
 import { contentPaths } from "./src/content/contentPaths.mjs";
-import { viewportMediaPlugin } from "./src/styles/viewportBreakpoints.mjs";
+import {
+  viewportMediaPlugin,
+  viewportQueries,
+} from "./src/styles/viewportBreakpoints.mjs";
 
 const productionUrl = process.env.PUBLIC_SITE_URL?.trim();
 const siteSettings = JSON.parse(
@@ -60,7 +63,23 @@ export default defineConfig({
         },
       ],
     },
-    plugins: [tailwindcss()],
+    plugins: [
+      {
+        // Tailwind resolves imports before PostCSS can expand viewport aliases.
+        name: "tailwind-viewport-alias",
+        enforce: "pre",
+        transform(source, id) {
+          if (
+            !id.endsWith(".css") ||
+            !source.includes('@import "tailwindcss"')
+          ) {
+            return;
+          }
+          return `${source}\n@custom-media --viewport-mobile ${viewportQueries.mobile};`;
+        },
+      },
+      tailwindcss(),
+    ],
     server: {
       fs: {
         deny: [

@@ -1,0 +1,120 @@
+/* Temporary baseline palette; task 314 replaces it with Terra colors. */
+/* Light defaults also apply when JavaScript is unavailable. */
+:root {
+  color-scheme: light;
+  --site-brand: #ea580c;
+  --site-primary: #b2380a;
+  --site-primary-content: #ffffff;
+  --site-secondary: #526170;
+  --site-secondary-content: #ffffff;
+  --site-accent: #9a3412;
+  --site-accent-content: #ffffff;
+  --site-neutral: #18222d;
+  --site-neutral-content: #ffffff;
+  --site-base-100: #ffffff;
+  --site-base-200: #f3f5f7;
+  --site-base-300: #dce2e8;
+  --site-base-content: #18222d;
+  --site-card-surface: #fcfcfc;
+  --site-navigation-background: var(--color-primary);
+  --site-navigation-content: #ffffff;
+  --site-navigation-button: var(--color-primary);
+  --site-navigation-button-hover: color-mix(
+    in srgb,
+    var(--color-primary) 85%,
+    #ffffff
+  );
+  --site-navigation-button-glow: 0 0 10px
+    color-mix(in srgb, var(--color-primary) 55%, transparent);
+  --site-muted: #526170;
+  --site-contact-icon-border: var(--color-primary);
+  --site-control-border: #687787;
+  --site-messenger-mark: #1688f5;
+  --site-messenger-mark-content: #ffffff;
+  --site-messenger-surface: #ffffff;
+  --site-messenger-border: #075985;
+  --site-messenger-content: #075985;
+  --site-messenger-hover: #0c4a6e;
+  --site-messenger-hover-content: #ffffff;
+  --site-messenger-focus: #075985;
+  --site-shadow-panel: 0 4px 16px rgb(24 34 45 / 8%);
+  --site-shadow-elevated: 0 8px 28px rgb(24 34 45 / 12%);
+  --site-footer-background: #18222d;
+  --site-footer-text: #edf2f7;
+  --site-footer-muted: #bdc8d4;
+  --site-footer-link: #ffa04d;
+  --site-footer-divider: #354555;
+  --site-action-collapse: #000;
+  --site-action-collapse-content: #fff;
+  --site-action-collapse-edge: #000;
+  --site-action-restore-icon: var(--color-base-content);
+  --site-action-top: #9a3412;
+  --site-action-top-content: #fff;
+  --site-action-call: #166534;
+  --site-action-call-content: #fff;
+  --site-action-chat: #0f766e;
+  --site-action-chat-content: #fff;
+  --site-cookie-accepted: var(--color-success);
+  --site-cookie-declined: var(--color-error);
+  --site-cookie-site-background: var(--color-base-100);
+  --site-cookie-site-border: var(--site-control-border);
+  --site-theme-option-hover: var(--color-neutral);
+  --site-theme-option-hover-content: var(--color-neutral-content);
+}
+
+/* The theme script resolves stored and system preferences. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --site-primary: #ffa04d;
+  --site-primary-content: #18222d;
+  --site-secondary: #bdc8d4;
+  --site-secondary-content: #18222d;
+  --site-accent: #fdba74;
+  --site-accent-content: #18222d;
+  --site-neutral: #dce2e8;
+  --site-neutral-content: #18222d;
+  --site-base-100: #18212b;
+  --site-base-200: #202c38;
+  --site-base-300: #354555;
+  --site-base-content: #edf2f7;
+  --site-card-surface: color-mix(
+    in srgb,
+    var(--color-base-100) 90%,
+    var(--color-primary)
+  );
+  --site-navigation-content: #000000;
+  --site-muted: #bdc8d4;
+  --site-control-border: #8798aa;
+  --site-messenger-mark: #60a5fa;
+  --site-messenger-surface: #202c38;
+  --site-messenger-border: #93c5fd;
+  --site-messenger-content: #93c5fd;
+  --site-messenger-hover: #2563eb;
+  --site-messenger-hover-content: #ffffff;
+  --site-messenger-focus: #93c5fd;
+  --site-shadow-panel: 0 4px 16px rgb(0 0 0 / 18%);
+  --site-shadow-elevated: 0 8px 28px rgb(0 0 0 / 24%);
+  --site-footer-background: var(--color-base-200);
+  --site-footer-divider: var(--color-base-300);
+
+  /* Preserve the controls' dark variants after theme initialization. */
+  --site-action-collapse-edge: #fff;
+  --site-action-restore-icon: #fff;
+  --site-action-top: #fb923c;
+  --site-action-top-content: #18212b;
+  --site-action-call: #4ade80;
+  --site-action-call-content: #18212b;
+  --site-action-chat: #0d9488;
+  --site-cookie-accepted: color-mix(
+    in srgb,
+    var(--color-success) 40%,
+    var(--color-base-200)
+  );
+  --site-cookie-declined: color-mix(
+    in srgb,
+    var(--color-error) 45%,
+    var(--color-base-200)
+  );
+  --site-cookie-site-background: var(--color-base-200);
+  --site-cookie-site-border: var(--color-base-300);
+}

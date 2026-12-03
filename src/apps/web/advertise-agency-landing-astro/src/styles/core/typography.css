@@ -1,0 +1,128 @@
+/* Shared semantic roles use values from the selected theme. */
+@layer components {
+  .text-intro {
+    font-family: var(--typography-intro-font-family);
+    font-size: var(--typography-intro-font-size);
+    font-weight: var(--typography-intro-font-weight, inherit);
+    line-height: var(--typography-intro-line-height, inherit);
+  }
+
+  .text-body {
+    font-family: var(--typography-body-font-family);
+    font-size: var(--typography-body-font-size);
+    font-weight: var(--typography-body-font-weight, inherit);
+    line-height: var(--typography-body-line-height, inherit);
+  }
+
+  .text-card-text {
+    font-family: var(--typography-card-text-font-family);
+    font-size: var(--typography-card-text-font-size);
+    font-weight: var(--typography-card-text-font-weight, inherit);
+    line-height: var(--typography-card-text-line-height, inherit);
+  }
+
+  .text-emphasis {
+    font-family: var(--typography-emphasis-font-family);
+    font-weight: var(--typography-emphasis-font-weight);
+  }
+
+  .text-button {
+    font-family: var(--typography-button-font-family);
+    font-size: var(--typography-button-font-size);
+    font-weight: var(--typography-button-font-weight);
+    line-height: var(--typography-button-line-height, inherit);
+    text-transform: var(--typography-button-text-transform, inherit);
+  }
+
+  .text-link {
+    font-family: var(--typography-link-font-family);
+    font-weight: var(--typography-link-font-weight);
+    text-decoration: var(--typography-link-text-decoration, inherit);
+  }
+
+  .text-label {
+    font-family: var(--typography-label-font-family);
+    font-size: var(--typography-label-font-size);
+    font-weight: var(--typography-label-font-weight);
+    line-height: var(--typography-label-line-height, inherit);
+  }
+
+  .text-tag {
+    font-family: var(--typography-tag-font-family);
+    font-size: var(--typography-tag-font-size);
+    font-weight: var(--typography-tag-font-weight, inherit);
+    text-transform: var(--typography-tag-text-transform, inherit);
+    letter-spacing: var(--typography-tag-letter-spacing, inherit);
+  }
+
+  .text-note {
+    font-family: var(--typography-note-font-family);
+    font-size: var(--typography-note-font-size);
+    font-weight: var(--typography-note-font-weight, inherit);
+    line-height: var(--typography-note-line-height, inherit);
+  }
+
+  .text-note-medium {
+    font-family: var(--typography-note-medium-font-family);
+    font-size: var(--typography-note-medium-font-size);
+    font-weight: var(--typography-note-medium-font-weight);
+    line-height: var(--typography-note-medium-line-height, inherit);
+  }
+
+  .text-section-title {
+    font-family: var(--typography-section-title-font-family);
+    text-transform: var(--typography-section-title-text-transform, inherit);
+    font-size: var(--typography-section-title-font-size);
+    font-weight: var(--typography-section-title-font-weight);
+    line-height: var(--typography-section-title-line-height, inherit);
+  }
+
+  .text-tile-title {
+    font-family: var(--typography-tile-title-font-family);
+    text-transform: var(--typography-tile-title-text-transform, inherit);
+    font-size: var(--typography-tile-title-font-size);
+    font-weight: var(--typography-tile-title-font-weight);
+    line-height: var(--typography-tile-title-line-height, inherit);
+  }
+
+  .text-subtitle {
+    font-family: var(--typography-subtitle-font-family);
+    text-transform: var(--typography-subtitle-text-transform, inherit);
+    font-weight: var(--typography-subtitle-font-weight, inherit);
+    line-height: var(--typography-subtitle-line-height, inherit);
+    letter-spacing: var(--typography-subtitle-letter-spacing, inherit);
+    font-size: var(--typography-subtitle-font-size);
+  }
+
+  .text-subtitle-large {
+    font-family: var(--typography-subtitle-large-font-family);
+    text-transform: var(--typography-subtitle-large-text-transform, inherit);
+    font-weight: var(--typography-subtitle-large-font-weight, inherit);
+    line-height: var(--typography-subtitle-large-line-height, inherit);
+    letter-spacing: var(--typography-subtitle-large-letter-spacing, inherit);
+    font-size: var(--typography-subtitle-large-font-size);
+  }
+
+  .text-menu {
+    font-family: var(--typography-menu-font-family);
+    text-transform: var(--typography-menu-text-transform, inherit);
+    font-size: var(--typography-menu-font-size);
+    font-weight: var(--typography-menu-font-weight, inherit);
+    letter-spacing: var(--typography-menu-letter-spacing, inherit);
+  }
+
+  .text-outline-number {
+    font-family: var(--typography-outline-number-font-family);
+    text-transform: var(--typography-outline-number-text-transform, inherit);
+    font-size: var(--typography-outline-number-font-size);
+    font-weight: var(--typography-outline-number-font-weight, inherit);
+    -webkit-text-stroke: var(--typography-outline-number-webkit-text-stroke);
+    -webkit-text-fill-color: var(
+      --typography-outline-number-webkit-text-fill-color
+    );
+  }
+
+  .text-multiline {
+    line-height: var(--typography-multiline-line-height, inherit);
+  }
+}

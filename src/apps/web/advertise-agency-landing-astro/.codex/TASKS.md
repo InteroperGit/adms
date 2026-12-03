@@ -8,16 +8,7 @@ verification.
 ## Active tasks
 
 
-- [297 - Переделать блоки адреса и звонка](../docs/codex/tasks/todo/297-redesign-header-contact-components.md):
-  implementation complete; final verification in progress.
 
-
-
-
-
-Task 174 awaits requested full verification; UI task 171 is archived and
-deferred to task 173. Task 252 was archived at user request; Context7 for Astro
-7.4.12 and the fixture baseline remain incomplete.
 
 ## Deferred tasks
 
@@ -49,6 +40,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [350 - Типографика Terra](../docs/codex/tasks/fixed/2026/12/03/350-terra-typography.md) и [352 - Общие типографические роли](../docs/codex/tasks/fixed/2026/12/03/352-shared-typography-roles.md): перенесены по запросу; проверка масштаба 200% и приёмка не завершены.
 
 - [351 - Организовать общие стили](../docs/codex/tasks/fixed/2026/12/03/351-organize-core-styles.md): перенесена по запросу владельца; проверки не завершены.
 

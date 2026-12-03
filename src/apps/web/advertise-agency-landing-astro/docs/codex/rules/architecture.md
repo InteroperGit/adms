@@ -52,14 +52,15 @@ and observable behavior when refactoring. Keep data preparation, rendering and
 browser interaction responsibilities explicit without adding redundant layers.
 
 Use `src/styles/global.css` as the single style entry. Under `src/styles/core/`,
-`base.css` owns document defaults and motion, `layout.css` owns shared layout,
-and `scrollbar.css` owns native scrollbar styling. `tailwind.css` owns shared
-utility registration and its direct aliases. `tokens.css` owns shared geometry
-and content tokens. The selected theme package owns the semantic palette and
-typography. Component-scoped styles own local layout and states. Register
-framework plugins once and preserve the existing cascade and layer order. Check
-affected consumers when changing shared tokens or public classes. Reduced-motion
-rules must remain effective regardless of layer.
+`base.css` owns document defaults and motion, `typography.css` owns shared
+typographic role classes, `layout.css` owns shared layout, and `scrollbar.css`
+owns native scrollbar styling. `tailwind.css` owns shared utility registration
+and its direct aliases. `tokens.css` owns shared geometry and content tokens.
+The selected theme package owns the semantic palette and typography.
+Component-scoped styles own local layout and states. Register framework plugins
+once and preserve the existing cascade and layer order. Check affected consumers
+when changing shared tokens or public classes. Reduced-motion rules must remain
+effective regardless of layer.
 
 Apply [code style](code-style.md), [design](design.md) and [testing](testing.md)
 at their respective boundaries. Implementation details and individual component

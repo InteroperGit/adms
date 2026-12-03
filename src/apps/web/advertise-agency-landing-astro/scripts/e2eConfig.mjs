@@ -1,6 +1,7 @@
 // Only the E2E command selects this config; normal output is untouched.
 import { mergeConfig } from "astro/config";
 import { resolve } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
 import config from "../astro.config.mjs";
 
 export default mergeConfig(config, {
@@ -19,6 +20,25 @@ export default mergeConfig(config, {
             pattern: "/__e2e/review/",
             entrypoint: resolve("tests/fixtures/pages/review.astro"),
           });
+          // Discover each theme's private fixture without naming themes here.
+          for (const theme of readdirSync("tests/fixtures/themes", {
+            withFileTypes: true,
+          })) {
+            if (!theme.isDirectory()) {
+              continue;
+            }
+            const entrypoint = resolve(
+              "tests/fixtures/themes",
+              theme.name,
+              "typography.astro",
+            );
+            if (existsSync(entrypoint)) {
+              injectRoute({
+                pattern: `/__e2e/themes/${theme.name}/typography/`,
+                entrypoint,
+              });
+            }
+          }
         },
       },
     },

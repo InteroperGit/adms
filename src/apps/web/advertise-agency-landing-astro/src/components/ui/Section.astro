@@ -37,11 +37,7 @@ const bgClasses = {
   none: "",
 };
 
-const sectionClasses = [
-  bare ? "" : "section",
-  bgClasses[background],
-  className,
-]
+const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
   .filter(Boolean)
   .join(" ");
 ---

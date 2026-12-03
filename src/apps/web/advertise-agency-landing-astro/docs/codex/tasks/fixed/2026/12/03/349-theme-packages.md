@@ -30,7 +30,7 @@ Status: fixed
       семантические токены для значений, принадлежащих оформлению.
 - [x] Подключить `themes/classic/index.css` из `src/styles/global.css` и
       зафиксировать этот импорт как точку переключения. Передать контракт
-      подключения в [350](../backlog/350-terra-typography.md) и
+      подключения в [350](2026/12/03/350-terra-typography.md) и
       [314](../backlog/314-terra-light-and-dark-themes.md).
 - [ ] Запустить `pnpm format`, затем `pnpm verify:css`, сборку и связанные
       браузерные тесты. Провести ревью, запустить `pnpm verify` и записать

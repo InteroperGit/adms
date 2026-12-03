@@ -1,0 +1,64 @@
+---
+// Isolate the Terra scale from public routes for browser acceptance.
+import "./typography.css";
+
+const roles = [
+  "section-title",
+  "tile-title",
+  "subtitle",
+  "subtitle-large",
+  "menu",
+  "intro",
+  "body",
+  "card-text",
+  "emphasis",
+  "button",
+  "link",
+  "label",
+  "tag",
+  "note",
+  "note-medium",
+  "outline-number",
+  "multiline",
+];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="robots"
+      content="noindex, nofollow"
+    />
+    <title>Terra typography specimen</title>
+  </head>
+  <body>
+    <main>
+      <h1>Заголовок страницы</h1>
+      <h2>Раздел страницы</h2>
+      <h3>Заголовок третьего уровня</h3>
+      <h4>Заголовок четвёртого уровня</h4>
+      <h5>Заголовок пятого уровня</h5>
+      <h6>Заголовок шестого уровня</h6>
+      {roles.map((role) => (
+        <p
+          class={`text-${role}`}
+          data-role={role}
+        >
+          {role}: Кириллица Latin 123 ₽ № «текст» — …
+        </p>
+      ))}
+      <h2 class="text-section-title text-multiline">
+        Длинный заголовок
+        <br />в несколько строк
+        <br />
+        для проверки
+      </h2>
+    </main>
+  </body>
+</html>
