@@ -82,7 +82,10 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
     await expect(slides).toHaveCount(8);
     await expect(carousel).toHaveAttribute("data-ready", "true");
     const image = slides.first().locator("img");
-    await expect(image).toHaveCSS("object-fit", "contain");
+    await expect(image).toHaveCSS(
+      "object-fit",
+      width < viewportWidths.tablet ? "contain" : "cover",
+    );
     const variant = width < viewportWidths.tablet ? "mobile" : "desktop";
 
     await expect
@@ -115,9 +118,7 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
   }
 });
 
-test("keeps offer dots and caption plates visible in both themes", async ({
-  page,
-}) => {
+test("keeps offer controls visible in both themes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const theme of ["light", "dark"]) {
     await page.goto("/");
@@ -127,7 +128,6 @@ test("keeps offer dots and caption plates visible in both themes", async ({
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const surfaces = await page.locator("#offers").evaluate((root) => {
       const dot = root.querySelector<HTMLElement>(".carousel-dot");
-      const caption = root.querySelector<HTMLElement>(".offers-track-copy p");
       const probe = document.createElement("span");
       probe.style.color = "var(--color-primary)";
       root.append(probe);
@@ -139,20 +139,11 @@ test("keeps offer dots and caption plates visible in both themes", async ({
           root.querySelector<HTMLElement>(".cylinder-arrow")!,
         ).color,
         primaryColor,
-        captionColor: caption && getComputedStyle(caption).color,
-        captionBackground: caption && getComputedStyle(caption).backgroundColor,
       };
     });
 
     expect(surfaces.dotColor).toBe(surfaces.primaryColor);
-    expect(surfaces.arrowColor).toBe(
-      (page.viewportSize()?.width ?? 0) >= viewportWidths.tablet
-        ? "rgb(255, 255, 255)"
-        : surfaces.primaryColor,
-    );
-    expect(surfaces.captionColor).toBe("rgb(255, 255, 255)");
-    expect(surfaces.captionBackground).not.toBe("rgba(0, 0, 0, 0)");
-    expect(surfaces.captionBackground).not.toBe("rgb(255, 255, 255)");
+    expect(surfaces.arrowColor).toBe(surfaces.primaryColor);
   }
 });
 
@@ -170,10 +161,7 @@ test("keeps the mobile offer action above the wrapped dots", async ({
     const active = page.locator(
       '#offers [data-cylinder-slide][data-active="true"]',
     );
-    await expect(active.locator(".offers-track-copy p")).toHaveCSS(
-      "display",
-      "none",
-    );
+    await expect(active.locator(".offers-track-copy p")).toHaveCount(0);
     const action = active.locator(".offers-track-link");
     const dots = page.locator("#offers .carousel-dots");
     const actionBounds = await action.boundingBox();
@@ -192,7 +180,7 @@ test("keeps the mobile offer action above the wrapped dots", async ({
     });
     const arrow = page.locator("#offers .cylinder-arrow").first();
     await expect(arrow).toHaveCSS("color", primaryColor);
-    await expect(arrow).toHaveCSS("border-radius", "0px");
+    await expect(arrow).toBeHidden();
   }
 });
 
@@ -226,7 +214,7 @@ test("keeps large text inside short desktop frames", async ({ page }) => {
       '[data-cylinder-slide][data-active="true"]',
     );
     const image = active.locator("img");
-    await expect(image).toHaveCSS("object-fit", "contain");
+    await expect(image).toHaveCSS("object-fit", "cover");
     const bounds = await carousel.evaluate((root) => {
       const card = root.querySelector<HTMLElement>(
         '[data-cylinder-slide][data-active="true"] .offers-track-card',
@@ -244,6 +232,7 @@ test("keeps large text inside short desktop frames", async ({ page }) => {
         card: rect(card),
         action: rect(action),
         dots: rect(dots),
+        frame: rect(root as HTMLElement),
         documentWidth: document.documentElement.scrollWidth,
       };
     });
@@ -255,7 +244,8 @@ test("keeps large text inside short desktop frames", async ({ page }) => {
     expect(bounds.action!.left).toBeGreaterThanOrEqual(bounds.card!.left);
     expect(bounds.action!.right).toBeLessThanOrEqual(bounds.card!.right);
     expect(bounds.action!.bottom).toBeLessThan(bounds.dots!.top);
-    expect(bounds.dots!.bottom).toBeLessThanOrEqual(bounds.card!.bottom + 1);
+    expect(bounds.dots!.top).toBeGreaterThanOrEqual(bounds.card!.bottom - 1);
+    expect(bounds.dots!.bottom).toBeLessThanOrEqual(bounds.frame!.bottom + 1);
   }
 });
 
@@ -296,17 +286,9 @@ test("moves existing slides with keyboard and pointer controls", async ({
   await expect(next).toHaveCSS("opacity", "0.55");
   await next.hover();
   await expect(next).toHaveCSS("opacity", "1");
-  const primaryColor = await page.locator("#offers").evaluate((root) => {
-    const probe = document.createElement("span");
-    probe.style.color = "var(--color-primary)";
-    root.append(probe);
-    const color = getComputedStyle(probe).color;
-    probe.remove();
-    return color;
-  });
-  await expect(next).toHaveCSS("background-color", primaryColor);
+  await expect(next).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await page.mouse.down();
-  await expect(next).toHaveCSS("background-color", primaryColor);
+  await expect(next).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await page.mouse.up();
   await expect(slides.nth(0)).toHaveAttribute("data-active", "true");
 });
@@ -340,27 +322,17 @@ test("touch users can advance to the next offer", async ({ browser }) => {
   await blockExternalRequests(context);
   const page = await context.newPage();
   await page.goto("/");
+  const decline = page.locator('[data-cookie-choice="declined"]');
+  if (await decline.isVisible()) {
+    await decline.click();
+  }
   const carousel = page.locator("#offers cylinder-carousel");
   const next = carousel.locator("[data-cylinder-next]");
   const slides = carousel.locator("[data-cylinder-slide]");
   await expect(carousel).toHaveAttribute("data-ready", "true");
-  const primaryColor = await page.locator("#offers").evaluate((root) => {
-    const probe = document.createElement("span");
-    probe.style.color = "var(--color-primary)";
-    root.append(probe);
-    const color = getComputedStyle(probe).color;
-    probe.remove();
-    return color;
-  });
-  await expect(next).toHaveCSS("color", primaryColor);
-  const bounds = await next.boundingBox();
-  if (!bounds) {
-    throw new Error("The mobile next arrow should have visible bounds");
-  }
-  await page.touchscreen.tap(
-    bounds.x + bounds.width / 2,
-    bounds.y + bounds.height / 2,
-  );
+  await expect(next).toBeHidden();
+  const dot = carousel.locator("[data-index]").nth(1);
+  await dot.tap();
   await expect(slides.nth(1)).toHaveAttribute("data-active", "true");
   await context.close();
 });

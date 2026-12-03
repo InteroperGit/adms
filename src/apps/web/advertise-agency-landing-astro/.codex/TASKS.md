@@ -7,6 +7,8 @@ verification.
 
 ## Active tasks
 
+- [353 - Mobile menu](../docs/codex/tasks/fixed/2026/12/04/353-redesign-mobile-menu.md): archived at user request; final verification and browser zoom remain open.
+
 
 
 

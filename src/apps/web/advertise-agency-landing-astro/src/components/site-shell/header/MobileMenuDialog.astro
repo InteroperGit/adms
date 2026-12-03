@@ -1,13 +1,17 @@
 ---
-// Render a full-height mobile navigation drawer below the first header row.
+// Render a scrollable mobile menu below the first header row.
+import Address from "../contacts/Address.astro";
+import Call from "../contacts/Call.astro";
 import MobileNavLinks from "@/components/navigation/MobileNavLinks.astro";
 import type { MenuItem } from "@/types";
 
 interface Props {
   items: MenuItem[];
+  address: string;
+  phone: string;
 }
 
-const { items } = Astro.props;
+const { items, address, phone } = Astro.props;
 ---
 
 <dialog
@@ -16,47 +20,94 @@ const { items } = Astro.props;
   class="mobile-menu-dialog"
 >
   <MobileNavLinks items={items} />
+  <div class="mobile-menu-contacts">
+    <Address
+      address={address}
+      variant="compact"
+    />
+    <Call
+      phone={phone}
+      variant="compact"
+    />
+  </div>
 </dialog>
 
 <style>
-  /* Fill the viewport below the persistent first header row. */
+  /* Place the content-sized panel below the persistent first header row. */
   dialog {
     position: fixed;
     z-index: 50;
-    inset: var(--site-header-first-row-height, 4rem) 0 0;
+    inset: var(--site-header-first-row-height, 4rem) 0 auto;
     width: auto;
     max-width: none;
     height: auto;
-    max-height: none;
+    max-height: calc(100dvh - var(--site-header-first-row-height, 4rem));
     margin: 0;
-    padding: 0;
-    overflow: hidden;
+    padding: 0 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
     border: 0;
-    border-radius: 0;
-    color: var(--color-base-content);
-    --link-color: var(--color-base-content);
-    background: var(--color-base-100);
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+    color: var(--site-navigation-content);
+    --link-color: var(--site-navigation-content);
+    background: var(--site-navigation-background);
     opacity: 0;
-    transform: translateY(-0.5rem);
+    clip-path: inset(0 0 100% 0);
     transition:
       display 180ms allow-discrete,
       opacity 180ms ease,
-      transform 180ms ease;
+      clip-path 180ms ease;
   }
 
-  /* Keep the drawer scrollable while preserving full-height coverage. */
+  /* Show the drawer without moving its upper edge. */
   dialog[open] {
     display: flex;
     flex-direction: column;
     opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(0);
+  }
+
+  /* Place the shared contact actions below the navigation. */
+  .mobile-menu-contacts {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  /* Show contacts inside the mobile panel using its contrasting colors. */
+  .mobile-menu-contacts :global(.header-address),
+  .mobile-menu-contacts :global(.header-call) {
+    display: flex;
+    width: auto;
+    color: var(--site-navigation-content);
+    --link-color: var(--site-navigation-content);
+  }
+
+  /* Keep labels, values and circular icons legible on the panel. */
+  .mobile-menu-contacts :global(.header-address-label),
+  .mobile-menu-contacts :global(.header-call-label),
+  .mobile-menu-contacts :global(.header-call-value) {
+    color: var(--site-navigation-content);
+  }
+
+  /* Contrast contact focus rings against the navigation surface. */
+  .mobile-menu-contacts :global(a:focus-visible) {
+    outline: 2px solid var(--site-navigation-content);
+    outline-offset: 3px;
+  }
+
+  /* Give the contact icons a translucent contrasting circle. */
+  .mobile-menu-contacts :global(.header-address-icon),
+  .mobile-menu-contacts :global(.header-call-icon) {
+    color: var(--site-navigation-content);
+    border-color: transparent;
+    background: color-mix(in srgb, currentColor 20%, transparent);
   }
 
   /* Animate the first rendered frame instead of flashing at full opacity. */
   @starting-style {
     dialog[open] {
       opacity: 0;
-      transform: translateY(-0.5rem);
+      clip-path: inset(0 0 100% 0);
     }
   }
 

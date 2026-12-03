@@ -8,19 +8,29 @@ for (const width of [1024, 1280, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await page.locator(".header-address-value").evaluate((element) => {
-      element.textContent = "г. Череповец, ул. Металлургов, д. 9";
-    });
+    await page
+      .locator(".header-layout .header-address-value")
+      .evaluate((element) => {
+        element.textContent = "г. Череповец, ул. Металлургов, д. 9";
+      });
     for (const name of ["address", "call"]) {
-      const iconLink = await page.locator(`.header-${name}-link`).boundingBox();
-      const text = await page.locator(`.header-${name}-text`).boundingBox();
-      const label = await page.locator(`.header-${name}-label`).boundingBox();
-      const value = await page.locator(`.header-${name}-value`).boundingBox();
+      const iconLink = await page
+        .locator(`.header-layout .header-${name}-link`)
+        .boundingBox();
+      const text = await page
+        .locator(`.header-layout .header-${name}-text`)
+        .boundingBox();
+      const label = await page
+        .locator(`.header-layout .header-${name}-label`)
+        .boundingBox();
+      const value = await page
+        .locator(`.header-layout .header-${name}-value`)
+        .boundingBox();
       const labelFontSize = await page
-        .locator(`.header-${name}-label`)
+        .locator(`.header-layout .header-${name}-label`)
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
       const valueFontSize = await page
-        .locator(`.header-${name}-value`)
+        .locator(`.header-layout .header-${name}-value`)
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
       const rootFontSize = await page.locator("html").evaluate((element) => {
         return parseFloat(getComputedStyle(element).fontSize);
@@ -52,7 +62,7 @@ test("desktop contacts preserve choices and control alignment", async ({
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
 
-  const address = page.locator(".header-address");
+  const address = page.locator(".header-layout .header-address");
   await expect(address).toBeVisible();
   const addressLink = address.locator(".header-address-value");
   await expect(addressLink).toHaveAttribute("href", "/#contacts");
@@ -61,7 +71,7 @@ test("desktop contacts preserve choices and control alignment", async ({
   await addressLink.click();
   await expect(page).toHaveURL(/\/#contacts$/);
   await expect(page.locator(".desktop-navigation")).toBeVisible();
-  const call = page.locator(".header-call");
+  const call = page.locator(".header-layout .header-call");
   await expect(call).toContainText("TEST_PHONE");
   await expect(call.locator(".header-call-value")).toHaveAttribute(
     "href",

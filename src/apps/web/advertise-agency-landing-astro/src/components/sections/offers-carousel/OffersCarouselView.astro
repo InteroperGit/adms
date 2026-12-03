@@ -75,6 +75,10 @@ const renderCarousel = options.enabled && items.length > 0;
 
   /* Make the indicator area more spacious on larger screens. */
   @media (--viewport-tablet-up) {
+    .offers-carousel {
+      min-height: 12rem;
+    }
+
     .offers-carousel :global(.cylinder-indicators) {
       padding-block: 1.5rem;
     }
@@ -127,7 +131,7 @@ const renderCarousel = options.enabled && items.length > 0;
       --cylinder-inset-y: 0%;
       height: calc(
         100dvh - var(--site-header-height, 5rem) -
-          var(--site-mobile-bottom-nav-clearance, 4rem)
+          var(--site-mobile-bottom-nav-clearance, 4rem) - 1px
       );
     }
 

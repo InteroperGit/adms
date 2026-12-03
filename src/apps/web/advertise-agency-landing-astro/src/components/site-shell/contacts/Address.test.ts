@@ -31,4 +31,5 @@ it("renders the compact variant", async () => {
     variant: "compact",
   });
   expect(body.querySelector(".header-address")).toHaveClass("compact");
+  expect(body.querySelectorAll('a[tabindex="0"]')).toHaveLength(2);
 });

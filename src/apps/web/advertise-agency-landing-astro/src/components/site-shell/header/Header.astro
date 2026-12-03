@@ -28,7 +28,11 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     <HeaderMenuOpener />
   </div>
   <DesktopNavigation items={site.menu} />
-  <MobileMenuDialog items={site.menu} />
+  <MobileMenuDialog
+    items={site.menu}
+    address={site.company.contacts.address}
+    phone={site.company.contacts.phone}
+  />
 </header>
 
 <style>

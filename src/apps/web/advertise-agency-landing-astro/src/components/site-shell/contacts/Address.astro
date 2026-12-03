@@ -13,6 +13,7 @@ const { address, variant = "standard" } = Astro.props;
 
 <div class:list={["header-address", { compact: variant === "compact" }]}>
   <Link
+    tabindex={variant === "compact" ? 0 : undefined}
     class="header-address-link"
     href="/#contacts"
     aria-label="Перейти к контактам"
@@ -27,6 +28,7 @@ const { address, variant = "standard" } = Astro.props;
   <span class="header-address-text">
     <span class="header-address-label">Мы находимся</span>
     <Link
+      tabindex={variant === "compact" ? 0 : undefined}
       class="header-address-value"
       href="/#contacts"
     >

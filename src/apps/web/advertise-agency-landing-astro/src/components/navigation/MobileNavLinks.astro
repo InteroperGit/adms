@@ -1,116 +1,56 @@
 ---
-// Render mobile destinations with route icons inside the navigation drawer.
+// Render mobile destinations inside the navigation drawer.
 import type { MenuItem } from "@/types";
 import Link from "@/components/ui/Link.astro";
-import {
-  FolderKanban,
-  Link as LinkIcon,
-  MapPin,
-  Star,
-  UsersRound,
-  Wrench,
-} from "@lucide/astro";
-
 interface Props {
   items: MenuItem[];
 }
 
 const { items } = Astro.props;
-const mobileIcons = {
-  users: UsersRound,
-  tools: Wrench,
-  projects: FolderKanban,
-  star: Star,
-  location: MapPin,
-};
 ---
 
 <nav aria-label="Основная навигация">
   <ul class="mobile-links">
-    {items.map((item, index) => {
-      const Icon = (item.icon && mobileIcons[item.icon]) || LinkIcon;
-      return (
-        <li class="nav-item">
-          <Link
-            href={item.href}
-            tabindex={0}
-          >
-            <Icon
-              class="mobile-link-icon"
-              size={24}
-              aria-hidden="true"
-            />
-            <span>{item.label}</span>
-          </Link>
-          {index < items.length - 1 && (
-            <hr
-              class="mobile-link-divider"
-              aria-hidden="true"
-            />
-          )}
-        </li>
-      );
-    })}
+    {items.map((item) => (
+      <li class="nav-item">
+        <Link
+          href={item.href}
+          class="text-menu"
+          tabindex={0}
+        >
+          {item.label}
+        </Link>
+      </li>
+    ))}
   </ul>
 </nav>
 
 <style>
-  /* Fill the drawer width with the supplied navigation list. */
+  /* Stack destinations with separators and allow long labels to wrap. */
   .mobile-links {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    gap: 0;
-    width: 100%;
-    min-height: 0;
-    padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
-    overflow-y: auto;
-    color: var(--color-base-content);
-    background: var(--color-base-100);
-  }
-
-  /* Keep the mobile list semantics while removing browser list markers. */
-  .mobile-links .nav-item {
-    width: 100%;
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
 
-  /* Make each mobile destination a large icon and label touch target. */
-  .mobile-links .nav-item > :global(a) {
+  /* Separate every destination from the content that follows. */
+  .nav-item {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+
+  /* Keep navigation labels large and accessible to touch and keyboard. */
+  .nav-item > :global(a) {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    width: 100%;
-    min-height: 3.5rem;
-    padding: 0.75rem 0.5rem;
-    border-radius: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
-    white-space: normal;
+    min-height: 4.5rem;
+    padding: 0.75rem 0;
+    font-size: 1.5rem;
     overflow-wrap: anywhere;
   }
 
-  /* Keep the route icon orange and fixed beside wrapped link text. */
-  .mobile-link-icon {
-    flex: none;
-    color: var(--color-primary);
-  }
-
-  /* Separate neighboring mobile destinations with the theme primary. */
-  .mobile-link-divider {
-    width: 100%;
-    height: 0;
-    margin: 0;
-    border: 0;
-    border-top: 1px solid var(--color-primary);
-  }
-
-  /* Give mobile links a subtle theme hover without hiding their labels. */
-  .mobile-links .nav-item > :global(a:hover) {
-    background: color-mix(
-      in srgb,
-      var(--color-primary) 8%,
-      var(--color-base-100)
-    );
+  /* Keep keyboard focus visible on the navigation surface. */
+  .nav-item > :global(a:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
   }
 </style>

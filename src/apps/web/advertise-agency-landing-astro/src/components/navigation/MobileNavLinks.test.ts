@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import Component from "./MobileNavLinks.astro";
 import { render } from "../../../tests/helpers/render";
 
-it("renders mobile destinations with icons and separators", async () => {
+it("renders mobile destinations without icons and with theme typography", async () => {
   const body = await render(Component, {
     items: [
       { label: "About", href: "/unrelated", icon: "users" },
@@ -13,7 +13,6 @@ it("renders mobile destinations with icons and separators", async () => {
 
   expect(body.querySelectorAll("a")).toHaveLength(2);
   expect(body.querySelector("ul")).not.toHaveClass("menu");
-  expect(body.querySelectorAll("a svg")).toHaveLength(2);
-  expect(body.querySelector("a svg")).toHaveClass("lucide-users-round");
-  expect(body.querySelectorAll("hr")).toHaveLength(1);
+  expect(body.querySelectorAll("a svg")).toHaveLength(0);
+  expect(body.querySelectorAll("a.text-menu")).toHaveLength(2);
 });

@@ -1,4 +1,3 @@
-import { activePalette } from "../support/activeTheme";
 import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Header and settings browser contracts.
 import { expect, test } from "../fixtures";
@@ -80,9 +79,7 @@ test("tablet and desktop headers stay in document flow", async ({ page }) => {
   }
 });
 
-test("mobile menu shows themed links without contact action buttons", async ({
-  page,
-}) => {
+test("mobile menu shows themed links and contact actions", async ({ page }) => {
   await page.setViewportSize({
     width: viewportWidths.mobile,
     height: viewportHeights.standard,
@@ -154,27 +151,25 @@ test("mobile menu shows themed links without contact action buttons", async ({
   await page.locator("#mobile-menu-open").click();
   const menu = page.locator("#mobile-menu");
   const firstLink = menu.locator("a").first();
-  await expect(menu).toHaveCSS(
-    "background-color",
-    activePalette.palettes.light.surface,
-  );
-  await expect(firstLink).toHaveCSS("color", activePalette.palettes.light.ink);
-  await expect(menu.locator(".mobile-link-icon")).toHaveCount(3);
-  await expect(menu.locator(".mobile-link-divider")).toHaveCount(2);
-  await expect(menu.locator('a[href^="tel:"]')).toHaveCount(0);
-  await expect(menu.locator('a[href="https://max.ru/"]')).toHaveCount(0);
+  const navigationColors = async () =>
+    page.locator(".desktop-navigation").evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { background: style.backgroundColor, color: style.color };
+    });
+  const light = await navigationColors();
+  await expect(menu).toHaveCSS("background-color", light.background);
+  await expect(firstLink).toHaveCSS("color", light.color);
+  await expect(menu.locator('a[href^="tel:"]')).toHaveCount(2);
   await expect(menu.locator('a[href="/projects/"]')).toHaveCount(1);
   await expect(menu.locator('a[href="/#order-inquiry"]')).toHaveCount(1);
-  await expect(menu.locator('a[href="/#contacts"]')).toHaveCount(1);
+  await expect(menu.locator('a[href="/#contacts"]')).toHaveCount(3);
 
   await page.locator("html").evaluate((element) => {
     element.setAttribute("data-theme", "dark");
   });
-  await expect(menu).toHaveCSS(
-    "background-color",
-    activePalette.palettes.dark.surface,
-  );
-  await expect(firstLink).toHaveCSS("color", activePalette.palettes.dark.ink);
+  const dark = await navigationColors();
+  await expect(menu).toHaveCSS("background-color", dark.background);
+  await expect(firstLink).toHaveCSS("color", dark.color);
 });
 
 test("desktop settings show the heading above expanded theme choices", async ({
@@ -225,7 +220,7 @@ test("tablet header has navigation and a nonmodal contact menu", async ({
   await page.locator('[data-cookie-choice="declined"]').click();
 
   await expect(page.locator(".desktop-navigation")).toBeVisible();
-  const address = page.locator(".header-address");
+  const address = page.locator(".header-layout .header-address");
   await expect(address).toBeVisible();
   const addressLink = address.locator(".header-address-value");
   await expect(addressLink).toHaveAttribute("href", "/#contacts");
@@ -234,7 +229,7 @@ test("tablet header has navigation and a nonmodal contact menu", async ({
   await addressLink.click();
   await expect(page).toHaveURL(/\/#contacts$/);
   await expect(page.locator(".desktop-navigation")).toBeVisible();
-  const call = page.locator(".header-call");
+  const call = page.locator(".header-layout .header-call");
   await expect(call).toContainText("TEST_PHONE");
   await expect(call.locator(".header-call-value")).toHaveAttribute(
     "href",

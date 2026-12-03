@@ -14,6 +14,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
 
 <div class:list={["header-call", { compact: variant === "compact" }]}>
   <Link
+    tabindex={variant === "compact" ? 0 : undefined}
     class="header-call-link"
     href={phoneHref}
     aria-label="Позвонить"
@@ -28,6 +29,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   <span class="header-call-text">
     <span class="header-call-label">Звоните</span>
     <Link
+      tabindex={variant === "compact" ? 0 : undefined}
       class="header-call-value"
       href={phoneHref}
       aria-label={`Позвонить: ${phone}`}

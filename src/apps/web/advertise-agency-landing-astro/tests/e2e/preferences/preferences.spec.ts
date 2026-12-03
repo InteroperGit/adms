@@ -84,7 +84,7 @@ test("links follow the active theme and pointer state", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  const link = page.locator(".header-address-value");
+  const link = page.locator(".header-layout .header-address-value");
   const headerBrand = page.locator(".header-brand");
   const footerBrand = page.locator(".footer-brand");
   const footerLink = page.locator("a.footer-link").first();

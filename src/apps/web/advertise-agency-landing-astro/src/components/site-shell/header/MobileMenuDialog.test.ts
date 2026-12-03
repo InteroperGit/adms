@@ -15,6 +15,8 @@ const source = readFileSync(
 const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 const windows: JSDOM[] = [];
 const props = {
+  address: "Test address",
+  phone: "+7 123 456",
   items: [
     { label: "Services", href: "/#services" },
     { label: "Projects", href: "/projects/" },
@@ -61,24 +63,15 @@ async function setup(openerPresent = true, menuPresent = true) {
   return { dom, document, menu, opener };
 }
 
-it("renders only supplied links with icons and themed separators", async () => {
+it("renders navigation and shared contact links", async () => {
   const body = await render(MobileMenuDialog, props);
   const menu = getByRole(body, "dialog", { hidden: true });
-  const nav = menu.querySelector("nav");
 
   expect(menu).toHaveAttribute("id", "mobile-menu");
   expect(menu).not.toHaveAttribute("open");
-  expect(menu.querySelectorAll("a")).toHaveLength(props.items.length);
-  expect(menu.querySelectorAll(".mobile-link-icon")).toHaveLength(
-    props.items.length,
-  );
-  expect(menu.querySelectorAll(".mobile-link-divider")).toHaveLength(
-    props.items.length - 1,
-  );
-  expect(nav?.querySelector("[href='/projects/']")).toBeInTheDocument();
-  expect(menu.querySelector("[data-menu-close]")).toBeNull();
-  expect(menu.querySelector(".mobile-menu-actions")).toBeNull();
-  expect(menu.querySelector(".mobile-menu-divider")).toBeNull();
+  expect(menu.querySelectorAll("nav a")).toHaveLength(props.items.length);
+  expect(menu.querySelectorAll('[href="/#contacts"]')).toHaveLength(2);
+  expect(menu.querySelectorAll('[href="tel:+7123456"]')).toHaveLength(2);
 });
 
 it("opens and closes from the same trigger with animated state", async () => {
@@ -151,6 +144,20 @@ it("closes same-page links and focuses their section", async () => {
   expect(document.activeElement).toBe(section);
   expect(section).toHaveAttribute("tabindex", "-1");
   expect(section.scrollIntoView).toHaveBeenCalledOnce();
+});
+
+it("closes for phone links without cancelling the native action", async () => {
+  const { dom, menu, opener } = await setup();
+  fireEvent.click(opener!);
+  const link = menu!.querySelector<HTMLAnchorElement>('a[href^="tel:"]')!;
+  const event = new dom.window.MouseEvent("click", {
+    bubbles: true,
+    cancelable: true,
+  });
+  link.dispatchEvent(event);
+
+  expect(menu!.open).toBe(false);
+  expect(event.defaultPrevented).toBe(false);
 });
 
 it("preserves modified navigation without closing", async () => {
