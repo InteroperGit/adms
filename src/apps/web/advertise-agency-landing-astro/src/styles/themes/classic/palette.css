@@ -1,4 +1,4 @@
-/* Classic defaults apply before a stored or system preference is resolved. */
+/* Light defaults also apply when JavaScript is unavailable. */
 :root {
   color-scheme: light;
   --site-brand: #ea580c;
@@ -57,54 +57,11 @@
   --site-cookie-declined: var(--color-error);
   --site-cookie-site-background: var(--color-base-100);
   --site-cookie-site-border: var(--site-control-border);
-  --site-theme-option-hover: var(--color-primary);
-  --site-theme-option-hover-content: var(--color-primary-content);
-}
-
-/* System dark mode applies only before an explicit user choice. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --site-primary: #ffa04d;
-    --site-primary-content: #18222d;
-    --site-secondary: #bdc8d4;
-    --site-secondary-content: #18222d;
-    --site-accent: #fdba74;
-    --site-accent-content: #18222d;
-    --site-neutral: #dce2e8;
-    --site-neutral-content: #18222d;
-    --site-base-100: #18212b;
-    --site-base-200: #202c38;
-    --site-base-300: #354555;
-    --site-base-content: #edf2f7;
-    --site-card-surface: color-mix(
-      in srgb,
-      var(--color-base-100) 90%,
-      var(--color-primary)
-    );
-    --site-navigation-content: #000000;
-    --site-muted: #bdc8d4;
-    --site-control-border: #8798aa;
-    --site-messenger-mark: #60a5fa;
-    --site-messenger-surface: #202c38;
-    --site-messenger-border: #93c5fd;
-    --site-messenger-content: #93c5fd;
-    --site-messenger-hover: #2563eb;
-    --site-messenger-hover-content: #ffffff;
-    --site-messenger-focus: #93c5fd;
-    --site-shadow-panel: 0 4px 16px rgb(0 0 0 / 18%);
-    --site-shadow-elevated: 0 8px 28px rgb(0 0 0 / 24%);
-    --site-footer-background: var(--color-base-200);
-    --site-footer-divider: var(--color-base-300);
-  }
-}
-
-/* Explicit choices keep the same semantic contract in both themes. */
-:root[data-theme="light"] {
-  color-scheme: light;
   --site-theme-option-hover: var(--color-neutral);
   --site-theme-option-hover-content: var(--color-neutral-content);
 }
+
+/* The theme script resolves stored and system preferences. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --site-primary: #ffa04d;

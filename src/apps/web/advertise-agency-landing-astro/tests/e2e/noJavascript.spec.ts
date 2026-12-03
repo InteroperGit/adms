@@ -20,13 +20,13 @@ test.describe("without JavaScript", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`system ${theme} renders the palette without JavaScript`, async ({
+    test(`system ${theme} uses the light palette without JavaScript`, async ({
       page,
     }) => {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto("/projects/");
       await expect(page.locator("html")).not.toHaveAttribute("data-theme");
-      await expectThemeStyles(page, theme);
+      await expectThemeStyles(page, "light");
       await expect(page.locator("[data-theme-control]")).toBeHidden();
     });
   }
