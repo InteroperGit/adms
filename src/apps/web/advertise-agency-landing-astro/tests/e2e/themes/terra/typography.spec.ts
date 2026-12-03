@@ -61,7 +61,7 @@ for (const width of [390, 900, 1440]) {
       ]);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
-        theme === "light" ? "rgb(255, 255, 255)" : "rgb(24, 33, 43)",
+        theme === "light" ? "rgb(250, 247, 244)" : "rgb(23, 21, 20)",
       );
       for (const [selector, values] of Object.entries(sizes)) {
         await expect(page.locator(selector).first()).toHaveCSS(

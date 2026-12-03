@@ -7,7 +7,7 @@
 @import "./core/tailwind.css";
 @import "./core/tokens.css";
 /* Change this import to select the theme package at build time. */
-@import "./themes/classic/index.css";
+@import "./themes/terra/index.css";
 @import "./core/base.css";
 @import "./core/typography.css";
 @import "./core/layout.css";

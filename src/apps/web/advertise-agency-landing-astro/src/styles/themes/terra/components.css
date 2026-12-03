@@ -1,0 +1,160 @@
+/* Repeated :root gives theme rules precedence over Astro scoped selectors. */
+/* Keep CTA styling local to actions that initiate an inquiry or offer. */
+:root:root:root
+  body
+  :is(
+    .site-button[href$="#order-inquiry"],
+    .introduction-action,
+    .production-action-button,
+    .opening-action.site-button--primary,
+    .inquiry-submit,
+    .solution-inquiry,
+    .pricing-inquiry,
+    .faq-inquiry .site-button,
+    .submit-block .site-button,
+    .offers-track-link
+  ):not(:disabled) {
+  background: var(--terra-cta);
+  border-color: var(--terra-cta);
+  color: #fff;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root
+    body
+    :is(
+      .site-button[href$="#order-inquiry"],
+      .introduction-action,
+      .production-action-button,
+      .opening-action.site-button--primary,
+      .inquiry-submit,
+      .solution-inquiry,
+      .pricing-inquiry,
+      .faq-inquiry .site-button,
+      .submit-block .site-button,
+      .offers-track-link
+    ):not(:disabled):hover {
+    background: var(--terra-cta-hover);
+    border-color: var(--terra-cta-hover);
+    filter: none;
+  }
+}
+
+/* Forms and cards use their own surface instead of the page background. */
+:root:root:root
+  body
+  :is(
+    .inquiry-field input,
+    .inquiry-field textarea,
+    .letter-field input,
+    .letter-field select,
+    .letter-field textarea,
+    .solution-item,
+    .pricing-example,
+    .production-card,
+    .catalog-card,
+    .catalog-copy,
+    .review-card
+  ) {
+  background-color: var(--site-card-surface);
+}
+
+/* The article CTA has an inverted action on the same terracotta surface. */
+:root:root:root body .link-card--cta {
+  --site-primary: var(--terra-cta);
+  --site-primary-content: #fff;
+}
+
+/* Form errors remain distinct from links, including required markers. */
+:root:root:root
+  body
+  :is(
+    .inquiry-field label span,
+    .inquiry-error,
+    .required-marker,
+    .field-error
+  ) {
+  color: var(--terra-error);
+}
+:root:root:root body .inquiry-field [aria-invalid="true"] {
+  border-color: var(--terra-error);
+}
+
+/* Descriptions use the more legible text role on both section backgrounds. */
+:root:root:root
+  body
+  :is(
+    .solution-summary,
+    .solution-copy p,
+    .ordering-description,
+    .pricing-description,
+    .pricing-specifications dd,
+    .pricing-list
+  ) {
+  color: var(--terra-description);
+}
+:root .homepage-sections > section:nth-of-type(even) {
+  --site-muted: var(--terra-description);
+}
+
+:root:root:root body .catalog-pagination__link:not([aria-current="page"]) {
+  border-color: var(--terra-pagination-border);
+}
+:root:root:root
+  body
+  :is(
+    .inquiry-field input,
+    .inquiry-field textarea,
+    .letter-field input,
+    .letter-field select,
+    .letter-field textarea,
+    .catalog-pagination__link
+  ):focus-visible {
+  outline: var(--site-focus-ring);
+}
+
+/* The contact panel stays readable on its brown surface in both modes. */
+:root:root:root body .contact-panel {
+  --contact-muted-color: #fff;
+  background: var(--terra-tile);
+  color: #fff;
+}
+:root:root:root body .contact-panel :is(.contact-action, i) {
+  --link-color: #fff;
+  color: #fff;
+}
+:root:root:root body .contact-panel :focus-visible {
+  outline-color: #fff;
+}
+
+/* These amounts are large enough for the display accent's contrast. */
+:root:root:root body .pricing-amount {
+  color: var(--terra-display-accent);
+}
+
+:root:root:root body :is(.pricing-photo, .responsive-image-frame) {
+  --site-muted: var(--terra-description);
+  background: var(--terra-placeholder);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root
+    body
+    .catalog-pagination__link:not([aria-current="page"]):hover {
+    border-color: var(--color-primary);
+  }
+}
+
+/* Keep branded notes distinct from information, warning and success notes. */
+:root:root:root body .callout--important {
+  background: var(--terra-highlight);
+}
+:root:root:root body .callout--important .callout-label {
+  color: var(--color-primary);
+}
+
+/* The compact catalog count needs readable text on its tinted surface. */
+:root:root:root body .catalog-count {
+  color: var(--terra-description);
+}

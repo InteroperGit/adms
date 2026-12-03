@@ -93,6 +93,8 @@ Desktop, OneDrive or another synchronized folder.
   tasks and lessons. Number task names with leading zeros in execution order
   (`001-feature.md`); structured Plan-Todo-Learn records use
   `YYYYMMDD_HHMMSS_<type>.md` (e.g. `20231027_100000_plan.md`).
+- Do not edit previously archived `fixed` tasks when moving or updating another
+  task. Preserve their historical contents, including old links.
 - Create tasks in `backlog`; at execution start, move them to `todo` before
   implementation in both manual and automatic execution.
 - Once all execution and acceptance items are resolved, required checks pass and
@@ -101,7 +103,7 @@ Desktop, OneDrive or another synchronized folder.
   recorded. Archive tasks at `docs/codex/tasks/fixed/YYYY/MM/DD/<filename>.md`.
   Use the completion date in Europe/Moscow for the year, month and day.
 - On every move, preserve the numbered filename and update status, relative
-  links, plan references and `.codex/TASKS.md`.
+  links and plan references outside previously archived tasks, and `.codex/TASKS.md`.
 - Optional phases: `harness/build/phase-01-name.md`; context:
   `harness/context/`.
 - Auxiliary names: descriptive lowercase hyphenated slugs, `.md` for Markdown;

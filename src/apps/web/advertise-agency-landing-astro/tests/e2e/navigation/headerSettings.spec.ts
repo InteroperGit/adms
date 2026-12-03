@@ -1,4 +1,5 @@
-﻿import { viewportWidths, viewportHeights } from "../viewportSizes";
+import { activePalette } from "../support/activeTheme";
+import { viewportWidths, viewportHeights } from "../viewportSizes";
 // Header and settings browser contracts.
 import { expect, test } from "../fixtures";
 
@@ -153,8 +154,11 @@ test("mobile menu shows themed links without contact action buttons", async ({
   await page.locator("#mobile-menu-open").click();
   const menu = page.locator("#mobile-menu");
   const firstLink = menu.locator("a").first();
-  await expect(menu).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(firstLink).toHaveCSS("color", "rgb(24, 34, 45)");
+  await expect(menu).toHaveCSS(
+    "background-color",
+    activePalette.palettes.light.surface,
+  );
+  await expect(firstLink).toHaveCSS("color", activePalette.palettes.light.ink);
   await expect(menu.locator(".mobile-link-icon")).toHaveCount(3);
   await expect(menu.locator(".mobile-link-divider")).toHaveCount(2);
   await expect(menu.locator('a[href^="tel:"]')).toHaveCount(0);
@@ -166,8 +170,11 @@ test("mobile menu shows themed links without contact action buttons", async ({
   await page.locator("html").evaluate((element) => {
     element.setAttribute("data-theme", "dark");
   });
-  await expect(menu).toHaveCSS("background-color", "rgb(24, 33, 43)");
-  await expect(firstLink).toHaveCSS("color", "rgb(237, 242, 247)");
+  await expect(menu).toHaveCSS(
+    "background-color",
+    activePalette.palettes.dark.surface,
+  );
+  await expect(firstLink).toHaveCSS("color", activePalette.palettes.dark.ink);
 });
 
 test("desktop settings show the heading above expanded theme choices", async ({

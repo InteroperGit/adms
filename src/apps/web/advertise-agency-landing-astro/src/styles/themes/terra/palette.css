@@ -1,9 +1,19 @@
-/* Temporary baseline palette; task 314 replaces it with Terra colors. */
+/* Terra semantic colors; Classic remains a separate theme package. */
 /* Light defaults also apply when JavaScript is unavailable. */
 :root {
   color-scheme: light;
-  --site-brand: #ea580c;
-  --site-primary: #b2380a;
+  --site-focus-ring: 2px solid #b33a08;
+  --terra-cta: #b33a08;
+  --terra-cta-hover: #8f2d05;
+  --terra-error: #b3261e;
+  --terra-description: #3d3835;
+  --terra-tile: #522a1d;
+  --terra-display-accent: #e31e24;
+  --terra-placeholder: #ece6e0;
+  --terra-highlight: #fbefe8;
+  --terra-pagination-border: #cfc7c0;
+  --site-brand: #b33a08;
+  --site-primary: #b33a08;
   --site-primary-content: #ffffff;
   --site-secondary: #526170;
   --site-secondary-content: #ffffff;
@@ -11,11 +21,11 @@
   --site-accent-content: #ffffff;
   --site-neutral: #18222d;
   --site-neutral-content: #ffffff;
-  --site-base-100: #ffffff;
-  --site-base-200: #f3f5f7;
-  --site-base-300: #dce2e8;
-  --site-base-content: #18222d;
-  --site-card-surface: #fcfcfc;
+  --site-base-100: #faf7f4;
+  --site-base-200: #f0e7dd;
+  --site-base-300: #e6e0da;
+  --site-base-content: #23201e;
+  --site-card-surface: #ffffff;
   --site-navigation-background: var(--color-primary);
   --site-navigation-content: #ffffff;
   --site-navigation-button: var(--color-primary);
@@ -26,9 +36,9 @@
   );
   --site-navigation-button-glow: 0 0 10px
     color-mix(in srgb, var(--color-primary) 55%, transparent);
-  --site-muted: #526170;
+  --site-muted: #6f6862;
   --site-contact-icon-border: var(--color-primary);
-  --site-control-border: #687787;
+  --site-control-border: #8a8179;
   --site-messenger-mark: #1688f5;
   --site-messenger-mark-content: #ffffff;
   --site-messenger-surface: #ffffff;
@@ -39,8 +49,8 @@
   --site-messenger-focus: #075985;
   --site-shadow-panel: 0 4px 16px rgb(24 34 45 / 8%);
   --site-shadow-elevated: 0 8px 28px rgb(24 34 45 / 12%);
-  --site-footer-background: #18222d;
-  --site-footer-text: #edf2f7;
+  --site-footer-background: #2a1812;
+  --site-footer-text: #ffffff;
   --site-footer-muted: #bdc8d4;
   --site-footer-link: #ffa04d;
   --site-footer-divider: #354555;
@@ -65,26 +75,32 @@
 /* The theme script resolves stored and system preferences. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --site-primary: #ffa04d;
-  --site-primary-content: #18222d;
+  --site-focus-ring: 2px solid #ffb067;
+  --terra-cta-hover: #cf4a14;
+  --terra-error: #ff8a80;
+  --terra-description: #d9d1ca;
+  --terra-tile: #4a281c;
+  --terra-display-accent: #ff4b4f;
+  --terra-placeholder: #2a2623;
+  --terra-highlight: #33231b;
+  --site-brand: #ff8a4c;
+  --terra-pagination-border: #4a443f;
+  --site-primary: #ff8a4c;
+  --site-primary-content: #171514;
   --site-secondary: #bdc8d4;
   --site-secondary-content: #18222d;
   --site-accent: #fdba74;
   --site-accent-content: #18222d;
   --site-neutral: #dce2e8;
   --site-neutral-content: #18222d;
-  --site-base-100: #18212b;
-  --site-base-200: #202c38;
-  --site-base-300: #354555;
-  --site-base-content: #edf2f7;
-  --site-card-surface: color-mix(
-    in srgb,
-    var(--color-base-100) 90%,
-    var(--color-primary)
-  );
+  --site-base-100: #171514;
+  --site-base-200: #0f0d0c;
+  --site-base-300: #38332f;
+  --site-base-content: #f1ece8;
+  --site-card-surface: #211e1c;
   --site-navigation-content: #000000;
-  --site-muted: #bdc8d4;
-  --site-control-border: #8798aa;
+  --site-muted: #a89f97;
+  --site-control-border: #8a8179;
   --site-messenger-mark: #60a5fa;
   --site-messenger-surface: #202c38;
   --site-messenger-border: #93c5fd;
@@ -94,7 +110,7 @@
   --site-messenger-focus: #93c5fd;
   --site-shadow-panel: 0 4px 16px rgb(0 0 0 / 18%);
   --site-shadow-elevated: 0 8px 28px rgb(0 0 0 / 24%);
-  --site-footer-background: var(--color-base-200);
+  --site-footer-background: #2a1812;
   --site-footer-divider: var(--color-base-300);
 
   /* Preserve the controls' dark variants after theme initialization. */

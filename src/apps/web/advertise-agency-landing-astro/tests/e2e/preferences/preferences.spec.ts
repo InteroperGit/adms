@@ -1,5 +1,6 @@
 // Browser contracts for cookie consent and theme persistence.
 import { expect, test } from "../fixtures";
+import { activePalette } from "../support/activeTheme";
 import { expectDocumentFocus, expectThemeStyles } from "../support/themeStyles";
 
 test("accepted cookie consent persists across reload and navigation", async ({
@@ -92,10 +93,8 @@ test("links follow the active theme and pointer state", async ({ page }) => {
   for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-    const baseContent =
-      theme === "light" ? "rgb(24, 34, 45)" : "rgb(237, 242, 247)";
-    const primary =
-      theme === "light" ? "rgb(178, 56, 10)" : "rgb(255, 160, 77)";
+    const baseContent = activePalette.palettes[theme].ink;
+    const primary = activePalette.palettes[theme].primary;
     await expect(link).toHaveCSS("color", baseContent);
     await expect(link).toHaveCSS("text-decoration-line", "none");
     await link.hover();
