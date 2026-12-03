@@ -2,172 +2,64 @@
 // Render supplied desktop destinations in a semantic navigation list.
 
 import type { MenuItem } from "@/types";
-import MaxIcon from "@/components/ui/social/MaxIcon.astro";
-import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
-// Caller-supplied data and presentation options for this component.
-type Props =
-  | { items: MenuItem[]; variant: "desktop"; phone: string }
-  | { items: MenuItem[]; variant: "bar"; phone?: string };
+interface Props {
+  items: MenuItem[];
+}
 
-const { items, variant, phone } = Astro.props;
-const isDesktop = variant === "desktop";
-const isBar = variant === "bar";
-const phoneHref = phone ? `tel:${phone.replace(/\s/g, "")}` : "#";
+const { items } = Astro.props;
 ---
 
 {/* Render the configured destinations in their supplied order. */}
 <nav
   aria-label="Основная навигация"
-  class:list={[
-    "nav-shell",
-    { "desktop-nav": isDesktop, "desktop-navigation": isBar },
-  ]}
+  class="nav-shell desktop-navigation"
 >
-  <ul class:list={["nav-list", { "bar-list": isBar }]}>
+  <ul class="nav-list bar-list">
     {items.map((item) => (
       <li class="nav-item">
         <Link
           href={item.href}
-          class:list={[{ "section-link": isDesktop, "bar-link": isBar }]}
+          class="bar-link text-menu"
         >
           <span>{item.label}</span>
         </Link>
       </li>
     ))}
-    {/* Keep desktop contact actions alongside the wide navigation links. */}
-    {isDesktop && (
-      <>
-        <li class="nav-item">
-          <Button
-            variant="outline"
-            size="sm"
-            href={phoneHref}
-            class="header-phone"
-          >
-            {phone}
-          </Button>
-        </li>
-        <li class="nav-item">
-          <Link
-            href="https://max.ru/"
-            class="max-contact"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Написать в Макс"
-          >
-            <MaxIcon />
-            <span>Написать в Макс</span>
-          </Link>
-        </li>
-      </>
-    )}
   </ul>
 </nav>
 
 <style>
   /* Keep the separate navigation row readable and keyboard accessible. */
   .bar-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-weight: 700;
-    font-size: 1.125rem;
-    text-transform: uppercase;
     overflow-wrap: anywhere;
+  }
+
+  /* Place a prominent hover underline near the bottom of the navigation row. */
+  @media (hover: hover) and (pointer: fine) {
+    .bar-link:hover {
+      text-decoration: none;
+    }
+
+    /* Keep the underline aligned with the link target rather than the text. */
+    .bar-link:hover::after {
+      position: absolute;
+      right: 0;
+      bottom: -2px;
+      left: 0;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
   }
 
   /* Highlight keyboard focus against the inverted navigation background. */
   .bar-link:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
-  }
-
-  /* Show the wide navigation only when its breakpoint permits. */
-  .desktop-nav {
-    display: none;
-  }
-
-  /* Show wide navigation when header space can accommodate its links. */
-  @media (--viewport-desktop) {
-    /* Wrap wide links and align the contact action at the row end. */
-    .desktop-nav {
-      display: block;
-      flex: 0 1 auto;
-      max-width: 100%;
-    }
-
-    /* Arrange wide links and contact actions in one wrapping row. */
-    .desktop-nav .nav-list {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 0.5rem 1.25rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-  }
-
-  /* Keep each desktop list item aligned without changing list semantics. */
-  .desktop-nav .nav-item {
-    display: flex;
-    align-items: center;
-    flex: 0 0 auto;
-  }
-
-  /* Keep section links wrappable with generous native targets. */
-  .section-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    overflow-wrap: anywhere;
-  }
-
-  /* Allow the telephone button label to wrap without clipping. */
-  .desktop-nav :global(.header-phone) {
-    white-space: normal;
-    height: auto;
-    min-height: 2.75rem;
-    padding-block: 0.25rem;
-  }
-
-  /* Align the Макс mark and label as a single compact contact action. */
-  .max-contact {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    padding-inline: 0.75rem;
-    border-radius: var(--radius-field);
-    font-size: 0.875rem;
-    font-weight: 600;
-    white-space: normal;
-    height: auto;
-    min-height: 2.75rem;
-    padding-block: 0.25rem;
-    background-color: var(--site-messenger-surface);
-    border: 1px solid var(--site-messenger-border);
-    color: var(--site-messenger-content);
-    box-shadow: none;
-  }
-
-  /* Invert the Max action colors only for a mouse pointer. */
-  @media (hover: hover) and (pointer: fine) {
-    /* Keep the hover state shadow-free while reversing its contrast. */
-    .max-contact:hover {
-      background-color: var(--site-messenger-hover);
-      border-color: var(--site-messenger-hover);
-      color: var(--site-messenger-hover-content);
-      box-shadow: none;
-    }
-  }
-
-  /* Retain a clear keyboard focus ring without adding a shadow. */
-  .max-contact:focus-visible {
-    outline: 2px solid var(--site-messenger-focus);
-    outline-offset: 3px;
-    box-shadow: none;
   }
 </style>

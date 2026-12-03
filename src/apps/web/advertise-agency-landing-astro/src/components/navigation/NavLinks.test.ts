@@ -1,4 +1,4 @@
-// Verify both presentation variants keep the shared navigation contract.
+// Verify desktop and mobile navigation keep the shared link contract.
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole } from "@testing-library/dom";
@@ -14,46 +14,20 @@ const phone = "+7 900 123 45 67";
 const phoneHref = "tel:+79001234567";
 
 it.each([
-  ["desktop", 4, true],
-  ["mobile", 2, false],
+  ["bar", Component],
+  ["mobile", MobileNavLinks],
 ] as const)(
-  "renders the %s navigation with its expected links",
-  async (variant, itemCount, hasContactActions) => {
-    const body = await render(
-      variant === "mobile" ? MobileNavLinks : Component,
-      { items, variant, phone },
-    );
-    const nav = getByRole(body, "navigation", {
-      name: "Основная навигация",
-    });
+  "renders the %s navigation with supplied links",
+  async (_, component) => {
+    const body = await render(component, { items });
+    const nav = getByRole(body, "navigation", { name: "Основная навигация" });
     const links = getAllByRole(nav, "link");
-    const buttonLink = links.find(
-      (link) => link.getAttribute("href") === phoneHref,
-    );
 
     expect(nav.querySelectorAll("ul")).toHaveLength(1);
-    expect(nav.querySelectorAll("li")).toHaveLength(itemCount);
-    expect(links.slice(0, 2).map((link) => link.getAttribute("href"))).toEqual(
+    expect(nav.querySelectorAll("li")).toHaveLength(items.length);
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(
       items.map((item) => item.href),
     );
-    if (hasContactActions) {
-      expect(buttonLink).toHaveTextContent(phone);
-      expect(buttonLink).toHaveClass("site-button--outline", "site-button--sm");
-      expect(buttonLink).toHaveAttribute("href", phoneHref);
-
-      const maxLink = links.at(-1);
-      expect(maxLink).toHaveAttribute("href", "https://max.ru/");
-      expect(maxLink).toHaveAttribute("target", "_blank");
-      expect(maxLink).toHaveAttribute("rel", "noopener noreferrer");
-      expect(maxLink).toHaveAccessibleName("Написать в Макс");
-      expect(maxLink?.querySelector("img")).toHaveAttribute(
-        "src",
-        "/icons/social/max.svg",
-      );
-    } else {
-      expect(buttonLink).toBeUndefined();
-      expect(nav.querySelector('a[href="https://max.ru/"]')).toBeNull();
-    }
   },
 );
 

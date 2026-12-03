@@ -1,6 +1,7 @@
 ---
 // Isolate the Terra scale from public routes for browser acceptance.
 import "./typography.css";
+import NavLinks from "../../../../src/components/navigation/NavLinks.astro";
 
 const roles = [
   "section-title",
@@ -39,6 +40,7 @@ const roles = [
   </head>
   <body>
     <main>
+      <NavLinks items={[{ label: "Menu", href: "/" }]} />
       <h1>Заголовок страницы</h1>
       <h2>Раздел страницы</h2>
       <h3>Заголовок третьего уровня</h3>
