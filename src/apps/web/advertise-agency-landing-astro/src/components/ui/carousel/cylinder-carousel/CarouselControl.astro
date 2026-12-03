@@ -17,13 +17,17 @@ const path = direction === "previous" ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7";
   data-cylinder-prev={dataCylinder === "previous" ? true : undefined}
   data-cylinder-next={dataCylinder === "next" ? true : undefined}
 >
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path d={path} />
-  </svg>
+  {Astro.slots.has("default") ? (
+    <slot />
+  ) : (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={path} />
+    </svg>
+  )}
 </button>
 
 <style>

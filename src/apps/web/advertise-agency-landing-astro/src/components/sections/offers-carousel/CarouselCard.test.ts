@@ -28,7 +28,7 @@ const item: CarouselItem = {
 };
 const options = carouselOptionsSchema.parse({});
 
-it("renders the image, caption, and link as one card", async () => {
+it("renders the image and link without an extra caption plate", async () => {
   const body = await render(CarouselCard, {
     item,
     index: 0,
@@ -38,12 +38,14 @@ it("renders the image, caption, and link as one card", async () => {
 
   expect(card).not.toHaveAttribute("hidden");
   expect(card?.querySelector("img")).toHaveAttribute("alt", "Offer image");
-  expect(card?.querySelector(".offers-track-copy p")).toHaveTextContent(
-    "Offer caption",
-  );
+  expect(card?.querySelector(".offers-track-copy p")).toBeNull();
   expect(card?.querySelector("a.offers-track-link")).toHaveAttribute(
     "href",
     "/#contacts",
+  );
+  expect(card?.querySelector("a.offers-track-link")).toHaveClass(
+    "site-button",
+    "site-button--primary",
   );
 });
 

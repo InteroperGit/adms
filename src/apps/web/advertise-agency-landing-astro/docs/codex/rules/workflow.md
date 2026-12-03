@@ -103,7 +103,8 @@ Desktop, OneDrive or another synchronized folder.
   recorded. Archive tasks at `docs/codex/tasks/fixed/YYYY/MM/DD/<filename>.md`.
   Use the completion date in Europe/Moscow for the year, month and day.
 - On every move, preserve the numbered filename and update status, relative
-  links and plan references outside previously archived tasks, and `.codex/TASKS.md`.
+  links and plan references outside previously archived tasks, and
+  `.codex/TASKS.md`.
 - Optional phases: `harness/build/phase-01-name.md`; context:
   `harness/context/`.
 - Auxiliary names: descriptive lowercase hyphenated slugs, `.md` for Markdown;

@@ -218,6 +218,10 @@ import HeaderMenuOpener from "./HeaderMenuOpener.astro";
     const setClearance = () => {
       const firstRow = header.querySelector<HTMLElement>(".header-layout");
       document.documentElement.style.setProperty(
+        "--site-header-height",
+        `${header.offsetHeight}px`,
+      );
+      document.documentElement.style.setProperty(
         "--site-header-clearance",
         mobileViewport.matches ? `${header.offsetHeight + 16}px` : "0px",
       );

@@ -37,7 +37,7 @@ const renderCarousel = options.enabled && items.length > 0;
       autoplay={options.autoplay}
       intervalMs={options.intervalMs}
       preview={items.length > 1}
-      peekPercent={3}
+      peekPercent={5}
       animation={options.animation}
       manualNavigation={options.manualNavigation}
       controls={items.length > 1 && options.manualNavigation && options.arrows}
@@ -49,20 +49,14 @@ const renderCarousel = options.enabled && items.length > 0;
 <style>
   /* Preserve the frame geometry used by the offers section. */
   .offers-carousel {
-    --offers-caption-surface: color-mix(
-      in srgb,
-      var(--color-primary) 38%,
-      #18222d
-    );
     --arrow-size: clamp(44px, calc(30px + 5.66vw), 144px);
     --cylinder-inset-y: 1%;
     --dot-size: 2.75rem;
     --cylinder-dots-gap: 0px;
-    --cylinder-dots-bottom: calc(var(--cylinder-inset-y, 1%) + 8px);
     position: relative;
     display: block;
     width: 100%;
-    height: clamp(30.36rem, 47.5vw, 44.88rem);
+    height: calc(100dvh - var(--site-header-height, 5rem));
     min-width: 0;
     overflow: hidden;
     container-type: inline-size;
@@ -74,32 +68,72 @@ const renderCarousel = options.enabled && items.length > 0;
     color: var(--color-primary);
   }
 
-  /* Size tablet cards close to 4:3 while respecting viewport height. */
+  /* Give the indicator row breathing room below the cards. */
+  .offers-carousel :global(.cylinder-indicators) {
+    padding-block: 0.75rem;
+  }
+
+  /* Make the indicator area more spacious on larger screens. */
+  @media (--viewport-tablet-up) {
+    .offers-carousel :global(.cylinder-indicators) {
+      padding-block: 1.5rem;
+    }
+  }
+
+  /* Give desktop artwork more height while keeping dots centered. */
+  @media (--viewport-desktop) {
+    .offers-carousel :global(.cylinder-indicators) {
+      padding-block: 0.75rem;
+    }
+  }
+
+  /* Keep offer navigation clear against the artwork and carousel frame. */
+  .offers-carousel :global(.offers-carousel-arrow) {
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-primary);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+    opacity: 1;
+  }
+
+  /* Preserve the white surface and primary outline in active states. */
+  .offers-carousel :global(.offers-carousel-arrow:hover),
+  .offers-carousel :global(.offers-carousel-arrow:active),
+  .offers-carousel :global(.offers-carousel-arrow:focus-visible) {
+    border-color: var(--color-primary);
+    background: #fff;
+    color: var(--color-primary);
+    opacity: 1;
+  }
+
+  /* Match the arrow scale to the circular navigation surface. */
+  .offers-carousel :global(.offers-carousel-arrow svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke-width: 2;
+  }
+
+  /* Preserve the tablet minimum while filling taller viewports. */
   @media (--viewport-tablet) {
     .offers-carousel {
       --cylinder-inset-y: 1.6667%;
-      height: min(calc(73.174vw - 1.455rem), calc(100svh - 7rem));
     }
   }
 
-  /* Keep the desktop banner compact in a short viewport. */
-  @media (--viewport-desktop) and (max-height: 30rem) {
-    .offers-carousel {
-      height: 26.4rem;
-    }
-  }
-
-  /* Fit the carousel between the measured header and bottom navigation. */
+  /* Fill the space between the header and mobile bottom navigation. */
   @media (--viewport-mobile) {
     .offers-carousel {
       --cylinder-inset-y: 0%;
-      min-height: min(
-        35rem,
-        calc(
-          100svh - var(--site-header-clearance, 5rem) -
-            var(--site-mobile-bottom-nav-clearance, 4rem) + 1rem
-        )
+      height: calc(
+        100dvh - var(--site-header-height, 5rem) -
+          var(--site-mobile-bottom-nav-clearance, 4rem)
       );
+    }
+
+    /* Leave slide selection to the indicators and touch gestures. */
+    .offers-carousel :global(.offers-carousel-arrow) {
+      display: none;
     }
   }
 </style>
