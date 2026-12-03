@@ -70,11 +70,11 @@ it.each([
 ])("supports background %s without empty copy", async (background, css) => {
   const body = await render(Section, { background, title: "", subtitle: "" });
   const section = body.querySelector("section");
-  expect(section).toHaveClass("site-section");
+  expect(section).toHaveClass("section");
   if (css) {
     expect(section).toHaveClass(css);
   } else {
-    expect(section).toHaveAttribute("class", "site-section");
+    expect(section).toHaveAttribute("class", "section");
   }
   expect(body.querySelector("h2, p")).toBeNull();
 });

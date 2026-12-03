@@ -4,15 +4,18 @@
 // Keep photo crop data in the renderer.
 
 import Button from "@/components/ui/Button.astro";
+import Section from "@/components/ui/Section.astro";
 import { introduction as content } from "@/content/introduction";
 import IntroductionPhoto from "./IntroductionPhoto.astro";
 
 const photo = content.photo;
 ---
 
-<section
+<Section
   id="introduction"
-  class="site-section introduction"
+  class="introduction"
+  background="none"
+  container={false}
   aria-labelledby="introduction-heading"
 >
   <div
@@ -37,7 +40,7 @@ const photo = content.photo;
     {/* Render image space only when the optional photo exists. */}
     {photo && <IntroductionPhoto photo={photo} />}
   </div>
-</section>
+</Section>
 
 <style>
   /* Lead with service lettering on the existing solid brand surface. */

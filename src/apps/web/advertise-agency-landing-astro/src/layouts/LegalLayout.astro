@@ -23,7 +23,7 @@ const { document, title, showMobileBackLink = false } = Astro.props;
   title={title || document.title}
   description={document.description}
 >
-  <div class="site-container site-section">
+  <div class="site-container legal-layout">
     <article class="legal-document">
       {/* The native home fallback also works without browser scripts. */}
       {showMobileBackLink && (
@@ -108,6 +108,12 @@ const { document, title, showMobileBackLink = false } = Astro.props;
 </script>
 
 <style>
+  /* Keep legal documents aligned with the site's section spacing. */
+  .legal-layout {
+    padding-block: var(--site-section-space);
+    scroll-margin-top: var(--site-header-clearance, 5rem);
+  }
+
   /* Wide navigation already provides a home route without an extra link. */
   .legal-back {
     display: none;

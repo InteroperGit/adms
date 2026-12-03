@@ -38,7 +38,7 @@ const bgClasses = {
 };
 
 const sectionClasses = [
-  bare ? "" : "site-section",
+  bare ? "" : "section",
   bgClasses[background],
   className,
 ]
@@ -78,6 +78,12 @@ const sectionClasses = [
 </section>
 
 <style>
+  /* Reserve vertical space and preserve anchored section headings. */
+  .section {
+    padding-block: var(--site-section-space);
+    scroll-margin-top: var(--site-header-clearance, 5rem);
+  }
+
   /* Establish the shared visual hierarchy for section titles. */
   .section-title {
     font-size: var(--site-heading-size);
