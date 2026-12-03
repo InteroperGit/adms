@@ -2,9 +2,11 @@
 @layer theme, base, components, utilities;
 
 /* Scrollbars remain unlayered, as do site tokens and document scrolling. */
-@import "./scrollbar.css";
+@import "./core/scrollbar.css";
 @import "tailwindcss";
-@import "./tokens.css";
+@import "./core/tailwind.css";
+@import "./core/tokens.css";
 /* Change this import to select the theme package at build time. */
 @import "./themes/classic/index.css";
-@import "./foundations.css";
+@import "./core/base.css";
+@import "./core/layout.css";

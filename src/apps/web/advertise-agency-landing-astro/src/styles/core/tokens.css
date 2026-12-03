@@ -1,0 +1,21 @@
+/* Shared geometry and content tokens remain unlayered. */
+:root {
+  --site-container: 75rem;
+  --site-gutter: clamp(1rem, 3vw, 2rem);
+  --site-section-space: clamp(3rem, 6vw, 5rem);
+  --site-section-action-space: 2rem;
+  --site-reading-width: 68ch;
+  --site-mobile-bottom-nav-clearance: calc(
+    3.75rem + max(0.25rem, env(safe-area-inset-bottom))
+  );
+  --site-focus-ring: 2px solid var(--color-primary);
+  --radius-field: 0.5rem;
+
+  /* Shared content surfaces inherit the active site's semantic palette. */
+  --content-block-caption-gap: 0.75rem;
+  --content-block-surface: var(--color-base-100);
+  --content-block-border: var(--color-base-300);
+  --content-block-accent: var(--color-primary);
+  --content-block-caption: var(--color-muted);
+  --content-block-focus-ring: var(--site-focus-ring);
+}

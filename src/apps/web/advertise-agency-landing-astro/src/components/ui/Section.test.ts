@@ -8,7 +8,7 @@ it("omits absent heading and subtitle while retaining the slot", async () => {
   const body = await render(Section, {}, { default: "<p>Body</p>" });
   expect(body.querySelector("section")).toHaveClass("bg-base-100");
   expect(body.querySelector("h2")).toBeNull();
-  expect(body.querySelector(".site-section-subtitle")).toBeNull();
+  expect(body.querySelector(".section-subtitle")).toBeNull();
   expect(body.querySelector(".site-container > p")).toHaveTextContent("Body");
 });
 

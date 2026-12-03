@@ -196,7 +196,7 @@ const wrapperId = (block: ContentBlock) =>
   /* Keep articles in one reading column with consistent section spacing. */
   .content-blocks {
     display: grid;
-    gap: var(--content-block-gap);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
     max-width: var(--site-reading-width);
     overflow-wrap: anywhere;
   }

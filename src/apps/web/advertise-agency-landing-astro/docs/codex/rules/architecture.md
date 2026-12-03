@@ -51,12 +51,15 @@ abstraction or client dependency. Preserve public props, slots, accessible names
 and observable behavior when refactoring. Keep data preparation, rendering and
 browser interaction responsibilities explicit without adding redundant layers.
 
-Use one global style entry. Shared tokens own geometry and semantic aliases;
-theme definitions own palettes; foundations own document defaults and reusable
-primitives. Component-scoped styles own local layout and states. Register
-framework plugins once and preserve the existing cascade/layer order. Changes to
-shared tokens or public classes require checking all affected consumers.
-Reduced-motion rules must remain effective regardless of layer.
+Use `src/styles/global.css` as the single style entry. Under `src/styles/core/`,
+`base.css` owns document defaults and motion, `layout.css` owns shared layout,
+and `scrollbar.css` owns native scrollbar styling. `tailwind.css` owns shared
+utility registration and its direct aliases. `tokens.css` owns shared geometry
+and content tokens. The selected theme package owns the semantic palette and
+typography. Component-scoped styles own local layout and states. Register
+framework plugins once and preserve the existing cascade and layer order. Check
+affected consumers when changing shared tokens or public classes. Reduced-motion
+rules must remain effective regardless of layer.
 
 Apply [code style](code-style.md), [design](design.md) and [testing](testing.md)
 at their respective boundaries. Implementation details and individual component

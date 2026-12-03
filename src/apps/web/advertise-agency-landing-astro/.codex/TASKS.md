@@ -8,7 +8,6 @@ verification.
 ## Active tasks
 
 
-
 - [297 - Переделать блоки адреса и звонка](../docs/codex/tasks/todo/297-redesign-header-contact-components.md):
   implementation complete; final verification in progress.
 
@@ -50,6 +49,8 @@ deferred to task 173. Task 252 was archived at user request; Context7 for Astro
 - [261 - Match ResponsiveImage sizes to layout slots](../docs/codex/tasks/fixed/2026/11/24/261-review-responsive-image-sizes.md): fixed; plain images omit `sizes`, width boundaries are covered.
 
 ## Recent completed work
+
+- [351 - Организовать общие стили](../docs/codex/tasks/fixed/2026/12/03/351-organize-core-styles.md): перенесена по запросу владельца; проверки не завершены.
 
 - [346 - Shared UI without DaisyUI](../docs/codex/tasks/fixed/2026/12/02/346-daisyui-ui-components.md): completed; full verification passed.
 
