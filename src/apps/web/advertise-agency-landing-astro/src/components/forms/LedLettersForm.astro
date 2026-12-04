@@ -495,10 +495,10 @@ const groups = [
     font-weight: 600;
   }
 
-  /* Use the theme accent to make required markers easy to scan. */
+  /* Use the error color to make required markers easy to scan. */
   .required-marker {
     margin-inline-start: 0.2em;
-    color: var(--color-primary);
+    color: var(--site-error);
   }
 
   /* Shared themed inputs retain a comfortable keyboard and touch target. */
@@ -511,7 +511,7 @@ const groups = [
     padding: 0.75rem;
     border: 1px solid var(--site-control-border);
     border-radius: var(--radius-field);
-    background: var(--color-base-100);
+    background: var(--site-card-surface);
     color: var(--color-base-content);
     font: inherit;
   }
@@ -523,7 +523,7 @@ const groups = [
 
   /* Explicit errors complement color with readable text. */
   .field-error {
-    color: var(--color-primary);
+    color: var(--site-error);
     font-weight: 600;
   }
 
@@ -533,6 +533,13 @@ const groups = [
   textarea:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
+  }
+
+  /* Use the theme focus ring for editable lettering fields. */
+  .letter-field input:focus-visible,
+  .letter-field select:focus-visible,
+  .letter-field textarea:focus-visible {
+    outline: var(--site-focus-ring);
   }
 
   /* Consent wraps alongside a stable checkbox target. */

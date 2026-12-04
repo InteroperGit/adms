@@ -65,6 +65,11 @@ const privacy = site.legal.find((item) => item.href === "/privacy-policy");
     accent-color: var(--color-primary);
   }
 
+  /* Keep validation feedback distinct from the agreement copy. */
+  .inquiry-error {
+    color: var(--site-error);
+  }
+
   /* Keep the privacy destination aligned with the agreement copy. */
   .inquiry-link {
     display: flex;

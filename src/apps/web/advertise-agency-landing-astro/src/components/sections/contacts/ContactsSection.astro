@@ -65,8 +65,22 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
     }
   }
 
-  /* Pad contact details consistently within their panel. */
+  /* Keep contact details readable on the panel surface in both themes. */
   .contact-panel {
+    --contact-muted-color: var(--site-promo-dark-content);
     padding: clamp(1rem, 2vw, 1.5rem);
+    background: var(--site-promo-dark);
+    color: var(--site-promo-dark-content);
+  }
+
+  /* Match nested links and icons to the panel foreground. */
+  .contact-panel :global(:is(.contact-action, i)) {
+    --link-color: var(--site-promo-dark-content);
+    color: var(--site-promo-dark-content);
+  }
+
+  /* Keep keyboard focus visible against the panel surface. */
+  .contact-panel :global(:focus-visible) {
+    outline-color: var(--site-promo-dark-content);
   }
 </style>

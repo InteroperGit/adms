@@ -95,6 +95,7 @@ const {
   /* Stack the catalog image and copy within a single grid item. */
   .catalog-card {
     --image-radius: 0;
+    background-color: var(--site-card-surface);
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -115,7 +116,7 @@ const {
     flex-direction: column;
     gap: 0.75rem;
     padding: clamp(1rem, 2vw, 1.5rem);
-    background: var(--color-base-100);
+    background: var(--site-card-surface);
   }
 
   /* Use authored category colors with readable text and a compact shape. */

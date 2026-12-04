@@ -73,7 +73,7 @@ const id = `inquiry-${name}`;
 
   /* Keep required markers distinct from label copy. */
   .inquiry-field label span {
-    color: var(--color-primary);
+    color: var(--site-error);
   }
 
   /* Writable controls use a contrasting surface and comfortable height. */
@@ -85,7 +85,7 @@ const id = `inquiry-${name}`;
     padding: 0.875rem 1rem;
     border: 1px solid var(--site-control-border);
     border-radius: var(--radius-field);
-    background: var(--color-base-100);
+    background: var(--site-card-surface);
     color: var(--color-base-content);
     font: inherit;
   }
@@ -94,7 +94,7 @@ const id = `inquiry-${name}`;
   .inquiry-field input:focus-visible,
   .inquiry-field textarea:focus-visible {
     border-color: var(--color-primary);
-    outline: 2px solid var(--color-primary);
+    outline: var(--site-focus-ring);
     outline-offset: 3px;
   }
 
@@ -106,7 +106,7 @@ const id = `inquiry-${name}`;
 
   /* Validation combines a strong boundary with readable error text. */
   .inquiry-field [aria-invalid="true"] {
-    border: 2px solid var(--color-primary);
+    border: 2px solid var(--site-error);
   }
 
   /* Hints stay secondary while retaining the shared contrast baseline. */
@@ -118,7 +118,7 @@ const id = `inquiry-${name}`;
 
   /* Error copy stays legible in either theme. */
   .inquiry-error {
-    color: var(--color-primary);
+    color: var(--site-error);
     font-weight: 600;
   }
 

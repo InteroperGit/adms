@@ -117,6 +117,12 @@ const items = getPaginationItems(pageCount, currentPage);
       transform 160ms ease;
   }
 
+  /* Apply the themed border to initial and dynamically rendered links. */
+  .catalog-pagination__pages
+    :global(.catalog-pagination__link:not([aria-current="page"])) {
+    border-color: var(--site-pagination-border);
+  }
+
   /* Distinguish direction arrows from numbered page controls. */
   .catalog-pagination__direction {
     font-size: 1.25rem;
@@ -131,10 +137,22 @@ const items = getPaginationItems(pageCount, currentPage);
     transform: translateY(-1px);
   }
 
+  /* Highlight available page borders for precise pointer devices. */
+  @media (hover: hover) and (pointer: fine) {
+    .catalog-pagination__pages
+      :global(.catalog-pagination__link:not([aria-current="page"]):hover) {
+      border-color: var(--color-primary);
+    }
+  }
+
   /* Keep the keyboard position visible against either site theme. */
   .catalog-pagination__link:focus-visible {
-    outline: 2px solid var(--color-primary);
     outline-offset: 3px;
+  }
+
+  /* Include links created when the catalog updates its pagination. */
+  .catalog-pagination__pages :global(.catalog-pagination__link:focus-visible) {
+    outline: var(--site-focus-ring);
   }
 
   /* Make the active page clear to sighted and assistive technology users. */

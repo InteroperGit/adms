@@ -100,12 +100,13 @@ const optimizedAttributes = { ...attributes, sizes };
 <style>
   /* Reserve intrinsic space while the image resource loads. */
   .responsive-image-frame {
+    --site-muted: var(--site-description);
     position: relative;
     min-width: 0;
     width: 100%;
     aspect-ratio: var(--image-ratio, var(--media-ratio));
     overflow: hidden;
-    background: var(--color-base-200);
+    background: var(--site-placeholder);
     border-radius: var(--image-radius, var(--radius-field));
   }
 

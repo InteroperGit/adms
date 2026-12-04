@@ -47,8 +47,8 @@ const { block } = Astro.props;
     margin-inline: auto;
     padding: 2rem 1rem;
     border-radius: 1rem;
-    background: var(--color-primary);
-    color: var(--color-primary-content);
+    background: var(--site-cta);
+    color: var(--site-cta-content);
     text-align: center;
   }
   .link-card--cta::before,
@@ -94,8 +94,8 @@ const { block } = Astro.props;
     padding: 0.67rem 1.33rem;
     border: 0;
     border-radius: 0.67rem;
-    background: var(--color-primary-content);
-    color: var(--color-primary);
+    background: var(--site-cta-content);
+    color: var(--site-cta);
     font-size: 1rem;
     text-decoration: none;
   }
@@ -121,6 +121,6 @@ const { block } = Astro.props;
     outline-offset: 4px;
   }
   .link-card--cta .cta-button:focus-visible {
-    outline-color: var(--color-primary-content);
+    outline-color: var(--site-cta-content);
   }
 </style>

@@ -55,6 +55,7 @@ const Icon = icons[block.variant];
   /* Assign a distinct theme-aware accent to each editorial purpose. */
   .callout--important {
     --callout-color: var(--color-primary);
+    background: var(--site-promo-light);
   }
 
   /* Use the information palette for practical advice. */
@@ -77,6 +78,11 @@ const Icon = icons[block.variant];
     display: flex;
     align-items: center;
     gap: 0.5rem;
+  }
+
+  /* Match important labels to their branded accent. */
+  .callout--important .callout-label {
+    color: var(--color-primary);
   }
 
   /* Emphasize the authored thought in the reading flow. */

@@ -83,7 +83,7 @@ const { item } = Astro.props;
     padding-block-end: var(--solution-card-bottom-padding);
     border-radius: 1rem;
     border-color: var(--site-control-border);
-    background-color: var(--color-base-100);
+    background-color: var(--site-card-surface);
     box-shadow: none;
     overflow: hidden;
     overflow-wrap: anywhere;
@@ -108,7 +108,7 @@ const { item } = Astro.props;
   /* Align summaries across every card without clipping longer copy. */
   .solution-summary {
     margin: 0;
-    color: var(--site-muted);
+    color: var(--site-description);
     line-height: 1.6;
   }
 
@@ -130,7 +130,7 @@ const { item } = Astro.props;
   /* Preserve readable separation between labels and wrapped paragraphs. */
   .solution-copy p {
     margin-top: 0.4rem;
-    color: var(--site-muted);
+    color: var(--site-description);
     line-height: 1.65;
   }
 

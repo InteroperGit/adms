@@ -124,7 +124,7 @@ const sizes =
     padding: 1.25rem;
     border-radius: var(--radius-panel);
     border-color: var(--site-control-border);
-    background-color: var(--color-base-100);
+    background-color: var(--site-card-surface);
     box-shadow: none;
     overflow-wrap: anywhere;
   }
@@ -136,12 +136,13 @@ const sizes =
 
   /* Reserve image geometry even when a supplied asset cannot load. */
   .pricing-photo {
+    --site-muted: var(--site-description);
     aspect-ratio: 4 / 3;
     overflow: hidden;
     width: calc(100% + 2.5rem);
     margin: -1.25rem -1.25rem 1.25rem;
     border-radius: var(--radius-panel) var(--radius-panel) 0 0;
-    background: var(--color-base-300);
+    background: var(--site-placeholder);
   }
 
   /* Name the scope before its dimensions and materials. */
@@ -153,7 +154,7 @@ const sizes =
   /* Give the short scenario separation from technical specifications. */
   .pricing-description {
     margin-top: 0.75rem;
-    color: var(--site-muted);
+    color: var(--site-description);
   }
 
   /* Stack labelled specifications so units and long text wrap naturally. */
@@ -170,7 +171,7 @@ const sizes =
 
   /* Retain readable secondary text in both semantic theme palettes. */
   .pricing-specifications dd {
-    color: var(--site-muted);
+    color: var(--site-description);
   }
 
   /* Let the price and work scope occupy the remaining reading space. */
@@ -201,7 +202,7 @@ const sizes =
     margin-top: 0.75rem;
     padding-left: 1.25rem;
     list-style: disc;
-    color: var(--site-muted);
+    color: var(--site-description);
   }
 
   /* Wrap the quote action and optional detail link at enlarged text sizes. */
