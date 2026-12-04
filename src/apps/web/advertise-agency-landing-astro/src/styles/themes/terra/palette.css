@@ -11,6 +11,9 @@
   --terra-display-accent: #e31e24;
   --terra-placeholder: #ece6e0;
   --terra-highlight: #fbefe8;
+  --site-promo-dark: var(--terra-tile);
+  --site-promo-dark-content: var(--site-footer-text);
+  --site-promo-light: var(--terra-highlight);
   --terra-pagination-border: #cfc7c0;
   --site-brand: #b33a08;
   --site-primary: #b33a08;

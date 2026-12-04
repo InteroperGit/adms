@@ -43,6 +43,8 @@ verification.
 
 ## Recent completed work
 
+- [355 - Переиспользуемые карточки услуг](../docs/codex/tasks/fixed/2026/12/04/355-reusable-service-cards.md): перенесена по запросу; полная проверка и визуальная приёмка остаются открыты.
+
 - [354 - CarouselStatus](../docs/codex/tasks/fixed/2026/12/04/354-carousel-status.md): archived at user request; full verification, ring acceptance and 44px position targets remain open.
 
 - [350 - Типографика Terra](../docs/codex/tasks/fixed/2026/12/03/350-terra-typography.md) и [352 - Общие типографические роли](../docs/codex/tasks/fixed/2026/12/03/352-shared-typography-roles.md): перенесены по запросу; проверка масштаба 200% и приёмка не завершены.

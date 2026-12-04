@@ -15,6 +15,9 @@
   --site-base-300: #dce2e8;
   --site-base-content: #18222d;
   --site-card-surface: #fcfcfc;
+  --site-promo-dark: var(--site-footer-background);
+  --site-promo-dark-content: var(--site-footer-text);
+  --site-promo-light: var(--site-base-200);
   --site-navigation-background: var(--color-primary);
   --site-navigation-content: #ffffff;
   --site-navigation-button: var(--color-primary);

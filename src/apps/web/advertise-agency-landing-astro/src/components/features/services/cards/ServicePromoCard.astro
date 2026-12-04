@@ -1,0 +1,211 @@
+---
+// Render independent service actions on a theme-aware promotional surface.
+// Destinations and decorative image URLs are supplied by validated content.
+export interface Props {
+  title: string;
+  description: string;
+  variant: "dark" | "light" | "accent" | "neutral";
+  image?: string;
+  tags?: { label: string; href?: string }[];
+  action?: { label: string; href: string };
+  glow?: boolean;
+}
+
+const {
+  title,
+  description,
+  variant,
+  image,
+  tags = [],
+  action,
+  glow = false,
+} = Astro.props;
+---
+
+{/* The surface is deliberately not itself a link. */}
+<article class:list={["card", `card--${variant}`, { "card--glow": glow }]}>
+  {image && (
+    <img
+      class="decoration"
+      src={image}
+      alt=""
+      aria-hidden="true"
+    />
+  )}
+  <div class="content">
+    <h3 class="title">{title}</h3>
+    <p class="description">{description}</p>
+    {tags.length > 0 && (
+      <ul class="tags">
+        {tags.map((tag) => (
+          <li>
+            {tag.href ? (
+              <a
+                class="tag"
+                href={tag.href}
+              >
+                {tag.label}
+              </a>
+            ) : (
+              <span class="tag">{tag.label}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+    {action && (
+      <a
+        class="action"
+        href={action.href}
+      >
+        {action.label}
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  /* Keep decorative artwork behind all readable content and controls. */
+  .card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 14rem;
+    height: 100%;
+    padding: 1.5rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    border-radius: 1rem;
+    background: var(--card-background);
+    color: var(--card-foreground);
+    transition: background-color 180ms ease;
+  }
+
+  /* Map the four surfaces to paired theme colors. */
+  .card--dark {
+    --card-background: var(--site-promo-dark);
+    --card-foreground: var(--site-promo-dark-content);
+  }
+
+  /* Use the theme's subdued highlight. */
+  .card--light {
+    --card-background: var(--site-promo-light);
+    --card-foreground: var(--site-base-content);
+  }
+
+  /* Pair the primary surface with its accessible foreground. */
+  .card--accent {
+    --card-background: var(--site-primary);
+    --card-foreground: var(--site-primary-content);
+  }
+
+  /* The card surface follows light and dark theme palettes. */
+  .card--neutral {
+    --card-background: var(--site-card-surface);
+    --card-foreground: var(--site-base-content);
+  }
+
+  /* Ignore pointer events on artwork so every control remains usable. */
+  .decoration {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 45%;
+    max-height: 48%;
+    object-fit: contain;
+    object-position: top right;
+    pointer-events: none;
+  }
+
+  /* Place content above decorative artwork. */
+  .content {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Use the active theme's display typography. */
+  .title {
+    margin: 0;
+    font-family: var(--typography-tile-title-font-family);
+    font-size: var(--typography-tile-title-font-size);
+    font-weight: var(--typography-tile-title-font-weight);
+    line-height: var(--typography-tile-title-line-height);
+    text-transform: var(--typography-tile-title-text-transform);
+    transition: text-shadow 180ms ease;
+  }
+
+  /* Preserve the neon treatment before interaction. */
+  .card--glow .title {
+    text-shadow: 0 0 12px currentColor;
+  }
+
+  /* Match the theme's card copy. */
+  .description {
+    margin: 0.4rem 0 0;
+    font: var(--typography-card-text-font-weight)
+      var(--typography-card-text-font-size) /
+      var(--typography-card-text-line-height)
+      var(--typography-card-text-font-family);
+  }
+
+  /* Wrap tags naturally on narrow screens. */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Keep text tags and links visually consistent. */
+  .tag,
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Tags have a pill shape. */
+  .tag {
+    border-radius: 999px;
+  }
+
+  /* Keep the primary card action separate from the tags. */
+  .action {
+    margin-top: 1rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+  }
+
+  /* Match pointer and keyboard feedback while preserving contrast. */
+  .card:hover,
+  .card:focus-within {
+    background: color-mix(in srgb, var(--card-background) 94%, white);
+  }
+
+  /* Reinforce the heading when any card action is active. */
+  .card:hover .title,
+  .card:focus-within .title {
+    text-shadow: 0 0 16px currentColor;
+  }
+
+  /* Make the focused action visible independently of the surface. */
+  .tag:focus-visible,
+  .action:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Honor the reduced-motion preference. */
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .title {
+      transition: none;
+    }
+  }
+</style>
