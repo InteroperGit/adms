@@ -3,7 +3,7 @@
 import { expect, it } from "vitest";
 import { getAllByRole } from "@testing-library/dom";
 import LedLettersForm from "./LedLettersForm.astro";
-import { render } from "../../../tests/helpers/render";
+import { render } from "../../../../tests/helpers/render";
 
 it("renders the lettering form with required contact controls", async () => {
   const body = await render(LedLettersForm, { projectId: 42 });

@@ -2,7 +2,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { initializeInquiry } from "./orderInquiry";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+import fixtures from "../../../../tests/fixtures/content/unitContracts.json";
 
 function setup(
   enabled = true,

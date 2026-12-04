@@ -44,6 +44,11 @@ const { items, class: className, ...attributes } = Astro.props;
     overflow-wrap: anywhere;
   }
 
+  /* Highlight the value under the pointer like a service card heading. */
+  .stat-list dd:hover {
+    text-shadow: 0 0 16px currentColor;
+  }
+
   /* Lead each statistic with its supplied brand-colored value. */
   .stat-list dd {
     order: -1;
@@ -54,6 +59,15 @@ const { items, class: className, ...attributes } = Astro.props;
     color: var(--site-display-accent);
     margin-bottom: 0.5rem;
     overflow-wrap: anywhere;
+    transition: text-shadow 180ms ease;
+  }
+
+  /* Avoid animating the glow when reduced motion is requested. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Keep the hover feedback without a transition. */
+    .stat-list dd {
+      transition: none;
+    }
   }
 
   /* Stack statistics when three readable columns no longer fit. */

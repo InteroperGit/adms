@@ -29,6 +29,9 @@ it.each(["dark", "light", "accent", "neutral"] as const)(
     );
     expect(queryByRole(body, "link", { name: "Plain" })).toBeNull();
     expect(body.querySelector("img")).toHaveAttribute("aria-hidden", "true");
+    expect(body.querySelector("img")).toHaveAttribute("width", "180");
+    expect(body.querySelector("img")).toHaveAttribute("height", "180");
+    expect(body.querySelector("img")).toHaveAttribute("loading", "eager");
     expect(body.querySelector("img")).toHaveAttribute(
       "src",
       "/icons/services/letter-a.svg",
