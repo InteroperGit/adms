@@ -99,7 +99,13 @@ export type HomeSectionId =
 export interface HomeSection {
   id: HomeSectionId;
   enabled: boolean;
+  transition: HomeSectionTransition;
+  surface: HomeSectionSurface;
 }
+
+export type HomeSectionTransition = "crest" | "wave" | "diagonal" | "none";
+
+export type HomeSectionSurface = "light" | "soft";
 
 export interface SiteConfig {
   mode: SiteMode;

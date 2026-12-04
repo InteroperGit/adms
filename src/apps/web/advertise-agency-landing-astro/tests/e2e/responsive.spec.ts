@@ -222,14 +222,14 @@ test("homepage keeps alternating surfaces and shared action spacing", async ({
   expect(actionMargins.length).toBeGreaterThan(0);
   expect(new Set(actionMargins).size).toBe(1);
 
-  const offers = page.locator(".homepage-sections > #offers");
+  const offers = page.locator(".homepage-sections #offers");
   await expect(offers).toBeVisible();
   const sectionCount = await page
-    .locator(".homepage-sections > section")
+    .locator(".homepage-sections .homepage-section-shell > section")
     .count();
   await offers.evaluate((section) => section.remove());
   const surfaces = await page
-    .locator(".homepage-sections > section")
+    .locator(".homepage-sections .homepage-section-shell > section")
     .evaluateAll((sections) =>
       sections.map((section) => getComputedStyle(section).backgroundColor),
     );

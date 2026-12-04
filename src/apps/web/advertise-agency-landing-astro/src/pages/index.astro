@@ -1,63 +1,31 @@
-﻿---
+---
 // Compose the homepage in editorial order inside the shared site layout.
 // Alternate surfaces by rendered section order, including optional offers.
 // Each section owns its content and any narrowly scoped browser behavior.
 
 import Layout from "@/layouts/Layout.astro";
 import { site } from "@/content/site";
-import About from "@/components/sections/about/AboutSection.astro";
-import Services from "@/components/sections/services/ServicesSection.astro";
-// prettier-ignore
-import Introduction from
-  "@/components/sections/introduction/IntroductionSection.astro";
-// prettier-ignore
-import OffersCarousel from
-  "@/components/sections/offers-carousel/OffersCarouselSection.astro";
-import Projects from "@/components/sections/projects/ProjectsSection.astro";
-// prettier-ignore
-import PricingExamples
-  from "@/components/sections/pricing/PricingExamplesSection.astro";
-// prettier-ignore
-import OrderingProcess from
-  "@/components/sections/ordering-process/OrderingProcessSection.astro";
-// prettier-ignore
-import ProductionAndGuarantees from
-"@/components/sections/production-and-guarantees/ProductionAndGuaranteesSection.astro";
-import Reviews from "@/components/sections/reviews/ReviewsSection.astro";
-import FaqSection from "@/components/sections/faq/FaqSection.astro";
-// prettier-ignore
-import BusinessSolutions from
-  "@/components/sections/business-solutions/BusinessSolutionsSection.astro";
-import Contacts from "@/components/sections/contacts/ContactsSection.astro";
-import OrderInquiry from "@/components/sections/order-inquiry/OrderInquirySection.astro";
+import { sectionComponents } from "@/components/sections";
 import { homeSections } from "@/content/home";
-
-const sectionComponents = {
-  offers: OffersCarousel,
-  introduction: Introduction,
-  about: About,
-  services: Services,
-  projects: Projects,
-  pricing: PricingExamples,
-  orderingProcess: OrderingProcess,
-  productionAndGuarantees: ProductionAndGuarantees,
-  reviews: Reviews,
-  faq: FaqSection,
-  businessSolutions: BusinessSolutions,
-  contacts: Contacts,
-  orderInquiry: OrderInquiry,
-} as const;
 ---
 
 {/* Each section owns its content and any narrowly scoped browser behavior. */}
 <Layout title={site.logoText}>
   <div class="homepage-sections">
-    {homeSections.sections.map(({ id, enabled }) => {
+    {homeSections.sections.map(({ id, enabled, transition, surface }) => {
       if (!enabled) {
         return null;
       }
       const Component = sectionComponents[id];
-      return <Component />;
+      return (
+        <div
+          class="homepage-section-shell"
+          data-section-surface={surface}
+          data-section-transition={transition}
+        >
+          <Component />
+        </div>
+      );
     })}
   </div>
 </Layout>
@@ -70,61 +38,90 @@ const sectionComponents = {
 </script>
 
 <style>
-  /* Alternate rendered section surfaces with the active theme palette. */
-  .homepage-sections > :global(section:nth-of-type(odd)) {
+  /* Paint the configured light surface behind the section content. */
+  .homepage-section-shell[data-section-surface="light"] {
     background: var(--color-base-100);
   }
 
-  /* Give every second section a distinct surface after any reordering. */
-  .homepage-sections > :global(section:nth-of-type(even)) {
+  /* Paint the configured soft surface behind the section content. */
+  .homepage-section-shell[data-section-surface="soft"] {
     --site-muted: var(--site-description);
     background: var(--color-base-200);
   }
 
-  /* Reserve a stacking context for the decorative transition layer. */
-  .homepage-sections
-    > :global(section:not(.offers-section) + section:not(.offers-section)) {
+  /* Let the homepage shell own surfaces while sections remain reusable. */
+  .homepage-section-shell > :global(section) {
+    background: transparent;
+  }
+
+  /* Extend each section surface behind the next configured transition. */
+  .homepage-section-shell[data-section-transition]:not(
+      [data-section-transition="none"]
+    )
+    > :global(section) {
+    padding-block-end: calc(var(--site-section-space) + 2rem);
+  }
+
+  /* Reserve a stacking context for configured section transitions. */
+  .homepage-section-shell[data-section-transition]:not(
+      [data-section-transition="none"]
+    ) {
     position: relative;
     isolation: isolate;
   }
 
-  /* Keep the decorative crest within the section's horizontal bounds. */
-  .homepage-sections
-    > :global(
-      section:not(.offers-section) + section:not(.offers-section)
+  /* Keep the transition layer within the section shell's bounds. */
+  .homepage-section-shell[data-section-transition]:not(
+      [data-section-transition="none"]
     )::before {
     content: "";
     position: absolute;
     z-index: 0;
-    top: -1rem;
+    top: -1.8rem;
     left: 0;
     width: 100%;
     height: 2rem;
     background: inherit;
-    border-radius: 50% / 100% 100% 15% 15%;
+    border-radius: 80% / 100% 100% 15% 15%;
     pointer-events: none;
   }
 
-  /* Keep section content and focusable controls above the transition layer. */
-  .homepage-sections > :global(section + section:not(.offers-section) > *) {
+  /* Shape the default crest transition as a shallow ellipse. */
+  .homepage-section-shell[data-section-transition="crest"]::before {
+    border-radius: 50% / 100% 100% 15% 15%;
+  }
+
+  /* Shape wave transitions with two rounded overlapping lobes. */
+  .homepage-section-shell[data-section-transition="wave"]::before {
+    border-radius: 48% 52% 0 0 / 100% 100% 0 0;
+    transform: scaleX(1.08);
+  }
+
+  /* Shape diagonal transitions as a clipped slanted edge. */
+  .homepage-section-shell[data-section-transition="diagonal"]::before {
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  /* Keep section content and focusable controls above transitions. */
+  .homepage-section-shell > :global(section) > * {
     position: relative;
     z-index: 1;
   }
 
   /* Fade contents only; preserve section backgrounds and layout geometry. */
-  .homepage-sections > :global(section[data-reveal-state="pending"] > *) {
+  .homepage-section-shell > :global(section[data-reveal-state="pending"] > *) {
     opacity: 0;
   }
 
   /* Revealed content stays visible without transforms affecting controls. */
-  .homepage-sections > :global(section[data-reveal-state="revealed"] > *) {
+  .homepage-section-shell > :global(section[data-reveal-state="revealed"] > *) {
     transition: opacity 360ms ease-out;
   }
 
   /* Focus and fragment targets also bypass a fade already in progress. */
-  .homepage-sections > :global(section:focus-within > *),
-  .homepage-sections > :global(section:target > *),
-  .homepage-sections > :global(section:has(:target) > *) {
+  .homepage-section-shell > :global(section:focus-within > *),
+  .homepage-section-shell > :global(section:target > *),
+  .homepage-section-shell > :global(section:has(:target) > *) {
     opacity: 1;
     transition: none;
   }
@@ -132,7 +129,7 @@ const sectionComponents = {
   /* Preference changes show content before the browser handler runs. */
   @media (prefers-reduced-motion: reduce) {
     /* Keep every section readable immediately when motion is disabled. */
-    .homepage-sections > :global(section[data-reveal-state] > *) {
+    .homepage-section-shell > :global(section[data-reveal-state] > *) {
       opacity: 1;
       transition: none;
     }
@@ -140,10 +137,7 @@ const sectionComponents = {
 
   /* Remove decorative overlap from printed documents. */
   @media print {
-    .homepage-sections
-      > :global(
-        section:not(.offers-section) + section:not(.offers-section)
-      )::before {
+    .homepage-section-shell::before {
       display: none;
     }
   }

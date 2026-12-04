@@ -203,6 +203,16 @@ it("composes homepage sections in editorial order", async () => {
   expect(body.querySelector("h1")).toBeInTheDocument();
   expect(body.querySelector("[data-inquiry]")).toBeInTheDocument();
   expect(new Set(sections).size).toBe(sections.length);
+  expect(
+    [...body.querySelectorAll(".homepage-section-shell")].map((shell) => [
+      shell.getAttribute("data-section-surface"),
+      shell.getAttribute("data-section-transition"),
+    ]),
+  ).toHaveLength(13);
+  expect(body.querySelector("#offers")?.parentElement).toHaveAttribute(
+    "data-section-transition",
+    "none",
+  );
 });
 
 it("omits optional homepage sections when their content is empty", async () => {

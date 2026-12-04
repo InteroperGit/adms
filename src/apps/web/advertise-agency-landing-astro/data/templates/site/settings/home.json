@@ -1,17 +1,77 @@
 {
   "sections": [
-    { "id": "offers", "enabled": true },
-    { "id": "introduction", "enabled": true },
-    { "id": "about", "enabled": true },
-    { "id": "services", "enabled": true },
-    { "id": "projects", "enabled": true },
-    { "id": "pricing", "enabled": true },
-    { "id": "orderingProcess", "enabled": true },
-    { "id": "productionAndGuarantees", "enabled": true },
-    { "id": "reviews", "enabled": true },
-    { "id": "faq", "enabled": true },
-    { "id": "businessSolutions", "enabled": true },
-    { "id": "contacts", "enabled": true },
-    { "id": "orderInquiry", "enabled": true }
+    {
+      "id": "offers",
+      "enabled": true,
+      "transition": "none",
+      "surface": "light"
+    },
+    {
+      "id": "introduction",
+      "enabled": true,
+      "transition": "none",
+      "surface": "soft"
+    },
+    {
+      "id": "about",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "light"
+    },
+    {
+      "id": "services",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "soft"
+    },
+    {
+      "id": "projects",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "light"
+    },
+    {
+      "id": "pricing",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "soft"
+    },
+    {
+      "id": "orderingProcess",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "light"
+    },
+    {
+      "id": "productionAndGuarantees",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "soft"
+    },
+    {
+      "id": "reviews",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "light"
+    },
+    { "id": "faq", "enabled": true, "transition": "crest", "surface": "soft" },
+    {
+      "id": "businessSolutions",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "light"
+    },
+    {
+      "id": "contacts",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "soft"
+    },
+    {
+      "id": "orderInquiry",
+      "enabled": true,
+      "transition": "crest",
+      "surface": "light"
+    }
   ]
 }

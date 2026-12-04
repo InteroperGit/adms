@@ -77,6 +77,47 @@ it("validates article reveal modes and defaults older settings to fade", () => {
   ).toBe(false);
 });
 
+it("validates homepage transition and surface settings", () => {
+  const section = physical.sections.sections[0];
+  for (const transition of ["crest", "wave", "diagonal", "none"]) {
+    expect(
+      homeSchema.parse({
+        ...home,
+        sections: home.sections.map((item, index) =>
+          index === 0 ? { ...item, transition } : item,
+        ),
+      }).sections[0].transition,
+    ).toBe(transition);
+  }
+  for (const surface of ["light", "soft"]) {
+    expect(
+      homeSchema.parse({
+        ...home,
+        sections: home.sections.map((item, index) =>
+          index === 0 ? { ...item, surface } : item,
+        ),
+      }).sections[0].surface,
+    ).toBe(surface);
+  }
+  expect(
+    homeSchema.safeParse({
+      ...home,
+      sections: home.sections.map((item, index) =>
+        index === 0 ? { ...item, transition: "unknown" } : item,
+      ),
+    }).success,
+  ).toBe(false);
+  expect(
+    homeSchema.safeParse({
+      ...home,
+      sections: home.sections.map((item, index) =>
+        index === 0 ? { ...item, surface: "bright" } : item,
+      ),
+    }).success,
+  ).toBe(false);
+  expect(section.surface).toBe("light");
+});
+
 it("reports the source when a physical site node is invalid", () => {
   const invalid = () =>
     parseContent(

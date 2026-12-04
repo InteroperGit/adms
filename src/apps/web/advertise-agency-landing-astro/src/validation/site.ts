@@ -145,6 +145,8 @@ export const homeSchema = z
               "orderInquiry",
             ]),
             enabled: z.boolean(),
+            transition: z.enum(["crest", "wave", "diagonal", "none"]),
+            surface: z.enum(["light", "soft"]),
           })
           .strict(),
       )
