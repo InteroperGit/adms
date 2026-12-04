@@ -23,7 +23,7 @@ export type SiteSchemaOutput = AssertContract<
 >;
 
 import type { homeSchema } from "@/validation/site";
-import type { HomeContent } from "@/types/site";
+import type { HomeContent } from "@/types/home";
 export type HomeSchemaOutput = AssertContract<
   SameContract<z.output<typeof homeSchema>, HomeContent>
 >;

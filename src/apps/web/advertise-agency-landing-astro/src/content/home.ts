@@ -1,8 +1,8 @@
 import home from "@site-data/site/settings/home.json";
-import type { HomeMetadata } from "@/types/site";
+import type { HomeContent } from "@/types/home";
 import { parseContent } from "@/validation/parseContent";
 import { homeSchema } from "@/validation/site";
-export const homeSections: HomeMetadata = parseContent(
+export const homeSections: HomeContent = parseContent(
   homeSchema,
   home,
   "data/content/data/site/settings/home.json",
