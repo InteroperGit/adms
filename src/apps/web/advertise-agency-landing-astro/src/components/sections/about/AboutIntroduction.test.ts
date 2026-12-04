@@ -32,3 +32,24 @@ it("renders the projects action with outline styling", async () => {
   expect(link).toHaveTextContent("Our projects");
   expect(link).toHaveClass("site-button--outline");
 });
+
+it("renders authored materials and both available actions", async () => {
+  const body = await render(Component, {
+    title: "About",
+    description1: "Old first",
+    description2: "Old second",
+    introduction: {
+      heading: "A <b>team</b>",
+      description: "Description",
+      materialsLabel: "Materials",
+      materials: ["Acrylic", "Neon", "LED"],
+      contactsLabel: "Contact",
+      projectsLabel: "Projects",
+    },
+    contacts: { href: "/#contacts", label: "Contact" },
+    projects: { href: "/#projects", label: "Projects" },
+  });
+  expect(body.querySelectorAll(".badge")).toHaveLength(3);
+  expect(body.querySelectorAll(".opening-actions a")).toHaveLength(2);
+  expect(body.querySelector("h2 span")).toHaveTextContent("team");
+});

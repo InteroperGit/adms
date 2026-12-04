@@ -1,30 +1,56 @@
-﻿---
-// Render agency copy and configured section actions.
-
+---
+// Render authored company copy and available section actions.
 import Button from "@/components/ui/Button.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Heading from "@/components/ui/Heading.astro";
+import type { AboutContent } from "@/types/about";
 
 interface Action {
   href: string;
   label: string;
 }
-
 interface Props {
+  title?: string;
+  introduction?: AboutContent["introduction"];
   description1: string;
   description2: string;
   contacts?: Action;
   projects?: Action;
 }
-
-const { description1, description2, contacts, projects } = Astro.props;
+const { title, introduction, description1, description2, contacts, projects } =
+  Astro.props;
 ---
 
 <div class="opening-introduction">
-  <p class="opening-lead">{description1}</p>
-  <p class="opening-detail">{description2}</p>
+  <p class="text-section-label">{title}</p>
+  <h2
+    id="about-heading"
+    class="text-section-heading-h2"
+  >
+    <Heading text={introduction?.heading ?? title ?? description1} />
+  </h2>
+  {introduction ? (
+    <>
+      <p class="text-intro opening-description">{introduction.description}</p>
+      <div class="opening-materials">
+        <p class="text-note">{introduction.materialsLabel}</p>
+        <div class="opening-badges">
+          {introduction.materials.map((material) => (
+            <Badge>{material}</Badge>
+          ))}
+        </div>
+      </div>
+    </>
+  ) : (
+    <>
+      {title && <p class="text-intro opening-description">{description1}</p>}
+      <p class="text-intro">{description2}</p>
+    </>
+  )}
   <div class="opening-actions">
     {contacts && (
       <Button
-        class="opening-action"
+        variant="cta"
         href={contacts.href}
       >
         {contacts.label}
@@ -33,7 +59,6 @@ const { description1, description2, contacts, projects } = Astro.props;
     {projects && (
       <Button
         variant="outline"
-        class="opening-action"
         href={projects.href}
       >
         {projects.label}
@@ -43,41 +68,41 @@ const { description1, description2, contacts, projects } = Astro.props;
 </div>
 
 <style>
-  /* Limit introduction copy to a readable measure. */
+  /* Keep long authored text inside its column. */
   .opening-introduction {
-    max-width: 56rem;
+    min-width: 0;
     overflow-wrap: anywhere;
   }
 
-  /* Keep the first description as regular body copy. */
-  .opening-lead {
-    font-size: clamp(1.25rem, 2.4vw, 1.875rem);
-    line-height: 1.45;
-    max-width: 48ch;
-  }
-
-  /* Separate supporting copy with muted, readable text. */
-  .opening-detail {
-    max-width: 64ch;
+  /* Separate the section label and supporting description. */
+  .opening-introduction :global(.text-section-heading-h2),
+  .opening-description {
     margin-top: 1.25rem;
-    color: var(--site-muted);
-    font-size: 1.125rem;
   }
 
-  /* Let native introduction actions wrap at narrow widths. */
+  /* Let badges and actions wrap on narrow screens. */
+  .opening-materials,
   .opening-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
   }
 
-  /* Allow action labels to grow without clipping. */
-  .opening-actions :global(.opening-action) {
-    height: auto;
-    min-height: 3rem;
-    padding-block: 0.75rem;
-    white-space: normal;
-    max-width: 100%;
+  /* Separate the materials row from the description. */
+  .opening-materials {
+    margin-top: 1.25rem;
+  }
+
+  .opening-badges {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  /* Separate actions from the materials list. */
+  .opening-actions {
+    margin-top: 2rem;
   }
 </style>

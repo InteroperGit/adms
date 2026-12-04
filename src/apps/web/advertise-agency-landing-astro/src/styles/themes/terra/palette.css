@@ -15,6 +15,13 @@
   --site-promo-dark-content: var(--site-footer-text);
   --site-promo-light: var(--terra-highlight);
   --terra-pagination-border: #cfc7c0;
+  --site-cta: var(--terra-cta);
+  --site-cta-hover: var(--terra-cta-hover);
+  --site-cta-content: #fff;
+  --site-error: var(--terra-error);
+  --site-description: var(--terra-description);
+  --site-pagination-border: var(--terra-pagination-border);
+  --site-placeholder: var(--terra-placeholder);
   --site-brand: #b33a08;
   --site-primary: #b33a08;
   --site-primary-content: #ffffff;

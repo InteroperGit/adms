@@ -1,6 +1,13 @@
 /* Light defaults also apply when JavaScript is unavailable. */
 :root {
   color-scheme: light;
+  --site-cta: var(--site-primary);
+  --site-cta-hover: color-mix(in srgb, var(--site-primary) 85%, #000);
+  --site-cta-content: var(--site-primary-content);
+  --site-error: var(--color-error);
+  --site-description: var(--site-muted);
+  --site-pagination-border: var(--site-control-border);
+  --site-placeholder: var(--site-base-200);
   --site-brand: #ea580c;
   --site-primary: #b2380a;
   --site-primary-content: #ffffff;

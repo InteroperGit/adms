@@ -23,7 +23,7 @@ it.each([
   ["<b>accent", false],
   ["<b><b>nested</b></b>", false],
   ["<i>other</i>", false],
-  ["<b>one</b><b>two</b>", false],
+  ["<b>one</b><b>two</b>", true],
 ])("validates heading markup: %s", (heading, valid) => {
   expect(
     introductionSchema.safeParse({ ...fixture.introduction, heading }).success,

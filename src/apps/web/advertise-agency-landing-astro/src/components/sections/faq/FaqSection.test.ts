@@ -69,7 +69,7 @@ it("shows draft answers and the notice in explicit demo mode", async () => {
     "TEST_DEMONOTICE",
   );
   expect(body.querySelector(".faq-inquiry a")).toHaveClass(
-    "site-button--primary",
+    "site-button--cta",
     "site-button--lg",
   );
   expect(body.querySelector(".faq-inquiry a")).toHaveAttribute(

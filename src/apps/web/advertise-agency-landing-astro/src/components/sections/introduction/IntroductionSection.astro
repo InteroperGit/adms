@@ -1,12 +1,11 @@
 ---
 // Introduce the agency and provide independent service actions.
+import Heading from "@/components/ui/Heading.astro";
 import Button from "@/components/ui/Button.astro";
 import IntroductionLocation from "./IntroductionLocation.astro";
 import IntroductionCardGrid from "./IntroductionCardGrid.astro";
 import Section from "@/components/ui/Section.astro";
 import { introduction as content } from "@/content/introduction";
-
-const heading = content.heading.split(/<b>|<\/b>/);
 ---
 
 <Section
@@ -21,15 +20,18 @@ const heading = content.heading.split(/<b>|<\/b>/);
       <IntroductionLocation location={content.location} />
       <h1
         id="introduction-heading"
-        class="introduction-heading"
+        class="text-section-heading-h1"
       >
-        {heading[0]}
-        {heading.length > 1 && <span>{heading[1]}</span>}
-        {heading[2]}
+        <Heading text={content.heading} />
       </h1>
       <p class="introduction-summary">{content.summary}</p>
       <div class="introduction-actions">
-        <Button href={content.action.href}>{content.action.label}</Button>
+        <Button
+          href={content.action.href}
+          variant="cta"
+        >
+          {content.action.label}
+        </Button>
         <Button
           href="/#services"
           variant="outline"
@@ -60,19 +62,6 @@ const heading = content.heading.split(/<b>|<\/b>/);
   .introduction-copy {
     min-width: 0;
     overflow-wrap: anywhere;
-  }
-  /* Use the theme display face and muted heading color. */
-  .introduction-heading {
-    color: var(--site-muted);
-    font-family: var(--typography-tile-title-font-family);
-    font-size: clamp(2.5rem, 5.5vw, 5rem);
-    font-weight: var(--typography-tile-title-font-weight);
-    line-height: 1;
-    text-transform: var(--typography-tile-title-text-transform);
-  }
-  /* Preserve the heading weight while highlighting the authored phrase. */
-  .introduction-heading span {
-    color: var(--site-display-accent);
   }
   /* Keep the supporting copy readable. */
   .introduction-summary {

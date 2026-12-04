@@ -7,7 +7,7 @@ import type { HTMLAttributes } from "astro/types";
 
 // The href property selects which native element callers may configure.
 type StyleProps = {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "link";
+  variant?: "primary" | "cta" | "secondary" | "outline" | "ghost" | "link";
   size?: "sm" | "md" | "lg";
   class?: string;
 };
@@ -40,6 +40,7 @@ const {
 const baseClasses = "site-button";
 const variantClasses = {
   primary: "site-button--primary",
+  cta: "site-button--cta",
   secondary: "site-button--secondary",
   outline: "site-button--outline",
   ghost: "site-button--ghost",
@@ -106,6 +107,19 @@ const combinedClasses = [
     color: var(--color-primary-content);
   }
 
+  /* Keep the CTA usable in themes without a dedicated override. */
+  .site-button--cta {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  /* Use theme CTA colors only when the action is available. */
+  .site-button--cta:not(:disabled) {
+    background: var(--site-cta);
+    border-color: var(--site-cta);
+    color: var(--site-cta-content);
+  }
+
   /* Apply the secondary theme to alternate actions. */
   .site-button--secondary {
     background: var(--color-secondary);
@@ -155,6 +169,12 @@ const combinedClasses = [
     .site-button--primary:hover,
     .site-button--secondary:hover {
       filter: brightness(0.9);
+    }
+
+    /* Keep CTA hover colors consistent with the active theme. */
+    .site-button--cta:not(:disabled):hover {
+      background: var(--site-cta-hover);
+      border-color: var(--site-cta-hover);
     }
 
     /* Highlight quiet actions on hover. */

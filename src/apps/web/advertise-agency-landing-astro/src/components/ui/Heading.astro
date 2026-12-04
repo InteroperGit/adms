@@ -1,0 +1,11 @@
+---
+// Render validated heading text without interpreting authored HTML.
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(<b>[^<>]*<\/b>)/);
+---
+
+{parts.map((part) =>
+  part.startsWith("<b>") ? <span>{part.slice(3, -4)}</span> : part,
+)}

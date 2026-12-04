@@ -7,7 +7,7 @@ html {
 @layer base {
   /* Set the document's shared type and text color. */
   body {
-    font-family: var(--font-sans);
+    font-family: var(--font-family-body);
     line-height: var(--site-body-leading);
     color: var(--color-base-content);
   }

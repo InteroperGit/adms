@@ -18,7 +18,7 @@ it("defaults to a native primary medium button with slot content", async () => {
   expect(body.querySelector("a")).toBeNull();
 });
 
-it.each(["primary", "secondary", "outline", "ghost", "link"])(
+it.each(["primary", "cta", "secondary", "outline", "ghost", "link"])(
   "supports the %s variant and link attributes",
   async (variant) => {
     const body = await render(
@@ -94,6 +94,13 @@ it("renders an anchor with href and accessible label", async () => {
   expect(link).toHaveAttribute("href", "/contact");
   expect(link).toHaveAttribute("aria-label", "Contact");
   expect(link).toHaveTextContent("Contact");
+});
+
+it("selects the button variant independently of its destination", async () => {
+  const body = await render(Button, { href: "/#order-inquiry" });
+  const link = body.querySelector("a");
+  expect(link).toHaveClass("site-button--primary");
+  expect(link).not.toHaveClass("site-button--cta");
 });
 
 it("keeps native anchor and button props type-safe", () => {

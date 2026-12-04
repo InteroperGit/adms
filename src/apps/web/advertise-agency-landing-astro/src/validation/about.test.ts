@@ -7,7 +7,7 @@ import { aboutSchema } from "./about";
 
 it("enforces the about content contract", () => {
   const content = { ...fixture, stats: company.stats };
-  expectContentContract(aboutSchema, content);
+  expectContentContract(aboutSchema, content, ["introduction"]);
   expect(aboutSchema.parse(content)).toEqual(content);
 });
 

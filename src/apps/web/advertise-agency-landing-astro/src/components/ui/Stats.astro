@@ -47,16 +47,17 @@ const { items, class: className, ...attributes } = Astro.props;
   /* Lead each statistic with its supplied brand-colored value. */
   .stat-list dd {
     order: -1;
-    font-size: 2rem;
+    font-family: var(--font-family-heading);
+    font-size: clamp(2.5rem, 7.5vw, 6rem);
     line-height: 1.2;
     font-weight: 700;
-    color: var(--color-brand);
+    color: var(--site-display-accent);
     margin-bottom: 0.5rem;
     overflow-wrap: anywhere;
   }
 
   /* Stack statistics when three readable columns no longer fit. */
-  @media (max-width: 35rem) {
+  @media (--viewport-mobile) {
     /* Give each statistic the complete narrow-screen width. */
     .stat-list {
       grid-template-columns: 1fr;

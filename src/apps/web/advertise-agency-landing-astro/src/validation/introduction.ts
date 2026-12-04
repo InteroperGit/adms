@@ -1,15 +1,12 @@
 import { z } from "astro/zod";
 import type { IntroductionContent } from "../types/introduction";
-import { text } from "./shared";
+import { formattedText, text } from "./shared";
 import { servicePromoCardSchema } from "./servicePromoCard";
 import type { AssertContract, SameContract } from "./shared";
 
 export const introductionSchema = z
   .object({
-    heading: text.refine(
-      (value) => /^[^<>]*(?:<b>[^<>]*[^\s<>][^<>]*<\/b>[^<>]*)?$/.test(value),
-      "Heading may contain one nonempty <b> element",
-    ),
+    heading: formattedText,
     summary: text,
     location: text,
     copyApproved: z.boolean(),

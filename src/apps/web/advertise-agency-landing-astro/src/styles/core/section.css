@@ -1,0 +1,30 @@
+/* Shared heading roles for introductions and section copy. */
+.text-section-label {
+  color: var(--site-display-accent);
+  font-family: var(--font-family-heading);
+  font-size: var(--section-label-size);
+  font-weight: var(--section-label-weight);
+  text-transform: var(--section-label-transform);
+}
+
+.text-section-heading-h1,
+.text-section-heading-h2 {
+  color: var(--section-heading-color);
+  font-family: var(--typography-tile-title-font-family);
+  font-weight: var(--typography-tile-title-font-weight);
+  line-height: var(--section-heading-leading);
+  text-transform: var(--typography-tile-title-text-transform);
+  white-space: pre-line;
+}
+
+.text-section-heading-h1 {
+  font-size: var(--section-heading-h1-size);
+}
+
+.text-section-heading-h2 {
+  font-size: var(--section-heading-h2-size);
+}
+
+:is(.text-section-heading-h1, .text-section-heading-h2) span {
+  color: var(--site-display-accent);
+}

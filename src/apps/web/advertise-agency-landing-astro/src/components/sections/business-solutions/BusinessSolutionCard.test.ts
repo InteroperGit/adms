@@ -27,7 +27,7 @@ it("renders the labelled solution and its inquiry action", async () => {
   expect(article).toHaveAttribute("aria-labelledby", heading.id);
   expect(action).toHaveAccessibleName(item.inquiry.label);
   expect(action).toHaveAttribute("href", item.inquiry.href);
-  expect(action).toHaveClass("site-button--primary", "site-button--md");
+  expect(action).toHaveClass("site-button--cta", "site-button--md");
 });
 
 it("requires name and evidence for customer attribution", async () => {

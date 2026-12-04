@@ -3,6 +3,11 @@ import { z } from "astro/zod";
 export const text = z
   .string()
   .refine((value) => value.trim().length > 0, "Must not be blank");
+export const formattedText = text.refine(
+  (value) => /^(?:[^<>]|<b>[^<>]*[^\s<>][^<>]*<\/b>)*$/.test(value),
+  "Heading may contain nonempty <b> elements",
+);
+
 export const id = z.number().int().positive();
 export const mediaSource = text.refine((value) => {
   if (value.startsWith("/") && !value.startsWith("//")) {

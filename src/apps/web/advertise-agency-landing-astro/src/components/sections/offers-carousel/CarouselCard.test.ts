@@ -45,7 +45,7 @@ it("renders the image and link without an extra caption plate", async () => {
   );
   expect(card?.querySelector("a.offers-track-link")).toHaveClass(
     "site-button",
-    "site-button--primary",
+    "site-button--cta",
   );
 });
 
