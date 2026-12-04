@@ -1,0 +1,321 @@
+---
+// Render the currently unavailable callback request in its own dialog.
+import { orderInquiry } from "@/content/orderInquiry";
+import { X } from "@lucide/astro";
+import Link from "@/components/ui/Link.astro";
+
+const privacyPhrase = "политикой конфиденциальности";
+const callbackConsentLabel = orderInquiry.consent.label.replace(
+  privacyPhrase,
+  "",
+);
+---
+
+<dialog
+  id="callback-dialog"
+  class="callback-dialog"
+  aria-labelledby="callback-title"
+>
+  <section data-callback-form>
+    <button
+      type="button"
+      class="callback-close"
+      data-callback-close
+      aria-label="Закрыть форму"
+    >
+      <X
+        size={24}
+        aria-hidden="true"
+      />
+    </button>
+    <h2 id="callback-title">Обратный звонок</h2>
+    <p>{orderInquiry.feedback.unavailable}</p>
+    <form>
+      <fieldset>
+        <label for="callback-name">Имя</label>
+        <input
+          id="callback-name"
+          name="name"
+          autocomplete="name"
+          required
+        />
+        <label for="callback-phone">Телефон</label>
+        <input
+          id="callback-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          required
+        />
+        <div class="callback-consent">
+          <input
+            type="checkbox"
+            id="callback-consent"
+            name="consent"
+            required
+            aria-labelledby="callback-consent-text"
+          />
+          <span id="callback-consent-text">
+            <label for="callback-consent">{callbackConsentLabel}</label>
+            <Link
+              class="callback-consent-policy"
+              href="/privacy-policy"
+            >
+              {privacyPhrase}
+            </Link>
+          </span>
+        </div>
+      </fieldset>
+      <button
+        class="callback-submit"
+        type="submit"
+        disabled
+      >
+        Отправить
+      </button>
+    </form>
+  </section>
+</dialog>
+
+<style>
+  /* Keep focus visible within the dialog. */
+  dialog :global(a:focus-visible),
+  dialog button:focus-visible,
+  dialog input:focus-visible {
+    outline: var(--site-focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Position desktop choices beside the opener using its measured anchor. */
+  dialog {
+    position: fixed;
+    z-index: 50;
+    inset: auto 1rem auto auto;
+    width: min(24rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(80dvh, 42rem);
+    margin: 0;
+    padding: 1.25rem;
+    overflow: auto;
+    border: 1px solid var(--site-control-border);
+    border-radius: var(--radius-field);
+    color: var(--color-base-content);
+    background: var(--color-base-100);
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Give each panel title a compact heading scale. */
+  [data-callback-form] h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  /* Keep actions easy to scan and large enough for touch input. */
+  [data-callback-form] > button,
+  [data-callback-form] form > button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem;
+    border: 0;
+    border-top: 1px solid var(--color-base-300);
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+    font-size: 1.125rem;
+  }
+
+  [data-callback-form] > button:hover,
+  [data-callback-form] form > button:hover {
+    color: var(--color-secondary-content);
+    background: var(--color-secondary);
+  }
+
+  /* Group callback labels, fields and action in a readable form flow. */
+  [data-callback-form] form {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* Keep editable callback fields aligned without a fieldset frame. */
+  [data-callback-form] fieldset {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Keep callback inputs large enough and allow their labels to wrap. */
+  [data-callback-form] input:not([type="checkbox"]) {
+    min-width: 0;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-base-content);
+    border-radius: var(--radius-field);
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+  }
+
+  /* Keep the callback request in its own full-screen modal surface. */
+  #callback-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem
+      max(1rem, env(safe-area-inset-bottom));
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: color-mix(in srgb, var(--color-base-content) 35%, transparent);
+    transform: none;
+  }
+
+  /* Center the form within the full-screen overlay and preserve edge space. */
+  #callback-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  /* Separate the form from the dimmed page with a readable, padded surface. */
+  #callback-dialog [data-callback-form] {
+    position: relative;
+    width: min(100%, 32rem);
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-field);
+    background: var(--color-base-100);
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Set the callback heading apart from the form fields. */
+  #callback-dialog #callback-title {
+    margin: 0 0 1rem;
+    padding-inline-end: 2.75rem;
+    padding-block-end: 0.75rem;
+    border-bottom: 2px solid
+      color-mix(in srgb, var(--color-primary) 38%, transparent);
+    color: var(--color-primary);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* Present the unavailable notice as a distinct, readable status. */
+  #callback-dialog [data-callback-form] > p {
+    margin: 0 0 1rem;
+    padding: 0.75rem;
+    border-inline-start: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-field) var(--radius-field) 0;
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 10%,
+      var(--color-base-100)
+    );
+    color: var(--color-base-content);
+    font-weight: 600;
+  }
+
+  /* Keep the icon-only dismissal target at the form's upper-right corner. */
+  #callback-dialog .callback-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    color: var(--color-base-content);
+    background: transparent;
+  }
+
+  #callback-dialog .callback-close:hover {
+    color: var(--color-primary);
+    background: transparent;
+  }
+
+  #callback-dialog .callback-close:hover svg {
+    stroke-width: 2.5;
+  }
+
+  /* Keep deferred submission prominent while retaining its disabled state. */
+  #callback-dialog .callback-submit:disabled {
+    justify-content: center;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-field);
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  /* Align the consent check with its wrapped text. */
+  .callback-consent {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  /* Keep the linked policy phrase inline with the consent sentence. */
+  #callback-consent-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep only the checkbox's lead-in text inside its native label. */
+  #callback-consent-text label {
+    display: inline;
+  }
+
+  /* Keep the policy destination recognizable in every link state. */
+  #callback-consent-text :global(.callback-consent-policy) {
+    font-weight: 600;
+  }
+
+  /* Keep the checkbox itself a comfortable pointer target. */
+  .callback-consent input {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+
+  /* Preserve the shared mobile dialog behavior. */
+  @media (--viewport-mobile) {
+    dialog {
+      inset: auto 0 0;
+      width: 100%;
+      height: auto;
+      max-height: 70dvh;
+      padding: 0.25rem 1rem 0.25rem;
+      border: 0;
+      border-radius: 0.5rem 0.5rem 0 0;
+      transform: translateY(100%);
+      transition: transform 180ms ease;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0);
+    }
+  }
+
+  /* Respect reduced motion in the mobile layout. */
+  @media (prefers-reduced-motion: reduce) {
+    dialog {
+      transition: none;
+    }
+  }
+</style>
