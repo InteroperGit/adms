@@ -30,11 +30,13 @@ export type {
   OrderingProcessContent,
   OrderingProcessStep,
 } from "./orderingProcess";
+export type { IntroductionContent } from "./introduction";
 export type {
-  IntroductionContent,
-  IntroductionPhoto,
-  IntroductionFocalPoint,
-} from "./introduction";
+  CardGridColumns,
+  CardHeadingLevel,
+  CardTitleSize,
+  ServicePromoCardContent,
+} from "./servicePromoCard";
 export type {
   Service,
   ServiceImage,

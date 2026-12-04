@@ -1,14 +1,12 @@
 ---
-// Lead the homepage with service heading, location and inquiry action.
-// A configured photo is optional; no missing-photo column is reserved.
-// Keep photo crop data in the renderer.
-
+// Introduce the agency and provide independent service actions.
 import Button from "@/components/ui/Button.astro";
+import IntroductionLocation from "./IntroductionLocation.astro";
+import IntroductionCardGrid from "./IntroductionCardGrid.astro";
 import Section from "@/components/ui/Section.astro";
 import { introduction as content } from "@/content/introduction";
-import IntroductionPhoto from "./IntroductionPhoto.astro";
 
-const photo = content.photo;
+const heading = content.heading.split(/<b>|<\/b>/);
 ---
 
 <Section
@@ -18,92 +16,82 @@ const photo = content.photo;
   container={false}
   aria-labelledby="introduction-heading"
 >
-  <div
-    class:list={["site-container introduction-layout", { "has-photo": photo }]}
-  >
+  <div class="site-container introduction-layout">
     <div class="introduction-copy">
+      <IntroductionLocation location={content.location} />
       <h1
         id="introduction-heading"
         class="introduction-heading"
       >
-        {content.heading}
+        {heading[0]}
+        {heading.length > 1 && <span>{heading[1]}</span>}
+        {heading[2]}
       </h1>
       <p class="introduction-summary">{content.summary}</p>
-      <p class="introduction-location">{content.location}</p>
-      <Button
-        href={content.action.href}
-        class="introduction-action"
-      >
-        {content.action.label}
-      </Button>
+      <div class="introduction-actions">
+        <Button href={content.action.href}>{content.action.label}</Button>
+        <Button
+          href="/#services"
+          variant="outline"
+        >
+          {content.servicesLabel}
+        </Button>
+      </div>
     </div>
-    {/* Render image space only when the optional photo exists. */}
-    {photo && <IntroductionPhoto photo={photo} />}
+    <IntroductionCardGrid
+      cards={content.cards}
+      columns={content.cardColumns}
+    />
   </div>
 </Section>
 
 <style>
-  /* Lead with service lettering on the existing solid brand surface. */
+  /* Align the introduction with the site shell. */
   .introduction {
-    background: var(--color-base-100);
+    background: var(--site-base-100);
   }
-
-  /* Share header alignment and let text determine section height. */
+  /* Stack content before cards until the desktop layout fits. */
   .introduction-layout {
     display: grid;
-    gap: clamp(2rem, 4vw, 3rem);
+    gap: 3rem;
     align-items: center;
   }
-
-  /* Keep draft copy readable without reserving a missing photograph. */
+  /* Allow long authored text to wrap. */
   .introduction-copy {
     min-width: 0;
-    max-width: 60rem;
     overflow-wrap: anywhere;
   }
-
-  /* Use the full service heading as one strong typographic anchor. */
+  /* Use the theme display face and muted heading color. */
   .introduction-heading {
-    max-width: 26ch;
-    font-size: clamp(2rem, 3.5vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.15;
-    text-wrap: balance;
+    color: var(--site-muted);
+    font-family: var(--typography-tile-title-font-family);
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    font-weight: var(--typography-tile-title-font-weight);
+    line-height: 1;
+    text-transform: var(--typography-tile-title-text-transform);
   }
-
-  /* Separate the concise service explanation from the display heading. */
+  /* Preserve the heading weight while highlighting the authored phrase. */
+  .introduction-heading span {
+    color: var(--site-display-accent);
+  }
+  /* Keep the supporting copy readable. */
   .introduction-summary {
     max-width: 48ch;
     margin-top: 1.5rem;
-    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    font-size: 1.125rem;
   }
-
-  /* State the supplied service area without inventing wider coverage. */
-  .introduction-location {
-    margin-top: 0.75rem;
-    color: var(--site-muted);
-  }
-
-  /* Allow the native inquiry action to wrap at enlarged text sizes. */
-  .introduction-copy .introduction-action {
-    max-width: 100%;
-    height: auto;
-    min-height: 3rem;
+  /* Allow both actions to wrap at enlarged text sizes. */
+  .introduction-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 2rem;
-    padding-block: 0.75rem;
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
-
-  /* Put supplied work alongside service lettering on larger screens. */
+  /* Place the cards alongside the introduction on desktop. */
   @media (--viewport-desktop) {
-    /* Both columns can shrink without forcing long copy off-screen. */
-    .introduction-layout.has-photo {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    /* Give the cards more room while keeping the copy flexible. */
+    .introduction-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     }
-  }
-
-  /* Stack the photo below copy and use its inspected narrow crop. */
-  @media (--viewport-below-desktop) {
   }
 </style>

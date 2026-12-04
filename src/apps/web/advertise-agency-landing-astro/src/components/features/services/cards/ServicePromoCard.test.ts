@@ -43,4 +43,36 @@ it("omits optional artwork and actions", async () => {
     variant: "neutral",
   });
   expect(body.querySelector("img, a, ul")).toBeNull();
+  expect(getByRole(body, "heading")).toHaveClass("title--medium");
+});
+
+it.each(["small", "medium", "large"] as const)(
+  "renders the %s title size",
+  async (titleSize) => {
+    const body = await render(ServicePromoCard, {
+      title: "Service",
+      titleSize,
+      description: "Description",
+      variant: "neutral",
+    });
+    expect(getByRole(body, "heading")).toHaveClass(`title--${titleSize}`);
+  },
+);
+
+it("renders a card link alongside independent actions", async () => {
+  const body = await render(ServicePromoCard, {
+    title: "Service",
+    description: "Description",
+    variant: "neutral",
+    href: "/#order-inquiry",
+    action: { label: "Details", href: "/details" },
+  });
+  expect(getByRole(body, "link", { name: "Service" })).toHaveAttribute(
+    "href",
+    "/#order-inquiry",
+  );
+  expect(getByRole(body, "link", { name: "Details" })).toHaveAttribute(
+    "href",
+    "/details",
+  );
 });

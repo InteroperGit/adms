@@ -1,8 +1,13 @@
 ---
 // Render independent service actions on a theme-aware promotional surface.
 // Destinations and decorative image URLs are supplied by validated content.
+import type { CardTitleSize } from "@/types/servicePromoCard";
+
 export interface Props {
   title: string;
+  headingLevel?: 2 | 3 | 4;
+  titleSize?: CardTitleSize;
+  href?: string;
   description: string;
   variant: "dark" | "light" | "accent" | "neutral";
   image?: string;
@@ -13,6 +18,9 @@ export interface Props {
 
 const {
   title,
+  headingLevel = 3,
+  titleSize = "medium",
+  href,
   description,
   variant,
   image,
@@ -24,6 +32,13 @@ const {
 
 {/* The surface is deliberately not itself a link. */}
 <article class:list={["card", `card--${variant}`, { "card--glow": glow }]}>
+  {href?.trim() && (
+    <a
+      class="card-link"
+      href={href}
+      aria-label={title}
+    ></a>
+  )}
   {image && (
     <img
       class="decoration"
@@ -33,7 +48,13 @@ const {
     />
   )}
   <div class="content">
-    <h3 class="title">{title}</h3>
+    {headingLevel === 2 ? (
+      <h2 class:list={["title", `title--${titleSize}`]}>{title}</h2>
+    ) : headingLevel === 4 ? (
+      <h4 class:list={["title", `title--${titleSize}`]}>{title}</h4>
+    ) : (
+      <h3 class:list={["title", `title--${titleSize}`]}>{title}</h3>
+    )}
     <p class="description">{description}</p>
     {tags.length > 0 && (
       <ul class="tags">
@@ -123,15 +144,39 @@ const {
     width: 100%;
   }
 
+  .card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .card-link:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -4px;
+  }
+
   /* Use the active theme's display typography. */
   .title {
     margin: 0;
     font-family: var(--typography-tile-title-font-family);
-    font-size: var(--typography-tile-title-font-size);
+    font-size: var(--card-title-size);
     font-weight: var(--typography-tile-title-font-weight);
     line-height: var(--typography-tile-title-line-height);
     text-transform: var(--typography-tile-title-text-transform);
     transition: text-shadow 180ms ease;
+  }
+
+  .title--small {
+    --card-title-size: var(--typography-card-title-small);
+  }
+
+  .title--medium {
+    --card-title-size: var(--typography-card-title-medium);
+  }
+
+  .title--large {
+    --card-title-size: var(--typography-card-title-large);
   }
 
   /* Preserve the neon treatment before interaction. */
@@ -161,6 +206,8 @@ const {
   /* Keep text tags and links visually consistent. */
   .tag,
   .action {
+    position: relative;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;

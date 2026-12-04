@@ -1,18 +1,24 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import { expect, it } from "vitest";
-import { getByRole } from "@testing-library/dom";
+import { getByRole, getAllByRole } from "@testing-library/dom";
 import Component from "./IntroductionSection.astro";
 import { render } from "../../../../tests/helpers/render";
 
-it("renders heading, location, action and optional photo", async () => {
+it("renders cards without actions when labels are absent", async () => {
   const body = await render(Component, {});
-  expect(Component).toBeDefined();
   expect(getByRole(body, "heading", { level: 1 })).toBeInTheDocument();
-  expect(body.querySelector(".introduction-summary")).toBeInTheDocument();
-  expect(body.querySelector(".introduction-location")).toBeInTheDocument();
-  expect(getByRole(body, "link")).toHaveAttribute("href");
-  expect(body.querySelector(".introduction-photo img")).toHaveAttribute(
-    "alt",
-    "TEST_ALT",
-  );
+  expect(getAllByRole(body, "link")).toHaveLength(5);
+  expect(getAllByRole(body, "article")).toHaveLength(3);
+  for (const article of getAllByRole(body, "article")) {
+    expect(article.querySelector("a.card-link")).toHaveAttribute(
+      "href",
+      "/#order-inquiry",
+    );
+  }
+  const images = body.querySelectorAll("article img");
+  expect(images).toHaveLength(2);
+  expect(images[0]).toHaveAttribute("src", "/icons/services/letter-a.svg");
+  expect(images[1]).toHaveAttribute("src", "/icons/services/approved.svg");
+  expect(images[0]).toHaveAttribute("alt", "");
+  expect(images[1]).toHaveAttribute("alt", "");
 });

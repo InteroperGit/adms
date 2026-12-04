@@ -6,6 +6,7 @@
   --site-primary-content: #ffffff;
   --site-secondary: #526170;
   --site-secondary-content: #ffffff;
+  --site-display-accent: var(--site-accent);
   --site-accent: #9a3412;
   --site-accent-content: #ffffff;
   --site-neutral: #18222d;

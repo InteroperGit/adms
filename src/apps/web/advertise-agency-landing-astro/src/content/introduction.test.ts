@@ -11,17 +11,7 @@ afterEach(() => {
 it("exports authored introduction copy and photo values", () => {
   expect(introduction.heading).toBe(fixture.heading);
   expect(introduction.action).toEqual(fixture.action);
-  expect(introduction.photo).toEqual(fixture.photo);
-});
-
-it("accepts an absent photo", async () => {
-  vi.resetModules();
-  vi.doMock("@site-data/site/content/introduction.json", () => ({
-    default: { ...fixture, photo: null },
-  }));
-
-  const parsed = await import("./introduction");
-  expect(parsed.introduction.photo).toBeNull();
+  expect(introduction.cards).toEqual(fixture.cards);
 });
 
 it("rejects an unsupported action at the export boundary", async () => {

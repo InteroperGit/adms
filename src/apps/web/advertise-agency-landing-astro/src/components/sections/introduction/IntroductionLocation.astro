@@ -1,0 +1,25 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import { MapPin } from "@lucide/astro";
+
+interface Props {
+  location: string;
+}
+const { location } = Astro.props;
+---
+
+<p class="location">
+  <Badge>
+    <MapPin
+      size={14}
+      aria-hidden="true"
+    />
+    {location}
+  </Badge>
+</p>
+
+<style>
+  .location {
+    margin-bottom: 1.5rem;
+  }
+</style>

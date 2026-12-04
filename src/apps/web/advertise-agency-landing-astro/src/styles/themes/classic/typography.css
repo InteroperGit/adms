@@ -67,6 +67,9 @@
   --typography-tile-title-font-family: var(--font-sans);
   --typography-tile-title-text-transform: inherit;
   --typography-tile-title-font-size: var(--site-heading-size);
+  --typography-card-title-small: var(--site-h3-size);
+  --typography-card-title-medium: var(--typography-tile-title-font-size);
+  --typography-card-title-large: var(--site-h1-size);
   --typography-tile-title-font-weight: var(--site-heading-weight);
   --typography-tile-title-line-height: inherit;
   --typography-subtitle-font-family: var(--font-sans);

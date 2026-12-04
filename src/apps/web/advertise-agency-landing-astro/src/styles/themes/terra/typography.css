@@ -92,6 +92,9 @@
   --typography-tile-title-font-family: var(--terra-display);
   --typography-tile-title-text-transform: uppercase;
   --typography-tile-title-font-size: 3rem;
+  --typography-card-title-small: 2rem;
+  --typography-card-title-medium: var(--typography-tile-title-font-size);
+  --typography-card-title-large: 4rem;
   --typography-tile-title-font-weight: 700;
   --typography-tile-title-line-height: 1.02;
   --typography-subtitle-font-family: var(--terra-display);
@@ -130,6 +133,8 @@
     --typography-note-medium-font-size: 0.8125rem;
     --typography-section-title-font-size: 3.25rem;
     --typography-tile-title-font-size: 2.125rem;
+    --typography-card-title-small: 1.5rem;
+    --typography-card-title-large: 2.75rem;
     --typography-subtitle-font-size: 1.125rem;
     --typography-subtitle-large-font-size: 1.125rem;
     --typography-menu-font-size: 1.375rem;

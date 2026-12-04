@@ -1,29 +1,15 @@
-export interface IntroductionFocalPoint {
-  x: number;
-  y: number;
-}
-
-export interface IntroductionPhoto {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  source: string;
-  projectContext: string;
-  publicationPermission: string;
-  approved: boolean;
-  desktopFocalPoint: IntroductionFocalPoint;
-  mobileFocalPoint: IntroductionFocalPoint;
-}
+import type {
+  CardGridColumns,
+  ServicePromoCardContent,
+} from "./servicePromoCard";
 
 export interface IntroductionContent {
   heading: string;
   summary: string;
   location: string;
   copyApproved: boolean;
-  action: {
-    label: string;
-    href: "/#order-inquiry";
-  };
-  photo: IntroductionPhoto | null;
+  action: { label: string; href: "/#order-inquiry" };
+  servicesLabel: string;
+  cardColumns: CardGridColumns;
+  cards: ServicePromoCardContent[];
 }

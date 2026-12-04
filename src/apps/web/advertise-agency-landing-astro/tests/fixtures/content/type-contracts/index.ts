@@ -82,15 +82,6 @@ import type * as introduction from "@/types/introduction";
 export type IntroductionContent = AssertContract<
   SameContract<Public.IntroductionContent, introduction.IntroductionContent>
 >;
-export type IntroductionPhoto = AssertContract<
-  SameContract<Public.IntroductionPhoto, introduction.IntroductionPhoto>
->;
-export type IntroductionFocalPoint = AssertContract<
-  SameContract<
-    Public.IntroductionFocalPoint,
-    introduction.IntroductionFocalPoint
-  >
->;
 import type * as services from "@/types/services";
 export type Service = AssertContract<
   SameContract<Public.Service, services.Service>

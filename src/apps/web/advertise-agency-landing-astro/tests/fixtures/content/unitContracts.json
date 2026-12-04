@@ -8,24 +8,27 @@
       "label": "TEST_LABEL",
       "href": "/#order-inquiry"
     },
-    "photo": {
-      "src": "https://example.test/test-asset",
-      "alt": "TEST_ALT",
-      "width": 1,
-      "height": 1,
-      "source": "TEST_SOURCE",
-      "projectContext": "TEST_PROJECTCONTEXT",
-      "publicationPermission": "TEST_PUBLICATIONPERMISSION",
-      "approved": false,
-      "desktopFocalPoint": {
-        "x": 1,
-        "y": 1
+    "servicesLabel": "TEST_SERVICES",
+    "cards": [
+      {
+        "title": "TEST_TITLE",
+        "description": "TEST_DESCRIPTION",
+        "variant": "dark",
+        "height": 2
       },
-      "mobileFocalPoint": {
-        "x": 1,
-        "y": 1
+      {
+        "title": "TEST_TITLE",
+        "description": "TEST_DESCRIPTION",
+        "variant": "light"
+      },
+      {
+        "title": "TEST_TITLE",
+        "description": "TEST_DESCRIPTION",
+        "variant": "accent",
+        "glow": true
       }
-    }
+    ],
+    "cardColumns": 2
   },
   "offers": {
     "enabled": false,

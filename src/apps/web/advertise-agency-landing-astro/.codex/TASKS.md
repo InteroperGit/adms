@@ -43,6 +43,8 @@ verification.
 
 ## Recent completed work
 
+- [356 - Introduction](../docs/codex/tasks/fixed/2026/12/04/356-redesign-introduction-section.md): archived at user request; full verification and visual acceptance remain open.
+
 - [355 - Переиспользуемые карточки услуг](../docs/codex/tasks/fixed/2026/12/04/355-reusable-service-cards.md): перенесена по запросу; полная проверка и визуальная приёмка остаются открыты.
 
 - [354 - CarouselStatus](../docs/codex/tasks/fixed/2026/12/04/354-carousel-status.md): archived at user request; full verification, ring acceptance and 44px position targets remain open.

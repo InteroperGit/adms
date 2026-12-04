@@ -1,37 +1,15 @@
 import { z } from "astro/zod";
-import type {
-  IntroductionContent,
-  IntroductionFocalPoint,
-  IntroductionPhoto,
-} from "../types/introduction";
-import { mediaSource, text } from "./shared";
+import type { IntroductionContent } from "../types/introduction";
+import { text } from "./shared";
+import { servicePromoCardSchema } from "./servicePromoCard";
 import type { AssertContract, SameContract } from "./shared";
-
-const focalPoint = z
-  .object({
-    x: z.number().min(0).max(100),
-    y: z.number().min(0).max(100),
-  })
-  .strict();
-
-const photo = z
-  .object({
-    src: mediaSource,
-    alt: text,
-    width: z.number().int().positive(),
-    height: z.number().int().positive(),
-    source: text,
-    projectContext: text,
-    publicationPermission: text,
-    approved: z.boolean(),
-    desktopFocalPoint: focalPoint,
-    mobileFocalPoint: focalPoint,
-  })
-  .strict();
 
 export const introductionSchema = z
   .object({
-    heading: text,
+    heading: text.refine(
+      (value) => /^[^<>]*(?:<b>[^<>]*[^\s<>][^<>]*<\/b>[^<>]*)?$/.test(value),
+      "Heading may contain one nonempty <b> element",
+    ),
     summary: text,
     location: text,
     copyApproved: z.boolean(),
@@ -41,18 +19,20 @@ export const introductionSchema = z
         href: z.literal("/#order-inquiry"),
       })
       .strict(),
-    photo: photo.nullable(),
+    servicesLabel: text,
+    cardColumns: z.union([z.literal(2), z.literal(3)]),
+    cards: z.array(servicePromoCardSchema).min(1),
   })
-  .strict();
+  .strict()
+  .refine(
+    (value) =>
+      value.cards.every((card) => (card.width ?? 1) <= value.cardColumns),
+    {
+      path: ["cards"],
+      message: "Card width must not exceed the number of columns",
+    },
+  );
 
 export type IntroductionSchemaContract = AssertContract<
   SameContract<z.output<typeof introductionSchema>, IntroductionContent>
->;
-
-export type IntroductionPhotoSchemaContract = AssertContract<
-  SameContract<z.output<typeof photo>, IntroductionPhoto>
->;
-
-export type IntroductionFocalPointSchemaContract = AssertContract<
-  SameContract<z.output<typeof focalPoint>, IntroductionFocalPoint>
 >;
