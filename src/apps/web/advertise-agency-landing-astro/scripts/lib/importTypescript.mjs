@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import ts from "typescript";
-import { contentPaths } from "../../src/content/contentPaths.mjs";
+import { contentPaths } from "../../src/content/loaders/contentPaths.mjs";
 
 const modules = new Map();
 export async function moduleURL(path) {

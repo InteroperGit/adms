@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import Component from "./GuidanceCard.astro";
 // prettier-ignore
 import { productionAndGuaranteesContent } from
-  "@/content/productionAndGuarantees";
+  "@/content/sections/productionAndGuarantees";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders a guarantee card with a decorative icon", async () => {

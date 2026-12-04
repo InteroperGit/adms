@@ -42,7 +42,7 @@ dimensions, permission or delivery. Review those separately.
 
 ## Restricted article authoring
 
-Use the [MDX compiler](../../../src/content/mdxBlocks.mjs) and
+Use the [MDX compiler](../../../src/content/loaders/mdxBlocks.mjs) and
 [block schema](../../../src/validation/contentBlocks.ts) as the authoritative
 syntax and component allowlist. Treat authored MDX as restricted data: reject
 executable expressions, imports/exports, arbitrary HTML/JSX and unsupported

@@ -10,7 +10,7 @@ import {
 import {
   getContentPaths,
   resolveContentPath,
-} from "../src/content/contentPaths.mjs";
+} from "../src/content/loaders/contentPaths.mjs";
 
 const root = resolve("output/playwright/content");
 const sourcePaths = getContentPaths();

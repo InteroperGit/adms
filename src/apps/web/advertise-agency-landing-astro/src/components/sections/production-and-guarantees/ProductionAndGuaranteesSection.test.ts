@@ -5,7 +5,7 @@ import Component from "./ProductionAndGuaranteesSection.astro";
 import { render } from "../../../../tests/helpers/render";
 // prettier-ignore
 import { productionAndGuaranteesContent } from
-  "@/content/productionAndGuarantees";
+  "@/content/sections/productionAndGuarantees";
 
 const approval = vi.hoisted(() => ({
   enabled: false,
@@ -18,50 +18,55 @@ vi.mock("@/content/siteMode", () => ({
   },
 }));
 
-vi.mock("@/content/productionAndGuarantees", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("@/content/productionAndGuarantees")>();
-  const content = actual.productionAndGuarantees;
+vi.mock(
+  "@/content/sections/productionAndGuarantees",
+  async (importOriginal) => {
+    const actual =
+      await importOriginal<
+        typeof import("@/content/sections/productionAndGuarantees")
+      >();
+    const content = actual.productionAndGuarantees;
 
-  return {
-    productionAndGuaranteesContent: actual.productionAndGuaranteesContent,
-    get productionAndGuarantees() {
-      const approve = <T extends { approval: "draft" | "approved" }>(
-        item: T,
-      ) => ({
-        ...item,
-        approval: approval.enabled ? "approved" : item.approval,
-      });
+    return {
+      productionAndGuaranteesContent: actual.productionAndGuaranteesContent,
+      get productionAndGuarantees() {
+        const approve = <T extends { approval: "draft" | "approved" }>(
+          item: T,
+        ) => ({
+          ...item,
+          approval: approval.enabled ? "approved" : item.approval,
+        });
 
-      return {
-        ...content,
-        copyApproved: approval.enabled,
-        productionOperations: content.productionOperations.map(approve),
-        materials: content.materials.map(approve),
-        qualityChecks: content.qualityChecks.map(approve),
-        photos: approval.enabled
-          ? [
-              {
-                src: "/images/fixture.webp",
-                alt: "Synthetic production photo",
-                caption: "Synthetic caption",
-                width: 640,
-                height: 480,
-                source: "fixture",
-                rights: "fixture",
-                approval: "approved",
-              },
-            ]
-          : content.photos,
-        warrantyTerms: content.warrantyTerms.map(approve),
-        maintenance: {
-          ...content.maintenance,
-          approval: approval.enabled ? "approved" : "draft",
-        },
-      };
-    },
-  };
-});
+        return {
+          ...content,
+          copyApproved: approval.enabled,
+          productionOperations: content.productionOperations.map(approve),
+          materials: content.materials.map(approve),
+          qualityChecks: content.qualityChecks.map(approve),
+          photos: approval.enabled
+            ? [
+                {
+                  src: "/images/fixture.webp",
+                  alt: "Synthetic production photo",
+                  caption: "Synthetic caption",
+                  width: 640,
+                  height: 480,
+                  source: "fixture",
+                  rights: "fixture",
+                  approval: "approved",
+                },
+              ]
+            : content.photos,
+          warrantyTerms: content.warrantyTerms.map(approve),
+          maintenance: {
+            ...content.maintenance,
+            approval: approval.enabled ? "approved" : "draft",
+          },
+        };
+      },
+    };
+  },
+);
 
 afterEach(() => {
   approval.enabled = false;

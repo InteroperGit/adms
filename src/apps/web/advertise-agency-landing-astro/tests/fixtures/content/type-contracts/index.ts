@@ -224,7 +224,7 @@ export type VideoBlock = AssertContract<
   SameContract<Public.VideoBlock, contentBlocks.VideoBlock>
 >;
 
-import { projectCategories } from "@/content/projectCategories";
+import { projectCategories } from "@/content/catalog/projectCategories";
 export const categories =
   projectCategories satisfies project.ProjectCategoryConfig[];
 // @ts-expect-error Barrel exports preserve the draft/public union.

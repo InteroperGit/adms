@@ -2,7 +2,7 @@
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./OrderingProcessSection.astro";
-import { orderingProcess } from "@/content/orderingProcess";
+import { orderingProcess } from "@/content/sections/orderingProcess";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders the sequence, responsibilities and inquiry action", async () => {

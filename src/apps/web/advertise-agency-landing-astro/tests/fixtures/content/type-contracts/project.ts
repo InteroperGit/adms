@@ -40,7 +40,7 @@ export const categoryConfig = {
 import {
   getProjectCategory,
   projectCategories,
-} from "@/content/projectCategories";
+} from "@/content/catalog/projectCategories";
 export const categories =
   projectCategories satisfies Domain.ProjectCategoryConfig[];
 export const found = getProjectCategory(category) satisfies

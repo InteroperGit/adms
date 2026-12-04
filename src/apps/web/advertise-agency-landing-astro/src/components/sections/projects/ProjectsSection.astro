@@ -6,8 +6,8 @@
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import Section from "@/components/ui/Section.astro";
 import Button from "@/components/ui/Button.astro";
-import { homeContent } from "@/content/home";
-import { projects } from "@/content/projects";
+import { projectSection } from "@/content/catalog/projectCatalog";
+import { projects } from "@/content/catalog/projects";
 
 // Keep the homepage concise while the catalogue remains the complete source.
 const featuredProjects = projects.slice(0, 3);
@@ -15,8 +15,8 @@ const featuredProjects = projects.slice(0, 3);
 
 <Section
   id="projects"
-  title={homeContent.sections.projects.title}
-  subtitle={homeContent.sections.projects.subtitle}
+  title={projectSection.title}
+  subtitle={projectSection.subtitle}
   background="dark"
 >
   {featuredProjects.length > 0 ? (

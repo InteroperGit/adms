@@ -4,7 +4,7 @@ import Component from "./MaintenanceDetails.astro";
 import {
   productionAndGuarantees,
   productionAndGuaranteesContent,
-} from "@/content/productionAndGuarantees";
+} from "@/content/sections/productionAndGuarantees";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders scope, customer duties and service route", async () => {

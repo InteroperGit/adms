@@ -14,8 +14,9 @@ vi.mock("@/content/siteMode", () => ({
   },
 }));
 
-vi.mock("@/content/faq", async (importOriginal) => {
-  const { faq } = await importOriginal<typeof import("@/content/faq")>();
+vi.mock("@/content/sections/faq", async (importOriginal) => {
+  const { faq } =
+    await importOriginal<typeof import("@/content/sections/faq")>();
   const approval = {
     state: "approved",
     source: "fixture",

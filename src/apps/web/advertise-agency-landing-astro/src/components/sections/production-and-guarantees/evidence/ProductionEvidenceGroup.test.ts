@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./ProductionEvidenceGroup.astro";
-import { productionAndGuarantees } from "@/content/productionAndGuarantees";
+import { productionAndGuarantees } from "@/content/sections/productionAndGuarantees";
 import { render } from "../../../../../tests/helpers/render";
 
 it("labels a group and renders each supplied evidence card", async () => {

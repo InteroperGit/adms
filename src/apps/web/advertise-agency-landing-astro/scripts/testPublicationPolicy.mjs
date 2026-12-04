@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL } from "./lib/importTypescript.mjs";
 import { compileMdx } from "./lib/compileMdx.mjs";
-import { contentPaths } from "../src/content/contentPaths.mjs";
+import { contentPaths } from "../src/content/loaders/contentPaths.mjs";
 
 const policy = await import(
   await moduleURL("src/validation/policies/blockPublication.ts")
@@ -13,7 +13,7 @@ const { contentBlocksSchema } = await import(
 );
 const projects = await import(await moduleURL("src/validation/projects.ts"));
 const { projectCategories } = await import(
-  await moduleURL("src/content/projectCategories.ts")
+  await moduleURL("src/content/catalog/projectCategories.ts")
 );
 const projectSchemas = projects.createProjectSchemas(
   projectCategories.map(({ slug }) => slug),

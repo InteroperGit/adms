@@ -4,9 +4,12 @@ import Layout from "@/layouts/Layout.astro";
 import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
 import Catalog from "@/components/features/catalog/Catalog.astro";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
-import { getProjectCategory } from "@/content/projectCategories";
-import { availableProjectCategories, projects } from "@/content/projects";
-import { projectCatalogSettings } from "@/content/projectCatalog";
+import { getProjectCategory } from "@/content/catalog/projectCategories";
+import {
+  availableProjectCategories,
+  projects,
+} from "@/content/catalog/projects";
+import { projectCatalogSettings } from "@/content/catalog/projectCatalog";
 
 const basePath = "/projects/";
 const pageSize = projectCatalogSettings.pageSize;

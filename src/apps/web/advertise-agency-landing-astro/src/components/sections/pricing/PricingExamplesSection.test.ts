@@ -1,10 +1,10 @@
 ﻿// @vitest-environment node
 import { expect, it, vi } from "vitest";
-import { visiblePricingExamples } from "@/content/pricing";
+import { visiblePricingExamples } from "@/content/catalog/pricing";
 import Component from "./PricingExamplesSection.astro";
 import { render } from "../../../../tests/helpers/render";
 
-vi.mock("@/content/pricing", () => ({
+vi.mock("@/content/catalog/pricing", () => ({
   pricing: {
     demoNotice: "Demo prices",
     demoPriceLabel: "Demo amount",

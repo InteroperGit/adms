@@ -5,8 +5,9 @@ import { render } from "../../../../tests/helpers/render";
 
 const visibility = vi.hoisted(() => ({ enabled: true }));
 
-vi.mock("@/content/offers", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/content/offers")>();
+vi.mock("@/content/sections/offers", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/content/sections/offers")>();
 
   return {
     get offers() {

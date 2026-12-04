@@ -14,9 +14,9 @@ const inquiryConfig = vi.hoisted(() => ({
   enabled: false,
 }));
 
-vi.mock("@/content/orderInquiry", async (importOriginal) => {
+vi.mock("@/content/common/orderInquiry", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/content/orderInquiry")>();
+    await importOriginal<typeof import("@/content/common/orderInquiry")>();
   return {
     ...actual,
     get orderInquiry(): OrderInquiryContent {

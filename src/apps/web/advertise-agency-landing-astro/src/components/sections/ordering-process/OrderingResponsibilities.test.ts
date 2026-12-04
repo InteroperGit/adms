@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./OrderingResponsibilities.astro";
-import { orderingProcess } from "@/content/orderingProcess";
+import { orderingProcess } from "@/content/sections/orderingProcess";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders the customer and agency responsibilities in order", async () => {

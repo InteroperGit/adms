@@ -4,7 +4,7 @@
 // Reserve map space while lazy content loads and keep iframe naming intact.
 
 import { site } from "@/content/site";
-import { homeContent } from "@/content/home";
+import { contactsSection } from "@/content/sections/contacts";
 import ContactInfo from "@/components/features/contacts/ContactInfo.astro";
 import Section from "@/components/ui/Section.astro";
 import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
@@ -15,8 +15,8 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
 */}
 <Section
   id="contacts"
-  title={homeContent.sections.contacts.title}
-  subtitle={homeContent.sections.contacts.subtitle}
+  title={contactsSection.title}
+  subtitle={contactsSection.subtitle}
   background="dark"
   class="[overflow-wrap:anywhere]"
 >
@@ -28,9 +28,7 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
           "border border-base-300 h-full",
         ]}
       >
-        <h3 class="text-xl font-semibold mb-6">
-          {homeContent.sections.contacts.panelTitle}
-        </h3>
+        <h3 class="text-xl font-semibold mb-6">{contactsSection.panelTitle}</h3>
         <ContactInfo
           address={site.company.contacts.address}
           phone={site.company.contacts.phone}

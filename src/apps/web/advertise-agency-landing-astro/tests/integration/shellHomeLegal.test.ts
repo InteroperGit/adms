@@ -12,9 +12,9 @@ import LegalLayout from "../../src/layouts/LegalLayout.astro";
 import NotFound from "../../src/pages/404.astro";
 import Privacy from "../../src/pages/privacy-policy.astro";
 import Terms from "../../src/pages/terms-of-use.astro";
-import { services } from "../../src/content/services";
+import { services } from "../../src/content/catalog/services";
 import { site } from "../../src/content/site";
-import { privacyPolicy, termsOfUse } from "../../src/content/legal";
+import { privacyPolicy, termsOfUse } from "../../src/content/common/legal";
 import { render, renderDocument } from "../helpers/render";
 import routeFixture from "../fixtures/content/pageRoutes.json";
 import {
@@ -29,9 +29,9 @@ const overrides = vi.hoisted(() => ({
   hideOffers: false,
 }));
 
-vi.mock("@/content/services", async (importOriginal) => {
+vi.mock("@/content/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/services")>();
+    await importOriginal<typeof import("../../src/content/catalog/services")>();
   const { getVisibleServices } =
     await import("../../src/validation/policies/servicePublication");
   return {
@@ -48,9 +48,9 @@ vi.mock("@/content/services", async (importOriginal) => {
   };
 });
 
-vi.mock("@/content/legal", async (importOriginal) => {
+vi.mock("@/content/common/legal", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/legal")>();
+    await importOriginal<typeof import("../../src/content/common/legal")>();
   return {
     get privacyPolicy() {
       return overrides.legal ?? actual.privacyPolicy;
@@ -61,9 +61,9 @@ vi.mock("@/content/legal", async (importOriginal) => {
   };
 });
 
-vi.mock("@/content/offers", async (importOriginal) => {
+vi.mock("@/content/sections/offers", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/offers")>();
+    await importOriginal<typeof import("../../src/content/sections/offers")>();
   return {
     ...actual,
     get enabledOffers() {

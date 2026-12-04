@@ -6,11 +6,14 @@ import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import ServiceCard from "@/components/features/services/cards/ServiceCard.astro";
 import PricingExample from "@/components/sections/pricing/PricingExample.astro";
 import BusinessSolutionCard from "@/components/sections/business-solutions/BusinessSolutionCard.astro";
-import { resolveCatalogCard } from "@/content/catalogCards";
-import { projects } from "@/content/projects";
-import { visibleServices } from "@/content/services";
-import { pricing, visiblePricingExamples } from "@/content/pricing";
-import { businessSolutions } from "@/content/businessSolutions";
+import {
+  resolveCatalogCard,
+  projects,
+  visibleServices,
+  pricing,
+  visiblePricingExamples,
+  businessSolutions,
+} from "@/content/catalog";
 
 interface Props {
   block: CatalogCardsBlock;

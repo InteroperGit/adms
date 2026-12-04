@@ -2,7 +2,7 @@
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./ServicesSection.astro";
-import { services } from "@/content/services";
+import { services } from "@/content/catalog/services";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders the visible service collection in source order", async () => {

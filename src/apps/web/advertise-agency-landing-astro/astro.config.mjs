@@ -4,8 +4,10 @@ import { relative, resolve, sep } from "node:path";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
-import remarkContentBlocks from "./src/content/mdxBlocks.mjs";
-import { contentPaths } from "./src/content/contentPaths.mjs";
+import {
+  contentPaths,
+  remarkContentBlocks,
+} from "./src/content/loaders/index.mjs";
 import {
   viewportMediaPlugin,
   viewportQueries,

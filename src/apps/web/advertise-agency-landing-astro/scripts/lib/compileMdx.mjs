@@ -7,7 +7,7 @@ import {
   parseFrontmatter,
   unified,
 } from "@astrojs/markdown-remark";
-import remarkContentBlocks from "../../src/content/mdxBlocks.mjs";
+import remarkContentBlocks from "../../src/content/loaders/mdxBlocks.mjs";
 
 const processor = unified({
   remarkPlugins: [remarkContentBlocks],

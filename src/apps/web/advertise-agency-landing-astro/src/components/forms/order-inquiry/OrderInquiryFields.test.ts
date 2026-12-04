@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./OrderInquiryFields.astro";
-import { orderInquiry } from "@/content/orderInquiry";
+import { orderInquiry } from "@/content/common/orderInquiry";
 import { render } from "../../../../tests/helpers/render";
 
 it("preserves protected control names and descriptions", async () => {

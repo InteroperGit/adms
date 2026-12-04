@@ -1,6 +1,6 @@
 ﻿---
 // Keep contact choices separate from the unavailable callback request.
-import { homeContent } from "@/content/home";
+import { contactsSection } from "@/content/sections/contacts";
 import { MessageCircle, PhoneCall, Phone } from "@lucide/astro";
 import MaxIcon from "@/components/ui/social/MaxIcon.astro";
 import VkIcon from "@/components/ui/social/VkIcon.astro";
@@ -26,7 +26,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
       type="button"
       class="contact-menu-opener contact-menu-opener-desktop"
       data-contact-menu-opener
-      aria-label={homeContent.sections.contacts.panelTitle}
+      aria-label={contactsSection.panelTitle}
       aria-controls="contact-menu"
       aria-expanded="false"
     >
@@ -65,7 +65,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
   </Tooltip>
   <dialog
     id="contact-menu"
-    aria-label={homeContent.sections.contacts.panelTitle}
+    aria-label={contactsSection.panelTitle}
   >
     <button
       type="button"
@@ -74,7 +74,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
       aria-label="Свернуть меню"
     ></button>
     <section data-contact-options>
-      <h2>{homeContent.sections.contacts.panelTitle}</h2>
+      <h2>{contactsSection.panelTitle}</h2>
       <Link
         href={phoneHref}
         class="contact-option mobile-call-option"

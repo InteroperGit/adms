@@ -13,8 +13,8 @@ import {
 import ProjectPage, {
   getStaticPaths as getProjectPageStaticPaths,
 } from "../../src/pages/projects/page/[page].astro";
-import { projectCatalogSettings } from "../../src/content/projectCatalog";
-import { projectCategories } from "../../src/content/projectCategories";
+import { projectCatalogSettings } from "../../src/content/catalog/projectCatalog";
+import { projectCategories } from "../../src/content/catalog/projectCategories";
 // prettier-ignore
 import {
   getVisibleProjects,
@@ -33,9 +33,9 @@ const overrides = vi.hoisted(() => ({
   projects: undefined as Project[] | undefined,
 }));
 
-vi.mock("@/content/projects", async (importOriginal) => {
+vi.mock("@/content/catalog/projects", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/projects")>();
+    await importOriginal<typeof import("../../src/content/catalog/projects")>();
   const { getAvailableProjectCategories } =
     await import("../../src/validation/policies/projectPublication");
   return {

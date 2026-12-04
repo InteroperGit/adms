@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./InquiryConsent.astro";
-import { orderInquiry } from "@/content/orderInquiry";
+import { orderInquiry } from "@/content/common/orderInquiry";
 import { render } from "../../../../../tests/helpers/render";
 
 it("keeps consent required and linked to privacy policy", async () => {

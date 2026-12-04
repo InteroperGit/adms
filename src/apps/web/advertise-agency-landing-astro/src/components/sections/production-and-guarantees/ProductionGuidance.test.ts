@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import Component from "./ProductionGuidance.astro";
 // prettier-ignore
 import { productionAndGuaranteesContent } from
-  "@/content/productionAndGuarantees";
+  "@/content/sections/productionAndGuarantees";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders supplied general guidance and its decorative icon", async () => {

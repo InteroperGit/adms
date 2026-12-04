@@ -2,7 +2,7 @@
 // This check confirms availability and type; legal ownership needs review.
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { contentPaths } from "../src/content/contentPaths.mjs";
+import { contentPaths } from "../src/content/loaders/contentPaths.mjs";
 const timeoutMs = 10_000;
 const sourceFiles = [
   join(contentPaths.site, "data/aboutMedia.json"),

@@ -105,7 +105,8 @@ const id = `inquiry-${name}`;
   }
 
   /* Validation combines a strong boundary with readable error text. */
-  .inquiry-field [aria-invalid="true"] {
+  .inquiry-field input[aria-invalid="true"],
+  .inquiry-field textarea[aria-invalid="true"] {
     border: 2px solid var(--site-error);
   }
 

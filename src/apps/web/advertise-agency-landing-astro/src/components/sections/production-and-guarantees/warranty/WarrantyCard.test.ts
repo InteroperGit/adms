@@ -4,7 +4,7 @@ import Component from "./WarrantyCard.astro";
 import {
   productionAndGuarantees,
   productionAndGuaranteesContent,
-} from "@/content/productionAndGuarantees";
+} from "@/content/sections/productionAndGuarantees";
 import { render } from "../../../../../tests/helpers/render";
 
 it("renders warranty periods, conditions and claim route", async () => {

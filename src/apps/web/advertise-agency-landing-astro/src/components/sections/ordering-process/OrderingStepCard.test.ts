@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./OrderingStepCard.astro";
-import { orderingProcess } from "@/content/orderingProcess";
+import { orderingProcess } from "@/content/sections/orderingProcess";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders a numbered list item with its configured heading", async () => {

@@ -10,7 +10,7 @@ import {
   contentPaths,
   getContentPaths,
   resolveContentPath,
-} from "../src/content/contentPaths.mjs";
+} from "../src/content/loaders/contentPaths.mjs";
 
 export async function prepareCiContent({
   templateRoot = "data/templates",

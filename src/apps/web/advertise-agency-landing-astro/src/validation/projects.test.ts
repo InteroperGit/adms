@@ -3,7 +3,7 @@
 import { expect, it } from "vitest";
 import fixtures from "../../tests/fixtures/content/unitContracts.json";
 import { expectContentContract } from "../../tests/helpers/contentContract";
-import { projectCategories } from "../content/projectCategories";
+import { projectCategories } from "../content/catalog/projectCategories";
 import {
   createProjectSchemas,
   projectArticleMetadataSchema,

@@ -1,0 +1,72 @@
+---
+// Render plain paragraphs without embedding structural headings.
+import type { ParagraphBlock as Paragraph } from "@/types/contentBlocks";
+import { paragraphLinks } from "@/components/features/articles/blocks/paragraph/paragraphLinks";
+import Link from "@/components/ui/Link.astro";
+
+interface Props {
+  block: Paragraph;
+}
+type ParagraphText = Paragraph["paragraphs"][number];
+const { block } = Astro.props as Props;
+---
+
+{/* The outer stream owns the block anchor; this block contains prose only. */}
+<section class="content-paragraph">
+  {block.paragraphs.map((paragraph: ParagraphText) => (
+    <p>
+      {typeof paragraph === "string"
+        ? paragraphLinks(paragraph).map((segment) =>
+            segment.href ? (
+              <Link href={segment.href}>{segment.text}</Link>
+            ) : (
+              segment.text
+            ),
+          )
+        : paragraph.map((fragment) =>
+            fragment.type === "link" ? (
+              <Link href={fragment.href}>{fragment.text}</Link>
+            ) : fragment.type === "strong" ? (
+              <strong>{fragment.text}</strong>
+            ) : fragment.type === "em" ? (
+              <em>{fragment.text}</em>
+            ) : (
+              fragment.text
+            ),
+          )}
+    </p>
+  ))}
+</section>
+
+<style>
+  /* Share the article measure without framing prose as a separate card. */
+  .content-paragraph {
+    max-inline-size: var(--site-reading-width);
+    min-inline-size: 0;
+    color: var(--color-base-content);
+    overflow-wrap: anywhere;
+  }
+
+  /* Comfortable leading remains relative to enlarged user text. */
+  .content-paragraph p {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* Scale paragraph separation gently from phones to wide reading columns. */
+  .content-paragraph p + p {
+    margin-block-start: 0.45rem;
+  }
+
+  /* Wrap long link text within the article measure. */
+  .content-paragraph :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep multiline URL links visible during keyboard navigation. */
+  .content-paragraph :global(a:focus-visible) {
+    outline: var(--content-block-focus-ring);
+    outline-offset: 3px;
+    border-radius: 0.125rem;
+  }
+</style>

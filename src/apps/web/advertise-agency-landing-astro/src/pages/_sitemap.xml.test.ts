@@ -9,8 +9,8 @@ const published = vi.hoisted(() => ({
   services: [] as string[],
 }));
 
-vi.mock("@/content/projects", () => ({ projects: [] }));
-vi.mock("@/content/services", () => ({ services: {} }));
+vi.mock("@/content/catalog/projects", () => ({ projects: [] }));
+vi.mock("@/content/catalog/services", () => ({ services: {} }));
 vi.mock("@/validation/policies/projectPublication", () => ({
   getPublishedProjectPaths: () => published.projects,
 }));

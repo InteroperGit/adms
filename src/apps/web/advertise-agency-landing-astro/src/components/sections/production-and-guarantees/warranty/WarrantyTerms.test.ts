@@ -4,7 +4,7 @@ import Component from "./WarrantyTerms.astro";
 import {
   productionAndGuarantees,
   productionAndGuaranteesContent,
-} from "@/content/productionAndGuarantees";
+} from "@/content/sections/productionAndGuarantees";
 import { render } from "../../../../../tests/helpers/render";
 
 it("omits empty warranty groups and renders supplied terms", async () => {

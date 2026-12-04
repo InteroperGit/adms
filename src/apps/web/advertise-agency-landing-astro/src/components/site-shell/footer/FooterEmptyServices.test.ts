@@ -3,7 +3,7 @@
 import { expect, it, vi } from "vitest";
 import { render } from "../../../../tests/helpers/render";
 
-vi.mock("@/content/services", () => ({ services: { items: [] } }));
+vi.mock("@/content/catalog/services", () => ({ services: { items: [] } }));
 
 import Component from "./Footer.astro";
 

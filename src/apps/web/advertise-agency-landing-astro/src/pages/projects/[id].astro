@@ -9,8 +9,9 @@ import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 // prettier-ignore
 import ProjectArticleActions from
   '@/components/features/projects/ProjectArticleActions.astro';
-import { projects } from "@/content/projects";
-import { homeContent } from "@/content/home";
+import { projects } from "@/content/catalog/projects";
+import { projectSection } from "@/content/catalog/projectCatalog";
+import { contactsSection } from "@/content/sections/contacts";
 import type { Project } from "@/types/project";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 
@@ -36,7 +37,7 @@ const published = isProjectPublished(project);
       items={[
         { label: "Главная", href: "/" },
         {
-          label: homeContent.sections.projects.title,
+          label: projectSection.title,
           href: projectsHref,
         },
       ]}
@@ -53,9 +54,7 @@ const published = isProjectPublished(project);
         published,
       }}
     />
-    <ProjectArticleActions
-      contactLabel={homeContent.sections.contacts.panelTitle}
-    />
+    <ProjectArticleActions contactLabel={contactsSection.panelTitle} />
   </article>
 </Layout>
 

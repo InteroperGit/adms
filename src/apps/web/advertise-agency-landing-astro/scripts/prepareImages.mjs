@@ -1,7 +1,7 @@
 // Stage runtime media as Astro-importable build inputs.
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import path from "node:path";
-import { getContentPaths } from "../src/content/contentPaths.mjs";
+import { getContentPaths } from "../src/content/loaders/contentPaths.mjs";
 
 const supportedImages = new Set([
   ".avif",

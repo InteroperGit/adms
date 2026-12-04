@@ -26,7 +26,7 @@ for (const [theme, colors] of Object.entries({
   test(`Terra surfaces and inquiry states in ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme as "light" | "dark" });
     await page.goto("/");
-    const cta = page.locator(".introduction-action");
+    const cta = page.locator("#introduction .site-button--cta");
     await expect(cta).toHaveCSS("background-color", "rgb(179, 58, 8)");
     await expect(cta).toHaveCSS("color", "rgb(255, 255, 255)");
     await cta.hover();

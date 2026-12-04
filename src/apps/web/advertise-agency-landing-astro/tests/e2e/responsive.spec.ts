@@ -194,7 +194,7 @@ for (const route of routes) {
   }
 }
 
-test("homepage keeps alternating surfaces and shared action spacing", async ({
+test("homepage keeps configured surfaces and shared action spacing", async ({
   page,
 }) => {
   await page.setViewportSize({
@@ -224,20 +224,23 @@ test("homepage keeps alternating surfaces and shared action spacing", async ({
 
   const offers = page.locator(".homepage-sections #offers");
   await expect(offers).toBeVisible();
-  const sectionCount = await page
-    .locator(".homepage-sections .homepage-section-shell > section")
-    .count();
-  await offers.evaluate((section) => section.remove());
-  const surfaces = await page
-    .locator(".homepage-sections .homepage-section-shell > section")
-    .evaluateAll((sections) =>
-      sections.map((section) => getComputedStyle(section).backgroundColor),
-    );
-
-  expect(surfaces).toHaveLength(sectionCount - 1);
-  for (let index = 1; index < surfaces.length; index += 1) {
-    expect(surfaces[index]).not.toBe(surfaces[index - 1]);
-  }
+  const shells = page.locator(".homepage-sections .homepage-section-shell");
+  const surfacesBefore = await shells.evaluateAll((sections) =>
+    sections.map((section) => getComputedStyle(section).backgroundColor),
+  );
+  const offersIndex = await offers.evaluate((section) =>
+    [...section.parentElement!.parentElement!.children].indexOf(
+      section.parentElement!,
+    ),
+  );
+  await offers.evaluate((section) => section.parentElement!.remove());
+  const surfacesAfter = await shells.evaluateAll((sections) =>
+    sections.map((section) => getComputedStyle(section).backgroundColor),
+  );
+  expect(new Set(surfacesBefore).size).toBeGreaterThan(1);
+  expect(surfacesAfter).toEqual(
+    surfacesBefore.filter((_, index) => index !== offersIndex),
+  );
 });
 
 test("failed service image preserves loaded geometry", async ({ page }) => {

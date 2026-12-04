@@ -6,8 +6,9 @@ import { render } from "../../../../tests/helpers/render";
 
 const collection = vi.hoisted(() => ({ empty: false }));
 
-vi.mock("@/content/projects", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/content/projects")>();
+vi.mock("@/content/catalog/projects", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/content/catalog/projects")>();
 
   return {
     get projects() {

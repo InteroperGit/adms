@@ -1,7 +1,7 @@
 // Check JSON content invariants before the schema-backed Astro build.
 // This gives content editors a fast, dependency-free diagnostic command.
 import { readFile, readdir } from "node:fs/promises";
-import { contentPaths } from "../src/content/contentPaths.mjs";
+import { contentPaths } from "../src/content/loaders/contentPaths.mjs";
 
 const directory = contentPaths.site;
 // Invalid fixtures and historical snapshots have dedicated regression tests.

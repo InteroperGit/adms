@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
-vi.mock("@/content/services", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@/content/services")>();
+vi.mock("@/content/catalog/services", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@/content/catalog/services")>();
   return { ...original, visibleServices: original.services.items };
 });
 import CatalogCardsBlock from "./CatalogCardsBlock.astro";

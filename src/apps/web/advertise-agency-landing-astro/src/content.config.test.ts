@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
 import { pathToFileURL } from "node:url";
-import { getContentPaths } from "./content/contentPaths.mjs";
+import { getContentPaths } from "./content/loaders/contentPaths.mjs";
 
 vi.mock("astro:content", () => ({
   defineCollection: (options: unknown) => options,
