@@ -2,6 +2,93 @@
 import { expect, it, vi } from "vitest";
 import "./cylinderCarouselRuntime";
 
+it("synchronizes the status indicator with rotation and cleanup", async () => {
+  vi.useFakeTimers();
+  const carousel = document.createElement("cylinder-carousel");
+  carousel.dataset.autoplay = "true";
+  carousel.dataset.interval = "1000";
+  carousel.dataset.animation = "false";
+  carousel.innerHTML = `
+    <div data-cylinder-slide>One</div><div data-cylinder-slide>Two</div>
+    <div data-carousel-indicator="status">
+      <button data-index="0"></button><button data-index="1"></button>
+      <span data-status-current></span><span data-status-progress></span>
+      <svg class="carousel-progress-ring"><circle></circle></svg>
+    </div>`;
+  const ring = carousel.querySelector("circle")!;
+  const animation = { pause: vi.fn(), cancel: vi.fn() };
+  ring.animate = vi.fn().mockReturnValue(animation);
+  document.body.append(carousel);
+  expect(ring.animate).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "2",
+  );
+  expect(ring.animate).toHaveBeenCalledTimes(2);
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "1",
+  );
+  expect(
+    carousel.querySelector<HTMLElement>("[data-status-progress]")!.style
+      .transition,
+  ).toBe("none");
+  carousel.remove();
+  expect(animation.cancel).toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(ring.animate).toHaveBeenCalledTimes(3);
+  vi.useRealTimers();
+});
+
+it("keeps autoplay paused until explicitly resumed", async () => {
+  vi.useFakeTimers();
+  const carousel = document.createElement("cylinder-carousel");
+  carousel.dataset.autoplay = "true";
+  carousel.dataset.interval = "1000";
+  carousel.dataset.animation = "false";
+  carousel.innerHTML = `<div data-cylinder-slide>One</div><div data-cylinder-slide>Two</div>
+    <div data-carousel-indicator="status"><button data-autoplay-toggle><span data-pause-icon></span><span data-play-icon hidden></span></button>
+    <span data-status-current></span><span data-status-progress></span>
+    <svg class="carousel-progress-ring"><circle></circle></svg></div>`;
+  const ring = carousel.querySelector("circle")!;
+  const animation = { pause: vi.fn(), play: vi.fn(), cancel: vi.fn() };
+  ring.animate = vi.fn().mockReturnValue(animation);
+  document.body.append(carousel);
+  const toggle = carousel.querySelector<HTMLButtonElement>(
+    "[data-autoplay-toggle]",
+  )!;
+  await vi.advanceTimersByTimeAsync(500);
+  toggle.focus();
+  toggle.click();
+  await vi.advanceTimersByTimeAsync(2000);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "1",
+  );
+  toggle.click();
+  expect(ring.animate).toHaveBeenCalledTimes(1);
+  expect(animation.play).toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(499);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "1",
+  );
+  await vi.advanceTimersByTimeAsync(1);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "2",
+  );
+  toggle.click();
+  await vi.advanceTimersByTimeAsync(2000);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "2",
+  );
+  toggle.click();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(carousel.querySelector("[data-status-current]")).toHaveTextContent(
+    "1",
+  );
+  carousel.remove();
+  vi.useRealTimers();
+});
+
 it("moves slides and updates preview and selection state", async () => {
   const carousel = document.createElement("cylinder-carousel");
   carousel.dataset.preview = "true";
@@ -16,9 +103,9 @@ it("moves slides and updates preview and selection state", async () => {
     <div class="cylinder-controls" hidden>
       <button data-cylinder-prev></button>
       <button data-cylinder-next></button>
-      <button data-index="0"></button>
+      <div data-carousel-indicator="dots"><button data-index="0"></button>
       <button data-index="1"></button>
-      <button data-index="2"></button>
+      <button data-index="2"></button></div>
       <span role="status"></span>
     </div>
   `;
@@ -82,8 +169,8 @@ it("pauses autoplay while a slide control has focus", async () => {
     <div data-cylinder-slide>One</div>
     <div data-cylinder-slide>Two</div>
     <div class="cylinder-controls">
-      <button data-index="0"></button>
-      <button data-index="1"></button>
+      <div data-carousel-indicator="dots"><button data-index="0"></button>
+      <button data-index="1"></button></div>
     </div>
   `;
   document.body.append(carousel);

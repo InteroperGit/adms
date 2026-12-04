@@ -1,0 +1,59 @@
+---
+// Render the autoplay action and its progress ring.
+import { Pause, Play } from "@lucide/astro";
+import CarouselProgressRing from "./CarouselProgressRing.astro";
+---
+
+{/* Keep both action icons available for the runtime state. */}
+<button
+  class="toggle"
+  type="button"
+  data-autoplay-toggle
+  aria-label="Приостановить автопрокрутку"
+>
+  <CarouselProgressRing />
+  <span data-pause-icon>
+    <Pause aria-hidden="true" />
+  </span>
+  <span
+    data-play-icon
+    hidden
+  >
+    <Play aria-hidden="true" />
+  </span>
+</button>
+
+<style>
+  /* Keep the playback target fixed beside the indicators. */
+  .toggle {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+  /* Center the active action icon. */
+  .toggle span {
+    display: grid;
+    place-items: center;
+  }
+  /* Honor the hidden state when the action changes. */
+  .toggle span[hidden] {
+    display: none;
+  }
+  /* Keep action icons legible inside the button. */
+  .toggle span svg {
+    width: 16px;
+    height: 16px;
+  }
+  /* Keep keyboard focus visible on the playback control. */
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+</style>

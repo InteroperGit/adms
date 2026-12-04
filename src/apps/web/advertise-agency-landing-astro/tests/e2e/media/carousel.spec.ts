@@ -127,14 +127,16 @@ test("keeps offer controls visible in both themes", async ({ page }) => {
     }, theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const surfaces = await page.locator("#offers").evaluate((root) => {
-      const dot = root.querySelector<HTMLElement>(".carousel-dot");
+      const progress = root.querySelector<HTMLElement>(
+        "[data-status-progress]",
+      );
       const probe = document.createElement("span");
       probe.style.color = "var(--color-primary)";
       root.append(probe);
       const primaryColor = getComputedStyle(probe).color;
       probe.remove();
       return {
-        dotColor: dot && getComputedStyle(dot).color,
+        progressColor: progress && getComputedStyle(progress).backgroundColor,
         arrowColor: getComputedStyle(
           root.querySelector<HTMLElement>(".cylinder-arrow")!,
         ).color,
@@ -142,12 +144,12 @@ test("keeps offer controls visible in both themes", async ({ page }) => {
       };
     });
 
-    expect(surfaces.dotColor).toBe(surfaces.primaryColor);
+    expect(surfaces.progressColor).toBe(surfaces.primaryColor);
     expect(surfaces.arrowColor).toBe(surfaces.primaryColor);
   }
 });
 
-test("keeps the mobile offer action above the wrapped dots", async ({
+test("keeps the mobile offer action above the status panel", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -163,7 +165,7 @@ test("keeps the mobile offer action above the wrapped dots", async ({
     );
     await expect(active.locator(".offers-track-copy p")).toHaveCount(0);
     const action = active.locator(".offers-track-link");
-    const dots = page.locator("#offers .carousel-dots");
+    const dots = page.locator("#offers [data-carousel-indicator=status]");
     const actionBounds = await action.boundingBox();
     const dotBounds = await dots.boundingBox();
 
@@ -220,7 +222,9 @@ test("keeps large text inside short desktop frames", async ({ page }) => {
         '[data-cylinder-slide][data-active="true"] .offers-track-card',
       );
       const action = card?.querySelector<HTMLElement>(".offers-track-link");
-      const dots = root.querySelector<HTMLElement>(".carousel-dots");
+      const dots = root.querySelector<HTMLElement>(
+        "[data-carousel-indicator=status]",
+      );
       const rect = (element: HTMLElement | null | undefined) => {
         if (!element) {
           return undefined;

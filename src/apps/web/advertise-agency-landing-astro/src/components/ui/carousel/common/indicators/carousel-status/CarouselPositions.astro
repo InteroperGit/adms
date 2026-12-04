@@ -1,0 +1,109 @@
+---
+// Render selectable or passive carousel positions.
+interface Props {
+  count: number;
+  slideLabel: string;
+  groupLabel: string;
+  manualNavigation: boolean;
+}
+const { count, slideLabel, groupLabel, manualNavigation } = Astro.props;
+---
+
+{/* Keep every position reachable above the progress bar. */}
+<div
+  class="positions"
+  role={manualNavigation ? "group" : undefined}
+  aria-label={manualNavigation ? groupLabel : undefined}
+>
+  <div class="track">
+    <span
+      class="progress"
+      data-status-progress
+      style={`--progress: ${100 / count}%`}
+    ></span>
+    {Array.from({ length: count }, (_, index) =>
+      manualNavigation ? (
+        <button
+          type="button"
+          data-index={index}
+          aria-label={`${slideLabel} ${index + 1}`}
+          aria-current={index === 0 ? "true" : undefined}
+        >
+          <span></span>
+        </button>
+      ) : (
+        <span
+          class="position"
+          data-index={index}
+          aria-hidden="true"
+        >
+          <span></span>
+        </span>
+      ),
+    )}
+  </div>
+</div>
+
+<style>
+  /* Scroll positions when the row exceeds available width. */
+  .positions {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* Place the progress bar underneath the complete row. */
+  .track {
+    --position-size: 22px;
+    --marker-size: 8px;
+    position: relative;
+    display: flex;
+    width: max-content;
+    align-items: center;
+  }
+  /* Keep positions above the bar with a tall touch area. */
+  .track button,
+  .position {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--position-size);
+    height: 44px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  /* Draw the passive marker inside each position. */
+  .track button span,
+  .position span {
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.35;
+  }
+  /* Animate the current position without blocking controls. */
+  .progress {
+    position: absolute;
+    left: calc((var(--position-size) - var(--marker-size)) / 2);
+    height: var(--marker-size);
+    width: calc(var(--progress) - var(--position-size) + var(--marker-size));
+    border-radius: 999px;
+    background: var(--color-primary);
+    transition: width 300ms ease;
+    pointer-events: none;
+  }
+  /* Keep keyboard focus visible on the position controls. */
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  /* Remove progress motion when requested. */
+  @media (prefers-reduced-motion: reduce) {
+    /* Change the current position immediately. */
+    .progress {
+      transition: none;
+    }
+  }
+</style>

@@ -1,15 +1,16 @@
-import { calculateGeometry } from "./cylinderCarouselGeometry";
+import {
+  createIndicator,
+  type CarouselIndicator,
+} from "../common/indicators/indicatorRuntime";
+import { createSlideRenderer } from "./cylinderCarouselRender";
+import { createAutoplay } from "./cylinderCarouselAutoplay";
 import { bindGestures } from "./cylinderCarouselGestures";
 
 // Keep each slide node mounted while moving it around the active position.
 
 const DEFAULT_INTERVAL_MS = 7000;
 const MINIMUM_SLIDES = 2;
-const TRANSITION_DURATION_MS = 420;
 const TRANSITION_FALLBACK_MS = 460;
-const TRANSITION_TIMING = "cubic-bezier(0.22, 0.61, 0.36, 1)";
-const TRANSITION_STYLE =
-  "transform " + TRANSITION_DURATION_MS + "ms " + TRANSITION_TIMING;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const CURRENT_TOKEN = "{current}";
 const TOTAL_TOKEN = "{total}";
@@ -38,81 +39,32 @@ function initialize(element: HTMLElement): () => void {
     return () => {};
   }
 
-  const dots = Array.from(
-    element.querySelectorAll<HTMLElement>("[data-index]"),
-  );
-
   const abort = new AbortController();
   const motion = window.matchMedia?.(REDUCED_MOTION_QUERY);
-  let inViewport =
-    !options.autoplay || typeof IntersectionObserver !== "function";
-  let visibilityObserver: IntersectionObserver | undefined;
   let sizeObserver: ResizeObserver | undefined;
   let index = 0;
-  let timer: ReturnType<typeof setTimeout> | undefined;
   let transitionTimer: ReturnType<typeof setTimeout> | undefined;
-  let hovered = element.matches(":hover");
   let moving = false;
   let announceMove = false;
+  let indicator: CarouselIndicator | null = null;
 
+  const renderSlides = createSlideRenderer(element, slides);
   const render = (
     animate: boolean,
     dragOffset = 0,
     movement?: { previousIndex: number; direction: number },
-  ) => {
-    const { preview, showBoth, gap, side, slideWidth, offsetFrom } =
-      calculateGeometry(element, count);
+  ) => renderSlides(index, animate, dragOffset, movement);
 
-    slides.forEach((slide, itemIndex) => {
-      let offset = offsetFrom(itemIndex, index);
-      if (movement && count > MINIMUM_SLIDES) {
-        offset =
-          offsetFrom(itemIndex, movement.previousIndex) - movement.direction;
-      }
-      const visible =
-        !preview ||
-        offset === 0 ||
-        (showBoth ? Math.abs(offset) === 1 : offset === 1);
-      slide.dataset.active = itemIndex === index ? "true" : "false";
-      slide.dataset.previewVisible = String(visible);
-      slide.setAttribute("aria-hidden", String(itemIndex !== index));
-      slide.inert = itemIndex !== index;
-      slide.style.width = `${slideWidth}px`;
-      const basePosition = offset * (slideWidth + gap);
-      const position = preview ? basePosition + side : basePosition;
-      slide.style.transform =
-        "translateX(calc(" + position + "px + " + dragOffset + "px))";
-      slide.style.transition = animate ? TRANSITION_STYLE : "none";
-    });
-    dots.forEach((dot, dotIndex) => {
-      if (dotIndex === index) {
-        dot.setAttribute("aria-current", "true");
-      } else {
-        dot.removeAttribute("aria-current");
-      }
-    });
-  };
-
-  const clearTimer = () => {
-    clearTimeout(timer);
-    timer = undefined;
-  };
-  const schedule = () => {
-    clearTimer();
-    if (
-      !element.isConnected ||
-      !options.autoplay ||
-      !inViewport ||
-      motion?.matches ||
-      hovered ||
-      document.hidden ||
-      element.contains(document.activeElement) ||
-      moving
-    ) {
-      return;
-    }
-    timer = setTimeout(() => move(1, false), options.interval);
-  };
+  const autoplay = createAutoplay(element, {
+    enabled: options.autoplay,
+    interval: options.interval,
+    motion,
+    isMoving: () => moving,
+    onAdvance: () => move(1, false),
+    onStart: (interval) => indicator?.start(interval),
+    onStop: () => indicator?.stop(),
+  });
+  const { stop: clearTimer, schedule } = autoplay;
   const finish = () => {
     moving = false;
     clearTimeout(transitionTimer);
@@ -129,10 +81,14 @@ function initialize(element: HTMLElement): () => void {
     if (moving) {
       return;
     }
-    clearTimer();
+    autoplay.reset();
     announceMove = announce;
     const previousIndex = index;
     index = (index + step + count) % count;
+    indicator?.setIndex(
+      index,
+      previousIndex === count - 1 && index === 0 && step > 0,
+    );
     moving = !motion?.matches && element.dataset.animation !== "false";
     const movement =
       moving && Math.abs(step) === 1
@@ -157,58 +113,17 @@ function initialize(element: HTMLElement): () => void {
   element
     .querySelector<HTMLButtonElement>("[data-cylinder-next]")
     ?.addEventListener("click", () => move(1, true), { signal: abort.signal });
-  dots.forEach((dot) => {
-    if (dot instanceof HTMLButtonElement) {
-      dot.addEventListener(
-        "click",
-        () => {
-          const target = Number(dot.dataset.index);
-          const forward = (target - index + count) % count;
-          const backward = forward - count;
-          move(
-            Math.abs(forward) <= Math.abs(backward) ? forward : backward,
-            true,
-          );
-        },
-        { signal: abort.signal },
-      );
-    }
-  });
-  element.addEventListener(
-    "pointerenter",
-    () => {
-      hovered = true;
-      clearTimer();
+  indicator = createIndicator(element, {
+    onSelect(target) {
+      const forward = (target - index + count) % count;
+      const backward = forward - count;
+      move(Math.abs(forward) <= Math.abs(backward) ? forward : backward, true);
     },
-    { signal: abort.signal },
-  );
-  element.addEventListener(
-    "pointerleave",
-    () => {
-      hovered = false;
-      schedule();
+    onPauseChange(nextPaused) {
+      autoplay.setPaused(nextPaused);
     },
-    { signal: abort.signal },
-  );
-  element.addEventListener("focusin", clearTimer, { signal: abort.signal });
-  element.addEventListener("focusout", () => setTimeout(schedule), {
-    signal: abort.signal,
   });
-  document.addEventListener("visibilitychange", schedule, {
-    signal: abort.signal,
-  });
-  motion?.addEventListener("change", schedule, { signal: abort.signal });
-  if (options.autoplay && typeof IntersectionObserver === "function") {
-    visibilityObserver = new IntersectionObserver((entries) => {
-      const entry = entries.find((candidate) => candidate.target === element);
-      if (!entry) {
-        return;
-      }
-      inViewport = entry.isIntersecting && entry.intersectionRatio > 0;
-      schedule();
-    });
-    visibilityObserver.observe(element);
-  }
+  indicator?.setIndex(index, false);
   if (typeof ResizeObserver === "function") {
     sizeObserver = new ResizeObserver(() => render(false));
     sizeObserver.observe(element);
@@ -263,9 +178,9 @@ function initialize(element: HTMLElement): () => void {
   schedule();
   return () => {
     abort.abort();
-    visibilityObserver?.disconnect();
     sizeObserver?.disconnect();
-    clearTimer();
+    autoplay.destroy();
+    indicator?.destroy();
     clearTimeout(transitionTimer);
     delete element.dataset.dragging;
     delete element.dataset.swiping;

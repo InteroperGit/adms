@@ -5,7 +5,8 @@ import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { z } from "astro/zod";
 import CarouselControl from "./CarouselControl.astro";
-import CarouselDots from "../common/CarouselDots.astro";
+import CarouselDots from "../common/indicators/carousel-dots/CarouselDots.astro";
+import CarouselStatus from "../common/indicators/carousel-status/CarouselStatus.astro";
 interface Props {
   Item: AstroComponentFactory;
   items: Record<string, unknown>[];
@@ -31,6 +32,7 @@ interface Props {
   controls?: boolean;
   /** Render slide selection dots. Defaults to true. */
   showIndicators?: boolean;
+  indicatorVariant?: "dots" | "status";
   /** Space between slides in pixels. Defaults to 16. */
   gapPx?: number;
   /** Hide previews below this viewport width in pixels; 0 disables it. */
@@ -54,6 +56,7 @@ const {
   manualNavigation = true,
   controls = true,
   showIndicators = true,
+  indicatorVariant = "dots",
   gapPx = 16,
   hidePreviewBelow = TABLET_MIN_WIDTH_PX,
 } = Astro.props;
@@ -146,13 +149,23 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   </div>
   {showIndicators && items.length > 1 && (
     <div class="cylinder-indicators">
-      <CarouselDots
-        items={items.map((_, index) => ({ id: index }))}
-        itemName={slideLabel}
-        labelPrefix={slideLabel}
-        groupLabel={dotsLabel}
-        manualNavigation={manualNavigation}
-      />
+      {indicatorVariant === "status" ? (
+        <CarouselStatus
+          count={items.length}
+          slideLabel={slideLabel}
+          groupLabel={dotsLabel}
+          manualNavigation={manualNavigation}
+          autoplay={autoplay}
+        />
+      ) : (
+        <CarouselDots
+          items={items.map((_, index) => ({ id: index }))}
+          itemName={slideLabel}
+          labelPrefix={slideLabel}
+          groupLabel={dotsLabel}
+          manualNavigation={manualNavigation}
+        />
+      )}
     </div>
   )}
 </cylinder-carousel>
@@ -168,6 +181,7 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
 
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     width: 100%;
     height: 100%;
@@ -275,6 +289,7 @@ if (!validInterval || !validPeek || !validGap || !validPreviewBreakpoint) {
   /* Let the indicator row grow when selection targets wrap. */
   .cylinder-indicators {
     grid-area: 2 / 1;
+    min-width: 0;
   }
 
   /* Keep inactive controls hidden until browser initialization completes. */

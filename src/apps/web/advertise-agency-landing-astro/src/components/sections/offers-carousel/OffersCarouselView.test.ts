@@ -70,11 +70,11 @@ it("renders the configured carousel labels", async () => {
     "aria-label",
     labels.nextLabel,
   );
-  expect(body.querySelector(".carousel-dots")).toHaveAttribute(
+  expect(body.querySelector(".positions")).toHaveAttribute(
     "aria-label",
     labels.dotsLabel,
   );
-  expect(body.querySelector(".carousel-dot")).toHaveAttribute(
+  expect(body.querySelector("button[data-index]")).toHaveAttribute(
     "aria-label",
     "Open offer 1",
   );

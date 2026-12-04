@@ -1,0 +1,53 @@
+---
+// Compose the playback action, slide positions and current count.
+import CarouselPlayback from "./CarouselPlayback.astro";
+import CarouselPositions from "./CarouselPositions.astro";
+
+interface Props {
+  count: number;
+  slideLabel: string;
+  groupLabel: string;
+  manualNavigation: boolean;
+  autoplay: boolean;
+}
+const { count, slideLabel, groupLabel, manualNavigation, autoplay } =
+  Astro.props;
+---
+
+{/* Keep the playback action and counter visible beside the scrollable row. */}
+<div
+  class="carousel-status"
+  data-carousel-indicator="status"
+>
+  {autoplay && <CarouselPlayback />}
+  <CarouselPositions
+    {count}
+    {slideLabel}
+    {groupLabel}
+    {manualNavigation}
+  />
+  <span class="counter">
+    <span data-status-current>1</span> / {count}
+  </span>
+</div>
+
+<style>
+  /* Allow the positions to shrink between the fixed controls. */
+  .carousel-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--color-base-content);
+  }
+
+  /* Keep the count readable while positions scroll. */
+  .counter {
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

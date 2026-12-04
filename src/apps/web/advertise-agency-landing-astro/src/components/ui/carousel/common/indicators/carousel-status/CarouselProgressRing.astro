@@ -1,0 +1,37 @@
+---
+// Render the decorative timer progress around the playback action.
+---
+
+<svg
+  class="carousel-progress-ring"
+  viewBox="0 0 44 44"
+  aria-hidden="true"
+>
+  <circle
+    cx="22"
+    cy="22"
+    r="20"
+    pathLength="1"
+  />
+</svg>
+
+<style>
+  /* Start at the top and keep the playback button clickable. */
+  .carousel-progress-ring {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+
+  /* Prepare a normalized stroke for the timer animation. */
+  .carousel-progress-ring circle {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+</style>
