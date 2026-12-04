@@ -1,0 +1,134 @@
+---
+// Render the independently authored About process in its original order.
+import type { AboutContent } from "@/types/about";
+interface Props {
+  steps: AboutContent["processSteps"];
+  strapline: string;
+}
+const { steps, strapline } = Astro.props;
+---
+
+{/* The list conveys order; the visible numbers are decorative. */}
+<div
+  class="card"
+  tabindex="0"
+>
+  <ol class="steps">
+    {steps.map((step, index) => (
+      <li class="step">
+        <span
+          class="number"
+          aria-hidden="true"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <h3 class="title">{step.title}</h3>
+          <p class="description">{step.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="footer">{strapline}</div>
+</div>
+
+<style>
+  /* Let the footer follow content while filling the desktop panel. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 478px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    border-radius: var(--radius-field);
+    background: var(--site-promo-dark);
+    color: var(--site-promo-dark-content);
+    transition: background-color 180ms ease;
+  }
+
+  /* Reserve space for each step without constraining its text. */
+  .steps {
+    display: grid;
+    flex: 1;
+    margin: 0;
+    padding: 1rem 2rem;
+    list-style: none;
+  }
+
+  /* Align numbers with their corresponding text. */
+  .step {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+  }
+
+  /* Separate adjacent steps with the subtle rule from the design. */
+  .step + .step {
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  /* Distinguish sequence numbers from step titles. */
+  .number {
+    color: transparent;
+    font-family: var(--typography-tile-title-font-family);
+    font-size: 3rem;
+    font-weight: var(--typography-tile-title-font-weight);
+    line-height: 1;
+    -webkit-text-stroke: 1px var(--site-promo-dark-content);
+  }
+
+  /* Match the promotional card title highlight. */
+  .title {
+    margin: 0;
+    font-family: var(--typography-tile-title-font-family);
+    font-size: 2rem;
+    font-weight: var(--typography-tile-title-font-weight);
+    line-height: 1;
+    text-transform: var(--typography-tile-title-text-transform);
+    transition: text-shadow 180ms ease;
+  }
+
+  /* Keep descriptions attached to their titles. */
+  .description {
+    margin: 0.25rem 0 0;
+  }
+
+  /* Keep the band flush with the bottom edge in normal flow. */
+  .footer {
+    padding: 1.25rem 2rem;
+    background: var(--site-primary);
+    color: var(--site-primary-content);
+    font-family: var(--typography-tile-title-font-family);
+    font-size: 1.5rem;
+    font-weight: var(--typography-tile-title-font-weight);
+    text-transform: var(--typography-tile-title-text-transform);
+  }
+
+  /* Provide the same feedback for pointer and keyboard. */
+  .card:hover,
+  .card:focus-visible {
+    background: color-mix(in srgb, var(--site-promo-dark) 94%, white);
+  }
+
+  /* Preserve a visible keyboard focus indicator. */
+  .card:focus-visible {
+    outline: 3px solid var(--site-primary);
+    outline-offset: 3px;
+  }
+
+  /* Reinforce titles during interaction. */
+  .card:hover .title,
+  .card:focus-visible .title {
+    text-shadow: 0 0 16px currentColor;
+  }
+
+  /* Avoid animation when the visitor requests reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .title {
+      transition: none;
+    }
+  }
+</style>

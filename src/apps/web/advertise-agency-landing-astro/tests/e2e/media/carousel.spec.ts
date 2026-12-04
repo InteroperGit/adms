@@ -82,10 +82,7 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
     await expect(slides).toHaveCount(8);
     await expect(carousel).toHaveAttribute("data-ready", "true");
     const image = slides.first().locator("img");
-    await expect(image).toHaveCSS(
-      "object-fit",
-      width < viewportWidths.tablet ? "contain" : "cover",
-    );
+    await expect(image).toHaveCSS("object-fit", "cover");
     const variant = width < viewportWidths.tablet ? "mobile" : "desktop";
 
     await expect

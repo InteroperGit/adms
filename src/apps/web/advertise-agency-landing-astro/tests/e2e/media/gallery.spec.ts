@@ -407,7 +407,7 @@ test("lightbox carousel reveals and selects overflowing thumbnails", async ({
   const viewport = dialog.locator(".card-carousel-viewport");
   const carousel = dialog.locator(".card-carousel");
   await expect(carousel).toHaveCSS("border-top-width", "1px");
-  await expect(carousel).toHaveCSS("border-top-left-radius", "12px");
+  await expect(carousel).toHaveCSS("border-top-left-radius", "16px");
   const viewportWidth = await viewport.evaluate((node) => node.clientWidth);
   const carouselWidth = await carousel.evaluate((node) => node.clientWidth);
   expect(viewportWidth).toBeGreaterThan(carouselWidth - 30);
@@ -448,7 +448,7 @@ test("lightbox desktop thumbnails use the full carousel width", async ({
   const viewport = dialog.locator(".card-carousel-viewport");
   const carousel = dialog.locator(".card-carousel");
   await expect(carousel).toHaveCSS("border-top-width", "1px");
-  await expect(carousel).toHaveCSS("border-top-left-radius", "12px");
+  await expect(carousel).toHaveCSS("border-top-left-radius", "16px");
   expect(await viewport.evaluate((node) => node.clientWidth)).toBeGreaterThan(
     (await carousel.evaluate((node) => node.clientWidth)) - 30,
   );

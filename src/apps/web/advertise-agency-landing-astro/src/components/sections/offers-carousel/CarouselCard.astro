@@ -106,7 +106,7 @@ const loadEagerly = index === 0 && options.eagerFirst;
     transform: translateX(-50%);
     overflow: hidden;
     border: 1px solid #70938f;
-    border-radius: 10px;
+    border-radius: var(--site-radius);
     background: var(--color-base-100);
   }
 
@@ -177,13 +177,14 @@ const loadEagerly = index === 0 && options.eagerFirst;
 
   @media (--viewport-mobile) {
     .offers-track-card img {
-      object-fit: contain;
       object-position: var(--offers-mobile-focal-point);
     }
 
+    /* Inset the slide from the viewport and clip it to the card shape. */
     .offers-track-card {
-      border: 0;
-      border-radius: 0;
+      top: 0.5rem;
+      width: calc(100% - var(--site-gutter) / 2);
+      height: calc(100% - 1rem);
     }
 
     .offers-track-copy {
@@ -191,11 +192,11 @@ const loadEagerly = index === 0 && options.eagerFirst;
       padding-block-end: 0.25rem;
     }
 
-    /* Place the action at the lower left regardless of slide presentation. */
+    /* Center the action along the bottom of the mobile slide. */
     .offers-track-card[data-horizontal][data-vertical] .offers-track-copy {
       --offers-copy-align: end;
-      --offers-copy-justify: start;
-      text-align: left;
+      --offers-copy-justify: center;
+      text-align: center;
     }
 
     /* Remove the desktop action offset on compact screens. */

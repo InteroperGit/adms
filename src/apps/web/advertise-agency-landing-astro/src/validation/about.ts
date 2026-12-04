@@ -14,6 +14,10 @@ export const aboutSchema = z
       })
       .strict()
       .optional(),
+    processSteps: z
+      .array(z.object({ title: text, description: text }).strict())
+      .min(1),
+    processStrapline: text,
     title: z.string(),
     description1: z.string(),
     description2: z.string(),

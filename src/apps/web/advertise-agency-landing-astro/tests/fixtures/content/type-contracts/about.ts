@@ -3,6 +3,8 @@ import type * as Domain from "@/types/about";
 import type { Stat } from "@/types/stat";
 
 export const value = {
+  processSteps: [{ title: "TEST_STEP", description: "TEST_DESCRIPTION" }],
+  processStrapline: "TEST_STRAPLINE",
   title: "TEST_TITLE",
   description1: "TEST_DESCRIPTION1",
   description2: "TEST_DESCRIPTION2",

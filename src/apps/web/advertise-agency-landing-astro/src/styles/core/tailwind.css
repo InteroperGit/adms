@@ -1,7 +1,7 @@
 /* Register shared geometry and the public brand utility. */
 @theme {
   --color-brand: var(--site-brand);
-  --radius-panel: 1rem;
+  --radius-panel: var(--site-radius);
 }
 
 /* Resolve semantic utilities at their element; retain the public aliases. */

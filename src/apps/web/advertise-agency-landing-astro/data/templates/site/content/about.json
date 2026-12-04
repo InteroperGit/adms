@@ -10,5 +10,12 @@
     "materials": ["Материал"],
     "contactsLabel": "Контакты",
     "projectsLabel": "Проекты"
-  }
+  },
+  "processSteps": [
+    {
+      "title": "Этап",
+      "description": "Описание этапа"
+    }
+  ],
+  "processStrapline": "Подпись"
 }

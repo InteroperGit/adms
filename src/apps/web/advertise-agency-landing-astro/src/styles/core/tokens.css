@@ -9,7 +9,7 @@
     3.75rem + max(0.25rem, env(safe-area-inset-bottom))
   );
   --site-focus-ring: 2px solid var(--color-primary);
-  --radius-field: 0.5rem;
+  --radius-field: var(--site-radius);
 
   /* Shared content surfaces inherit the active site's semantic palette. */
   --content-block-caption-gap: 0.75rem;

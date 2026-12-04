@@ -7,6 +7,7 @@ verification.
 
 ## Active tasks
 
+- [357 - Right panel in the About section](../docs/codex/tasks/todo/357-about-process-panel.md): implement the four-step panel and strapline from the mockup.
 - [353 - Mobile menu](../docs/codex/tasks/fixed/2026/12/04/353-redesign-mobile-menu.md): archived at user request; final verification and browser zoom remain open.
 
 

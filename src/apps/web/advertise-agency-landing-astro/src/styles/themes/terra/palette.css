@@ -1,6 +1,8 @@
 /* Terra semantic colors; Classic remains a separate theme package. */
 /* Light defaults also apply when JavaScript is unavailable. */
 :root {
+  --site-radius: 1rem;
+  --site-button-radius: 0.5rem;
   color-scheme: light;
   --site-focus-ring: 2px solid #b33a08;
   --terra-cta: #b33a08;

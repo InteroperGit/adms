@@ -9,6 +9,8 @@ export interface AboutContent {
     contactsLabel: string;
     projectsLabel: string;
   };
+  processSteps: { title: string; description: string }[];
+  processStrapline: string;
   title: string;
   description1: string;
   description2: string;

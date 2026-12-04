@@ -73,7 +73,7 @@ export async function expectThemeStyles(page: Page, theme: SiteTheme) {
       panel: {
         shadow: palette.elevated,
         boundary: palette.boundary,
-        radius: "8px",
+        radius: "16px",
       },
       utility: {
         muted: palette.muted,

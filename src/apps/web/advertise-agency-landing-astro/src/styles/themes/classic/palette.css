@@ -1,5 +1,7 @@
 /* Light defaults also apply when JavaScript is unavailable. */
 :root {
+  --site-radius: 1rem;
+  --site-button-radius: 0.5rem;
   color-scheme: light;
   --site-cta: var(--site-primary);
   --site-cta-hover: color-mix(in srgb, var(--site-primary) 85%, #000);

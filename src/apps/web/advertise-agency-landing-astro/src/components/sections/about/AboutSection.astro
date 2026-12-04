@@ -5,6 +5,7 @@ import Stats from "@/components/ui/Stats.astro";
 import { site } from "@/content/site";
 import { about } from "@/content/sections/about";
 import AboutIntroduction from "./AboutIntroduction.astro";
+import AboutProcessCard from "./AboutProcessCard.astro";
 
 const projects = site.menu.find((item) => item.href === "/#projects");
 const contacts = site.menu.find((item) => item.href === "/#contacts");
@@ -34,10 +35,10 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
         }
       }
     />
-    <div
-      class="opening-media"
-      aria-hidden="true"
-    ></div>
+    <AboutProcessCard
+      steps={about.processSteps}
+      strapline={about.processStrapline}
+    />
   </div>
   <Stats
     items={about.stats}
@@ -51,13 +52,6 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
     display: grid;
     gap: 3rem;
     align-items: start;
-  }
-
-  /* Reserve a quiet surface for future section content. */
-  .opening-media {
-    min-height: 20rem;
-    border-radius: var(--radius-field);
-    background: var(--site-promo-dark);
   }
 
   /* Place the statistics below both columns. */
@@ -82,11 +76,6 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
     /* Give the right panel the dimensions of the design. */
     .opening-row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 530px);
-    }
-
-    /* Match the intended panel height without clipping content. */
-    .opening-media {
-      min-height: 478px;
     }
   }
 </style>
