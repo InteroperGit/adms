@@ -1,7 +1,8 @@
 import type { SiteMode } from "../types/site";
 import { z } from "astro/zod";
 import type { PricingContent, PricingExample } from "../types/pricing";
-import { mediaSource, text, uniqueValues } from "./shared";
+import { text, uniqueValues } from "./shared";
+import { serviceImageSchema } from "./serviceImage";
 import type { AssertContract, SameContract } from "./shared";
 
 // Reject impossible calendar dates as well as malformed date strings.
@@ -55,29 +56,6 @@ const price = z
     }
   });
 
-// Match the existing image contract used by the service image pipeline.
-const focalPoint = z
-  .object({
-    x: z.number().min(0).max(100),
-    y: z.number().min(0).max(100),
-  })
-  .strict();
-
-const image = z
-  .object({
-    src: mediaSource,
-    alt: text,
-    width: z.number().int().positive(),
-    height: z.number().int().positive(),
-    source: text,
-    projectContext: text,
-    publicationPermission: text,
-    approved: z.boolean(),
-    desktopFocalPoint: focalPoint,
-    mobileFocalPoint: focalPoint,
-  })
-  .strict();
-
 const approval = z
   .object({
     specifications: z.boolean(),
@@ -114,7 +92,7 @@ const example = z
     source: text,
     price,
     approval,
-    image: image.nullable(),
+    image: serviceImageSchema.nullable(),
     href: text
       .regex(
         /^\/projects\/[1-9]\d*$/,

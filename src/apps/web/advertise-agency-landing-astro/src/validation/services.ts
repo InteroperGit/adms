@@ -6,36 +6,15 @@ import type {
   ServiceImage,
   ServicesContent,
 } from "../types/services";
-import { mediaSource, text, uniqueValues } from "./shared";
+import { text, uniqueValues } from "./shared";
 import {
   serviceArticleSchema,
   serviceArticleSourceSchema,
 } from "./serviceArticles";
 import type { AssertContract, SameContract } from "./shared";
+import { focalPoint, serviceImageSchema } from "./serviceImage";
 import { getPublicationIssues } from "./policies/blockPublication";
 import { isServicePublished } from "./policies/servicePublication";
-
-const focalPoint = z
-  .object({
-    x: z.number().min(0).max(100),
-    y: z.number().min(0).max(100),
-  })
-  .strict();
-
-const image = z
-  .object({
-    src: mediaSource,
-    alt: text,
-    width: z.number().int().positive(),
-    height: z.number().int().positive(),
-    source: text,
-    projectContext: text,
-    publicationPermission: text,
-    approved: z.boolean(),
-    desktopFocalPoint: focalPoint,
-    mobileFocalPoint: focalPoint,
-  })
-  .strict();
 
 const service = z
   .object({
@@ -45,7 +24,7 @@ const service = z
     claimSource: text,
     confirmed: z.boolean(),
     copyApproved: z.boolean(),
-    image: image.nullable(),
+    image: serviceImageSchema.nullable(),
     href: text
       .regex(
         /^\/services\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/,
@@ -175,7 +154,7 @@ export type ServiceSchemaContract = AssertContract<
 >;
 
 export type ServiceImageSchemaContract = AssertContract<
-  SameContract<z.output<typeof image>, ServiceImage>
+  SameContract<z.output<typeof serviceImageSchema>, ServiceImage>
 >;
 
 export type ServiceFocalPointSchemaContract = AssertContract<
