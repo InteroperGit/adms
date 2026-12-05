@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { Review } from "../types/review";
+import type { Review } from "../types/sections/review";
 import { text, id, mediaSource, uniqueIds } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 

@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { IntroductionContent } from "../types/introduction";
+import type { IntroductionContent } from "../types/sections/introduction";
 import { formattedText, text } from "./shared";
 import { servicePromoCardSchema } from "./servicePromoCard";
 import type { AssertContract, SameContract } from "./shared";

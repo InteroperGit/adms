@@ -5,7 +5,7 @@ import type {
   CarouselItem,
   CarouselOptions,
   CarouselPresentation,
-} from "../types/imageCarousel";
+} from "../types/media/imageCarousel";
 import type { AssertContract, SameContract } from "./shared";
 /** Reject URL normalization that could turn paths into external URLs. */
 export function safeCarouselUrl(
@@ -177,7 +177,7 @@ export const displayCarouselItemsSchema = z
       }),
   )
   .superRefine((items, context) =>
-    uniqueValues(items, (item) => item.id, context, "id"),
+    uniqueValues(items, (item) => String(item.id), context, "id"),
   );
 
 export const carouselItemsSchema = z

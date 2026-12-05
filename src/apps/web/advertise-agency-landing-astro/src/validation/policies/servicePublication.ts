@@ -1,5 +1,5 @@
-import type { SiteMode } from "../../types/site";
-import type { Service, ServicesContent } from "../../types/services";
+import type { SiteMode } from "../../types/site/site";
+import type { Service, ServicesContent } from "../../types/catalog/services";
 import { getVisibleBlocks, hasDemoBlocks } from "./blockPublication";
 
 /** Share the agency publication decision across cards and article metadata. */

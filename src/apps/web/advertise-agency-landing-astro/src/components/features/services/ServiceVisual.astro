@@ -5,11 +5,11 @@ import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Local assets use Astro optimization; external/public sources stay native.
 
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
-import type { ServiceImage } from "@/types/services";
+import type { CatalogImage } from "@/types/catalog/catalogImage";
 
 // Caller-supplied data and presentation options for this component.
 export interface Props {
-  image: ServiceImage;
+  image: CatalogImage;
   eager?: boolean;
 }
 

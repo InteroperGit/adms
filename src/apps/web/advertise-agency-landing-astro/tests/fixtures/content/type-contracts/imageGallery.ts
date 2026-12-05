@@ -1,6 +1,6 @@
 // Compile-only examples for the private gallery renderer and public block.
 import type { GalleryImage } from "@/components/ui/media/types";
-import type { ImageGalleryBlock } from "@/types";
+import type { ImageGalleryBlock } from "@/types/contentBlocks";
 
 export const galleryImage = {
   src: "/full-size.webp",

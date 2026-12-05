@@ -1,20 +1,8 @@
-export interface ServiceFocalPoint {
-  x: number;
-  y: number;
-}
+import type { CatalogFocalPoint, CatalogImage } from "./catalogImage";
+import type { ContentBlock } from "../contentBlocks";
 
-export interface ServiceImage {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  source: string;
-  projectContext: string;
-  publicationPermission: string;
-  approved: boolean;
-  desktopFocalPoint: ServiceFocalPoint;
-  mobileFocalPoint: ServiceFocalPoint;
-}
+export type ServiceFocalPoint = CatalogFocalPoint;
+export type ServiceImage = CatalogImage;
 
 export interface Service {
   id: string;
@@ -23,7 +11,7 @@ export interface Service {
   claimSource: string;
   confirmed: boolean;
   copyApproved: boolean;
-  image: ServiceImage | null;
+  image: CatalogImage | null;
   href?: string;
   article: {
     title: string;
@@ -41,4 +29,3 @@ export interface ServicesContent {
   copyApproved: boolean;
   items: Service[];
 }
-import type { ContentBlock } from "./contentBlocks";

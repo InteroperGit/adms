@@ -7,6 +7,7 @@ import {
   carouselOptionsSchema,
   carouselPresentationSchema,
   carouselTextContrast,
+  displayCarouselItemsSchema,
   safeCarouselUrl,
 } from "./imageCarousel";
 
@@ -68,4 +69,17 @@ describe("image carousel contracts", () => {
       false,
     );
   });
+});
+
+it("checks slide IDs as rendered without changing their values", () => {
+  const [slide] = fixtures["about-carousel"].items;
+  const first = { ...slide, id: 1 };
+  const second = { ...slide, id: "other" };
+  const slides = displayCarouselItemsSchema.parse([first, second]);
+  expect(slides.map(({ id }) => id)).toEqual([1, "other"]);
+  const duplicate = displayCarouselItemsSchema.safeParse([
+    first,
+    { ...second, id: "1" },
+  ]);
+  expect(duplicate.error?.issues).toMatchObject([{ path: [1, "id"] }]);
 });

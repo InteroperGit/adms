@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/productionAndGuarantees";
+import type * as Domain from "@/types/sections/productionAndGuarantees";
 
 export const value = {
   copyApproved: false,

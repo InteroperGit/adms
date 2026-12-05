@@ -1,11 +1,10 @@
-import type { SiteMode } from "../types/site";
+import type { SiteMode } from "../types/site/site";
 import { z } from "astro/zod";
 import type {
-  Service,
-  ServiceFocalPoint,
-  ServiceImage,
-  ServicesContent,
-} from "../types/services";
+  CatalogFocalPoint,
+  CatalogImage,
+} from "../types/catalog/catalogImage";
+import type { Service, ServicesContent } from "../types/catalog/services";
 import { text, uniqueValues } from "./shared";
 import {
   serviceArticleSchema,
@@ -154,9 +153,9 @@ export type ServiceSchemaContract = AssertContract<
 >;
 
 export type ServiceImageSchemaContract = AssertContract<
-  SameContract<z.output<typeof serviceImageSchema>, ServiceImage>
+  SameContract<z.output<typeof serviceImageSchema>, CatalogImage>
 >;
 
 export type ServiceFocalPointSchemaContract = AssertContract<
-  SameContract<z.output<typeof focalPoint>, ServiceFocalPoint>
+  SameContract<z.output<typeof focalPoint>, CatalogFocalPoint>
 >;

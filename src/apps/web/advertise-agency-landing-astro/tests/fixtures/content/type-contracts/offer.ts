@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/offer";
+import type * as Domain from "@/types/sections/offer";
 
 export const value = {
   enabled: false,
@@ -57,3 +57,8 @@ export const invalid = {
   // @ts-expect-error intervalMs must retain its domain type.
   intervalMs: "7000",
 } satisfies Domain.Offers;
+
+const { mobileImageHeight, ...partialMobile } = Offer;
+export const suppliedHeight = mobileImageHeight satisfies number;
+// @ts-expect-error Mobile image fields must all be supplied together.
+export const incompleteMobile = partialMobile satisfies Domain.Offer;

@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { OrderingProcessContent } from "../types/orderingProcess";
+import type { OrderingProcessContent } from "../types/sections/orderingProcess";
 import { mediaSource, text, uniqueValues } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 

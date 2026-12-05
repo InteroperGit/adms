@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/site";
+import type * as Domain from "@/types/site/site";
 
 export const value = {
   mode: "production" as const,

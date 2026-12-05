@@ -1,6 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/about";
-import type { Stat } from "@/types/stat";
+import type * as Domain from "@/types/sections/about";
 
 export const value = {
   processSteps: [{ title: "TEST_STEP", description: "TEST_DESCRIPTION" }],
@@ -17,7 +16,7 @@ export const value = {
   icon: "TEST_ICON",
 } satisfies Domain.AboutContent;
 
-export const statistic = value.stats[0] satisfies Stat;
+export const statistic = value.stats[0] satisfies Domain.Stat;
 
 export const invalid = {
   ...value,

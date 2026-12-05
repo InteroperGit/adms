@@ -1,9 +1,12 @@
 // Offers keep their content contract while sharing carousel presentation.
-import type { CarouselFocalPoint, CarouselPresentation } from "./imageCarousel";
+import type {
+  CarouselFocalPoint,
+  CarouselPresentation,
+} from "../media/imageCarousel";
 export type OfferFocalPoint = CarouselFocalPoint;
 export type OfferPresentation = CarouselPresentation;
 
-export interface Offer {
+interface OfferDetails {
   id: number;
   enabled: boolean;
   description: string;
@@ -12,12 +15,23 @@ export interface Offer {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
-  mobileImage?: string;
-  mobileImageWidth?: number;
-  mobileImageHeight?: number;
   linkLabel: string;
   href: string;
 }
+
+export type Offer = OfferDetails &
+  (
+    | {
+        mobileImage: string;
+        mobileImageWidth: number;
+        mobileImageHeight: number;
+      }
+    | {
+        mobileImage?: undefined;
+        mobileImageWidth?: undefined;
+        mobileImageHeight?: undefined;
+      }
+  );
 
 export interface OfferCarouselLabels {
   label: string;

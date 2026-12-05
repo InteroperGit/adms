@@ -10,8 +10,8 @@ import ServiceArticle
 import fixture from "../fixtures/content/contentBlocks.json";
 import download from "../fixtures/content/download.json";
 import type { ContentBlock } from "../../src/types/contentBlocks";
-import type { Project } from "../../src/types/project";
-import type { ServicesContent } from "../../src/types/services";
+import type { Project } from "../../src/types/catalog/project";
+import type { ServicesContent } from "../../src/types/catalog/services";
 import ProjectDetail, {
   getStaticPaths as getProjectStaticPaths,
 } from "../../src/pages/projects/[id].astro";

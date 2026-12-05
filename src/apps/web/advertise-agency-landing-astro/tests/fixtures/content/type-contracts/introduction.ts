@@ -1,4 +1,4 @@
-import type * as Domain from "@/types/introduction";
+import type * as Domain from "@/types/sections/introduction";
 
 export const value = {
   heading: "TEST_HEADING",

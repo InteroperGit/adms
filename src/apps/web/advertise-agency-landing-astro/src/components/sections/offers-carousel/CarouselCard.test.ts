@@ -2,12 +2,12 @@ import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getImageMetadata } from "@/components/ui/media/resolveImage";
-import type { CarouselItem } from "@/types/imageCarousel";
+import type { Offer } from "@/types/sections/offer";
 import { carouselOptionsSchema } from "@/validation/imageCarousel";
 import CarouselCard from "./CarouselCard.astro";
 import { render } from "../../../../tests/helpers/render";
 
-const item: CarouselItem = {
+const item: Offer = {
   id: 1,
   image: "/images/offer.webp",
   imageAlt: "Offer image",

@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/faq";
+import type * as Domain from "@/types/sections/faq";
 
 export const value = {
   demoNotice: "TEST_DEMONOTICE",
@@ -32,3 +32,10 @@ export const invalid = {
   // @ts-expect-error inquiry.href must retain its domain type.
   inquiry: { ...value.inquiry, href: "/wrong" },
 } satisfies Domain.FaqContent;
+
+export const invalidApproval = {
+  state: "approved",
+  source: null,
+  approvedBy: "Editor",
+  // @ts-expect-error Approved FAQ entries require a source.
+} satisfies Domain.FaqApproval;

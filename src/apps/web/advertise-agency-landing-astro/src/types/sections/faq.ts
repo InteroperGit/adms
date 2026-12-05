@@ -1,9 +1,7 @@
 /** Reusable answers remain drafts until the agency confirms their terms. */
-export interface FaqApproval {
-  state: "draft" | "approved";
-  source: string | null;
-  approvedBy: string | null;
-}
+export type FaqApproval =
+  | { state: "draft"; source: string | null; approvedBy: string | null }
+  | { state: "approved"; source: string; approvedBy: string };
 
 export interface FaqItem {
   id: string;

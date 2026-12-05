@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/imageCarousel";
+import type * as Domain from "@/types/media/imageCarousel";
 
 export const value = {
   options: {

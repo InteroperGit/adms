@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/businessSolutions";
+import type * as Domain from "@/types/catalog/businessSolutions";
 
 export const value = {
   heading: "TEST_HEADING",

@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { ActionRailConfig } from "../types/actionRail";
+import type { ActionRailConfig } from "../types/site/actionRail";
 import type { AssertContract, SameContract } from "./shared";
 
 export const actionRailConfigSchema = z

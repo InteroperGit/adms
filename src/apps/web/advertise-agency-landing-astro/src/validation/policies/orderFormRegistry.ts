@@ -1,4 +1,4 @@
-import type { ProjectCategory } from "../../types/project";
+import type { ProjectCategory } from "../../types/catalog/project";
 
 /** Only explicitly registered categories may select a specialized form. */
 export type OrderFormContext = "project" | "service";

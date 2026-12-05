@@ -1,6 +1,6 @@
-import type { SiteMode } from "../types/site";
+import type { SiteMode } from "../types/site/site";
 import { z } from "astro/zod";
-import type { PricingContent, PricingExample } from "../types/pricing";
+import type { PricingContent, PricingExample } from "../types/catalog/pricing";
 import { text, uniqueValues } from "./shared";
 import { serviceImageSchema } from "./serviceImage";
 import type { AssertContract, SameContract } from "./shared";

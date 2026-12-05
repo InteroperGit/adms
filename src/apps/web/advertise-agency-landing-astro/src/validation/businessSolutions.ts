@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { BusinessSolutionsContent } from "../types/businessSolutions";
+import type { BusinessSolutionsContent } from "../types/catalog/businessSolutions";
 import { mediaSource, text, uniqueValues } from "./shared";
 import { carouselContentSchema } from "./imageCarousel";
 import type { AssertContract, SameContract } from "./shared";

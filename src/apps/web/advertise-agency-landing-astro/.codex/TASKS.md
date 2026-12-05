@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-12-02
+Updated: 2026-12-06
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -10,6 +10,8 @@ verification.
 ## Deferred tasks
 
 ## Recent completed work
+
+- [366 - Domain types](../docs/codex/tasks/fixed/2026/12/06/366-reorganize-domain-types.md): archived at user request; browser verification stopped before completion.
 
 - [356 - Introduction](../docs/codex/tasks/fixed/2026/12/04/356-redesign-introduction-section.md): archived at user request; full verification and visual acceptance remain open.
 

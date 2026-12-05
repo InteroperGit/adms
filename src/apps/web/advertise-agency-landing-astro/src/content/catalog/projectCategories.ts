@@ -1,6 +1,7 @@
 import data from "@site-data/site/data/projectCategories.json";
 import { z } from "astro/zod";
-import type { ProjectCategory, ProjectCategoryConfig } from "@/types/project";
+import type { ProjectCategoryConfig } from "@/types/catalog/project";
+import type { AssertContract, SameContract } from "@/validation/shared";
 
 const cssColor = z
   .string()
@@ -36,9 +37,8 @@ const categoriesSchema = z
   });
 
 /** One validated source for category labels and badge colors. */
-export const projectCategories = categoriesSchema.parse(
-  data,
-) as ProjectCategoryConfig[];
+export const projectCategories: ProjectCategoryConfig[] =
+  categoriesSchema.parse(data);
 
 const categoryBySlug = new Map(
   projectCategories.map((category) => [category.slug, category]),
@@ -48,5 +48,9 @@ const categoryBySlug = new Map(
 export function getProjectCategory(
   slug: string | null | undefined,
 ): ProjectCategoryConfig | undefined {
-  return slug ? categoryBySlug.get(slug as ProjectCategory) : undefined;
+  return slug ? categoryBySlug.get(slug) : undefined;
 }
+
+export type ProjectCategorySchemaContract = AssertContract<
+  SameContract<z.output<typeof categorySchema>, ProjectCategoryConfig>
+>;

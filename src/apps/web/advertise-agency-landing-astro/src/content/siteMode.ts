@@ -1,4 +1,4 @@
-import type { SiteMode } from "../types/site";
+import type { SiteMode } from "../types/site/site";
 import { z } from "astro/zod";
 import { parseContent } from "../validation/parseContent";
 

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import PricingQuote from "./PricingQuote.astro";
-import type { PricingPrice } from "@/types/pricing";
+import type { PricingPrice } from "@/types/catalog/pricing";
 import { render } from "../../../../tests/helpers/render";
 
 const price: PricingPrice = {

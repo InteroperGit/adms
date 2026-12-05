@@ -2,7 +2,7 @@
 import contracts from "../fixtures/content/unitContracts.json";
 import blocks from "../fixtures/content/contentBlocks.json";
 import type { ContentBlock } from "../../src/types/contentBlocks";
-import type { Project } from "../../src/types/project";
+import type { Project } from "../../src/types/catalog/project";
 
 type JsonValue =
   string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };

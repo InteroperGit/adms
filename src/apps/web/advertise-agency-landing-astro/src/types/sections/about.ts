@@ -1,5 +1,3 @@
-import type { Stat } from "./stat";
-
 export interface AboutContent {
   introduction?: {
     heading: string;
@@ -16,4 +14,10 @@ export interface AboutContent {
   description2: string;
   stats: Stat[];
   icon: string;
+}
+
+/** A labeled statistic with a display value such as "300+". */
+export interface Stat {
+  value: string;
+  label: string;
 }

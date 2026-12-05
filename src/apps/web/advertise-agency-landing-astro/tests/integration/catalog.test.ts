@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import Catalog from "@/components/features/catalog/Catalog.astro";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import type { ContentBlock } from "../../src/types/contentBlocks";
-import type { Project } from "../../src/types/project";
+import type { Project } from "../../src/types/catalog/project";
 import ProjectsIndex from "../../src/pages/projects/index.astro";
 // prettier-ignore
 import {

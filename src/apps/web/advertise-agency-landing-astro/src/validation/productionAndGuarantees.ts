@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 // prettier-ignore
 import type { ProductionAndGuaranteesContent, ProductionAndGuaranteesData } from
-  '../types/productionAndGuarantees';
+  '../types/sections/productionAndGuarantees';
 import { mediaSource, text, uniqueValues } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 

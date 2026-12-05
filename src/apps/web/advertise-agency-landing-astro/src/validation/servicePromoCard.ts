@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { ServicePromoCardContent } from "../types/servicePromoCard";
+import type { ServicePromoCardContent } from "../types/sections/servicePromoCard";
 import { mediaSource, text } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 

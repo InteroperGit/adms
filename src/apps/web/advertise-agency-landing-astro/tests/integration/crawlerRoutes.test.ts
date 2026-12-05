@@ -4,8 +4,8 @@ import type { APIContext, APIRoute } from "astro";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import { GET as robots } from "../../src/pages/robots.txt";
-import type { Project } from "../../src/types/project";
-import type { ServicesContent } from "../../src/types/services";
+import type { Project } from "../../src/types/catalog/project";
+import type { ServicesContent } from "../../src/types/catalog/services";
 import { buildProject, cloneFixture } from "../helpers/fixtures";
 import fixture from "../fixtures/content/pageRoutes.json";
 

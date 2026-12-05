@@ -2,16 +2,15 @@
 import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 import Button from "@/components/ui/Button.astro";
 import { getImage } from "astro:assets";
-import type { CarouselItem, CarouselOptions } from "@/types/imageCarousel";
-import type { Offer } from "@/types/offer";
+import type { CarouselOptions } from "@/types/media/imageCarousel";
+import type { Offer } from "@/types/sections/offer";
 import {
   getImageMetadata,
   getResponsiveWidths,
 } from "@/components/ui/media/resolveImage";
 
 interface Props {
-  item: CarouselItem &
-    Pick<Offer, "mobileImage" | "mobileImageWidth" | "mobileImageHeight">;
+  item: Offer;
   index: number;
   options: CarouselOptions;
 }

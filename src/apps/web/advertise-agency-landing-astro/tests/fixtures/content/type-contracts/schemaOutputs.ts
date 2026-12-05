@@ -1,8 +1,8 @@
 import type { z } from "astro/zod";
-import type { AboutContent } from "@/types/about";
-import type { Icons } from "@/types/icons";
-import type { LegalDocument } from "@/types/legal";
-import type { SiteConfig } from "@/types/site";
+import type { AboutContent } from "@/types/sections/about";
+import type { Icons } from "@/types/media/icons";
+import type { LegalDocument } from "@/types/site/legal";
+import type { SiteConfig } from "@/types/site/site";
 import type { AssertContract, SameContract } from "@/validation/shared";
 import type { aboutSchema } from "@/validation/about";
 import type { iconsSchema } from "@/validation/icons";
@@ -23,7 +23,7 @@ export type SiteSchemaOutput = AssertContract<
 >;
 
 import type { homeSchema } from "@/validation/site";
-import type { HomeContent } from "@/types/home";
+import type { HomeContent } from "@/types/site/home";
 export type HomeSchemaOutput = AssertContract<
   SameContract<z.output<typeof homeSchema>, HomeContent>
 >;

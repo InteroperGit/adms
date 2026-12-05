@@ -1,4 +1,4 @@
-import type { ServiceImage } from "./services";
+import type { CatalogImage } from "./catalogImage";
 
 /** Numeric ruble amounts keep formatting separate from editable copy. */
 export type PricingAmount =
@@ -32,7 +32,7 @@ export interface PricingExample {
   source: string;
   price: PricingPrice;
   approval: PricingApproval;
-  image: ServiceImage | null;
+  image: CatalogImage | null;
   href?: string;
 }
 

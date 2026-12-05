@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { FaqContent } from "../types/faq";
+import type { FaqApproval, FaqContent, FaqItem } from "../types/sections/faq";
 import { text, uniqueValues } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 
@@ -23,6 +23,19 @@ const approval = z
         });
       }
     }
+  })
+  .transform((value) => {
+    const { state } = value;
+    if (state === "draft") {
+      return { ...value, state };
+    }
+    // The refinement guarantees string evidence in the approved branch.
+    return {
+      ...value,
+      state,
+      source: value.source as string,
+      approvedBy: value.approvedBy as string,
+    };
   });
 
 const item = z
@@ -57,4 +70,16 @@ export const faqSchema = z
 
 export type FaqSchemaContract = AssertContract<
   SameContract<z.output<typeof faqSchema>, FaqContent>
+>;
+
+export type FaqApprovalSchemaContract = AssertContract<
+  SameContract<z.output<typeof approval>, FaqApproval>
+>;
+
+export type FaqItemSchemaContract = AssertContract<
+  SameContract<z.output<typeof item>, FaqItem>
+>;
+
+export type FaqInquirySchemaContract = AssertContract<
+  SameContract<z.output<typeof faqSchema>["inquiry"], FaqContent["inquiry"]>
 >;

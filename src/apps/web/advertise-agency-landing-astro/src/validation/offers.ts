@@ -4,7 +4,7 @@ import type {
   Offers,
   OfferPresentation,
   OfferFocalPoint,
-} from "../types/offer";
+} from "../types/sections/offer";
 import { text, id, uniqueIds } from "./shared";
 import type { AssertContract, SameContract } from "./shared";
 
@@ -79,6 +79,23 @@ export const offerSchema = z
           "together",
       });
     }
+  })
+  .transform((offer) => {
+    const { mobileImage, mobileImageWidth, mobileImageHeight, ..._details } =
+      offer;
+    if (
+      mobileImage !== undefined &&
+      mobileImageWidth !== undefined &&
+      mobileImageHeight !== undefined
+    ) {
+      return { ...offer, mobileImage, mobileImageWidth, mobileImageHeight };
+    }
+    // The refinement guarantees that all three fields are undefined here.
+    return offer as typeof _details & {
+      mobileImage?: undefined;
+      mobileImageWidth?: undefined;
+      mobileImageHeight?: undefined;
+    };
   });
 
 export const offersSchema = z
@@ -118,4 +135,8 @@ export type OfferSchemaContract = AssertContract<
 >;
 export type OffersSchemaContract = AssertContract<
   SameContract<z.output<typeof offersSchema>, Offers>
+>;
+
+export type OfferCarouselLabelsSchemaContract = AssertContract<
+  SameContract<z.output<typeof offersSchema>["labels"], Offers["labels"]>
 >;

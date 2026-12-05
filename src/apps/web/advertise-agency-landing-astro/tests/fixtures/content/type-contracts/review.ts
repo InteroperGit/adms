@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/review";
+import type * as Domain from "@/types/sections/review";
 
 export const value = {
   id: 1,

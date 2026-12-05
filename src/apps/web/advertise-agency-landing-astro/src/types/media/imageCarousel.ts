@@ -27,12 +27,6 @@ export interface CarouselItem<T extends number | string = number> {
   presentation: CarouselPresentation;
 }
 
-export interface MediaItem extends Omit<CarouselItem<string>, "id"> {
-  id: string;
-  status: import("./contentBlocks").ContentBlockStatus;
-  provenance?: import("./contentBlocks").ContentBlockProvenance;
-}
-
 // All options have defaults applied by the shared build-time schema.
 export interface CarouselOptions {
   enabled: boolean;

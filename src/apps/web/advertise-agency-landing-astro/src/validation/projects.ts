@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
-import type { ProjectCategory } from "../types/project";
-import type { Project } from "../types/project";
+import type { ProjectCategory } from "../types/catalog/project";
+import type { Project } from "../types/catalog/project";
 import { contentBlocksSchema } from "./contentBlocks";
 import { text, id, uniqueIds } from "./shared";
 import type { AssertContract, SameContract } from "./shared";

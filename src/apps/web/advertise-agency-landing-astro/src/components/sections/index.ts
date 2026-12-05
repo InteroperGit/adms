@@ -1,3 +1,5 @@
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import type { HomeSectionId } from "@/types/site/home";
 import About from "./about/AboutSection.astro";
 import Services from "./services/ServicesSection.astro";
 import Introduction from "./introduction/IntroductionSection.astro";
@@ -26,4 +28,4 @@ export const sectionComponents = {
   businessSolutions: BusinessSolutions,
   contacts: Contacts,
   orderInquiry: OrderInquiry,
-} as const;
+} satisfies Record<HomeSectionId, AstroComponentFactory>;

@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/legal";
+import type * as Domain from "@/types/site/legal";
 
 export const value = {
   title: "TEST_TITLE",

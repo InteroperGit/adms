@@ -115,6 +115,9 @@ Desktop, OneDrive or another synchronized folder.
 
 Use `grilling` before task authoring to settle goal, scope, constraints,
 dependencies and acceptance, and `ponytail` for the smallest complete outcome.
+Before finalizing a task, use STE80 Humanizer (`ste80-humanizer`) to clarify the
+wording. Preserve the agreed scope, constraints, and acceptance criteria.
+
 Use a standalone `## Scope` section followed immediately by a standalone
 `## Execution` section. Scope defines the work boundary and constraints. Write
 every Scope requirement as a Markdown bullet (`- `), with one distinct

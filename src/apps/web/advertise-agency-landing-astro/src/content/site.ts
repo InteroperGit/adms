@@ -4,7 +4,7 @@ import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 import footer from "@site-data/site/content/footer.json";
-import type { SiteConfig } from "@/types/site";
+import type { SiteConfig } from "@/types/site/site";
 import { parseContent } from "@/validation/parseContent";
 import {
   companyDataSchema,

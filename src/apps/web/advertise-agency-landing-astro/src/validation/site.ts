@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { ArticleReveal } from "../types/site";
+import type { ArticleReveal, YandexMapConfig } from "../types/site/site";
 import type { AssertContract, SameContract } from "./shared";
 import { actionRailConfigSchema } from "./actionRail";
 
@@ -184,5 +184,12 @@ export type ArticleRevealSchemaContract = AssertContract<
   SameContract<
     z.output<typeof siteSettingsSchema>["articleReveal"],
     ArticleReveal
+  >
+>;
+
+export type YandexMapFallbackSchemaContract = AssertContract<
+  SameContract<
+    z.output<typeof integrationsSchema>["yandexMap"]["fallback"],
+    YandexMapConfig["fallback"]
   >
 >;

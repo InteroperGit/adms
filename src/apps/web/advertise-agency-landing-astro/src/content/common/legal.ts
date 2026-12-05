@@ -1,6 +1,6 @@
 import privacyData from "@site-data/site/content/legal/privacyPolicy.json";
 import termsData from "@site-data/site/content/legal/termsOfUse.json";
-import type { LegalDocument } from "@/types";
+import type { LegalDocument } from "@/types/site/legal";
 import { parseContent } from "@/validation/parseContent";
 import { legalDocumentSchema } from "@/validation/legal";
 

@@ -4,7 +4,10 @@ import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // The parent carousel owns item order, controls, and enhancement state.
 import Button from "@/components/ui/Button.astro";
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
-import type { CarouselItem, CarouselOptions } from "@/types/imageCarousel";
+import type {
+  CarouselItem,
+  CarouselOptions,
+} from "@/types/media/imageCarousel";
 
 interface Props {
   // This leaf receives validated items/options from ImageCarousel only.

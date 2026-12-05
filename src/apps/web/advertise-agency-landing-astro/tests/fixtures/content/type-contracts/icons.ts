@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/icons";
+import type * as Domain from "@/types/media/icons";
 
 export const value = {
   phone: "TEST_PHONE",

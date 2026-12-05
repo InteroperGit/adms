@@ -1,5 +1,5 @@
 // Compile-only examples; this file is never executed.
-import type * as Domain from "@/types/orderingProcess";
+import type * as Domain from "@/types/sections/orderingProcess";
 
 export const value = {
   demoNotice: "TEST_DEMONOTICE",
