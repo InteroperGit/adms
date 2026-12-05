@@ -7,6 +7,8 @@ verification.
 
 ## Active tasks
 
+- [364 - Direct domain type imports](../docs/codex/tasks/todo/364-use-direct-domain-type-imports.md): verify existing implementation and run required gates.
+
 ## Deferred tasks
 
 ## Recent completed work
