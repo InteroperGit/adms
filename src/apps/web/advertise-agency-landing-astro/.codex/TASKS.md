@@ -11,6 +11,8 @@ verification.
 
 ## Recent completed work
 
+- [363 - About media type](../docs/codex/tasks/fixed/2026/12/06/363-move-about-media-contract.md): existing implementation verified.
+
 - [366 - Domain types](../docs/codex/tasks/fixed/2026/12/06/366-reorganize-domain-types.md): archived at user request; browser verification stopped before completion.
 
 - [356 - Introduction](../docs/codex/tasks/fixed/2026/12/04/356-redesign-introduction-section.md): archived at user request; full verification and visual acceptance remain open.
