@@ -1,5 +1,6 @@
 // Article navigation works with native fragments and without browser scripts.
 import { expect, test } from "./fixtures";
+import { viewportHeights, viewportWidths } from "./viewportSizes";
 
 for (const javaScriptEnabled of [true, false]) {
   for (const theme of ["light", "dark"] as const) {
@@ -46,3 +47,30 @@ for (const javaScriptEnabled of [true, false]) {
     });
   }
 }
+
+test("Enter on the contents link reveals the pending heading", async ({
+  page,
+}) => {
+  await page.setViewportSize({
+    width: viewportWidths.tablet,
+    height: viewportHeights.veryShort,
+  });
+  await page.goto("/projects/2/");
+  const link = page.getByRole("link", { name: "Fixture details" });
+  const heading = page.getByRole("heading", { name: "Fixture details" });
+  const block = page.locator(".content-block").filter({ has: heading });
+  await link.evaluate((element: HTMLElement) =>
+    element.focus({ preventScroll: true }),
+  );
+  await expect(link).toBeFocused();
+  await expect(block).toHaveAttribute("data-reveal-state", "pending");
+  await expect(block).toHaveCSS("opacity", "0");
+
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/#fixture-details$/);
+  await expect(heading).toBeInViewport();
+  await expect(block).not.toHaveAttribute("data-reveal-state");
+  await expect(block).toHaveCSS("opacity", "1");
+  await expect(block).toHaveCSS("transition-duration", "0s");
+});

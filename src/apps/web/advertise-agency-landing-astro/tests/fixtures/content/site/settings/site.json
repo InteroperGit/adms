@@ -1,4 +1,8 @@
 {
+  "articleReveal": {
+    "effect": "slide-up",
+    "delayMs": 125
+  },
   "outputCatalog": "output",
   "titleTemplate": "{siteName} | {pageTitle}",
   "actionRails": {

@@ -53,6 +53,13 @@ function markup() {
   return sections;
 }
 
+function bringIntoViewport(section: HTMLElement) {
+  vi.mocked(section.getBoundingClientRect).mockReturnValue({
+    top: 0,
+    bottom: 500,
+  } as DOMRect);
+}
+
 afterEach(() => {
   document.body.replaceChildren();
   vi.restoreAllMocks();
@@ -112,6 +119,53 @@ it("does not initialize under reduced motion", async () => {
   initializeHomepageReveal();
 
   expect(ObserverMock.instances).toHaveLength(0);
+});
+
+it("reveals an offscreen target when the hash changes", async () => {
+  vi.stubGlobal("IntersectionObserver", ObserverMock);
+  vi.stubGlobal("matchMedia", () => mediaQuery());
+  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const [, target] = markup();
+  initializeHomepageReveal();
+  expect(target).toHaveAttribute("data-reveal-state", "pending");
+
+  window.history.replaceState({}, "", "#second");
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+
+  expect(target).not.toHaveAttribute("data-reveal-state");
+});
+
+it("reveals pending content in the viewport on pageshow", async () => {
+  vi.stubGlobal("IntersectionObserver", ObserverMock);
+  vi.stubGlobal("matchMedia", () => mediaQuery());
+  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const [, target] = markup();
+  initializeHomepageReveal();
+  expect(target).toHaveAttribute("data-reveal-state", "pending");
+
+  window.dispatchEvent(new PageTransitionEvent("pageshow"));
+  expect(target).toHaveAttribute("data-reveal-state", "pending");
+
+  bringIntoViewport(target);
+  window.dispatchEvent(new PageTransitionEvent("pageshow"));
+  expect(target).not.toHaveAttribute("data-reveal-state");
+});
+
+it("reveals in-view pending content when the document becomes visible", async () => {
+  vi.stubGlobal("IntersectionObserver", ObserverMock);
+  vi.stubGlobal("matchMedia", () => mediaQuery());
+  const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const [, target] = markup();
+  initializeHomepageReveal();
+  bringIntoViewport(target);
+
+  document.dispatchEvent(new Event("visibilitychange"));
+  expect(target).toHaveAttribute("data-reveal-state", "pending");
+
+  hidden.mockReturnValue(false);
+  document.dispatchEvent(new Event("visibilitychange"));
+  expect(target).not.toHaveAttribute("data-reveal-state");
 });
 
 it("reveals a pending article block immediately when its control is focused", async () => {

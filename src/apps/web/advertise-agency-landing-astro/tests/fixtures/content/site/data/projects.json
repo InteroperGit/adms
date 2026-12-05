@@ -74,7 +74,8 @@
         },
         {
           "type": "paragraph",
-          "paragraphs": ["Synthetic copy"]
+          "id": "fixture-copy",
+          "paragraphs": ["Synthetic copy", "https://example.invalid/details"]
         },
         {
           "type": "image-gallery",

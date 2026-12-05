@@ -1,127 +1,235 @@
-import { viewportWidths, viewportHeights } from "./viewportSizes";
-// Article reveal preserves initial content and reveals blocks once on scroll.
+// Article reveal preserves readable content and runs once on scroll.
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { viewportHeights, viewportWidths } from "./viewportSizes";
 
-test("project blocks reveal once on scroll", async ({ page }) => {
-  await page.goto("/projects/2/");
-  const blocks = page.locator(".content-blocks > .content-block");
-  await expect(blocks.first()).toBeVisible();
-  const index = await blocks.evaluateAll((items) =>
-    items.findIndex(
-      (item) => item.getAttribute("data-reveal-state") === "pending",
-    ),
-  );
-  expect(index).toBeGreaterThanOrEqual(0);
-  const block = blocks.nth(index);
-  await block.scrollIntoViewIfNeeded();
-  await expect(block).toHaveAttribute("data-reveal-state", "revealed");
-  await expect(block).toHaveCSS("transition-delay", "0.2s");
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(block).toHaveAttribute("data-reveal-state", "revealed");
-});
+const projectPath = "/projects/2/";
+const projectBlock = "#fixture-copy";
+const pendingBlocks = '.content-block[data-reveal-state="pending"]';
+const shortViewport = {
+  width: viewportWidths.tablet,
+  height: viewportHeights.veryShort,
+};
 
-test("service article remains readable on load", async ({ page }) => {
-  await page.goto("/services/svetovye-bukvy/");
-  await expect(page.locator(".content-block").first()).toBeVisible();
-});
+const articles = [
+  { path: projectPath, block: projectBlock, text: "Synthetic copy" },
+  {
+    path: "/services/svetovye-bukvy/",
+    block: "#e2e-service-copy",
+    text: "Synthetic E2E service",
+  },
+];
 
-test("article remains visible without an observer", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window, "IntersectionObserver", { value: undefined });
+async function overrideEffect(
+  page: Page,
+  path: string,
+  effect: "fade" | "off",
+) {
+  await page.route(path, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replaceAll(
+      'data-article-reveal="slide-up"',
+      `data-article-reveal="${effect}"`,
+    );
+    await route.fulfill({ response, body });
   });
-  await page.goto("/projects/2/");
-  await expect(page.locator(".content-block[data-reveal-state]")).toHaveCount(
-    0,
-  );
-});
-
-test("article remains visible with reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/projects/2/");
-  await expect(page.locator(".content-block[data-reveal-state]")).toHaveCount(
-    0,
-  );
-});
-
-for (const path of ["/projects/2/", "/services/svetovye-bukvy/"]) {
-  for (const effect of ["fade", "slide-up", "off"]) {
-    test(`${path} supports ${effect} reveal`, async ({ page }) => {
-      await page.setViewportSize({
-        width: viewportWidths.tablet,
-        height: viewportHeights.veryShort,
-      });
-      await page.route(`**${path}`, async (route) => {
-        const response = await route.fetch();
-        const body = (await response.text()).replace(
-          'data-article-reveal="fade"',
-          `data-article-reveal="${effect}"`,
-        );
-        await route.fulfill({ response, body });
-      });
-      await page.goto(path);
-      await expect(page.locator(".content-blocks")).toHaveAttribute(
-        "data-article-reveal",
-        effect,
-      );
-      const blocks = page.locator(".content-blocks > .content-block");
-      if (effect === "off") {
-        await expect(
-          page.locator('.content-block[data-reveal-state="pending"]'),
-        ).toHaveCount(0);
-        await expect(blocks.first()).toBeVisible();
-        return;
-      }
-      const index = await blocks.evaluateAll((items) =>
-        items.findIndex(
-          (item) => item.getAttribute("data-reveal-state") === "pending",
-        ),
-      );
-      expect(index).toBeGreaterThanOrEqual(0);
-      const pending = blocks.nth(index);
-      await expect(pending).toHaveAttribute("data-reveal-state", "pending");
-      await expect(pending).toHaveCSS("opacity", "0");
-      const transform = await pending.evaluate(
-        (block) => getComputedStyle(block).transform,
-      );
-      expect(transform === "none").toBe(effect === "fade");
-      await pending.scrollIntoViewIfNeeded();
-      await expect(pending).toHaveAttribute("data-reveal-state", "revealed");
-    });
-  }
 }
 
-test("fragment navigation immediately reveals a pending block", async ({
+for (const { path, block, text } of articles) {
+  test.describe(path, () => {
+    test.describe("without JavaScript", () => {
+      test.use({ javaScriptEnabled: false });
+
+      test("shows the article copy", async ({ page }) => {
+        await page.goto(path);
+        const copy = page.locator(block);
+        await expect(copy.getByText(text, { exact: true })).toBeVisible();
+        await expect(copy).toHaveCSS("opacity", "1");
+        await expect(page.locator(pendingBlocks)).toHaveCount(0);
+      });
+    });
+
+    for (const fallback of ["missing observer", "reduced motion", "off"]) {
+      test(`shows the article copy with ${fallback}`, async ({ page }) => {
+        if (fallback === "missing observer") {
+          await page.addInitScript(() => {
+            Object.defineProperty(window, "IntersectionObserver", {
+              value: undefined,
+            });
+          });
+        }
+        if (fallback === "reduced motion") {
+          await page.emulateMedia({ reducedMotion: "reduce" });
+        }
+        if (fallback === "off") {
+          await overrideEffect(page, path, "off");
+        }
+
+        await page.goto(path);
+        const copy = page.locator(block);
+        await expect(copy.getByText(text, { exact: true })).toBeVisible();
+        await expect(copy).toHaveCSS("opacity", "1");
+        await expect(page.locator(pendingBlocks)).toHaveCount(0);
+      });
+    }
+
+    test("shows initial text before scrolling", async ({ page }) => {
+      await page.setViewportSize({
+        width: viewportWidths.desktop,
+        height: viewportHeights.desktop,
+      });
+      await page.goto(path);
+      const initialText =
+        path === projectPath
+          ? page.getByRole("heading", { name: "Fixture overview" })
+          : page.locator(block).getByText(text, { exact: true });
+      await expect(initialText).toBeInViewport();
+      const initialBlock = page.locator(".content-block").filter({
+        has:
+          path === projectPath
+            ? initialText
+            : page.getByText(text, { exact: true }),
+      });
+      await expect(initialBlock).toHaveCSS("opacity", "1");
+      await expect(initialBlock).not.toHaveAttribute("data-reveal-state");
+    });
+  });
+}
+
+for (const effect of ["fade", "slide-up"] as const) {
+  test(`project blocks reveal once with ${effect}`, async ({ page }) => {
+    await page.setViewportSize(shortViewport);
+    if (effect === "fade") {
+      await overrideEffect(page, projectPath, effect);
+    }
+    await page.goto(projectPath);
+
+    const block = page.locator(projectBlock);
+    await expect(page.locator(".content-blocks")).toHaveAttribute(
+      "data-article-reveal",
+      effect,
+    );
+    await expect(block).not.toBeInViewport();
+    await expect(block).toHaveAttribute("data-reveal-state", "pending");
+    await expect(block).toHaveCSS("opacity", "0");
+    if (effect === "slide-up") {
+      await expect(block).not.toHaveCSS("transform", "none");
+    } else {
+      await expect(block).toHaveCSS("transform", "none");
+    }
+
+    const transitions = await block.evaluateHandle((node) => {
+      const runs: string[] = [];
+      node.addEventListener("transitionrun", (event) => {
+        if (
+          event instanceof TransitionEvent &&
+          event.target === node &&
+          event.propertyName === "opacity"
+        ) {
+          runs.push(event.propertyName);
+        }
+      });
+      return runs;
+    });
+
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toBeInViewport();
+    await expect(block).toHaveCSS("transition-delay", "0.125s");
+    await expect(block).toHaveCSS("opacity", "1");
+    await expect(block).toHaveCSS("transform", "none");
+    expect(await transitions.jsonValue()).toEqual(["opacity"]);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(block).not.toBeInViewport();
+    await expect(block).toHaveCSS("opacity", "1");
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toBeInViewport();
+    await expect(block).toHaveCSS("opacity", "1");
+    await expect(block).toHaveCSS("transform", "none");
+    expect(await transitions.jsonValue()).toEqual(["opacity"]);
+  });
+}
+
+test("direct fragment entry displays its target immediately", async ({
   page,
 }) => {
-  await page.goto("/projects/2/");
-  const blocks = page.locator(".content-blocks > .content-block");
-  const index = await blocks.evaluateAll((items) =>
-    items.findIndex(
-      (item) => item.getAttribute("data-reveal-state") === "pending",
-    ),
-  );
-  expect(index).toBeGreaterThanOrEqual(0);
-  const target = blocks.nth(index);
-  await target.evaluate((block) => {
-    block.id = "reveal-test-target";
-    const link = document.createElement("a");
-    link.href = "#reveal-test-target";
-    link.textContent = "Go to block";
-    document.body.prepend(link);
-  });
-  await page.getByRole("link", { name: "Go to block" }).click();
-  await expect(target).not.toHaveAttribute("data-reveal-state", "pending");
-  await expect(target).toHaveCSS("opacity", "1");
-  await expect(target).toHaveCSS("transition-duration", "0s");
+  await page.goto(`${projectPath}#fixture-details`);
+  await expect(page).toHaveURL(/#fixture-details$/);
+  const heading = page.getByRole("heading", { name: "Fixture details" });
+  const block = page.locator(".content-block").filter({ has: heading });
+  await expect(heading).toBeInViewport();
+  await expect(block).not.toHaveAttribute("data-reveal-state");
+  await expect(block).toHaveCSS("opacity", "1");
+  await expect(block).toHaveCSS("transition-duration", "0s");
 });
 
-test("article content is visible without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4327/projects/2/");
-  await expect(page.locator(".content-block").first()).toBeVisible();
-  await expect(page.locator(".content-block[data-reveal-state]")).toHaveCount(
-    0,
+test("Tab displays a pending block immediately", async ({ page }) => {
+  await page.setViewportSize(shortViewport);
+  await page.goto(projectPath);
+  const lastTocLink = page.getByRole("link", { name: "Fixture details" });
+  await lastTocLink.evaluate((link: HTMLElement) =>
+    link.focus({ preventScroll: true }),
   );
-  await context.close();
+  await expect(lastTocLink).toBeFocused();
+  const block = page.locator(projectBlock);
+  await expect(block).toHaveAttribute("data-reveal-state", "pending");
+  await expect(block).toHaveCSS("opacity", "0");
+
+  await page.keyboard.press("Tab");
+
+  await expect(block.getByRole("link")).toBeFocused();
+  await expect(block).not.toHaveAttribute("data-reveal-state");
+  await expect(block).toHaveCSS("opacity", "1");
+  await expect(block).toHaveCSS("transition-duration", "0s");
+});
+
+test("enabling reduced motion reveals blocks without scrolling", async ({
+  page,
+}) => {
+  await page.setViewportSize(shortViewport);
+  await page.goto(projectPath);
+  const block = page.locator(projectBlock);
+  await expect(block).toHaveAttribute("data-reveal-state", "pending");
+  await expect(block).toHaveCSS("opacity", "0");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  await expect(page).toHaveURL(/\/projects\/2\/$/);
+  await expect(block).not.toBeInViewport();
+  await expect(page.locator(pendingBlocks)).toHaveCount(0);
+  await expect(block).toHaveCSS("opacity", "1");
+});
+
+test.describe("history restoration", () => {
+  test("makes pending content readable after going back", async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize(shortViewport);
+    await page.addInitScript(() => {
+      window.addEventListener("pageshow", ({ persisted }) => {
+        document.documentElement.dataset.pageshowPersisted = String(persisted);
+      });
+    });
+    await page.goto(projectPath);
+    const block = page.locator(projectBlock);
+    await expect(block).toHaveAttribute("data-reveal-state", "pending");
+    await page.goto("/projects/");
+    await page.goBack();
+
+    await expect(page).toHaveURL(/\/projects\/2\/$/);
+    const root = page.locator("html");
+    await expect(root).toHaveAttribute("data-pageshow-persisted", /true|false/);
+    const persisted = await root.getAttribute("data-pageshow-persisted");
+    testInfo.annotations.push({
+      type: "pageshow.persisted",
+      description: persisted ?? "missing",
+    });
+    if (persisted === "true") {
+      await expect(block).toHaveCSS("opacity", "1");
+      await expect(block).not.toHaveAttribute("data-reveal-state");
+    }
+    await block.scrollIntoViewIfNeeded();
+    await expect(block.getByText("Synthetic copy")).toBeInViewport();
+    await expect(block).toHaveCSS("opacity", "1");
+  });
 });

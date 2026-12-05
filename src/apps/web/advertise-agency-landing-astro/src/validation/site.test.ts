@@ -49,10 +49,10 @@ it("validates each physical site JSON node and the assembled config", () => {
 });
 
 it("validates article reveal modes and defaults older settings to fade", () => {
-  expect(siteSettingsSchema.parse(settings).articleReveal).toEqual({
-    effect: "fade",
-    delayMs: 200,
-  });
+  expect(
+    siteSettingsSchema.parse({ ...settings, articleReveal: undefined })
+      .articleReveal,
+  ).toEqual({ effect: "fade", delayMs: 200 });
   expect(
     siteSettingsSchema.parse({ ...settings, articleReveal: { delayMs: 0 } })
       .articleReveal.delayMs,
