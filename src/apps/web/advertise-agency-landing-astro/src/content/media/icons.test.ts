@@ -1,7 +1,7 @@
 // The icon export keeps all configured registry keys and values.
 import { expect, it } from "vitest";
-import fixture from "../../../tests/fixtures/content/site/settings/icons.json";
-import { icons } from "./icons";
+import fixture from "@site-data/site/settings/icons.json";
+import { icons } from "@/content/media/icons";
 
 it("exports the configured top-level and nested icon keys", () => {
   expect(icons).toEqual(fixture);

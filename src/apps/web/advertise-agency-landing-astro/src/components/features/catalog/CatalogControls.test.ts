@@ -1,8 +1,8 @@
 // Verify labels, ids, category options, and the no-JavaScript hidden state.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./CatalogControls.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/features/catalog/CatalogControls.astro";
 
 it("renders caller labels and category options", async () => {
   const body = await render(Component, {

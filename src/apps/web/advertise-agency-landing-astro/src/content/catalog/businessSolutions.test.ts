@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import fixture from "@site-data/site/content/businessSolutions.json";
-import { businessSolutions } from "./businessSolutions";
+import { businessSolutions } from "@/content/catalog/businessSolutions";
 
 it("preserves authored business solution copy and media", () => {
   expect(businessSolutions.items.map(({ id }) => id)).toEqual(

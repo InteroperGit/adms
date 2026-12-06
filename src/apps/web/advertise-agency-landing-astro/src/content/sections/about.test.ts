@@ -1,8 +1,8 @@
 // The about export preserves its versioned fixture content.
 import { expect, it } from "vitest";
-import fixture from "../../../tests/fixtures/content/site/content/about.json";
-import company from "../../../tests/fixtures/content/site/data/company.json";
-import { about } from "./about";
+import fixture from "@site-data/site/content/about.json";
+import company from "@site-data/site/data/company.json";
+import { about } from "@/content/sections/about";
 
 it("exports the authored descriptions, stats and icon", () => {
   expect(about).toEqual({ ...fixture, stats: company.stats });

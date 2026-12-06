@@ -1,5 +1,5 @@
 // Callback dialog browser contracts.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 test("mobile contact opener presents a full-width sheet", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });

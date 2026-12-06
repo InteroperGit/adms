@@ -3,11 +3,11 @@
 import type { APIContext, APIRoute } from "astro";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
-import { GET as robots } from "../../src/pages/robots.txt";
-import type { Project } from "../../src/types/catalog/project";
-import type { ServicesContent } from "../../src/types/catalog/services";
-import { buildProject, cloneFixture } from "../helpers/fixtures";
-import publishedBlocksFixture from "../fixtures/content/publication/publishedBlocks.json";
+import { GET as robots } from "@/pages/robots.txt";
+import type { Project } from "@/types/catalog/project";
+import type { ServicesContent } from "@/types/catalog/services";
+import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
+import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";
 
 const content = vi.hoisted(() => ({
   projects: [] as Project[],
@@ -21,7 +21,7 @@ vi.mock("@/content/catalog/projects", () => ({
 }));
 vi.mock("@/content/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/catalog/services")>();
+    await importOriginal<typeof import("@/content/catalog/services")>();
   return {
     ...actual,
     get services() {
@@ -31,8 +31,8 @@ vi.mock("@/content/catalog/services", async (importOriginal) => {
 });
 
 const { services } = await vi.importActual<
-  typeof import("../../src/content/catalog/services")
->("../../src/content/catalog/services");
+  typeof import("@/content/catalog/services")
+>("@/content/catalog/services");
 
 // Only site is read by these endpoints. Keep the Astro context cast local.
 function request(handler: APIRoute, site?: URL) {
@@ -41,7 +41,7 @@ function request(handler: APIRoute, site?: URL) {
 
 async function sitemap(site?: URL) {
   // Paths are captured at module evaluation, as they are during an Astro build.
-  const { GET } = await import("../../src/pages/sitemap.xml");
+  const { GET } = await import("@/pages/sitemap.xml");
   return request(GET, site);
 }
 

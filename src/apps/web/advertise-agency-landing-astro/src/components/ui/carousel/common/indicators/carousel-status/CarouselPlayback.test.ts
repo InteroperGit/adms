@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselPlayback.astro";
-import { render } from "../../../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/common/indicators/carousel-status/CarouselPlayback.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders the playback action and decorative progress ring", async () => {
   const body = await render(Component, {});

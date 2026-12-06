@@ -5,8 +5,8 @@ vi.mock("@/content/catalog/services", async (importOriginal) => {
     await importOriginal<typeof import("@/content/catalog/services")>();
   return { ...original, visibleServices: original.services.items };
 });
-import CatalogCardsBlock from "./CatalogCardsBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import CatalogCardsBlock from "@/components/features/articles/blocks/CatalogCardsBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a catalog project using its native destination", async () => {
   const body = await render(CatalogCardsBlock, {

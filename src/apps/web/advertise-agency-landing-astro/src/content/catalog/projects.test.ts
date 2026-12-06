@@ -1,7 +1,7 @@
 // Resolve articles before applying public project and category views.
 import { afterEach, expect, it, vi } from "vitest";
-import { buildProject } from "../../../tests/helpers/fixtures";
-import { projectCategories } from "./projectCategories";
+import { buildProject } from "@tests/helpers/fixtures";
+import { projectCategories } from "@/content/catalog/projectCategories";
 
 afterEach(() => {
   vi.doUnmock("astro:content");
@@ -38,7 +38,7 @@ function load(records: unknown[], entries: unknown[] = []) {
     getCollection: vi.fn(async () => entries),
     render,
   }));
-  return { result: import("./projects"), render };
+  return { result: import("@/content/catalog/projects"), render };
 }
 
 it("resolves article formats and hides draft categories", async () => {

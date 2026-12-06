@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import CatalogCard from "./CatalogCard.astro";
+import CatalogCard from "@/components/features/catalog/CatalogCard.astro";
 import type { MediaImage } from "@/components/ui/media/types";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 const baseProps = {
   title: "Sample project",

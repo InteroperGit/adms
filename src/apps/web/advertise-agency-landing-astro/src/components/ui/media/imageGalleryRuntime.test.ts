@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { initializeImageGalleries } from "./imageGallery";
+import { initializeImageGalleries } from "@/components/ui/media/imageGallery";
 
 function renderGallery(imageCount = 3, withDialog = true): HTMLElement {
   const gallery = document.createElement("section");

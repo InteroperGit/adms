@@ -10,8 +10,8 @@ import { fireEvent } from "@testing-library/dom";
 import { JSDOM } from "jsdom";
 import { transpile } from "typescript";
 import { site } from "@/content/site";
-import Component from "./ContactMenu.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/header/ContactMenu.astro";
+import { render } from "@tests/helpers/render";
 
 const source = readFileSync(
   new URL("./ContactMenu.astro", import.meta.url),

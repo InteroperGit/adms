@@ -1,12 +1,12 @@
 // Site navigation retains the configured entries independently of services.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "../../tests/fixtures/content/site/content/seo.json";
+import fixture from "@site-data/site/content/seo.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 
 afterEach(() => {
-  vi.doUnmock("./catalog/services");
-  vi.doUnmock("./siteMode");
+  vi.doUnmock("@/content/catalog/services");
+  vi.doUnmock("@/content/siteMode");
   vi.doUnmock("@site-data/site/content/navigation.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
   vi.resetModules();
@@ -16,14 +16,14 @@ it.each([false, true])(
   "retains service navigation for visibility %s",
   async (visible) => {
     vi.resetModules();
-    vi.doMock("./catalog/services", () => ({
+    vi.doMock("@/content/catalog/services", () => ({
       visibleServices: visible ? [{ id: "sample" }] : [],
     }));
     const menu = [...navigation.menu, { label: "Услуги", href: "/#services" }];
     vi.doMock("@site-data/site/content/navigation.json", () => ({
       default: { ...navigation, menu },
     }));
-    const { site } = await import("./site");
+    const { site } = await import("@/content/site");
     expect(site.menu).toEqual(menu);
     expect(site.title).toBe(fixture.title);
   },
@@ -34,8 +34,8 @@ it.each(["development", "production"] as const)(
   async (mode) => {
     for (const enabled of [false, true]) {
       vi.resetModules();
-      vi.doMock("./siteMode", () => ({ siteMode: mode }));
-      vi.doMock("./catalog/services", () => ({ visibleServices: [] }));
+      vi.doMock("@/content/siteMode", () => ({ siteMode: mode }));
+      vi.doMock("@/content/catalog/services", () => ({ visibleServices: [] }));
       vi.doMock("@site-data/site/settings/integrations.json", () => ({
         default: {
           ...integrations,
@@ -43,7 +43,7 @@ it.each(["development", "production"] as const)(
           yandexReviews: { ...integrations.yandexReviews, enabled: !enabled },
         },
       }));
-      const { site } = await import("./site");
+      const { site } = await import("@/content/site");
       expect(site.integrations.yandexMap.enabled).toBe(
         mode === "production" && enabled,
       );

@@ -1,8 +1,8 @@
 // Verify the address component preserves its map link and accessible icon.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./Address.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/header/Address.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders the address as a link to the contact section", async () => {
   const address = "Main Street, 1";

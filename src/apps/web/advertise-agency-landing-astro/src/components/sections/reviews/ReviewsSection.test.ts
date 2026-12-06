@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./ReviewsSection.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/reviews/ReviewsSection.astro";
+import { render } from "@tests/helpers/render";
 
 const widget = vi.hoisted(() => ({ enabled: false }));
 

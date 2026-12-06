@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Paragraph links are generated as native anchors from authored text.
 import { expect, it } from "vitest";
-import ParagraphBlock from "./ParagraphBlock.astro";
-import { render } from "../../../../../../tests/helpers/render";
+import ParagraphBlock from "@/components/features/articles/blocks/paragraph/ParagraphBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders paragraphs and safe authored links", async () => {
   const body = await render(ParagraphBlock, {

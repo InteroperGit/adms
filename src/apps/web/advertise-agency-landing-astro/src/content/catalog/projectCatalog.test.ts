@@ -1,7 +1,7 @@
 // Catalog export provides a positive integral pagination size.
 import { expect, it } from "vitest";
 import fixture from "@site-data/site/content/projects.json";
-import { projectCatalogSettings } from "./projectCatalog";
+import { projectCatalogSettings } from "@/content/catalog/projectCatalog";
 
 it("exports the configured positive page size", () => {
   expect(projectCatalogSettings).toEqual({ pageSize: fixture.pageSize });

@@ -1,13 +1,13 @@
 // Editorial gates must preserve safe visibility and independent media review.
 import { expect, it } from "vitest";
-import { buildContentBlocks } from "../../../tests/helpers/fixtures";
+import { buildContentBlocks } from "@tests/helpers/fixtures";
 import type { ContentBlock } from "@/types/contentBlocks";
 import {
   assertPublicationPolicy,
   getPublicationIssues,
   getVisibleBlocks,
   hasDemoBlocks,
-} from "./blockPublication";
+} from "@/validation/policies/blockPublication";
 
 const approved = {
   source: "Evidence",
@@ -196,7 +196,8 @@ it("throws source-labelled diagnostics and accepts valid copy", () => {
 });
 
 it("requires independent media evidence before publication", async () => {
-  const { isVisibleMedia } = await import("./blockPublication");
+  const { isVisibleMedia } =
+    await import("@/validation/policies/blockPublication");
   const provenance = { source: "source", rights: "rights" };
   expect(isVisibleMedia({ status: "draft", provenance })).toBe(false);
   expect(isVisibleMedia({ status: "demo" })).toBe(false);

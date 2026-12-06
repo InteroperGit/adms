@@ -3,8 +3,8 @@ import { expect, it } from "vitest";
 // prettier-ignore
 import integrations from
   "@/../tests/fixtures/content/site/settings/integrations.json";
-import Component from "./ContactsMap.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/contacts/ContactsMap.astro";
+import { render } from "@tests/helpers/render";
 
 const map = integrations.yandexMap;
 const title = "TEST_MAP_TITLE";

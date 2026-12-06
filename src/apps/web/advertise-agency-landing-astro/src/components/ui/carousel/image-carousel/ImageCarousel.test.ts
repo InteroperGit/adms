@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import ImageCarousel from "./ImageCarousel.astro";
-import ImageCarouselSlide from "./ImageCarouselSlide.astro";
-import { render } from "../../../../../tests/helpers/render";
+import ImageCarousel from "@/components/ui/carousel/image-carousel/ImageCarousel.astro";
+import ImageCarouselSlide from "@/components/ui/carousel/image-carousel/ImageCarouselSlide.astro";
+import { render } from "@tests/helpers/render";
 
 const items = [
   {

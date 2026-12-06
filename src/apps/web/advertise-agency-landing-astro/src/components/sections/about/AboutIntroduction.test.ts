@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByText } from "@testing-library/dom";
-import Component from "./AboutIntroduction.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/about/AboutIntroduction.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders agency copy and only configured section actions", async () => {
   const body = await render(Component, {

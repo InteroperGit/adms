@@ -1,13 +1,13 @@
 // Visible demos have public destinations but cannot enter the indexable map.
 import { expect, it } from "vitest";
-import { buildProject } from "../../../tests/helpers/fixtures";
+import { buildProject } from "@tests/helpers/fixtures";
 import { projectCategories } from "@/content/catalog/projectCategories";
 import {
   getAvailableProjectCategories,
   getPublishedProjectPaths,
   getVisibleProjects,
   isProjectPublished,
-} from "./projectPublication";
+} from "@/validation/policies/projectPublication";
 
 it("separates draft, demo, published and nested demo projects", () => {
   const published = buildProject({ id: 1, status: "published", content: [] });

@@ -1,5 +1,5 @@
 // Mobile drawer navigation and focus browser contracts.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 test("mobile drawer opens below header and returns focus on Escape", async ({
   page,

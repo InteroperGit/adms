@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./InquiryCaptcha.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/forms/order-inquiry/fields/InquiryCaptcha.astro";
+import { render } from "@tests/helpers/render";
 
 it("keeps the CAPTCHA hook without a site key", async () => {
   const body = await render(Component, { siteKey: "" });

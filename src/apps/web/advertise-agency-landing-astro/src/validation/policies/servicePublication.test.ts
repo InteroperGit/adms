@@ -1,14 +1,14 @@
 // Cards and articles share approvals, with stricter article indexing gates.
 import { expect, it } from "vitest";
-import { buildFixture } from "../../../tests/helpers/fixtures";
-import fixture from "../../../tests/fixtures/content/contracts/services.json";
+import { buildFixture } from "@tests/helpers/fixtures";
+import fixture from "@site-data/contracts/services.json";
 import { createServicesSchema } from "@/validation/catalog/services";
 import {
   getPublishedServicePaths,
   getVisibleServices,
   isServiceArticlePublished,
   isServicePublished,
-} from "./servicePublication";
+} from "@/validation/policies/servicePublication";
 
 function approvedContent() {
   const schema = createServicesSchema(["/services/sample/"]);

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
-import { initializeCardCarousel } from "./cardCarouselRuntime";
+import { initializeCardCarousel } from "@/components/ui/carousel/card-carousel/cardCarouselRuntime";
 
 const VIEWPORT_WIDTH_PX = 300;
 const OVERFLOW_WIDTH_PX = 420;

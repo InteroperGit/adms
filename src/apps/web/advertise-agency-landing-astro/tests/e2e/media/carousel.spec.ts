@@ -1,6 +1,6 @@
-import { viewportWidths, viewportHeights } from "../viewportSizes";
+import { viewportWidths, viewportHeights } from "@tests/e2e/viewportSizes";
 // Verify the reusable carousel through the published offers section.
-import { blockExternalRequests, expect, test } from "../fixtures";
+import { blockExternalRequests, expect, test } from "@tests/e2e/fixtures";
 
 test("renders slides once and shows the first without JS", async ({
   browser,

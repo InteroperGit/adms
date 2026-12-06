@@ -1,8 +1,8 @@
 // Verify the catalog count keeps its label and changing value accessible.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./CatalogCount.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/features/catalog/CatalogCount.astro";
 
 it("renders the count in a polite live status", async () => {
   const body = await render(Component, { count: 3, label: "Items found" });

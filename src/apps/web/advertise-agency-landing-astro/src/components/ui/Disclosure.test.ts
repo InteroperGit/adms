@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./Disclosure.astro";
-import { render } from "../../../tests/helpers/render";
+import Component from "@/components/ui/Disclosure.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a closed native disclosure with its summary and slot", async () => {
   const body = await render(

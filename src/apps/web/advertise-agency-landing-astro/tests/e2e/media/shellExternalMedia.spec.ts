@@ -1,5 +1,5 @@
 // Check local shell media while the shared fixture blocks external hosts.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 test("keeps local shell fallbacks available", async ({ page }) => {
   await page.goto("/");

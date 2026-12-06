@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import { render } from "../../../../tests/helpers/render";
-import ChatAction from "./ChatAction.astro";
+import { render } from "@tests/helpers/render";
+import ChatAction from "@/components/site-shell/action-rail/ChatAction.astro";
 
 it("renders an independent labeled chat control", async () => {
   const body = await render(ChatAction);

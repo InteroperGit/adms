@@ -3,7 +3,7 @@ import orderingProcessFixture from "@site-data/contracts/orderingProcess.json";
 // Boundary tests for the five-step ordering process contract.
 import { expect, it } from "vitest";
 
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { orderingProcessSchema } from "@/validation/sections/orderingProcess";
 
 it("enforces the ordering-process root contract", () => {

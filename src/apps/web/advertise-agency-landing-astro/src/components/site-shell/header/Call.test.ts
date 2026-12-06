@@ -1,8 +1,8 @@
 // Verify the call component keeps its phone links and accessible icon.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./Call.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/header/Call.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a direct call link with the supplied phone number", async () => {
   const phone = "+7 900 123-45-67";

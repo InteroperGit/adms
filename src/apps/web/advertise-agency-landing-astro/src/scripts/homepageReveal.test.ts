@@ -72,7 +72,7 @@ it("leaves sections readable when observers are unavailable", async () => {
   vi.stubGlobal("IntersectionObserver", undefined);
   vi.stubGlobal("matchMedia", () => mediaQuery());
   vi.resetModules();
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   markup();
 
   initializeHomepageReveal();
@@ -84,7 +84,7 @@ it("reveals pending sections and removes listeners when done", async () => {
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery());
   vi.resetModules();
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   const sections = markup();
 
   initializeHomepageReveal();
@@ -99,7 +99,7 @@ it("tears down the observer on pagehide", async () => {
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery());
   vi.resetModules();
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   const sections = markup();
 
   initializeHomepageReveal();
@@ -113,7 +113,7 @@ it("does not initialize under reduced motion", async () => {
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery(true));
   vi.resetModules();
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   markup();
 
   initializeHomepageReveal();
@@ -124,7 +124,7 @@ it("does not initialize under reduced motion", async () => {
 it("reveals an offscreen target when the hash changes", async () => {
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery());
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   const [, target] = markup();
   initializeHomepageReveal();
   expect(target).toHaveAttribute("data-reveal-state", "pending");
@@ -138,7 +138,7 @@ it("reveals an offscreen target when the hash changes", async () => {
 it("reveals pending content in the viewport on pageshow", async () => {
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery());
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   const [, target] = markup();
   initializeHomepageReveal();
   expect(target).toHaveAttribute("data-reveal-state", "pending");
@@ -155,7 +155,7 @@ it("reveals in-view pending content when the document becomes visible", async ()
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery());
   const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   const [, target] = markup();
   initializeHomepageReveal();
   bringIntoViewport(target);
@@ -171,7 +171,7 @@ it("reveals in-view pending content when the document becomes visible", async ()
 it("reveals a pending article block immediately when its control is focused", async () => {
   vi.stubGlobal("IntersectionObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => mediaQuery());
-  const { initializeHomepageReveal } = await import("./homepageReveal");
+  const { initializeHomepageReveal } = await import("@/scripts/homepageReveal");
   document.body.innerHTML = "<div><div><button>Action</button></div></div>";
   const container = document.body.firstElementChild!;
   const block = container.firstElementChild!;

@@ -7,33 +7,33 @@ import ContentBlocks from
 // prettier-ignore
 import ServiceArticle
   from "@/components/features/services/ServiceArticle.astro";
-import fixture from "../fixtures/content/articles/blocks/renderingBlocks.json";
-import download from "../fixtures/content/articles/mdx/download.json";
-import type { ContentBlock } from "../../src/types/contentBlocks";
-import type { Project } from "../../src/types/catalog/project";
-import type { ServicesContent } from "../../src/types/catalog/services";
+import fixture from "@site-data/articles/blocks/renderingBlocks.json";
+import download from "@site-data/articles/mdx/download.json";
+import type { ContentBlock } from "@/types/contentBlocks";
+import type { Project } from "@/types/catalog/project";
+import type { ServicesContent } from "@/types/catalog/services";
 import ProjectDetail, {
   getStaticPaths as getProjectStaticPaths,
-} from "../../src/pages/projects/[id].astro";
+} from "@/pages/projects/[id].astro";
 import type { APIContext } from "astro";
 // prettier-ignore
 import {
   getVisibleProjects,
-} from "../../src/validation/policies/projectPublication";
+} from "@/validation/policies/projectPublication";
 import ServicePage, {
   getStaticPaths as getServiceStaticPaths,
-} from "../../src/pages/services/[id].astro";
-import { services } from "../../src/content/catalog/services";
-import { site } from "../../src/content/site";
-import { render, renderDocument } from "../helpers/render";
-import { buildProject, cloneFixture } from "../helpers/fixtures";
-import publishedBlocksFixture from "../fixtures/content/publication/publishedBlocks.json";
-import demoBlocksFixture from "../fixtures/content/publication/demoBlocks.json";
+} from "@/pages/services/[id].astro";
+import { services } from "@/content/catalog/services";
+import { site } from "@/content/site";
+import { render, renderDocument } from "@tests/helpers/render";
+import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
+import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";
+import demoBlocksFixture from "@site-data/publication/demoBlocks.json";
 import {
   expectPage,
   expectMetadata,
   expectCanonical,
-} from "../helpers/pageContract";
+} from "@tests/helpers/pageContract";
 
 const overrides = vi.hoisted(() => ({
   services: undefined as ServicesContent | undefined,
@@ -42,7 +42,7 @@ const overrides = vi.hoisted(() => ({
 
 vi.mock("@/content/catalog/projects", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/catalog/projects")>();
+    await importOriginal<typeof import("@/content/catalog/projects")>();
   return {
     ...actual,
     get projects() {
@@ -53,9 +53,9 @@ vi.mock("@/content/catalog/projects", async (importOriginal) => {
 
 vi.mock("@/content/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/catalog/services")>();
+    await importOriginal<typeof import("@/content/catalog/services")>();
   const { getVisibleServices } =
-    await import("../../src/validation/policies/servicePublication");
+    await import("@/validation/policies/servicePublication");
   return {
     ...actual,
     get services() {
@@ -468,7 +468,7 @@ it.each([
     }
     // The endpoint captures paths at build-time module evaluation.
     vi.resetModules();
-    const { GET } = await import("../../src/pages/sitemap.xml");
+    const { GET } = await import("@/pages/sitemap.xml");
     const response = await GET({
       site: new URL("https://production.test/"),
     } as APIContext);

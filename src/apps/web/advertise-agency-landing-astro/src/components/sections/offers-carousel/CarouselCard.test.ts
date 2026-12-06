@@ -4,8 +4,8 @@ import { expect, it } from "vitest";
 import { getImageMetadata } from "@/components/ui/media/resolveImage";
 import type { Offer } from "@/types/sections/offer";
 import { carouselOptionsSchema } from "@/validation/media/imageCarousel";
-import CarouselCard from "./CarouselCard.astro";
-import { render } from "../../../../tests/helpers/render";
+import CarouselCard from "@/components/sections/offers-carousel/CarouselCard.astro";
+import { render } from "@tests/helpers/render";
 
 const item: Offer = {
   id: 1,

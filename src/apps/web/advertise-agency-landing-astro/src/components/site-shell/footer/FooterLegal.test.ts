@@ -2,8 +2,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { site } from "@/content/site";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./FooterLegal.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/site-shell/footer/FooterLegal.astro";
 
 it("renders legal links, sitemap and cookie settings", async () => {
   const body = await render(Component);

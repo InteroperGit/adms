@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselControl.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/card-carousel/CarouselControl.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a labeled circular arrow for card navigation", async () => {
   const body = await render(Component, {

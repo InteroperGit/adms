@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselControl.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/cylinder-carousel/CarouselControl.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a transparent-background cylinder arrow", async () => {
   const body = await render(Component, {

@@ -1,5 +1,5 @@
 // Browser contracts for catalog search, filtering and pagination.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`catalog card hover and focus in ${colorScheme}`, async ({ page }) => {

@@ -1,10 +1,10 @@
 // Verify custom caller cards, searchable data, and static page visibility.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { buildProject } from "../../../../tests/helpers/fixtures";
-import { render } from "../../../../tests/helpers/render";
+import { buildProject } from "@tests/helpers/fixtures";
+import { render } from "@tests/helpers/render";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
-import Component from "./CatalogGrid.astro";
+import Component from "@/components/features/catalog/CatalogGrid.astro";
 
 it("renders the provided card and catalog metadata", async () => {
   const project = buildProject({ id: 42, title: "Custom project card" });

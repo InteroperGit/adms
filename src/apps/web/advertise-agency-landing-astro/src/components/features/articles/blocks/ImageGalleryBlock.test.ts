@@ -1,8 +1,8 @@
 // @vitest-environment node
 // The gallery block provides a stable wrapper around the interactive gallery.
 import { expect, it } from "vitest";
-import ImageGalleryBlock from "./ImageGalleryBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import ImageGalleryBlock from "@/components/features/articles/blocks/ImageGalleryBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders the gallery surface and its image links", async () => {
   const body = await render(ImageGalleryBlock, {

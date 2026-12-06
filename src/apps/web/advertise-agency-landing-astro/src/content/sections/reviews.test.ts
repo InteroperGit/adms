@@ -1,7 +1,7 @@
 // The review export preserves authored identity and order without publication.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "../../../tests/fixtures/content/site/data/reviews.json";
-import { reviews } from "./reviews";
+import fixture from "@site-data/site/data/reviews.json";
+import { reviews } from "@/content/sections/reviews";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/data/reviews.json");
@@ -20,7 +20,7 @@ it("rejects a review missing required text", async () => {
     default: [missingText],
   }));
 
-  await expect(import("./reviews")).rejects.toThrow(
+  await expect(import("@/content/sections/reviews")).rejects.toThrow(
     "Invalid content in data/content/data/site/data/reviews.json",
   );
 });
@@ -31,7 +31,7 @@ it("rejects malformed review dimensions at the export boundary", async () => {
     default: [{ ...fixture[0], avatarWidth: 0 }],
   }));
 
-  await expect(import("./reviews")).rejects.toThrow(
+  await expect(import("@/content/sections/reviews")).rejects.toThrow(
     "Invalid content in data/content/data/site/data/reviews.json",
   );
 });

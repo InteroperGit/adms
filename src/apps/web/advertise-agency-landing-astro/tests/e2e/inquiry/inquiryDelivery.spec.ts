@@ -1,6 +1,6 @@
 // Browser contracts for inquiry delivery failure, retry and fallback.
-import { expect, test } from "../fixtures";
-import { fillInquiry, setMainInquiryEnabled } from "../support/inquiry";
+import { expect, test } from "@tests/e2e/fixtures";
+import { fillInquiry, setMainInquiryEnabled } from "@tests/e2e/support/inquiry";
 
 type FailureResponse =
   | { name: string; json: Record<string, unknown> }

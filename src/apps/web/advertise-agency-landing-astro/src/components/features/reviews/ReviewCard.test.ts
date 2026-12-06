@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import ReviewCard from "./ReviewCard.astro";
-import reviewsFixture from "../../../../tests/fixtures/content/contracts/reviews.json";
-import { render } from "../../../../tests/helpers/render";
+import ReviewCard from "@/components/features/reviews/ReviewCard.astro";
+import reviewsFixture from "@site-data/contracts/reviews.json";
+import { render } from "@tests/helpers/render";
 
 it("renders an attributed quote and sized portrait", async () => {
   const review = reviewsFixture[0];

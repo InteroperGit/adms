@@ -1,11 +1,11 @@
 // Preserve the footer behavior when no services are published.
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 vi.mock("@/content/catalog/services", () => ({ services: { items: [] } }));
 
-import Component from "./Footer.astro";
+import Component from "@/components/site-shell/footer/Footer.astro";
 
 it("does not show the all services link for an empty list", async () => {
   const body = await render(Component);

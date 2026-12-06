@@ -1,5 +1,5 @@
-import { expect, test } from "../../fixtures";
-import { activeThemeName } from "../../support/activeTheme";
+import { expect, test } from "@tests/e2e/fixtures";
+import { activeThemeName } from "@tests/e2e/support/activeTheme";
 
 test.skip(activeThemeName !== "terra", "Checks the active Terra package");
 

@@ -1,13 +1,13 @@
 // Fictional prices stay separate from approved current and historical prices.
 import { expect, it } from "vitest";
-import { buildFixture } from "../../../tests/helpers/fixtures";
-import fixture from "../../../tests/fixtures/content/contracts/pricing.json";
+import { buildFixture } from "@tests/helpers/fixtures";
+import fixture from "@site-data/contracts/pricing.json";
 import { pricingSchema } from "@/validation/catalog/pricing";
 import {
   formatPricingPrice,
   getPublishedPricingExamples,
   getVisiblePricingExamples,
-} from "./pricingPublication";
+} from "@/validation/policies/pricingPublication";
 
 it("requires every section, item and image approval for real prices", () => {
   const content = pricingSchema.parse(buildFixture(fixture));

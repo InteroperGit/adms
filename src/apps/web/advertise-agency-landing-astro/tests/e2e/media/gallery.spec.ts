@@ -1,6 +1,6 @@
-import { viewportWidths, viewportHeights } from "../viewportSizes";
+import { viewportWidths, viewportHeights } from "@tests/e2e/viewportSizes";
 // Browser contracts for the project gallery dialog and focus return.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 test.describe("touch gallery", () => {
   test.use({

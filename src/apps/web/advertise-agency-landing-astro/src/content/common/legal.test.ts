@@ -2,7 +2,7 @@
 import { expect, it } from "vitest";
 import privacyFixture from "@site-data/site/content/legal/privacyPolicy.json";
 import termsFixture from "@site-data/site/content/legal/termsOfUse.json";
-import { privacyPolicy, termsOfUse } from "./legal";
+import { privacyPolicy, termsOfUse } from "@/content/common/legal";
 
 it("pairs each legal export with its matching authored document", () => {
   expect(privacyPolicy).toEqual(privacyFixture);

@@ -5,8 +5,8 @@ import { getByRole } from "@testing-library/dom";
 import fixture
   from "@/../tests/fixtures/content/site/content/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
-import Component from "./BusinessSolutionGallery.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/sections/business-solutions/media/BusinessSolutionGallery.astro";
+import { render } from "@tests/helpers/render";
 
 const carousel = businessSolutionsSchema.parse(fixture).items[0]?.carousel;
 

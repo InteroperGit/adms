@@ -2,26 +2,26 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Header from "../../src/components/site-shell/header/Header.astro";
-import Homepage from "../../src/pages/index.astro";
+import Header from "@/components/site-shell/header/Header.astro";
+import Homepage from "@/pages/index.astro";
 import CookieBanner from "@/components/features/cookies/CookieBanner.astro";
-import type { ServicesContent } from "../../src/types/catalog/services";
-import type { LegalDocument } from "../../src/types/site/legal";
-import Layout from "../../src/layouts/Layout.astro";
-import LegalLayout from "../../src/layouts/LegalLayout.astro";
-import NotFound from "../../src/pages/404.astro";
-import Privacy from "../../src/pages/privacy-policy.astro";
-import Terms from "../../src/pages/terms-of-use.astro";
-import { services } from "../../src/content/catalog/services";
-import { site } from "../../src/content/site";
-import { privacyPolicy, termsOfUse } from "../../src/content/common/legal";
-import { render, renderDocument } from "../helpers/render";
-import legalFixture from "../fixtures/content/legal/legalDocument.json";
+import type { ServicesContent } from "@/types/catalog/services";
+import type { LegalDocument } from "@/types/site/legal";
+import Layout from "@/layouts/Layout.astro";
+import LegalLayout from "@/layouts/LegalLayout.astro";
+import NotFound from "@/pages/404.astro";
+import Privacy from "@/pages/privacy-policy.astro";
+import Terms from "@/pages/terms-of-use.astro";
+import { services } from "@/content/catalog/services";
+import { site } from "@/content/site";
+import { privacyPolicy, termsOfUse } from "@/content/common/legal";
+import { render, renderDocument } from "@tests/helpers/render";
+import legalFixture from "@site-data/legal/legalDocument.json";
 import {
   expectPage as expectDocumentContract,
   expectMetadata,
   expectCanonical,
-} from "../helpers/pageContract";
+} from "@tests/helpers/pageContract";
 
 const overrides = vi.hoisted(() => ({
   services: undefined as ServicesContent | undefined,
@@ -31,9 +31,9 @@ const overrides = vi.hoisted(() => ({
 
 vi.mock("@/content/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/catalog/services")>();
+    await importOriginal<typeof import("@/content/catalog/services")>();
   const { getVisibleServices } =
-    await import("../../src/validation/policies/servicePublication");
+    await import("@/validation/policies/servicePublication");
   return {
     ...actual,
     get services() {
@@ -50,7 +50,7 @@ vi.mock("@/content/catalog/services", async (importOriginal) => {
 
 vi.mock("@/content/common/legal", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/common/legal")>();
+    await importOriginal<typeof import("@/content/common/legal")>();
   return {
     get privacyPolicy() {
       return overrides.legal ?? actual.privacyPolicy;
@@ -63,7 +63,7 @@ vi.mock("@/content/common/legal", async (importOriginal) => {
 
 vi.mock("@/content/sections/offers", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/sections/offers")>();
+    await importOriginal<typeof import("@/content/sections/offers")>();
   return {
     ...actual,
     get enabledOffers() {
@@ -520,7 +520,7 @@ it.each([false, true])(
 );
 
 it("keeps every Astro page in the route coverage inventory", () => {
-  const pages = import.meta.glob("../../src/pages/**/*.astro");
+  const pages = import.meta.glob("@/pages/**/*.astro");
   const expected = [
     "index",
     "404",

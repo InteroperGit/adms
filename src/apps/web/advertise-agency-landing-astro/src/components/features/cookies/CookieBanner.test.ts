@@ -6,8 +6,8 @@ import { fireEvent } from "@testing-library/dom";
 import { beforeEach, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import { transpile } from "typescript";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./CookieBanner.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/features/cookies/CookieBanner.astro";
 
 const source = readFileSync(
   new URL("./CookieBanner.astro", import.meta.url),

@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Service catalogs validate static destinations and article ownership.
 import { expect, it } from "vitest";
-import servicesFixture from "../../../tests/fixtures/content/contracts/services.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import servicesFixture from "@site-data/contracts/services.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import {
   createServiceRecordsSchema,
   createServicesSchema,

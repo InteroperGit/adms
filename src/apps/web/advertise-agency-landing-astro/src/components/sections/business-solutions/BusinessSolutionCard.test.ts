@@ -5,8 +5,8 @@ import { getByRole, queryByText } from "@testing-library/dom";
 import fixture
   from "@/../tests/fixtures/content/site/content/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
-import Component from "./BusinessSolutionCard.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/business-solutions/BusinessSolutionCard.astro";
+import { render } from "@tests/helpers/render";
 
 const item = businessSolutionsSchema.parse(fixture).items[0];
 

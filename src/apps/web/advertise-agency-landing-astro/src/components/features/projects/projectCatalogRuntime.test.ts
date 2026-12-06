@@ -31,7 +31,7 @@ describe("project catalog return state", () => {
   });
 
   it("stores the filtered route when navigation is prevented", async () => {
-    await import("./projectCatalogRuntime");
+    await import("@/components/features/projects/projectCatalogRuntime");
     const target = document.querySelector("[data-project-link] span")!;
     target.addEventListener("click", (event) => event.preventDefault());
 
@@ -51,7 +51,7 @@ describe("project catalog return state", () => {
     vi.spyOn(dom.window.Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("Blocked");
     });
-    await import("./projectCatalogRuntime");
+    await import("@/components/features/projects/projectCatalogRuntime");
 
     expect(() =>
       fireEvent.click(document.querySelector("[data-project-link] span")!),

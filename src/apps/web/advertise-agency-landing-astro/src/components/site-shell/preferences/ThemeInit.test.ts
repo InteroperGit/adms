@@ -2,8 +2,8 @@
 // @vitest-environment node
 import { afterEach, expect, it } from "vitest";
 import { JSDOM } from "jsdom";
-import Component from "./ThemeInit.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/preferences/ThemeInit.astro";
+import { render } from "@tests/helpers/render";
 
 const windows: JSDOM[] = [];
 

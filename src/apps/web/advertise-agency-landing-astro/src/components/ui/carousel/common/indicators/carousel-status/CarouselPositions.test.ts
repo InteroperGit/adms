@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselPositions.astro";
-import { render } from "../../../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/common/indicators/carousel-status/CarouselPositions.astro";
+import { render } from "@tests/helpers/render";
 
 const props = { count: 3, slideLabel: "Slide", groupLabel: "Slides" };
 

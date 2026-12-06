@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Offer contracts cover editorial defaults, media and CTA destinations.
 import { expect, it } from "vitest";
-import offersFixture from "../../../tests/fixtures/content/contracts/offers.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import offersFixture from "@site-data/contracts/offers.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import {
   offerFocalPointSchema,
   offerPresentationSchema,

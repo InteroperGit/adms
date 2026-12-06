@@ -1,9 +1,9 @@
 // Check reusable social links with caller-supplied data.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import MaxIcon from "./MaxIcon.astro";
-import Component from "./SocialLinks.astro";
+import { render } from "@tests/helpers/render";
+import MaxIcon from "@/components/ui/social/MaxIcon.astro";
+import Component from "@/components/ui/social/SocialLinks.astro";
 
 it("renders labelled external links with decorative icons", async () => {
   const body = await render(Component, {

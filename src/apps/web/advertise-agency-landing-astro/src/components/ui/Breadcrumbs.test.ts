@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole, getAllByRole } from "@testing-library/dom";
-import Breadcrumbs from "./Breadcrumbs.astro";
-import { render } from "../../../tests/helpers/render";
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders ordered ancestors and one nonlinked current page", async () => {
   const body = await render(Breadcrumbs, {

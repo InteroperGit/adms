@@ -1,7 +1,7 @@
 // Match expectations to the package selected by the application entry point.
 import { readFileSync } from "node:fs";
-import * as classic from "../themes/classic/palette";
-import * as terra from "../themes/terra/palette";
+import * as classic from "@tests/e2e/themes/classic/palette";
+import * as terra from "@tests/e2e/themes/terra/palette";
 
 const entry = readFileSync("src/styles/global.css", "utf8");
 const matches = [

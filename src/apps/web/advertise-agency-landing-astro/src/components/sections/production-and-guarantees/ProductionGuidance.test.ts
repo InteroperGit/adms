@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./ProductionGuidance.astro";
+import Component from "@/components/sections/production-and-guarantees/ProductionGuidance.astro";
 // prettier-ignore
 import { productionAndGuaranteesContent } from
   "@/content/sections/productionAndGuarantees";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("renders supplied general guidance and its decorative icon", async () => {
   const body = await render(Component, {

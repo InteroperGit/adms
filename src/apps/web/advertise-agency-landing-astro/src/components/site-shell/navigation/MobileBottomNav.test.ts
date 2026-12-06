@@ -2,8 +2,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole } from "@testing-library/dom";
-import Component from "./MobileBottomNav.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/navigation/MobileBottomNav.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders the available section links as accessible anchors", async () => {
   const body = await render(Component);

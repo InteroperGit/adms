@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Boundary tests for review identity, copy and avatar media.
 import { expect, it } from "vitest";
-import reviewsFixture from "../../../tests/fixtures/content/contracts/reviews.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import reviewsFixture from "@site-data/contracts/reviews.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { reviewsSchema } from "@/validation/sections/reviews";
 
 it("enforces the reviews root contract", () => {

@@ -1,7 +1,7 @@
 // Preserve optional media and the demo default.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/content/introduction.json";
-import { introduction } from "./introduction";
+import { introduction } from "@/content/sections/introduction";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/content/introduction.json");
@@ -23,7 +23,7 @@ it("rejects an unsupported action at the export boundary", async () => {
     },
   }));
 
-  await expect(import("./introduction")).rejects.toThrow(
+  await expect(import("@/content/sections/introduction")).rejects.toThrow(
     "Invalid content in data/content/data/site/content/introduction.json",
   );
 });

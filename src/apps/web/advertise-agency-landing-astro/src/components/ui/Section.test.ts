@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Section from "./Section.astro";
-import { render } from "../../../tests/helpers/render";
+import Section from "@/components/ui/Section.astro";
+import { render } from "@tests/helpers/render";
 
 it("omits absent heading and subtitle while retaining the slot", async () => {
   const body = await render(Section, {}, { default: "<p>Body</p>" });

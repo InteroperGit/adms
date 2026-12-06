@@ -1,7 +1,7 @@
 import { viewportWidths, viewportHeights } from "./viewportSizes";
 // Browser contracts for responsive routes and failed image geometry.
 import { expect, test } from "./fixtures";
-import { viewportQueries } from "../../src/styles/viewportBreakpoints.mjs";
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 
 const routes = ["/", "/projects/", "/projects/1/", "/services/neon/"];
 const widths = [

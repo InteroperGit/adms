@@ -3,7 +3,7 @@ import orderInquiryFixture from "@site-data/contracts/orderInquiry.json";
 // Build-time inquiry configuration; browser orderFormSubmission is tested separately.
 import { expect, it } from "vitest";
 
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { orderInquirySchema } from "@/validation/forms/orderInquiry";
 
 const source = orderInquiryFixture;

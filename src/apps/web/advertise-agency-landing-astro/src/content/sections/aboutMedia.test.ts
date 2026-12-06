@@ -20,7 +20,7 @@ it("retains media regardless of publication status", async () => {
       { ...base, id: "3", status: "published" },
     ],
   }));
-  const { aboutMedia } = await import("./aboutMedia");
+  const { aboutMedia } = await import("@/content/sections/aboutMedia");
   expect(aboutMedia.map((item) => item.id)).toEqual(["1", "2", "3"]);
 });
 
@@ -39,7 +39,7 @@ it("reports the source of an invalid disabled record", async () => {
       },
     ],
   }));
-  await expect(import("./aboutMedia")).rejects.toThrow(
+  await expect(import("@/content/sections/aboutMedia")).rejects.toThrow(
     "Invalid content in data/content/data/site/data/aboutMedia.json",
   );
 });

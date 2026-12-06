@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Prices require calendar dates, evidence and approved project destinations.
 import { expect, it } from "vitest";
-import pricingFixture from "../../../tests/fixtures/content/contracts/pricing.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import pricingFixture from "@site-data/contracts/pricing.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import {
   createPricingSchema,
   pricingSchema,

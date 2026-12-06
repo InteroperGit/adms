@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from "vitest";
-import { calculateGeometry } from "./cylinderCarouselGeometry";
+import { calculateGeometry } from "@/components/ui/carousel/cylinder-carousel/cylinderCarouselGeometry";
 
 it("calculates preview widths and cyclic offsets at viewport boundaries", () => {
   const element = document.createElement("div");

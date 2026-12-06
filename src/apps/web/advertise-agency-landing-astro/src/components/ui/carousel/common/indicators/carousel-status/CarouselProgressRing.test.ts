@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselProgressRing.astro";
-import { render } from "../../../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/common/indicators/carousel-status/CarouselProgressRing.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a decorative normalized circle for timer progress", async () => {
   const body = await render(Component, {});

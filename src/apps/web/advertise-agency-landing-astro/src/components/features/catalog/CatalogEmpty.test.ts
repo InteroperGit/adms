@@ -1,8 +1,8 @@
 // Verify the distinct empty states and their accessible reset action.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./CatalogEmpty.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/features/catalog/CatalogEmpty.astro";
 
 const labels = {
   emptyTitle: "No items yet",

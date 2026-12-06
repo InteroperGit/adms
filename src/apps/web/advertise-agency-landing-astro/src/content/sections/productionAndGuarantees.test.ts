@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import {
   productionAndGuarantees,
   productionAndGuaranteesContent,
-} from "./productionAndGuarantees";
+} from "@/content/sections/productionAndGuarantees";
 
 const fixture = JSON.parse(
   await readFile(
@@ -28,7 +28,9 @@ it("rejects missing interface text in the content file", async () => {
     default: { ...productionAndGuaranteesContent, ariaLabel: "" },
   }));
 
-  await expect(import("./productionAndGuarantees")).rejects.toThrow(
+  await expect(
+    import("@/content/sections/productionAndGuarantees"),
+  ).rejects.toThrow(
     "Invalid content in data/content/data/site/content/" +
       "productionAndGuarantees.json",
   );
@@ -61,7 +63,9 @@ it("rejects a warranty missing required content", async () => {
     default: { ...fixture, warrantyTerms },
   }));
 
-  await expect(import("./productionAndGuarantees")).rejects.toThrow(
+  await expect(
+    import("@/content/sections/productionAndGuarantees"),
+  ).rejects.toThrow(
     "Invalid content in data/content/data/site/data/" +
       "productionAndGuarantees.json",
   );
@@ -76,7 +80,9 @@ it("rejects an unsupported warranty source type", async () => {
     default: { ...fixture, warrantyTerms },
   }));
 
-  await expect(import("./productionAndGuarantees")).rejects.toThrow(
+  await expect(
+    import("@/content/sections/productionAndGuarantees"),
+  ).rejects.toThrow(
     "Invalid content in data/content/data/site/data/" +
       "productionAndGuarantees.json",
   );

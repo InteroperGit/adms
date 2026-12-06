@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Form containers connect their heading and optional description accessibly.
 import { expect, it } from "vitest";
-import OrderFormContainer from "./OrderFormContainer.astro";
-import { render } from "../../../tests/helpers/render";
+import OrderFormContainer from "@/components/forms/OrderFormContainer.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders labelled content and a caller slot", async () => {
   const body = await render(

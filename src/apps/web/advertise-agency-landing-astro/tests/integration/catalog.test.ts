@@ -3,32 +3,32 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import Catalog from "@/components/features/catalog/Catalog.astro";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
-import type { ContentBlock } from "../../src/types/contentBlocks";
-import type { Project } from "../../src/types/catalog/project";
-import ProjectsIndex from "../../src/pages/projects/index.astro";
+import type { ContentBlock } from "@/types/contentBlocks";
+import type { Project } from "@/types/catalog/project";
+import ProjectsIndex from "@/pages/projects/index.astro";
 // prettier-ignore
 import {
   getStaticPaths as getProjectStaticPaths,
-} from "../../src/pages/projects/[id].astro";
+} from "@/pages/projects/[id].astro";
 import ProjectPage, {
   getStaticPaths as getProjectPageStaticPaths,
-} from "../../src/pages/projects/page/[page].astro";
-import { projectCatalogSettings } from "../../src/content/catalog/projectCatalog";
-import { projectCategories } from "../../src/content/catalog/projectCategories";
+} from "@/pages/projects/page/[page].astro";
+import { projectCatalogSettings } from "@/content/catalog/projectCatalog";
+import { projectCategories } from "@/content/catalog/projectCategories";
 // prettier-ignore
 import {
   getVisibleProjects,
-} from "../../src/validation/policies/projectPublication";
-import { site } from "../../src/content/site";
-import { render, renderDocument } from "../helpers/render";
-import { buildProject, cloneFixture } from "../helpers/fixtures";
-import publishedBlocksFixture from "../fixtures/content/publication/publishedBlocks.json";
-import demoBlocksFixture from "../fixtures/content/publication/demoBlocks.json";
+} from "@/validation/policies/projectPublication";
+import { site } from "@/content/site";
+import { render, renderDocument } from "@tests/helpers/render";
+import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
+import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";
+import demoBlocksFixture from "@site-data/publication/demoBlocks.json";
 import {
   expectPage,
   expectMetadata,
   expectCanonical,
-} from "../helpers/pageContract";
+} from "@tests/helpers/pageContract";
 
 const overrides = vi.hoisted(() => ({
   projects: undefined as Project[] | undefined,
@@ -36,9 +36,9 @@ const overrides = vi.hoisted(() => ({
 
 vi.mock("@/content/catalog/projects", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../src/content/catalog/projects")>();
+    await importOriginal<typeof import("@/content/catalog/projects")>();
   const { getAvailableProjectCategories } =
-    await import("../../src/validation/policies/projectPublication");
+    await import("@/validation/policies/projectPublication");
   return {
     ...actual,
     get projects() {

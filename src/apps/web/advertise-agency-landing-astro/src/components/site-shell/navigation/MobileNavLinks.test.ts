@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./MobileNavLinks.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/navigation/MobileNavLinks.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders mobile destinations without icons and with theme typography", async () => {
   const body = await render(Component, {

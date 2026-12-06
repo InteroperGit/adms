@@ -1,8 +1,8 @@
 // Verify native return and contact actions for project article pages.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./ProjectArticleActions.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/features/projects/ProjectArticleActions.astro";
 
 it("renders the catalog fallback and supplied contact label", async () => {
   const body = await render(Component, { contactLabel: "Discuss a project" });

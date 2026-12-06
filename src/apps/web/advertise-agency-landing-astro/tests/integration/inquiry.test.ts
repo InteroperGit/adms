@@ -1,14 +1,14 @@
 // Static HTML composition; browser scripts remain covered by E2E.
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
-import OrderInquiry from "../../src/components/sections/order-inquiry/OrderInquirySection.astro";
+import OrderInquiry from "@/components/sections/order-inquiry/OrderInquirySection.astro";
 // prettier-ignore
 import OrderFormBlock from
   "@/components/features/articles/blocks/OrderFormBlock.astro";
 import ContactMenu from "@/components/site-shell/header/ContactMenu.astro";
 import { site } from "@/content/site";
-import type { OrderInquiryContent } from "../../src/types/orderInquiry";
-import { render } from "../helpers/render";
+import type { OrderInquiryContent } from "@/types/orderInquiry";
+import { render } from "@tests/helpers/render";
 
 const inquiryConfig = vi.hoisted(() => ({
   enabled: false,

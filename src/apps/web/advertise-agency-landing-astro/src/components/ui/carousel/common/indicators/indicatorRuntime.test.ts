@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import { createIndicator } from "./indicatorRuntime";
+import { createIndicator } from "@/components/ui/carousel/common/indicators/indicatorRuntime";
 
 it("selects the registered implementation or returns null", () => {
   const root = document.createElement("div");

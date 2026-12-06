@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import ServiceCard from "./ServiceCard.astro";
-import { createServicesSchema } from "../../../../validation/catalog/services";
-import servicesFixture from "../../../../../tests/fixtures/content/contracts/services.json";
-import { render } from "../../../../../tests/helpers/render";
+import ServiceCard from "@/components/features/services/cards/ServiceCard.astro";
+import { createServicesSchema } from "@/validation/catalog/services";
+import servicesFixture from "@site-data/contracts/services.json";
+import { render } from "@tests/helpers/render";
 
 const service = () =>
   createServicesSchema(["/services/sample/"]).parse(servicesFixture).items[0];

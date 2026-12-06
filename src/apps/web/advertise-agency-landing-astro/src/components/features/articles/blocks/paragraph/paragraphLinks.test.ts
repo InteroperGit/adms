@@ -1,7 +1,7 @@
 // Linkification must preserve every input character and reject unsafe URLs.
 import { expect, it } from "vitest";
-import fixtures from "../../../../../../tests/fixtures/content/articles/blocks/paragraphLinks.json";
-import { paragraphLinks } from "./paragraphLinks";
+import fixtures from "@site-data/articles/blocks/paragraphLinks.json";
+import { paragraphLinks } from "@/components/features/articles/blocks/paragraph/paragraphLinks";
 
 it.each(fixtures)(
   "preserves fixture text and safe destinations: $input",

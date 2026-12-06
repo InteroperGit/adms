@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import CtaCard from "./CtaCard.astro";
-import { render } from "../../../../../tests/helpers/render";
+import CtaCard from "@/components/features/articles/blocks/CtaCard.astro";
+import { render } from "@tests/helpers/render";
 
 it.each(["link", "cta"] as const)("renders one %s action", async (variant) => {
   const body = await render(CtaCard, {

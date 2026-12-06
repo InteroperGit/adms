@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Each variant has a visible label and decorative punctuation.
 import { expect, it } from "vitest";
-import CalloutBlock from "./CalloutBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import CalloutBlock from "@/components/features/articles/blocks/CalloutBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it.each([
   ["important", "Важно", "circle-alert"],

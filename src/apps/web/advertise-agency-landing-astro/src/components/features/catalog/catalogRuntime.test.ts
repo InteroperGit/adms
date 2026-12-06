@@ -5,17 +5,19 @@ import { fireEvent } from "@testing-library/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // prettier-ignore
 import fixture from
-  "../../../../tests/fixtures/content/catalog/projectCatalogRuntime.json";
+  "@site-data/catalog/projectCatalogRuntime.json";
 
 describe("catalog matching", () => {
   it("normalizes Russian letters, case, and whitespace", async () => {
-    const { normalizeSearch } = await import("./catalogRuntime");
+    const { normalizeSearch } =
+      await import("@/components/features/catalog/catalogRuntime");
     expect(normalizeSearch(" \tЁЛКА\n Световая  ")).toBe("елка световая");
     expect(normalizeSearch(" \n\t ")).toBe("");
   });
 
   it("requires every query word but permits any word order", async () => {
-    const { matchesSearch } = await import("./catalogRuntime");
+    const { matchesSearch } =
+      await import("@/components/features/catalog/catalogRuntime");
     expect(matchesSearch("Ёлка Световая вывеска", "ВЫВЕСКА елка")).toBe(true);
     expect(matchesSearch("Alpha bright sign", "sign alpha")).toBe(true);
     expect(matchesSearch("Alpha bright sign", "alpha missing")).toBe(false);
@@ -24,7 +26,8 @@ describe("catalog matching", () => {
   });
 
   it("filters records without mutation or reordering", async () => {
-    const { filterCatalog } = await import("./catalogRuntime");
+    const { filterCatalog } =
+      await import("@/components/features/catalog/catalogRuntime");
     const records = fixture.records.map((record) => ({
       category: record.category ?? "",
       searchText: record.searchText ?? "",
@@ -127,7 +130,7 @@ describe("catalog browser state", () => {
   async function start(url = "/projects/", count = 24, pageSize = "2") {
     window.history.replaceState(null, "", url);
     const elements = markup(count, pageSize);
-    await import("./catalogRuntime");
+    await import("@/components/features/catalog/catalogRuntime");
     return elements;
   }
 
@@ -162,7 +165,7 @@ describe("catalog browser state", () => {
 
   it("does nothing on pages with incomplete catalog markup", async () => {
     document.body.innerHTML = "<form data-catalog-controls hidden></form>";
-    await import("./catalogRuntime");
+    await import("@/components/features/catalog/catalogRuntime");
     expect(document.querySelector("form")?.hidden).toBe(true);
   });
 

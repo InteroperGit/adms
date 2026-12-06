@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import ImageGalleryThumbnail from "./ImageGalleryThumbnail.astro";
-import { render } from "../../../../tests/helpers/render";
+import ImageGalleryThumbnail from "@/components/ui/media/ImageGalleryThumbnail.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders an accessible selectable image", async () => {
   const body = await render(ImageGalleryThumbnail, {

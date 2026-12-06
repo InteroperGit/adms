@@ -2,8 +2,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Link from "./Link.astro";
-import { render } from "../../../tests/helpers/render";
+import Link from "@/components/ui/Link.astro";
+import { render } from "@tests/helpers/render";
 
 it("forwards native attributes, classes, and slot content", async () => {
   const body = await render(

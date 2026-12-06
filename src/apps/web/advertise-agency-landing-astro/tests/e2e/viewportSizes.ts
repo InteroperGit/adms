@@ -2,7 +2,7 @@ import {
   TABLET_MIN_WIDTH_PX,
   DESKTOP_MIN_WIDTH_PX,
   DESKTOP_WIDE_MIN_WIDTH_PX,
-} from "../../src/styles/viewportBreakpoints.mjs";
+} from "@/styles/viewportBreakpoints.mjs";
 
 // Shared viewport examples and exact boundaries used by browser tests.
 export const viewportWidths = {

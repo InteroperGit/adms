@@ -1,8 +1,8 @@
 // Shared builders for stable, schema-shaped test data.
-import projectFixture from "../fixtures/content/contracts/project.json";
-import blocks from "../fixtures/content/articles/blocks/renderingBlocks.json";
-import type { ContentBlock } from "../../src/types/contentBlocks";
-import type { Project } from "../../src/types/catalog/project";
+import projectFixture from "@site-data/contracts/project.json";
+import blocks from "@site-data/articles/blocks/renderingBlocks.json";
+import type { ContentBlock } from "@/types/contentBlocks";
+import type { Project } from "@/types/catalog/project";
 
 type JsonValue =
   string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };

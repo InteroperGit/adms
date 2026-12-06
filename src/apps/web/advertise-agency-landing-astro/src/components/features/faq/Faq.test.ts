@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Faq from "./Faq.astro";
-import { render } from "../../../../tests/helpers/render";
+import Faq from "@/components/features/faq/Faq.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders only the supplied questions and answers", async () => {
   const body = await render(Faq, {

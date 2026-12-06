@@ -1,6 +1,9 @@
 // Content path tests keep runtime, CI, E2E, and fixture roots independent.
 import { expect, it } from "vitest";
-import { getContentPaths, resolveContentPath } from "./contentPaths.mjs";
+import {
+  getContentPaths,
+  resolveContentPath,
+} from "@/content/loaders/contentPaths.mjs";
 
 it("derives site and article paths from one content root", () => {
   const paths = getContentPaths({}, { contentRoot: "temporary/content" });

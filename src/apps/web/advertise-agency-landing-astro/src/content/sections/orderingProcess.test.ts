@@ -1,7 +1,7 @@
 // Preserve editorial steps without approval claims.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/content/orderingProcess.json";
-import { orderingProcess } from "./orderingProcess";
+import { orderingProcess } from "@/content/sections/orderingProcess";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/content/orderingProcess.json");
@@ -31,7 +31,7 @@ it("rejects a step missing required description", async () => {
     default: { ...fixture, steps },
   }));
 
-  await expect(import("./orderingProcess")).rejects.toThrow(
+  await expect(import("@/content/sections/orderingProcess")).rejects.toThrow(
     "Invalid content in data/content/data/site/content/orderingProcess.json",
   );
 });
@@ -45,7 +45,7 @@ it("rejects a malformed step ID at the export boundary", async () => {
     default: { ...fixture, steps },
   }));
 
-  await expect(import("./orderingProcess")).rejects.toThrow(
+  await expect(import("@/content/sections/orderingProcess")).rejects.toThrow(
     "Invalid content in data/content/data/site/content/orderingProcess.json",
   );
 });

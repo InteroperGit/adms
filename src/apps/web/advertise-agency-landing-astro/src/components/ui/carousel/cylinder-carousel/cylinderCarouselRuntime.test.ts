@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import "./cylinderCarouselRuntime";
+import "@/components/ui/carousel/cylinder-carousel/cylinderCarouselRuntime";
 
 it("synchronizes the status indicator with rotation and cleanup", async () => {
   vi.useFakeTimers();

@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 for (const width of [320, 1280]) {
   test(`download is readable and keyboard reachable at ${width}px`, async ({

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import { createStatusIndicator } from "./carouselStatusRuntime";
+import { createStatusIndicator } from "@/components/ui/carousel/common/indicators/carousel-status/carouselStatusRuntime";
 
 it("synchronizes status, playback, animation and cleanup", () => {
   const root = document.createElement("div");

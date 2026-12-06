@@ -4,7 +4,7 @@ import businessSolutionsFixture from "@site-data/contracts/businessSolutions.jso
 import { expect, it } from "vitest";
 import type { z } from "astro/zod";
 
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
 
 it("enforces the business-solutions root contract", () => {

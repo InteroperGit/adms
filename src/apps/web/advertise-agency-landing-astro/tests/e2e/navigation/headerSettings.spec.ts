@@ -1,6 +1,6 @@
-import { viewportWidths, viewportHeights } from "../viewportSizes";
+import { viewportWidths, viewportHeights } from "@tests/e2e/viewportSizes";
 // Header and settings browser contracts.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 test("mobile header hides down and returns up while scrolling", async ({
   page,

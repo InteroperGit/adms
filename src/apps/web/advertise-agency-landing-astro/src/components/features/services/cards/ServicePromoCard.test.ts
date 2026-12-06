@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole, queryByRole } from "@testing-library/dom";
-import ServicePromoCard from "./ServicePromoCard.astro";
-import { render } from "../../../../../tests/helpers/render";
+import ServicePromoCard from "@/components/features/services/cards/ServicePromoCard.astro";
+import { render } from "@tests/helpers/render";
 
 it.each(["dark", "light", "accent", "neutral"] as const)(
   "renders the %s surface and separate actions",

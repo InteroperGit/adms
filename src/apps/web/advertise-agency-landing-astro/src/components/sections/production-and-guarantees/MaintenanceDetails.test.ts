@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./MaintenanceDetails.astro";
+import Component from "@/components/sections/production-and-guarantees/MaintenanceDetails.astro";
 import {
   productionAndGuarantees,
   productionAndGuaranteesContent,
 } from "@/content/sections/productionAndGuarantees";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("renders scope, customer duties and service route", async () => {
   const body = await render(Component, {

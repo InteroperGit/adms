@@ -5,8 +5,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, getByRole } from "@testing-library/dom";
 import { JSDOM } from "jsdom";
 import { transpile } from "typescript";
-import MobileMenuDialog from "./MobileMenuDialog.astro";
-import { render } from "../../../../tests/helpers/render";
+import MobileMenuDialog from "@/components/site-shell/header/MobileMenuDialog.astro";
+import { render } from "@tests/helpers/render";
 
 const source = readFileSync(
   new URL("./MobileMenuDialog.astro", import.meta.url),

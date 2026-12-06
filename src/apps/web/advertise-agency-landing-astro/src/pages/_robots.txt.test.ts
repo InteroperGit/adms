@@ -2,7 +2,7 @@
 // @vitest-environment node
 import type { APIContext, APIRoute } from "astro";
 import { expect, it } from "vitest";
-import { GET } from "./robots.txt";
+import { GET } from "@/pages/robots.txt";
 
 function request(handler: APIRoute, site?: URL) {
   return handler({ site } as APIContext);

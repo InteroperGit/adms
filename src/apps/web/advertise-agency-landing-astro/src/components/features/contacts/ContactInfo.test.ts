@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import ContactInfo from "./ContactInfo.astro";
-import { render } from "../../../../tests/helpers/render";
+import ContactInfo from "@/components/features/contacts/ContactInfo.astro";
+import { render } from "@tests/helpers/render";
 
 it.each([
   {},

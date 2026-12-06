@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Boundary tests for the introduction content contract.
 import { expect, it } from "vitest";
-import introductionFixture from "../../../tests/fixtures/content/contracts/introduction.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import introductionFixture from "@site-data/contracts/introduction.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { introductionSchema } from "@/validation/sections/introduction";
 
 it("enforces the introduction root contract", () => {

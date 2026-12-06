@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import fixture from "../../../tests/fixtures/content/site/settings/icons.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import fixture from "@site-data/site/settings/icons.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { iconsSchema } from "@/validation/media/icons";
 
 it("enforces the icons settings contract", () => {

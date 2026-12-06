@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import { render } from "../../../../tests/helpers/render";
-import ScrollTopAction from "./ScrollTopAction.astro";
+import { render } from "@tests/helpers/render";
+import ScrollTopAction from "@/components/site-shell/action-rail/ScrollTopAction.astro";
 
 it("renders an accessible control", async () => {
   const body = await render(ScrollTopAction);

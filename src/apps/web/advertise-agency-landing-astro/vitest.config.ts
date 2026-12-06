@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 export default getViteConfig({
   resolve: {
     alias: {
+      "@tests": fileURLToPath(new URL("./tests", import.meta.url)),
       "@site-data": fileURLToPath(
         new URL("./tests/fixtures/content", import.meta.url),
       ),

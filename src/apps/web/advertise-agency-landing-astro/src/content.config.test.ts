@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
 import { pathToFileURL } from "node:url";
-import { getContentPaths } from "./content/loaders/contentPaths.mjs";
+import { getContentPaths } from "@/content/loaders/contentPaths.mjs";
 
 vi.mock("astro:content", () => ({
   defineCollection: (options: unknown) => options,
@@ -33,11 +33,11 @@ function option(collection: unknown, key: string): unknown {
 }
 
 it("registers article collections with their metadata schemas", async () => {
-  const { collections } = await import("./content.config");
+  const { collections } = await import("@/content.config");
   const { projectArticleMetadataSchema } =
-    await import("./validation/catalog/projects");
+    await import("@/validation/catalog/projects");
   const { serviceArticleMetadataSchema } =
-    await import("./validation/articles/serviceArticles");
+    await import("@/validation/articles/serviceArticles");
   const names = Object.keys(collections);
 
   expect(names).toHaveLength(2);
@@ -90,9 +90,9 @@ it("registers article collections with their metadata schemas", async () => {
 });
 
 it("uses the E2E content root for synthetic fixture articles", async () => {
-  vi.stubEnv("E2E_CONTENT_ROOT", "./output/e2e/content");
+  vi.stubEnv("E2E_CONTENT_ROOT", "@/output/e2e/content");
 
-  const { collections } = await import("./content.config");
+  const { collections } = await import("@/content.config");
 
   expect(option(collections.serviceArticles, "loader")).toMatchObject({
     base: pathToFileURL(getContentPaths().serviceArticles).href,

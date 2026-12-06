@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Button from "./Button.astro";
-import type { Props as ButtonProps } from "./Button.astro";
-import { render } from "../../../tests/helpers/render";
+import Button from "@/components/ui/Button.astro";
+import type { Props as ButtonProps } from "@/components/ui/Button.astro";
+import { render } from "@tests/helpers/render";
 
 it("defaults to a native primary medium button with slot content", async () => {
   const body = await render(Button, {}, { default: "<strong>Send</strong>" });

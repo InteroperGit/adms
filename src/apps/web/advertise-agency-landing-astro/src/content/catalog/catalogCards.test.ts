@@ -1,28 +1,31 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
 
-vi.mock("./projects", () => ({
+vi.mock("@/content/catalog/projects", () => ({
   projectRecords: [
     { id: 1, content: [] },
     { id: 2, content: [] },
   ],
   projects: [{ id: 1 }],
 }));
-vi.mock("./services", () => ({
+vi.mock("@/content/catalog/services", () => ({
   services: { items: [{ id: "service", article: { content: [] } }] },
   visibleServices: [{ id: "service" }],
   publishedServices: [],
 }));
-vi.mock("./pricing", () => ({
+vi.mock("@/content/catalog/pricing", () => ({
   pricing: { items: [{ id: "price" }] },
   visiblePricingExamples: [{ id: "price" }],
   publishedPricingExamples: [],
 }));
-vi.mock("./businessSolutions", () => ({
+vi.mock("@/content/catalog/businessSolutions", () => ({
   businessSolutions: { items: [{ id: "solution" }] },
 }));
 
-import { assertCatalogReferences, resolveCatalogCard } from "./catalogCards";
+import {
+  assertCatalogReferences,
+  resolveCatalogCard,
+} from "@/content/catalog/catalogCards";
 
 it.each([
   ["project", "1"],

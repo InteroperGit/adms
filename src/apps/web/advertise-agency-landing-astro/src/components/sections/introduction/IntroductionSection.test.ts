@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole, getAllByRole } from "@testing-library/dom";
-import Component from "./IntroductionSection.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/introduction/IntroductionSection.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders cards without actions when labels are absent", async () => {
   const body = await render(Component, {});

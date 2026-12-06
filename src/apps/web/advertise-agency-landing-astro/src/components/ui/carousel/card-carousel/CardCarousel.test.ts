@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Button from "@/components/ui/Button.astro";
-import Component from "./CardCarousel.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders caller cards in an accessible scroll region", async () => {
   const body = await render(Component, {

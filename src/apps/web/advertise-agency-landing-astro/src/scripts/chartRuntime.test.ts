@@ -1,8 +1,8 @@
 // Chart enhancement uses mocked ECharts; no canvas, media or network is needed.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import fixture from "../../tests/fixtures/content/articles/blocks/chartRuntime.json";
-import { installBrowserMocks } from "../../tests/helpers/browser";
-import { renderChart } from "./chartRuntime";
+import fixture from "@site-data/articles/blocks/chartRuntime.json";
+import { installBrowserMocks } from "@tests/helpers/browser";
+import { renderChart } from "@/scripts/chartRuntime";
 
 const runtime = vi.hoisted(() => ({
   use: vi.fn(),
@@ -56,7 +56,7 @@ function lastOptions() {
 it("registers shared components and the canvas renderer", async () => {
   // Re-import to observe registration independently of test execution order.
   vi.resetModules();
-  await import("./chartRuntime");
+  await import("@/scripts/chartRuntime");
   expect(runtime.use).toHaveBeenCalledWith([
     "grid",
     "legend",

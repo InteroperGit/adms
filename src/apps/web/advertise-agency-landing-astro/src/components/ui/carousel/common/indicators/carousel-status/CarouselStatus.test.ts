@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselStatus.astro";
-import { render } from "../../../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/common/indicators/carousel-status/CarouselStatus.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders accessible position controls and autoplay toggle", async () => {
   const body = await render(Component, {

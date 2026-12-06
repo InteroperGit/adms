@@ -1,10 +1,10 @@
 // Verify the catalog composition wires caller data into each shared block.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { buildProject } from "../../../../tests/helpers/fixtures";
-import { render } from "../../../../tests/helpers/render";
+import { buildProject } from "@tests/helpers/fixtures";
+import { render } from "@tests/helpers/render";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
-import Component from "./Catalog.astro";
+import Component from "@/components/features/catalog/Catalog.astro";
 
 it("composes catalog blocks around a caller card", async () => {
   const project = buildProject({ id: 8, title: "Composed project" });

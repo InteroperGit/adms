@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import { render } from "../../../../tests/helpers/render";
-import CallAction from "./CallAction.astro";
+import { render } from "@tests/helpers/render";
+import CallAction from "@/components/site-shell/action-rail/CallAction.astro";
 
 it("renders the supplied phone number and reminder interval", async () => {
   const body = await render(CallAction, {

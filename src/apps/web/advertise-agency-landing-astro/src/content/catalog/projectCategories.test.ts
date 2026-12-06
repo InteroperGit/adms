@@ -1,7 +1,10 @@
 // Registry validation runs against isolated, versioned category data.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/data/projectCategories.json";
-import { getProjectCategory, projectCategories } from "./projectCategories";
+import {
+  getProjectCategory,
+  projectCategories,
+} from "@/content/catalog/projectCategories";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/data/projectCategories.json");
@@ -31,7 +34,7 @@ it.each(
   vi.doMock("@site-data/site/data/projectCategories.json", () => ({
     default: data,
   }));
-  await expect(import("./projectCategories")).rejects.toThrow();
+  await expect(import("@/content/catalog/projectCategories")).rejects.toThrow();
 });
 
 it("reports duplicate slugs at the offending registry index", async () => {
@@ -39,7 +42,9 @@ it("reports duplicate slugs at the offending registry index", async () => {
   vi.doMock("@site-data/site/data/projectCategories.json", () => ({
     default: [fixture[0], fixture[0]],
   }));
-  await expect(import("./projectCategories")).rejects.toMatchObject({
+  await expect(
+    import("@/content/catalog/projectCategories"),
+  ).rejects.toMatchObject({
     issues: expect.arrayContaining([
       expect.objectContaining({
         path: [1, "slug"],

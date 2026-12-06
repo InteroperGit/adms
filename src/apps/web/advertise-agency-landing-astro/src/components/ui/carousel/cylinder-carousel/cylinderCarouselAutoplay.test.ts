@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import { createAutoplay } from "./cylinderCarouselAutoplay";
+import { createAutoplay } from "@/components/ui/carousel/cylinder-carousel/cylinderCarouselAutoplay";
 
 it("pauses, resumes and cleans up autoplay", async () => {
   vi.useFakeTimers();

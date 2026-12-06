@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./OrderInquiryForm.astro";
+import Component from "@/components/forms/order-inquiry/OrderInquiryForm.astro";
 import { orderInquiry } from "@/content/common/orderInquiry";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("keeps delivery disabled and provides live and no-JS feedback", async () => {
   const body = await render(Component, { content: orderInquiry });

@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./ProductionEvidenceCard.astro";
+import Component from "@/components/sections/production-and-guarantees/evidence/ProductionEvidenceCard.astro";
 import { productionAndGuarantees } from "@/content/sections/productionAndGuarantees";
-import { render } from "../../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("keeps evidence visible with a keyboard focus target", async () => {
   const item = productionAndGuarantees.productionOperations[0];

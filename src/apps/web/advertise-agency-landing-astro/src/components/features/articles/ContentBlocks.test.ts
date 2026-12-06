@@ -2,10 +2,10 @@
 // Component coverage keeps every content block's semantic and fallback output.
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole, queryByRole } from "@testing-library/dom";
-import ContentBlocks from "./ContentBlocks.astro";
-import fixture from "../../../../tests/fixtures/content/articles/blocks/renderingBlocks.json";
+import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
+import fixture from "@site-data/articles/blocks/renderingBlocks.json";
 import type { ContentBlock } from "@/types/contentBlocks";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 const blocks = fixture as ContentBlock[];
 

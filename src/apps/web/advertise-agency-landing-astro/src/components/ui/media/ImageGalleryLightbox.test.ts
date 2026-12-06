@@ -1,9 +1,9 @@
 // @vitest-environment node
 // The gallery modal renders an accessible shell before browser enhancement.
 import { expect, it } from "vitest";
-import ImageGalleryLightbox from "./ImageGalleryLightbox.astro";
-import type { GalleryImage } from "./types";
-import { render } from "../../../../tests/helpers/render";
+import ImageGalleryLightbox from "@/components/ui/media/ImageGalleryLightbox.astro";
+import type { GalleryImage } from "@/components/ui/media/types";
+import { render } from "@tests/helpers/render";
 
 const images: GalleryImage[] = [
   {

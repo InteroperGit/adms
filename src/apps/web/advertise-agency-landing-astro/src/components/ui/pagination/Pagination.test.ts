@@ -1,9 +1,9 @@
 // Verify generic pagination links, accessible names, and disabled boundaries.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import { getPaginationItems } from "./pagination";
-import Component from "./Pagination.astro";
+import { render } from "@tests/helpers/render";
+import { getPaginationItems } from "@/components/ui/pagination/pagination";
+import Component from "@/components/ui/pagination/Pagination.astro";
 
 it.each([
   { total: 1, current: 1, expected: [] },

@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./OrderInquiryFields.astro";
+import Component from "@/components/forms/order-inquiry/OrderInquiryFields.astro";
 import { orderInquiry } from "@/content/common/orderInquiry";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("preserves protected control names and descriptions", async () => {
   const body = await render(Component, { content: orderInquiry });

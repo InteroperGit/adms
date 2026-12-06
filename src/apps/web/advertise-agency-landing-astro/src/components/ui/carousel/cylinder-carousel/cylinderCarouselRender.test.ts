@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from "vitest";
-import { createSlideRenderer } from "./cylinderCarouselRender";
+import { createSlideRenderer } from "@/components/ui/carousel/cylinder-carousel/cylinderCarouselRender";
 
 it("renders the active slide and makes other slides inert", () => {
   const element = document.createElement("div");

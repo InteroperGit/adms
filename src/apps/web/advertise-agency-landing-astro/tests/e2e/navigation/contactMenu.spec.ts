@@ -1,6 +1,6 @@
-import { viewportWidths, viewportHeights } from "../viewportSizes";
+import { viewportWidths, viewportHeights } from "@tests/e2e/viewportSizes";
 // Desktop contact menu browser contracts.
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 for (const width of [1024, 1280, 1440]) {
   test(`desktop contacts align with their icons at ${width}px`, async ({

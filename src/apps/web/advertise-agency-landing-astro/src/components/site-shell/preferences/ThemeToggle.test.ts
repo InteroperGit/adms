@@ -2,8 +2,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./ThemeToggle.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/preferences/ThemeToggle.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders labelled radios with system selected by default", async () => {
   const body = await render(Component);

@@ -6,8 +6,8 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import { transpile } from "typescript";
 import { site } from "@/content/site";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./Header.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/site-shell/header/Header.astro";
 
 const source = readFileSync(new URL("./Header.astro", import.meta.url), "utf8");
 const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];

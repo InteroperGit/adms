@@ -1,8 +1,8 @@
 // Verify the decorative social mark and its requested size.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { render } from "../../../../tests/helpers/render";
-import Icon from "./VkIcon.astro";
+import { render } from "@tests/helpers/render";
+import Icon from "@/components/ui/social/VkIcon.astro";
 
 it("renders the shared decorative asset at the requested size", async () => {
   const body = await render(Icon, { size: 56 });

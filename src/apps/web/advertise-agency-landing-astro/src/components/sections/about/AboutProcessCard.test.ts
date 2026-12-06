@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getAllByRole, getByText } from "@testing-library/dom";
-import Component from "./AboutProcessCard.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/about/AboutProcessCard.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders ordered authored steps and the strapline", async () => {
   const body = await render(Component, {

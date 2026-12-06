@@ -1,7 +1,7 @@
 // The action rail export parses its versioned configuration strictly.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/settings/site.json";
-import { actionRail } from "./actionRail";
+import { actionRail } from "@/content/features/actionRail";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/settings/site.json");
@@ -19,5 +19,5 @@ it("rejects malformed settings at the content export boundary", async () => {
     default: { actionRails: { callReminderInterval: 29 } },
   }));
 
-  await expect(import("./actionRail")).rejects.toThrow();
+  await expect(import("@/content/features/actionRail")).rejects.toThrow();
 });

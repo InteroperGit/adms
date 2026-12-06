@@ -2,7 +2,7 @@ import productionAndGuaranteesFixture from "@site-data/contracts/productionAndGu
 // Production claims and warranties retain independent evidence constraints.
 import { expect, it } from "vitest";
 
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { productionAndGuaranteesSchema } from "@/validation/sections/productionAndGuarantees";
 
 const source = productionAndGuaranteesFixture;

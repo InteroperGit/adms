@@ -1,9 +1,9 @@
 // @vitest-environment node
 // Project source records and resolved articles share metadata constraints.
 import { expect, it } from "vitest";
-import projectFixture from "../../../tests/fixtures/content/contracts/project.json";
-import { buildProject } from "../../../tests/helpers/fixtures";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import projectFixture from "@site-data/contracts/project.json";
+import { buildProject } from "@tests/helpers/fixtures";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { projectCategories } from "@/content/catalog/projectCategories";
 import {
   createProjectSchemas,

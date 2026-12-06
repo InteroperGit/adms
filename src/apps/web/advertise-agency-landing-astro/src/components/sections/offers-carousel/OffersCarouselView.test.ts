@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import fixture from "@site-data/site/content/offers.json";
-import Component from "./OffersCarouselView.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/offers-carousel/OffersCarouselView.astro";
+import { render } from "@tests/helpers/render";
 
 const presentation = {
   fontSizeRem: 1.25,

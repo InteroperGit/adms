@@ -1,7 +1,7 @@
 // Browser contracts for accessible inquiry validation and correction.
 import { type Page } from "@playwright/test";
-import { expect, test } from "../fixtures";
-import { fillInquiry, setMainInquiryEnabled } from "../support/inquiry";
+import { expect, test } from "@tests/e2e/fixtures";
+import { fillInquiry, setMainInquiryEnabled } from "@tests/e2e/support/inquiry";
 
 async function setupInquiry(page: Page): Promise<Array<unknown>> {
   const requests: Array<unknown> = [];

@@ -2,8 +2,8 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Card from "./Card.astro";
-import { render } from "../../../tests/helpers/render";
+import Card from "@/components/ui/Card.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders slot content in a div by default", async () => {
   const body = await render(Card, {}, { default: "<p>Opening hours</p>" });

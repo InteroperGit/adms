@@ -25,7 +25,7 @@ beforeEach(() => {
 });
 
 async function loadRoute() {
-  const { GET } = await import("./sitemap.xml");
+  const { GET } = await import("@/pages/sitemap.xml");
   return GET;
 }
 

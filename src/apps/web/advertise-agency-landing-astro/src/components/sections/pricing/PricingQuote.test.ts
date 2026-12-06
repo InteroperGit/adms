@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import PricingQuote from "./PricingQuote.astro";
+import PricingQuote from "@/components/sections/pricing/PricingQuote.astro";
 import type { PricingPrice } from "@/types/catalog/pricing";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 const price: PricingPrice = {
   type: "exact",

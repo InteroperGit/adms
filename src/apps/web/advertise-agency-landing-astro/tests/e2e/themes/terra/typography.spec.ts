@@ -1,5 +1,5 @@
-import { expect, test } from "../../fixtures";
-import { expectNoTypographyUtilityConflicts } from "../../support/themeTypography";
+import { expect, test } from "@tests/e2e/fixtures";
+import { expectNoTypographyUtilityConflicts } from "@tests/e2e/support/themeTypography";
 
 const sizes = {
   h3: [24, 28],

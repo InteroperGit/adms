@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import DownloadBlock from "./DownloadBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import DownloadBlock from "@/components/features/articles/blocks/DownloadBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders a native download with its title and format", async () => {
   const body = await render(DownloadBlock, {

@@ -71,7 +71,7 @@ it("initializes manual state and disconnects observers", async () => {
   vi.stubGlobal("ResizeObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => matchMedia());
   vi.resetModules();
-  await import("./imageCarouselRuntime");
+  await import("@/components/ui/carousel/image-carousel/imageCarouselRuntime");
   document.body.innerHTML = carouselMarkup();
   const carousel = document.querySelector<HTMLElement>("image-carousel")!;
   const slides = carousel.querySelectorAll(".carousel-slide");
@@ -106,7 +106,7 @@ it("does not enhance when observer support is unavailable", async () => {
   vi.stubGlobal("ResizeObserver", undefined);
   vi.stubGlobal("matchMedia", () => matchMedia());
   vi.resetModules();
-  await import("./imageCarouselRuntime");
+  await import("@/components/ui/carousel/image-carousel/imageCarouselRuntime");
   document.body.innerHTML = carouselMarkup();
   const carousel = document.querySelector<HTMLElement>("image-carousel")!;
 
@@ -121,7 +121,7 @@ it("keeps slide selection independent for each carousel instance", async () => {
   vi.stubGlobal("ResizeObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => matchMedia());
   vi.resetModules();
-  await import("./imageCarouselRuntime");
+  await import("@/components/ui/carousel/image-carousel/imageCarouselRuntime");
   document.body.innerHTML = carouselMarkup() + carouselMarkup();
   const carousels = document.querySelectorAll<HTMLElement>("image-carousel");
   const firstSlides = carousels[0].querySelectorAll(".carousel-slide");
@@ -143,7 +143,7 @@ it("clears the outgoing slide after the crossfade", async () => {
   vi.stubGlobal("ResizeObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => matchMedia());
   vi.resetModules();
-  await import("./imageCarouselRuntime");
+  await import("@/components/ui/carousel/image-carousel/imageCarouselRuntime");
   document.body.innerHTML = carouselMarkup();
   const carousel = document.querySelector<HTMLElement>("image-carousel")!;
   const slides = carousel.querySelectorAll<HTMLElement>(".carousel-slide");
@@ -177,7 +177,7 @@ it("rotates with fake time and pauses while hovered or hidden", async () => {
   vi.stubGlobal("ResizeObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => matchMedia());
   vi.resetModules();
-  await import("./imageCarouselRuntime");
+  await import("@/components/ui/carousel/image-carousel/imageCarouselRuntime");
   document.body.innerHTML = carouselMarkup();
   const carousel = document.querySelector<HTMLElement>("image-carousel")!;
   const slides = carousel.querySelectorAll(".carousel-slide");
@@ -206,7 +206,7 @@ it("keeps manual controls with reduced motion", async () => {
   vi.stubGlobal("ResizeObserver", ObserverMock);
   vi.stubGlobal("matchMedia", () => matchMedia(true));
   vi.resetModules();
-  await import("./imageCarouselRuntime");
+  await import("@/components/ui/carousel/image-carousel/imageCarouselRuntime");
   document.body.innerHTML = carouselMarkup().replace(
     'data-manual="true"',
     'data-manual="false"',

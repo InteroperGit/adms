@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole, getAllByRole } from "@testing-library/dom";
-import PricingExample from "./PricingExample.astro";
-import { pricingSchema } from "../../../validation/catalog/pricing";
-import pricingFixture from "../../../../tests/fixtures/content/contracts/pricing.json";
-import { render } from "../../../../tests/helpers/render";
+import PricingExample from "@/components/sections/pricing/PricingExample.astro";
+import { pricingSchema } from "@/validation/catalog/pricing";
+import pricingFixture from "@site-data/contracts/pricing.json";
+import { render } from "@tests/helpers/render";
 
 const example = () => pricingSchema.parse(pricingFixture).items[0];
 const labels = {

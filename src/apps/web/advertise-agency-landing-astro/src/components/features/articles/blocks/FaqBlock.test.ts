@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import FaqBlock from "./FaqBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import FaqBlock from "@/components/features/articles/blocks/FaqBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders complete answers in order as initially closed disclosures", async () => {
   const body = await render(FaqBlock, {

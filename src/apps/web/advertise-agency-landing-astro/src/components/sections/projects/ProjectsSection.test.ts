@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./ProjectsSection.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/projects/ProjectsSection.astro";
+import { render } from "@tests/helpers/render";
 
 const collection = vi.hoisted(() => ({ empty: false }));
 

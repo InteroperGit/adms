@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./OrderingResponsibilities.astro";
+import Component from "@/components/sections/ordering-process/OrderingResponsibilities.astro";
 import { orderingProcess } from "@/content/sections/orderingProcess";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("renders the customer and agency responsibilities in order", async () => {
   const step = orderingProcess.steps[0];

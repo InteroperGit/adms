@@ -2,8 +2,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { site } from "@/content/site";
-import { render } from "../../../../tests/helpers/render";
-import Component from "./FooterBrand.astro";
+import { render } from "@tests/helpers/render";
+import Component from "@/components/site-shell/footer/FooterBrand.astro";
 
 it("renders the configured brand and social links", async () => {
   const body = await render(Component);

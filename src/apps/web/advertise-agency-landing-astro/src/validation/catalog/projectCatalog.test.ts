@@ -3,7 +3,7 @@ import projectCatalogFixture from "@site-data/contracts/projectCatalog.json";
 // Pagination settings must remain positive integral counts.
 import { expect, it } from "vitest";
 
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { projectCatalogSchema } from "@/validation/catalog/projectCatalog";
 
 it("enforces the project-catalog root contract", () => {

@@ -1,6 +1,6 @@
 // The widget adapter binds one-time Yandex tokens to a single form.
 import { afterEach, expect, it, vi } from "vitest";
-import { initializeSmartCaptcha } from "./smartCaptcha";
+import { initializeSmartCaptcha } from "@/components/forms/shared/smartCaptcha";
 
 afterEach(() => {
   delete window.smartCaptcha;

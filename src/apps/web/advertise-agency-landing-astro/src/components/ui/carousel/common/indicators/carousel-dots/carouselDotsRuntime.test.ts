@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import { createDotsIndicator } from "./carouselDotsRuntime";
+import { createDotsIndicator } from "@/components/ui/carousel/common/indicators/carousel-dots/carouselDotsRuntime";
 
 it("updates selection and removes its click handlers on cleanup", () => {
   const root = document.createElement("div");

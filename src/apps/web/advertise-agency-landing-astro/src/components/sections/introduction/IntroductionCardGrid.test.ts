@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./IntroductionCardGrid.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/introduction/IntroductionCardGrid.astro";
+import { render } from "@tests/helpers/render";
 
 it("passes content and dimensions to the grid and card", async () => {
   const body = await render(Component, {

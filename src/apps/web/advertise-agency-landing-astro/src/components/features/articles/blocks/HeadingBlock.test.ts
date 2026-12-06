@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Heading blocks preserve the authored level and fragment target.
 import { expect, it } from "vitest";
-import HeadingBlock from "./HeadingBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import HeadingBlock from "@/components/features/articles/blocks/HeadingBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders the requested heading level and id", async () => {
   const body = await render(HeadingBlock, {

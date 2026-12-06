@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Tooltip from "./Tooltip.astro";
-import { render } from "../../../tests/helpers/render";
+import Tooltip from "@/components/ui/Tooltip.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders tooltip metadata around slotted content", async () => {
   const body = await render(

@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 test.skip(
   process.env.E2E_DEVELOPMENT_MODE !== "1",

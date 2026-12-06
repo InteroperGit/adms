@@ -2,8 +2,8 @@
 // Boundary tests for FAQ copy and approval rules.
 import { expect, it } from "vitest";
 import type { z } from "astro/zod";
-import faqFixture from "../../../tests/fixtures/content/contracts/faq.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import faqFixture from "@site-data/contracts/faq.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { faqSchema } from "@/validation/sections/faq";
 
 it("enforces the FAQ root contract", () => {

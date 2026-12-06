@@ -2,9 +2,9 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole } from "@testing-library/dom";
-import Component from "./NavLinks.astro";
-import MobileNavLinks from "./MobileNavLinks.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/navigation/NavLinks.astro";
+import MobileNavLinks from "@/components/site-shell/navigation/MobileNavLinks.astro";
+import { render } from "@tests/helpers/render";
 
 const items = [
   { label: "Услуги", href: "/#services" },

@@ -1,13 +1,13 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import seo from "../../../tests/fixtures/content/site/content/seo.json";
-import settings from "../../../tests/fixtures/content/site/settings/site.json";
-import company from "../../../tests/fixtures/content/site/data/company.json";
+import seo from "@site-data/site/content/seo.json";
+import settings from "@site-data/site/settings/site.json";
+import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
-import footer from "../../../tests/fixtures/content/site/content/footer.json";
-import home from "../../../tests/fixtures/content/site/settings/home.json";
-import { expectContentContract } from "../../../tests/helpers/contentContract";
+import footer from "@site-data/site/content/footer.json";
+import home from "@site-data/site/settings/home.json";
+import { expectContentContract } from "@tests/helpers/contentContract";
 import { parseContent } from "@/validation/core/parseContent";
 import {
   companyDataSchema,
@@ -43,7 +43,7 @@ it("validates each physical site JSON node and the assembled config", () => {
   expect(
     siteConfigSchema.safeParse({
       ...physical,
-      settings: { ...physical.settings, outputCatalog: "../outside" },
+      settings: { ...physical.settings, outputCatalog: "@/validation/outside" },
     }),
   ).toMatchObject({ success: false });
 });

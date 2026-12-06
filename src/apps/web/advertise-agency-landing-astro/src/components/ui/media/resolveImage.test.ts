@@ -8,7 +8,7 @@ import {
   resolveAssetPath,
   getVectorImageUrl,
   resolveImage,
-} from "./resolveImage";
+} from "@/components/ui/media/resolveImage";
 
 vi.mock("astro:assets", () => ({
   getImage: vi.fn().mockResolvedValue({ src: "/optimized.webp" }),

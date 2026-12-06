@@ -4,11 +4,7 @@
     "noEmit": true,
     "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "paths": {
-      "@/*": ["./src/*"],
-      "@site-data/*": ["./tests/fixtures/content/*"]
-    }
+    "noUnusedParameters": true
   },
   "include": ["tests/fixtures/content/type-contracts/**/*.ts"],
   "exclude": ["node_modules", "dist", "output", "coverage"]

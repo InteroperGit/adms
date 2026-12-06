@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./CarouselControl.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/image-carousel/CarouselControl.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders gallery arrows with their local markers", async () => {
   const body = await render(Component, {

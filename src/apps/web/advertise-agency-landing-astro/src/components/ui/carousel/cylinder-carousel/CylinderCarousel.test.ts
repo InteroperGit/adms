@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Button from "@/components/ui/Button.astro";
-import Component from "./CylinderCarousel.astro";
-import { render } from "../../../../../tests/helpers/render";
+import Component from "@/components/ui/carousel/cylinder-carousel/CylinderCarousel.astro";
+import { render } from "@tests/helpers/render";
 
 const props = {
   Item: Button,

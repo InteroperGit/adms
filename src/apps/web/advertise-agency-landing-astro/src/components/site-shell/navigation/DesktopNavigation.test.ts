@@ -1,8 +1,8 @@
 // Verify the dedicated desktop row preserves configured destinations.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./DesktopNavigation.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/navigation/DesktopNavigation.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders supplied destinations in the dedicated row", async () => {
   const items = [

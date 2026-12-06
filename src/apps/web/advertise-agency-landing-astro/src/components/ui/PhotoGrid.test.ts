@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./PhotoGrid.astro";
-import { render } from "../../../tests/helpers/render";
+import Component from "@/components/ui/PhotoGrid.astro";
+import { render } from "@tests/helpers/render";
 
 it("keeps photo alternatives, dimensions and captions together", async () => {
   const body = await render(Component, {

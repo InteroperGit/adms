@@ -1,8 +1,8 @@
 // The butterfly is decorative beside the brand's accessible text.
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Logo from "./Logo.astro";
-import { render } from "../../../../tests/helpers/render";
+import Logo from "@/components/site-shell/branding/Logo.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders the decorative header asset with dimensions", async () => {
   const body = await render(Logo);

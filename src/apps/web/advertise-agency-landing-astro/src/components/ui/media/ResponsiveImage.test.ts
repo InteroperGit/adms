@@ -1,9 +1,9 @@
 // @vitest-environment node
 // Content media exposes intrinsic dimensions and authored focal points.
 import { expect, it } from "vitest";
-import ResponsiveImage from "./ResponsiveImage.astro";
-import { getImageMetadata } from "./resolveImage";
-import { render } from "../../../../tests/helpers/render";
+import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
+import { getImageMetadata } from "@/components/ui/media/resolveImage";
+import { render } from "@tests/helpers/render";
 
 it("renders public media with reserved geometry and metadata", async () => {
   const body = await render(ResponsiveImage, {

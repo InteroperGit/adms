@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { expect, test } from "@tests/e2e/fixtures";
 
 for (const theme of ["classic", "terra"] as const) {
   for (const width of [900, 1440]) {

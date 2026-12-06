@@ -1,6 +1,6 @@
 // Boundary tests for MDX and JSON service article sources.
 import { expect, it } from "vitest";
-import servicesFixture from "../../../tests/fixtures/content/contracts/services.json";
+import servicesFixture from "@site-data/contracts/services.json";
 import {
   serviceArticleSourceSchema,
   serviceArticleSchema,

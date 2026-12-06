@@ -7,8 +7,8 @@ import { JSDOM } from "jsdom";
 import { readFileSync } from "node:fs";
 import { transpile } from "typescript";
 import { site } from "@/content/site";
-import { render } from "../../../../tests/helpers/render";
-import ActionRail from "./ActionRail.astro";
+import { render } from "@tests/helpers/render";
+import ActionRail from "@/components/site-shell/action-rail/ActionRail.astro";
 
 const source = readFileSync(
   new URL("./ActionRail.astro", import.meta.url),

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
-import { bindGestures } from "./cylinderCarouselGestures";
+import { bindGestures } from "@/components/ui/carousel/cylinder-carousel/cylinderCarouselGestures";
 
 it("ignores interactive targets and removes listeners on abort", () => {
   const element = document.createElement("div");

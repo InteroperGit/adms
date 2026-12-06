@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./OrderingProcessSection.astro";
+import Component from "@/components/sections/ordering-process/OrderingProcessSection.astro";
 import { orderingProcess } from "@/content/sections/orderingProcess";
-import { render } from "../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("renders the sequence, responsibilities and inquiry action", async () => {
   const body = await render(Component, {});

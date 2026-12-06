@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./HeaderMenuOpener.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/header/HeaderMenuOpener.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders an accessible menu trigger with both state icons", async () => {
   const body = await render(Component);

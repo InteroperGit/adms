@@ -1,7 +1,10 @@
 // Browser contracts for cookie consent and theme persistence.
-import { expect, test } from "../fixtures";
-import { activePalette } from "../support/activeTheme";
-import { expectDocumentFocus, expectThemeStyles } from "../support/themeStyles";
+import { expect, test } from "@tests/e2e/fixtures";
+import { activePalette } from "@tests/e2e/support/activeTheme";
+import {
+  expectDocumentFocus,
+  expectThemeStyles,
+} from "@tests/e2e/support/themeStyles";
 
 test("accepted cookie consent persists across reload and navigation", async ({
   page,

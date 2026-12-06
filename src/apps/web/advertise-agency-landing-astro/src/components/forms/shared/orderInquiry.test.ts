@@ -2,7 +2,7 @@ import orderInquiryFixture from "@site-data/contracts/orderInquiry.json";
 // Observable form behavior uses synthetic HTML and an intercepted endpoint.
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, waitFor } from "@testing-library/dom";
-import { initializeInquiry } from "./orderInquiry";
+import { initializeInquiry } from "@/components/forms/shared/orderInquiry";
 
 function setup(
   enabled = true,

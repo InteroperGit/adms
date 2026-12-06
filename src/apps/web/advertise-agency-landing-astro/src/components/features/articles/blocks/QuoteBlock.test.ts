@@ -1,8 +1,8 @@
 // @vitest-environment node
 // Quotes expose authored text and attribution with figure semantics.
 import { expect, it } from "vitest";
-import QuoteBlock from "./QuoteBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import QuoteBlock from "@/components/features/articles/blocks/QuoteBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders quotation attribution when supplied", async () => {
   const body = await render(QuoteBlock, {

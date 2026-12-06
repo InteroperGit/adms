@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import CarouselDots from "./CarouselDots.astro";
-import { render } from "../../../../../../../tests/helpers/render";
+import CarouselDots from "@/components/ui/carousel/common/indicators/carousel-dots/CarouselDots.astro";
+import { render } from "@tests/helpers/render";
 
 const items = [{ id: 4 }, { id: 7 }];
 

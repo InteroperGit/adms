@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./ProductionAndGuaranteesSection.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/production-and-guarantees/ProductionAndGuaranteesSection.astro";
+import { render } from "@tests/helpers/render";
 // prettier-ignore
 import { productionAndGuaranteesContent } from
   "@/content/sections/productionAndGuarantees";

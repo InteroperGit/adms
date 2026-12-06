@@ -5,8 +5,8 @@ import { getByRole } from "@testing-library/dom";
 import fixture
   from "@/../tests/fixtures/content/site/content/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
-import Component from "./BusinessSolutionsSection.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/business-solutions/BusinessSolutionsSection.astro";
+import { render } from "@tests/helpers/render";
 
 const businessSolutions = businessSolutionsSchema.parse(fixture);
 

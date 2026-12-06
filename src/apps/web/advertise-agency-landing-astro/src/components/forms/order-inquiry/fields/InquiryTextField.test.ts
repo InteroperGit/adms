@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./InquiryTextField.astro";
+import Component from "@/components/forms/order-inquiry/fields/InquiryTextField.astro";
 import { orderInquiry } from "@/content/common/orderInquiry";
-import { render } from "../../../../../tests/helpers/render";
+import { render } from "@tests/helpers/render";
 
 it("associates textarea label, hint and error IDs", async () => {
   const body = await render(Component, {

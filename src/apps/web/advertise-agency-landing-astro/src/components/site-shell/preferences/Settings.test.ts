@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import ts from "typescript";
-import Component from "./Settings.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/site-shell/preferences/Settings.astro";
+import { render } from "@tests/helpers/render";
 
 const sourcePath = join(
   process.cwd(),

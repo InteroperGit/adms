@@ -2,8 +2,8 @@
 // Native navigation remains semantic and usable without browser scripting.
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import TableOfContentsBlock from "./TableOfContentsBlock.astro";
-import { render } from "../../../../../tests/helpers/render";
+import TableOfContentsBlock from "@/components/features/articles/blocks/TableOfContentsBlock.astro";
+import { render } from "@tests/helpers/render";
 
 it("renders an h2 title, nested links, and keyboard targets", async () => {
   const body = await render(TableOfContentsBlock, {

@@ -3,16 +3,16 @@ import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/content/pricing.json";
 
 afterEach(() => {
-  vi.doUnmock("../siteMode");
-  vi.doUnmock("./projects");
+  vi.doUnmock("@/content/siteMode");
+  vi.doUnmock("@/content/catalog/projects");
   vi.doUnmock("@site-data/site/content/pricing.json");
   vi.resetModules();
 });
 
 function load(status: string, linked = false, mode = "development") {
   vi.resetModules();
-  vi.doMock("../siteMode", () => ({ siteMode: mode }));
-  vi.doMock("./projects", () => ({
+  vi.doMock("@/content/siteMode", () => ({ siteMode: mode }));
+  vi.doMock("@/content/catalog/projects", () => ({
     projects: [{ id: 1, status, content: [] }],
   }));
   const data = structuredClone(fixture);
@@ -29,7 +29,7 @@ function load(status: string, linked = false, mode = "development") {
   vi.doMock("@site-data/site/content/pricing.json", () => ({
     default: data,
   }));
-  return import("./pricing");
+  return import("@/content/catalog/pricing");
 }
 
 it.each(["development", "production"])(

@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
-import Component from "./AboutSection.astro";
-import { render } from "../../../../tests/helpers/render";
+import Component from "@/components/sections/about/AboutSection.astro";
+import { render } from "@tests/helpers/render";
 
 it("connects its heading and renders statistics and the process panel", async () => {
   const body = await render(Component, {});
