@@ -2,8 +2,6 @@ import { expect, test } from "../../fixtures";
 import { expectNoTypographyUtilityConflicts } from "../../support/themeTypography";
 
 const sizes = {
-  h1: [72, 120],
-  h2: [32, 44],
   h3: [24, 28],
   h4: [20, 22],
   h5: [17, 18],
@@ -63,6 +61,15 @@ for (const width of [390, 900, 1440]) {
         "background-color",
         theme === "light" ? "rgb(250, 247, 244)" : "rgb(23, 21, 20)",
       );
+      for (const [level, size] of [
+        [1, Math.min(80, Math.max(40, width * 0.055))],
+        [2, Math.min(60, Math.max(40, width * 0.042))],
+      ]) {
+        await expect(page.locator(`h${level}`).first()).toHaveCSS(
+          "font-size",
+          `${size}px`,
+        );
+      }
       for (const [selector, values] of Object.entries(sizes)) {
         await expect(page.locator(selector).first()).toHaveCSS(
           "font-size",
@@ -115,8 +122,8 @@ for (const width of [390, 900, 1440]) {
         expect(spacing).toBeCloseTo(size * factor, 1);
       }
       for (const [selector, weight, leading] of [
-        ["h1", "700", 0.95],
-        ["h2", "700", 1.05],
+        ["h1", "700", 1],
+        ["h2", "700", 0.95],
         ["h3", "700", 1.1],
         ["h4", "600", 1.2],
         ["h5", "800", 1.3],

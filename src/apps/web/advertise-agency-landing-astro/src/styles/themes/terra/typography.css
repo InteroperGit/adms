@@ -9,17 +9,35 @@
   --section-label-size: 1.5rem;
   --section-label-weight: 700;
   --section-label-transform: uppercase;
-  --section-heading-color: var(--site-muted);
-  --section-heading-leading: 1;
-  --section-heading-h1-size: clamp(2.5rem, 5.5vw, 5rem);
-  --section-heading-h2-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  --site-h1-font-family: var(--font-family-heading);
+  --site-h1-transform: uppercase;
+  --site-h1-color: var(--site-muted);
+  --site-h1-weight: var(--site-heading-weight);
+  --site-h2-font-family: var(--font-family-heading);
+  --site-h2-transform: uppercase;
+  --site-h2-color: var(--site-display-accent);
+  --site-h2-weight: var(--site-heading-weight);
+  --site-h3-font-family: var(--font-family-heading);
+  --site-h3-transform: uppercase;
+  --site-h3-color: var(--color-base-content);
+  --site-h3-weight: var(--site-heading-weight);
+  --site-h3-leading: var(--site-heading-leading);
+  --site-h4-font-family: var(--font-family-heading);
+  --site-h4-transform: uppercase;
+  --site-h4-color: var(--color-base-content);
+  --site-h5-font-family: var(--font-family-body);
+  --site-h5-transform: none;
+  --site-h5-color: var(--color-base-content);
+  --site-h6-font-family: var(--font-family-body);
+  --site-h6-transform: none;
+  --site-h6-color: var(--color-base-content);
   --site-body-leading: 1.65;
   --site-heading-weight: 700;
   --site-heading-leading: 1.1;
-  --site-h1-size: 7.5rem;
-  --site-h1-leading: 0.95;
-  --site-h2-size: 2.75rem;
-  --site-h2-leading: 1.05;
+  --site-h1-size: clamp(2.5rem, 5.5vw, 5rem);
+  --site-h1-leading: 1;
+  --site-h2-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  --site-h2-leading: 0.95;
   --site-h3-size: 1.75rem;
   --site-h4-size: 1.375rem;
   --site-h4-weight: 600;
@@ -35,19 +53,6 @@
 @layer base {
   body {
     font-size: 1.0625rem;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-family-heading);
-    text-transform: uppercase;
-  }
-
-  h5,
-  h6 {
-    font-family: var(--font-family-body);
   }
 }
 
@@ -147,8 +152,6 @@
     --typography-subtitle-large-font-size: 1.125rem;
     --typography-menu-font-size: 1.375rem;
     --typography-outline-number-font-size: 4.5rem;
-    --site-h1-size: 4.5rem;
-    --site-h2-size: 2rem;
     --site-h3-size: 1.5rem;
     --site-h4-size: 1.25rem;
     --site-h5-size: 1.0625rem;

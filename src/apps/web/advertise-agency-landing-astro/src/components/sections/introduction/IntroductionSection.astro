@@ -18,10 +18,7 @@ import { introduction as content } from "@/content/sections/introduction";
   <div class="site-container introduction-layout">
     <div class="introduction-copy">
       <IntroductionLocation location={content.location} />
-      <h1
-        id="introduction-heading"
-        class="text-section-heading-h1"
-      >
+      <h1 id="introduction-heading">
         <Heading text={content.heading} />
       </h1>
       <p class="introduction-summary">{content.summary}</p>
@@ -59,6 +56,15 @@ import { introduction as content } from "@/content/sections/introduction";
     min-width: 0;
     overflow-wrap: anywhere;
   }
+  /* Preserve emphasis and authored line breaks in the introduction. */
+  h1 {
+    white-space: pre-line;
+  }
+
+  h1 :global(span) {
+    color: var(--site-display-accent);
+  }
+
   /* Let supporting copy use the available column width. */
   .introduction-summary {
     margin-top: 1.5rem;

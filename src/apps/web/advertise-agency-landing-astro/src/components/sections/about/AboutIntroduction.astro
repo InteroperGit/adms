@@ -23,10 +23,7 @@ const { title, introduction, description1, description2, contacts, projects } =
 
 <div class="opening-introduction">
   <p class="text-section-label">{title}</p>
-  <h2
-    id="about-heading"
-    class="text-section-heading-h2"
-  >
+  <h2 id="about-heading">
     <Heading text={introduction?.heading ?? title ?? description1} />
   </h2>
   {introduction ? (
@@ -68,6 +65,15 @@ const { title, introduction, description1, description2, contacts, projects } =
 </div>
 
 <style>
+  /* Style the optional eyebrow with the active display theme. */
+  .text-section-label {
+    color: var(--site-display-accent);
+    font-family: var(--font-family-heading);
+    font-size: var(--section-label-size);
+    font-weight: var(--section-label-weight);
+    text-transform: var(--section-label-transform);
+  }
+
   /* Keep long authored text inside its column. */
   .opening-introduction {
     min-width: 0;
@@ -75,7 +81,7 @@ const { title, introduction, description1, description2, contacts, projects } =
   }
 
   /* Separate the section label and supporting description. */
-  .opening-introduction :global(.text-section-heading-h2),
+  h2,
   .opening-description {
     margin-top: 1.25rem;
   }

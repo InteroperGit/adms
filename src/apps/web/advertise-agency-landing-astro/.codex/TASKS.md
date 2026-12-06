@@ -11,6 +11,9 @@ verification.
 
 ## Deferred tasks
 
+- [368 - Унифицировать стили заголовков h1–h6](../docs/codex/tasks/backlog/368-unify-heading-styles.md) — общие тематические токены и миграция локальных ролей.
+- [369 - Переработать секцию «Наши услуги»](../docs/codex/tasks/backlog/369-redesign-services-section.md) — адаптивная сетка и временная страница `/services` после задачи 368.
+
 ## Recent completed work
 
 - [367 - Content validation](../docs/codex/tasks/fixed/2026/12/06/367-reorganize-content-validation.md): validation modules grouped and checks updated; four unrelated WebKit E2E failures remain recorded in the handoff.
