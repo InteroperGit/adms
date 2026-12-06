@@ -15,7 +15,12 @@ verification.
 - [368 - Унифицировать стили заголовков h1–h6](../docs/codex/tasks/backlog/368-unify-heading-styles.md) — общие тематические токены и миграция локальных ролей.
 - [369 - Переработать секцию «Наши услуги»](../docs/codex/tasks/backlog/369-redesign-services-section.md) — адаптивная сетка и временная страница `/services` после задачи 368.
 
+- [372 - Перевести импорты исходников на алиас](../docs/codex/tasks/backlog/372-use-source-import-alias.md)
+- [373 - Перевести импорты Vitest и Playwright на алиасы](../docs/codex/tasks/backlog/373-use-test-import-aliases.md)
+
 ## Recent completed work
+
+- [371 - Упростить алиасы контента](../docs/codex/tasks/fixed/2026/12/06/371-simplify-content-aliases.md): завершена по запросу; исправления проверены целевыми тестами, полный прогон не повторялся.
 
 - [370 - Reorganize content fixtures](../docs/codex/tasks/fixed/2026/12/06/370-reorganize-content-fixtures.md): fixed at user request; all non-browser gates and Chromium passed; Firefox/WebKit run stopped by user.
 

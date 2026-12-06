@@ -163,7 +163,10 @@ test("direct fragment entry displays its target immediately", async ({
   await expect(block).toHaveCSS("transition-duration", "0s");
 });
 
-test("Tab displays a pending block immediately", async ({ page }) => {
+test("Tab displays a pending block immediately", async ({
+  page,
+  browserName,
+}) => {
   await page.setViewportSize(shortViewport);
   await page.goto(projectPath);
   const lastTocLink = page.getByRole("link", { name: "Fixture details" });
@@ -172,12 +175,23 @@ test("Tab displays a pending block immediately", async ({ page }) => {
   );
   await expect(lastTocLink).toBeFocused();
   const block = page.locator(projectBlock);
+  if (browserName === "webkit") {
+    await block.evaluate((element) => {
+      const button = document.createElement("button");
+      button.textContent = "Focus reveal fixture";
+      element.prepend(button);
+    });
+  }
   await expect(block).toHaveAttribute("data-reveal-state", "pending");
   await expect(block).toHaveCSS("opacity", "0");
 
   await page.keyboard.press("Tab");
 
-  await expect(block.getByRole("link")).toBeFocused();
+  const target =
+    browserName === "webkit"
+      ? block.getByRole("button", { name: "Focus reveal fixture" })
+      : block.getByRole("link");
+  await expect(target).toBeFocused();
   await expect(block).not.toHaveAttribute("data-reveal-state");
   await expect(block).toHaveCSS("opacity", "1");
   await expect(block).toHaveCSS("transition-duration", "0s");

@@ -5,7 +5,6 @@
     "moduleResolution": "bundler",
     "paths": {
       "@/*": ["./src/*"],
-      "@site-data/site/*": ["./tests/fixtures/content/site/*"],
       "@site-data/*": ["./tests/fixtures/content/*"]
     }
   },

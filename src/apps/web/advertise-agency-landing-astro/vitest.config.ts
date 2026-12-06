@@ -1,4 +1,4 @@
-﻿/// <reference types="vitest/config" />
+/// <reference types="vitest/config" />
 
 import { getViteConfig } from "astro/config";
 import { fileURLToPath } from "node:url";
@@ -6,9 +6,6 @@ import { fileURLToPath } from "node:url";
 export default getViteConfig({
   resolve: {
     alias: {
-      "@site-data/site": fileURLToPath(
-        new URL("./tests/fixtures/content/site", import.meta.url),
-      ),
       "@site-data": fileURLToPath(
         new URL("./tests/fixtures/content", import.meta.url),
       ),

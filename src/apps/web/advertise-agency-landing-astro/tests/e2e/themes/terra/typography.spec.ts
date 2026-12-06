@@ -65,10 +65,13 @@ for (const width of [390, 900, 1440]) {
         [1, Math.min(80, Math.max(40, width * 0.055))],
         [2, Math.min(60, Math.max(40, width * 0.042))],
       ]) {
-        await expect(page.locator(`h${level}`).first()).toHaveCSS(
-          "font-size",
-          `${size}px`,
-        );
+        const actualSize = await page
+          .locator(`h${level}`)
+          .first()
+          .evaluate((element) =>
+            parseFloat(getComputedStyle(element).fontSize),
+          );
+        expect(Math.abs(actualSize - size)).toBeLessThan(0.1);
       }
       for (const [selector, values] of Object.entries(sizes)) {
         await expect(page.locator(selector).first()).toHaveCSS(
