@@ -7,8 +7,8 @@ import ContentBlocks from
 // prettier-ignore
 import ServiceArticle
   from "@/components/features/services/ServiceArticle.astro";
-import fixture from "../fixtures/content/contentBlocks.json";
-import download from "../fixtures/content/download.json";
+import fixture from "../fixtures/content/articles/blocks/renderingBlocks.json";
+import download from "../fixtures/content/articles/mdx/download.json";
 import type { ContentBlock } from "../../src/types/contentBlocks";
 import type { Project } from "../../src/types/catalog/project";
 import type { ServicesContent } from "../../src/types/catalog/services";
@@ -27,7 +27,8 @@ import { services } from "../../src/content/catalog/services";
 import { site } from "../../src/content/site";
 import { render, renderDocument } from "../helpers/render";
 import { buildProject, cloneFixture } from "../helpers/fixtures";
-import routeFixture from "../fixtures/content/pageRoutes.json";
+import publishedBlocksFixture from "../fixtures/content/publication/publishedBlocks.json";
+import demoBlocksFixture from "../fixtures/content/publication/demoBlocks.json";
 import {
   expectPage,
   expectMetadata,
@@ -121,7 +122,7 @@ function catalogProjects(count = 3): Project[] {
       id: index + 1,
       title: `Route project ${index + 1}`,
       status: index === 1 ? "demo" : "published",
-      content: cloneFixture(routeFixture.publishedBlocks) as ContentBlock[],
+      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     }),
   );
 }
@@ -162,7 +163,7 @@ it.each(["demo", "empty", "nested-demo"])(
     const content =
       kind === "empty"
         ? []
-        : (cloneFixture(routeFixture.demoBlocks) as ContentBlock[]);
+        : (cloneFixture(demoBlocksFixture) as ContentBlock[]);
     const project = buildProject({
       title: "Edge project",
       status: kind === "nested-demo" ? "published" : "demo",
@@ -229,7 +230,7 @@ function approvedServices() {
       title: `Article ${service.id}`,
       description: `Summary ${service.id}`,
       approved: true,
-      content: cloneFixture(routeFixture.publishedBlocks) as ContentBlock[],
+      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     };
   }
   return content;
@@ -282,9 +283,7 @@ it.each(serviceRoutes)(
   async ({ component, id }) => {
     overrides.services = approvedServices();
     const service = overrides.services.items.find((item) => item.id === id)!;
-    service.article.content = cloneFixture(
-      routeFixture.demoBlocks,
-    ) as ContentBlock[];
+    service.article.content = cloneFixture(demoBlocksFixture) as ContentBlock[];
     const document = await renderDocument(component, {
       props: {
         service: overrides.services.items.find((item) => item.id === id),
@@ -346,7 +345,7 @@ it.each([
 ])(
   "aligns $state static routes, metadata and sitemap publication",
   async ({ state, projectIndex, serviceIndex }) => {
-    let blocks = cloneFixture(routeFixture.publishedBlocks) as ContentBlock[];
+    let blocks = cloneFixture(publishedBlocksFixture) as ContentBlock[];
     if (state === "empty") {
       blocks = [];
     } else if (state === "nested-demo") {
@@ -370,7 +369,7 @@ it.each([
         ],
       });
     } else if (state === "demo") {
-      blocks = cloneFixture(routeFixture.demoBlocks) as ContentBlock[];
+      blocks = cloneFixture(demoBlocksFixture) as ContentBlock[];
     }
     const project = buildProject({
       id: 81,

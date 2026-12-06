@@ -1,9 +1,10 @@
 ﻿// Exercise production policy and owner schemas through both JSON and MDX.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { moduleURL } from "./lib/importTypescript.mjs";
+import { moduleURL as loadModuleURL } from "./lib/importTypescript.mjs";
 import { compileMdx } from "./lib/compileMdx.mjs";
-import { contentPaths } from "../src/content/loaders/contentPaths.mjs";
+const fixtureRoot = "tests/fixtures/content";
+const moduleURL = (path) => loadModuleURL(path, fixtureRoot);
 
 const policy = await import(
   await moduleURL("src/validation/policies/blockPublication.ts")
@@ -33,10 +34,16 @@ const { getArticleFormRegistration } = await import(
   await moduleURL("src/validation/forms/articleContext.ts")
 );
 const fixture = JSON.parse(
-  await readFile("tests/fixtures/content/publication.json", "utf8"),
+  await readFile(
+    "tests/fixtures/content/publication/blockApproval.json",
+    "utf8",
+  ),
 );
 const base = JSON.parse(
-  await readFile("tests/fixtures/content/contentBlocks.valid.json", "utf8"),
+  await readFile(
+    "tests/fixtures/content/articles/blocks/validBlocks.json",
+    "utf8",
+  ),
 );
 const approved = base.map((block) => ({
   ...block,
@@ -52,7 +59,7 @@ const approved = base.map((block) => ({
     : {}),
 }));
 const records = JSON.parse(
-  await readFile(`${contentPaths.site}/data/projects.json`, "utf8"),
+  await readFile(`${fixtureRoot}/site/data/projects.json`, "utf8"),
 );
 const { article: _source, ...metadata } = records[0];
 const project = { ...metadata, status: "published", content: approved };
@@ -239,10 +246,10 @@ assert.deepEqual(
 );
 
 const catalogContent = JSON.parse(
-  await readFile(`${contentPaths.site}/content/services.json`, "utf8"),
+  await readFile(`${fixtureRoot}/site/content/services.json`, "utf8"),
 );
 const catalogData = JSON.parse(
-  await readFile(`${contentPaths.site}/data/services.json`, "utf8"),
+  await readFile(`${fixtureRoot}/site/data/services.json`, "utf8"),
 );
 const catalog = { ...catalogContent, ...catalogData };
 const paths = catalog.items.map((item) => item.href);
@@ -259,9 +266,6 @@ const service = {
   },
 };
 const serviceCatalog = {
-  ...JSON.parse(
-    await readFile(`${contentPaths.site}/data/services.json`, "utf8"),
-  ),
   ...catalog,
   copyApproved: true,
   items: [service],

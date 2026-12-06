@@ -22,7 +22,7 @@ const templates = JSON.parse(
   await readFile("data/templates/manifest.json", "utf8"),
 );
 const overrides = JSON.parse(
-  await readFile("tests/fixtures/content/e2eOverrides.json", "utf8"),
+  await readFile("tests/fixtures/content/e2e/e2eOverrides.json", "utf8"),
 );
 for (const entry of validateContentManifest(templates)) {
   const path = entry.output ?? entry.path;
@@ -157,10 +157,6 @@ for (const entry of validateContentManifest(templates)) {
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, JSON.stringify(value, null, 2));
 }
-await mkdir(fixturePaths.articleFixtures, { recursive: true });
-await cp(sourcePaths.articleFixtures, fixturePaths.articleFixtures, {
-  recursive: true,
-});
 
 const env = {
   ...process.env,

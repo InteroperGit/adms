@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Offer contracts cover editorial defaults, media and CTA destinations.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+import offersFixture from "../../../tests/fixtures/content/contracts/offers.json";
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import {
   offerFocalPointSchema,
@@ -11,10 +11,10 @@ import {
   offerTextContrast,
 } from "@/validation/sections/offers";
 
-const offer = fixtures.offers.items[0];
+const offer = offersFixture.items[0];
 
 it("enforces the offers root contract", () => {
-  expectContentContract(offersSchema, fixtures.offers, ["intervalMs"]);
+  expectContentContract(offersSchema, offersFixture, ["intervalMs"]);
 });
 
 it("parses offer exports and supplies presentation and timing defaults", () => {
@@ -24,14 +24,12 @@ it("parses offer exports and supplies presentation and timing defaults", () => {
   expect(offerTextContrast("#ffffff", "dark")).toBe(21);
   expect(
     offersSchema.parse({
-      ...fixtures.offers,
+      ...offersFixture,
       intervalMs: undefined,
       items: [{ ...offer, presentation: undefined }],
     }).intervalMs,
   ).toBe(7000);
-  expect(offersSchema.parse({ ...fixtures.offers, items: [] }).items).toEqual(
-    [],
-  );
+  expect(offersSchema.parse({ ...offersFixture, items: [] }).items).toEqual([]);
 });
 
 it.each(["", " "])("allows image-only copy: %j", (description) => {
@@ -82,13 +80,13 @@ it("checks CTA fragments, dimensions, contrast, IDs and strict keys", () => {
   });
   expect(
     offersSchema.safeParse({
-      ...fixtures.offers,
+      ...offersFixture,
       items: [offer, offer],
     }).success,
   ).toBe(false);
   expect(
     offersSchema.safeParse({
-      ...fixtures.offers,
+      ...offersFixture,
       intervalMs: 4999,
     }).success,
   ).toBe(false);
@@ -127,15 +125,15 @@ it("requires both announcement placeholders and nonblank labels", () => {
   for (const announcementTemplate of ["Slide {current}", "Slide {total}"]) {
     expect(
       offersSchema.safeParse({
-        ...fixtures.offers,
-        labels: { ...fixtures.offers.labels, announcementTemplate },
+        ...offersFixture,
+        labels: { ...offersFixture.labels, announcementTemplate },
       }).success,
     ).toBe(false);
   }
   expect(
     offersSchema.safeParse({
-      ...fixtures.offers,
-      labels: { ...fixtures.offers.labels, label: " " },
+      ...offersFixture,
+      labels: { ...offersFixture.labels, label: " " },
     }).success,
   ).toBe(false);
 });

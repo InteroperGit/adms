@@ -1,6 +1,7 @@
+import aboutCarouselFixture from "@site-data/contracts/aboutCarousel.json";
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+
 import {
   carouselContentSchema,
   carouselItemSchema,
@@ -13,9 +14,9 @@ import {
 
 describe("image carousel contracts", () => {
   it("accepts the versioned carousel fixture", () => {
-    expect(
-      carouselContentSchema.safeParse(fixtures["about-carousel"]).success,
-    ).toBe(true);
+    expect(carouselContentSchema.safeParse(aboutCarouselFixture).success).toBe(
+      true,
+    );
   });
 
   it("applies safe defaults and validates interval boundaries", () => {
@@ -78,7 +79,7 @@ describe("image carousel contracts", () => {
 });
 
 it("checks slide IDs as rendered without changing their values", () => {
-  const [slide] = fixtures["about-carousel"].items;
+  const [slide] = aboutCarouselFixture.items;
   const first = { ...slide, id: 1 };
   const second = { ...slide, id: "other" };
   const slides = displayCarouselItemsSchema.parse([first, second]);

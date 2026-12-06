@@ -23,17 +23,7 @@ const projectArticles = defineCollection({
   schema: projectArticleMetadataSchema,
 });
 
-// Fixtures validate with the same compiler but have no production route.
-const articleFixtures = defineCollection({
-  loader: glob({
-    pattern: "**/*.mdx",
-    base: pathToFileURL(contentPaths.articleFixtures).href,
-  }),
-  schema: serviceArticleMetadataSchema,
-});
-
 export const collections = {
   serviceArticles,
   projectArticles,
-  articleFixtures,
 };

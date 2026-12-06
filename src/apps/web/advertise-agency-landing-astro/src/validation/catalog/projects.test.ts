@@ -1,7 +1,8 @@
 // @vitest-environment node
 // Project source records and resolved articles share metadata constraints.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+import projectFixture from "../../../tests/fixtures/content/contracts/project.json";
+import { buildProject } from "../../../tests/helpers/fixtures";
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import { projectCategories } from "@/content/catalog/projectCategories";
 import {
@@ -17,7 +18,7 @@ const {
   projectsSchema,
 } = createProjectSchemas(projectCategories.map(({ slug }) => slug));
 
-const { content, ...metadata } = fixtures.project;
+const { content, ...metadata } = projectFixture;
 const form = {
   type: "order-form",
   formId: "general-inquiry",
@@ -30,12 +31,12 @@ const approval = {
 };
 
 it("enforces the project-record root contract", () => {
-  expectContentContract(projectsSchema, [fixtures.project], ["category"]);
+  expectContentContract(projectsSchema, [projectFixture], ["category"]);
 });
 
 it("parses metadata, resolved projects and article source exports", () => {
   expect(projectMetadataSchema.parse(metadata)).toEqual(metadata);
-  expect(projectSchema.parse(fixtures.project)).toEqual(fixtures.project);
+  expect(projectSchema.parse(projectFixture)).toEqual(projectFixture);
   expect(projectsSchema.parse([])).toEqual([]);
   expect(projectArticleMetadataSchema.parse({ projectId: 1 })).toEqual({
     projectId: 1,
@@ -115,7 +116,7 @@ it("rejects legacy fields on authored project records", () => {
 
 it("rejects duplicate record IDs and duplicate resolved IDs", () => {
   expect(
-    projectsSchema.safeParse([fixtures.project, fixtures.project]).success,
+    projectsSchema.safeParse([projectFixture, projectFixture]).success,
   ).toBe(false);
   const record = { ...metadata, article: { format: "mdx", entry: "sample" } };
   expect(projectRecordsSchema.safeParse([record, record]).success).toBe(false);
@@ -130,8 +131,7 @@ it("requires visible content and publication evidence outside drafts", () => {
     false,
   );
   expect(
-    projectSchema.safeParse({ ...fixtures.project, status: "published" })
-      .success,
+    projectSchema.safeParse({ ...projectFixture, status: "published" }).success,
   ).toBe(false);
 });
 
@@ -149,4 +149,12 @@ it("matches embedded form context and category to its owning article", () => {
       expect(result.error.issues[0].path).toEqual(["content", 0]);
     }
   }
+});
+
+it("builds valid isolated projects and preserves explicit empty content", () => {
+  const project = buildProject();
+  expect(projectSchema.safeParse(project).success).toBe(true);
+  project.content.length = 0;
+  expect(buildProject().content.length).toBeGreaterThan(0);
+  expect(buildProject({ content: [] }).content).toEqual([]);
 });

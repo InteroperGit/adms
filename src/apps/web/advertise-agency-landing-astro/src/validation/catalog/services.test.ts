@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Service catalogs validate static destinations and article ownership.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+import servicesFixture from "../../../tests/fixtures/content/contracts/services.json";
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import {
   createServiceRecordsSchema,
@@ -9,7 +9,7 @@ import {
   servicesSchema,
 } from "@/validation/catalog/services";
 
-const source = fixtures.services;
+const source = servicesFixture;
 const item = source.items[0];
 const schema = createServicesSchema(["/services/sample/"]);
 const withItem = (change: object) => ({

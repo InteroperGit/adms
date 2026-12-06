@@ -40,22 +40,15 @@ it("registers article collections with their metadata schemas", async () => {
     await import("./validation/articles/serviceArticles");
   const names = Object.keys(collections);
 
-  expect(names).toHaveLength(3);
+  expect(names).toHaveLength(2);
   expect(names).toEqual(
-    expect.arrayContaining([
-      "serviceArticles",
-      "projectArticles",
-      "articleFixtures",
-    ]),
+    expect.arrayContaining(["serviceArticles", "projectArticles"]),
   );
   expect(option(collections.serviceArticles, "schema")).toBe(
     serviceArticleMetadataSchema,
   );
   expect(option(collections.projectArticles, "schema")).toBe(
     projectArticleMetadataSchema,
-  );
-  expect(option(collections.articleFixtures, "schema")).toBe(
-    serviceArticleMetadataSchema,
   );
   expect(
     serviceArticleMetadataSchema.safeParse({
@@ -94,11 +87,6 @@ it("registers article collections with their metadata schemas", async () => {
     pattern: "**/*.mdx",
     base: pathToFileURL(getContentPaths().projectArticles).href,
   });
-  expect(option(collections.articleFixtures, "loader")).toMatchObject({
-    kind: "glob",
-    pattern: "**/*.mdx",
-    base: pathToFileURL(getContentPaths().articleFixtures).href,
-  });
 });
 
 it("uses the E2E content root for synthetic fixture articles", async () => {
@@ -111,8 +99,5 @@ it("uses the E2E content root for synthetic fixture articles", async () => {
   });
   expect(option(collections.projectArticles, "loader")).toMatchObject({
     base: pathToFileURL(getContentPaths().projectArticles).href,
-  });
-  expect(option(collections.articleFixtures, "loader")).toMatchObject({
-    base: pathToFileURL(getContentPaths().articleFixtures).href,
   });
 });

@@ -1,6 +1,6 @@
 // Registry validation runs against isolated, versioned category data.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "../../../tests/fixtures/content/projectCategories.json";
+import fixture from "@site-data/site/data/projectCategories.json";
 import { getProjectCategory, projectCategories } from "./projectCategories";
 
 afterEach(() => {

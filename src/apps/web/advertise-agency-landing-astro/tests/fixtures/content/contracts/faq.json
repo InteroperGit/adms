@@ -1,0 +1,25 @@
+{
+  "demoNotice": "TEST_DEMONOTICE",
+  "heading": "TEST_HEADING",
+  "inquiry": {
+    "label": "TEST_INQUIRYLABEL",
+    "href": "/#order-inquiry"
+  },
+  "approval": {
+    "state": "draft",
+    "source": null,
+    "approvedBy": null
+  },
+  "items": [
+    {
+      "id": "sample",
+      "question": "TEST_QUESTION",
+      "answer": ["TEST_ANSWER"],
+      "approval": {
+        "state": "draft",
+        "source": null,
+        "approvedBy": null
+      }
+    }
+  ]
+}

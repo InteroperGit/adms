@@ -1,31 +1,51 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL } from "./lib/importTypescript.mjs";
 import { compileMdx } from "./lib/compileMdx.mjs";
 
-const { contentBlocksSchema } = await import(
+const { contentBlocksSchema, contentBlockSchema } = await import(
   await moduleURL("src/validation/articles/contentBlocks.ts")
 );
 
-const validPath = "tests/fixtures/content/contentBlocks.valid.json";
-const invalidPath = "tests/fixtures/content/contentBlocks.invalid.json";
+const validPath = "tests/fixtures/content/articles/blocks/validBlocks.json";
+const invalidPath = "tests/fixtures/content/articles/blocks/invalidBlocks.json";
 const valid = JSON.parse(await readFile(validPath, "utf8"));
 const invalid = JSON.parse(await readFile(invalidPath, "utf8"));
+const paragraph = valid.find((block) => block.type === "paragraph");
 const validImage = valid.find((block) => block.type === "image");
 const validGallery = valid.find((block) => block.type === "image-gallery");
 contentBlocksSchema.parse(valid);
 for (const block of invalid) {
   assert.equal(contentBlocksSchema.safeParse([block]).success, false);
 }
+for (const [blocks, path] of [
+  [
+    [paragraph, paragraph],
+    [1, "id"],
+  ],
+  [
+    [{ type: "footnote", text: "Missing", targetId: "missing" }],
+    [0, "targetId"],
+  ],
+  [[{ ...paragraph, legacy: true }], [0]],
+]) {
+  const result = contentBlocksSchema.safeParse(blocks);
+  assert.equal(result.success, false);
+  assert.ok(
+    result.error.issues.some(
+      (issue) => JSON.stringify(issue.path) === JSON.stringify(path),
+    ),
+  );
+}
 // Cross-block errors must be validated as streams rather than single records.
 for (const blocks of [
-  [valid[0], valid[0]],
+  [paragraph, paragraph],
   [{ type: "footnote", text: "Missing", targetId: "missing" }],
   [{ type: "image-stack", images: validGallery.images }],
   [{ ...validImage, width: 0 }],
   [{ ...validImage, alt: " " }],
-  [{ ...valid[0], legacy: true }],
-  [{ ...valid[0], provenance: { source: "Fixture", approvedBy: "Editor" } }],
+  [{ ...paragraph, legacy: true }],
+  [{ ...paragraph, provenance: { source: "Fixture", approvedBy: "Editor" } }],
   [
     {
       type: "order-form",
@@ -39,7 +59,7 @@ for (const blocks of [
 }
 const mdxPaths = [
   ...["minimal", "project", "service"].map(
-    (name) => `tests/fixtures/content/articles/${name}.mdx`,
+    (name) => `tests/fixtures/content/articles/mdx/${name}.mdx`,
   ),
   "data/templates/articles/projects/1.mdx",
   "data/templates/articles/services/starter-service.mdx",
@@ -48,39 +68,42 @@ for (const path of mdxPaths) {
   const { content } = await compileMdx(await readFile(path, "utf8"), path);
   contentBlocksSchema.parse(content);
 }
-const catalogMdxPath = "tests/fixtures/content/articles/catalog-cards.mdx";
+const catalogMdxPath = "tests/fixtures/content/articles/mdx/catalog-cards.mdx";
 const catalogJson = JSON.parse(
-  await readFile("tests/fixtures/content/catalogCards.json", "utf8"),
+  await readFile(
+    "tests/fixtures/content/articles/mdx/catalogCards.json",
+    "utf8",
+  ),
 );
 const catalogMdx = await compileMdx(
   await readFile(catalogMdxPath, "utf8"),
   catalogMdxPath,
 );
 assert.deepEqual(contentBlocksSchema.parse(catalogMdx.content), [catalogJson]);
-const downloadMdxPath = "tests/fixtures/content/articles/download.mdx";
+const downloadMdxPath = "tests/fixtures/content/articles/mdx/download.mdx";
 const downloadMdx = await compileMdx(
   await readFile(downloadMdxPath, "utf8"),
   downloadMdxPath,
 );
 const downloadJson = JSON.parse(
-  await readFile("tests/fixtures/content/download.json", "utf8"),
+  await readFile("tests/fixtures/content/articles/mdx/download.json", "utf8"),
 );
 assert.deepEqual(contentBlocksSchema.parse(downloadMdx.content), [
   downloadJson,
 ]);
-const faqMdxPath = "tests/fixtures/content/articles/faq.mdx";
+const faqMdxPath = "tests/fixtures/content/articles/mdx/faq.mdx";
 const faqMdx = await compileMdx(await readFile(faqMdxPath, "utf8"), faqMdxPath);
 const faqJson = JSON.parse(
-  await readFile("tests/fixtures/content/faq.json", "utf8"),
+  await readFile("tests/fixtures/content/articles/mdx/faq.json", "utf8"),
 );
 assert.deepEqual(contentBlocksSchema.parse(faqMdx.content), [faqJson]);
-const linkMdxPath = "tests/fixtures/content/articles/link-card.mdx";
+const linkMdxPath = "tests/fixtures/content/articles/mdx/link-card.mdx";
 const linkMdx = await compileMdx(
   await readFile(linkMdxPath, "utf8"),
   linkMdxPath,
 );
 const linkJson = JSON.parse(
-  await readFile("tests/fixtures/content/linkCard.json", "utf8"),
+  await readFile("tests/fixtures/content/articles/mdx/linkCard.json", "utf8"),
 );
 assert.deepEqual(contentBlocksSchema.parse(linkMdx.content), [linkJson]);
 for (const href of [
@@ -115,28 +138,16 @@ for (const body of [
 ]) {
   await assert.rejects(() => compileMdx(`---\ntitle: Test\n---\n\n${body}\n`));
 }
-const types = new Set(valid.map((block) => block.type));
-const expected = new Set([
-  "heading",
-  "table-of-contents",
-  "paragraph",
-  "ordered-list",
-  "unordered-list",
-  "table",
-  "chart",
-  "image",
-  "image-gallery",
-  "order-form",
-  "quote",
-  "callout",
-  "footnote",
-]);
-
+const types = new Set(
+  [...valid, catalogJson, downloadJson, faqJson, linkJson].map(
+    (block) => block.type,
+  ),
+);
+const expected = new Set(
+  contentBlockSchema.options.map((schema) => schema.shape.type.value),
+);
 assert.deepEqual(types, expected);
-assert.equal(types.size, expected.size);
 assert.ok(valid.every((block) => typeof block.id === "string"));
-assert.equal(invalid[0].type, "unknown");
-assert.ok(!expected.has(invalid[0].type));
 const invalidLists = invalid.filter(
   (block) => block.type === "ordered-list" || block.type === "unordered-list",
 );

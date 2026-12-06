@@ -22,7 +22,8 @@ import {
 import { site } from "../../src/content/site";
 import { render, renderDocument } from "../helpers/render";
 import { buildProject, cloneFixture } from "../helpers/fixtures";
-import routeFixture from "../fixtures/content/pageRoutes.json";
+import publishedBlocksFixture from "../fixtures/content/publication/publishedBlocks.json";
+import demoBlocksFixture from "../fixtures/content/publication/demoBlocks.json";
 import {
   expectPage,
   expectMetadata,
@@ -117,7 +118,7 @@ function catalogProjects(count = 3): Project[] {
       id: index + 1,
       title: `Route project ${index + 1}`,
       status: index === 1 ? "demo" : "published",
-      content: cloneFixture(routeFixture.publishedBlocks) as ContentBlock[],
+      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     }),
   );
 }
@@ -240,14 +241,14 @@ it("aligns public project routes, cards, count and categories", async () => {
       id: 10,
       status: "published",
       category: "sample",
-      content: cloneFixture(routeFixture.publishedBlocks) as ContentBlock[],
+      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     }),
     buildProject({ id: 11, status: "demo", category: "other", content: [] }),
     buildProject({
       id: 12,
       status: "published",
       category: undefined,
-      content: cloneFixture(routeFixture.demoBlocks) as ContentBlock[],
+      content: cloneFixture(demoBlocksFixture) as ContentBlock[],
     }),
     buildProject({ id: 13, status: "draft", category: "other" }),
   ];

@@ -7,6 +7,7 @@ verification.
 
 ## Active tasks
 
+
 - [364 - Direct domain type imports](../docs/codex/tasks/todo/364-use-direct-domain-type-imports.md): verify existing implementation and run required gates.
 
 ## Deferred tasks
@@ -15,6 +16,8 @@ verification.
 - [369 - Переработать секцию «Наши услуги»](../docs/codex/tasks/backlog/369-redesign-services-section.md) — адаптивная сетка и временная страница `/services` после задачи 368.
 
 ## Recent completed work
+
+- [370 - Reorganize content fixtures](../docs/codex/tasks/fixed/2026/12/06/370-reorganize-content-fixtures.md): fixed at user request; all non-browser gates and Chromium passed; Firefox/WebKit run stopped by user.
 
 - [367 - Content validation](../docs/codex/tasks/fixed/2026/12/06/367-reorganize-content-validation.md): validation modules grouped and checks updated; four unrelated WebKit E2E failures remain recorded in the handoff.
 

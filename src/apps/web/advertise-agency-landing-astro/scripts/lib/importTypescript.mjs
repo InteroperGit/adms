@@ -5,10 +5,11 @@ import ts from "typescript";
 import { contentPaths } from "../../src/content/loaders/contentPaths.mjs";
 
 const modules = new Map();
-export async function moduleURL(path) {
+export async function moduleURL(path, dataRoot = contentPaths.root) {
   const absolute = resolve(path);
-  if (modules.has(absolute)) {
-    return modules.get(absolute);
+  const cacheKey = `${absolute}:${resolve(dataRoot)}`;
+  if (modules.has(cacheKey)) {
+    return modules.get(cacheKey);
   }
   const source = await readFile(absolute, "utf8");
   if (absolute.endsWith(".json")) {
@@ -16,7 +17,7 @@ export async function moduleURL(path) {
     const url = `data:text/javascript;base64,${Buffer.from(code).toString(
       "base64",
     )}`;
-    modules.set(absolute, url);
+    modules.set(cacheKey, url);
     return url;
   }
   let code = ts.transpileModule(source, {
@@ -30,9 +31,9 @@ export async function moduleURL(path) {
     const specifier = match[1];
     // Match the application aliases; JSON modules expose the actual fixture.
     const localPath = specifier.startsWith("@site-data/site/")
-      ? resolve(contentPaths.site, specifier.slice("@site-data/site/".length))
+      ? resolve(dataRoot, "site", specifier.slice("@site-data/site/".length))
       : specifier.startsWith("@site-data/")
-        ? resolve(contentPaths.root, specifier.slice("@site-data/".length))
+        ? resolve(dataRoot, specifier.slice("@site-data/".length))
         : specifier.startsWith("@/")
           ? resolve("src", specifier.slice(2))
           : specifier.startsWith(".")
@@ -41,6 +42,7 @@ export async function moduleURL(path) {
     const url = localPath
       ? await moduleURL(
           localPath.endsWith(".json") ? localPath : `${localPath}.ts`,
+          dataRoot,
         )
       : import.meta.resolve(specifier);
     code = code.replace(match[0], `from ${JSON.stringify(url)}`);
@@ -48,6 +50,6 @@ export async function moduleURL(path) {
   const url = `data:text/javascript;base64,${Buffer.from(code).toString(
     "base64",
   )}`;
-  modules.set(absolute, url);
+  modules.set(cacheKey, url);
   return url;
 }

@@ -115,5 +115,13 @@
     "id": "callout-example",
     "variant": "important",
     "text": "A key thought."
+  },
+  {
+    "type": "video",
+    "id": "fixture-video",
+    "src": "/fixture.mp4",
+    "alt": "Synthetic video",
+    "width": 640,
+    "height": 360
   }
 ]

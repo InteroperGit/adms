@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Boundary coverage for every content-block schema and its union.
 import { describe, expect, it } from "vitest";
-import f from "../../../tests/fixtures/content/contentBlockBoundaries.json";
+import f from "../../../tests/fixtures/content/articles/blocks/contentBlockBoundaries.json";
 import type { ContentBlock } from "@/types/contentBlocks";
 import {
   catalogCardsBlock,

@@ -1,16 +1,16 @@
 // @vitest-environment node
 // Boundary tests for the introduction content contract.
 import { expect, it } from "vitest";
-import fixture from "../../../tests/fixtures/content/unitContracts.json";
+import introductionFixture from "../../../tests/fixtures/content/contracts/introduction.json";
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import { introductionSchema } from "@/validation/sections/introduction";
 
 it("enforces the introduction root contract", () => {
-  expectContentContract(introductionSchema, fixture.introduction);
+  expectContentContract(introductionSchema, introductionFixture);
 });
 
 it("parses the versioned introduction fixture", () => {
-  expect(introductionSchema.parse(fixture.introduction).heading).toBe(
+  expect(introductionSchema.parse(introductionFixture).heading).toBe(
     "TEST_HEADING",
   );
 });
@@ -26,36 +26,36 @@ it.each([
   ["<b>one</b><b>two</b>", true],
 ])("validates heading markup: %s", (heading, valid) => {
   expect(
-    introductionSchema.safeParse({ ...fixture.introduction, heading }).success,
+    introductionSchema.safeParse({ ...introductionFixture, heading }).success,
   ).toBe(valid);
 });
 
 it("rejects invalid action and unknown keys", () => {
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       action: { label: "Go", href: "/bad" },
     }).success,
   ).toBe(false);
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       extra: true,
     }).success,
   ).toBe(false);
 });
 
 it("checks grid dimensions and rejects cards wider than the grid", () => {
-  const cards = fixture.introduction.cards;
+  const cards = introductionFixture.cards;
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       cardColumns: 3,
       cards: [{ ...cards[0], width: 3, height: 3 }],
     }).success,
   ).toBe(true);
   const result = introductionSchema.safeParse({
-    ...fixture.introduction,
+    ...introductionFixture,
     cardColumns: 2,
     cards: [{ ...cards[0], width: 3 }],
   });
@@ -67,17 +67,17 @@ it("checks grid dimensions and rejects cards wider than the grid", () => {
   }
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       cards: [{ ...cards[0], height: 4 }],
     }).success,
   ).toBe(false);
 });
 
 it("rejects unsafe card image URLs", () => {
-  const cards = structuredClone(fixture.introduction.cards);
+  const cards = structuredClone(introductionFixture.cards);
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       cards: [{ ...cards[0], image: "javascript:x" }, ...cards.slice(1)],
     }).success,
   ).toBe(false);
@@ -86,10 +86,10 @@ it("rejects unsafe card image URLs", () => {
 it.each(["dark", "light", "accent", "neutral", "other"])(
   "validates card variant %s",
   (variant) => {
-    const cards = fixture.introduction.cards;
+    const cards = introductionFixture.cards;
     expect(
       introductionSchema.safeParse({
-        ...fixture.introduction,
+        ...introductionFixture,
         cards: [{ ...cards[0], variant }, ...cards.slice(1)],
       }).success,
     ).toBe(variant !== "other");
@@ -103,10 +103,10 @@ it.each([
   ["javascript:alert(1)", false],
   ["//example.com", false],
 ])("validates card link %s", (href, valid) => {
-  const cards = fixture.introduction.cards;
+  const cards = introductionFixture.cards;
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       cards: [{ ...cards[0], href }, ...cards.slice(1)],
     }).success,
   ).toBe(valid);
@@ -119,10 +119,10 @@ it.each([
   ["large", true],
   ["extra-large", false],
 ])("validates card title size %s", (titleSize, valid) => {
-  const cards = fixture.introduction.cards;
+  const cards = introductionFixture.cards;
   expect(
     introductionSchema.safeParse({
-      ...fixture.introduction,
+      ...introductionFixture,
       cards: [{ ...cards[0], titleSize }, ...cards.slice(1)],
     }).success,
   ).toBe(valid);
@@ -131,10 +131,10 @@ it.each([
 it.each([undefined, "", "  ", "Go"])(
   "accepts optional card action label %s",
   (actionLabel) => {
-    const cards = fixture.introduction.cards;
+    const cards = introductionFixture.cards;
     expect(
       introductionSchema.safeParse({
-        ...fixture.introduction,
+        ...introductionFixture,
         cards: [{ ...cards[0], actionLabel }, ...cards.slice(1)],
       }).success,
     ).toBe(true);

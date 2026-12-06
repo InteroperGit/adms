@@ -5,7 +5,7 @@ import { fireEvent } from "@testing-library/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // prettier-ignore
 import fixture from
-  "../../../../tests/fixtures/content/projectCatalogRuntime.json";
+  "../../../../tests/fixtures/content/catalog/projectCatalogRuntime.json";
 
 describe("catalog matching", () => {
   it("normalizes Russian letters, case, and whitespace", async () => {

@@ -1,14 +1,14 @@
 // @vitest-environment node
 // Prices require calendar dates, evidence and approved project destinations.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+import pricingFixture from "../../../tests/fixtures/content/contracts/pricing.json";
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import {
   createPricingSchema,
   pricingSchema,
 } from "@/validation/catalog/pricing";
 
-const source = fixtures.pricing;
+const source = pricingFixture;
 const item = source.items[0];
 const schema = createPricingSchema(["/projects/1"]);
 const withItem = (change: object) => ({

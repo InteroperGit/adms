@@ -16,7 +16,7 @@ import { services } from "../../src/content/catalog/services";
 import { site } from "../../src/content/site";
 import { privacyPolicy, termsOfUse } from "../../src/content/common/legal";
 import { render, renderDocument } from "../helpers/render";
-import routeFixture from "../fixtures/content/pageRoutes.json";
+import legalFixture from "../fixtures/content/legal/legalDocument.json";
 import {
   expectPage as expectDocumentContract,
   expectMetadata,
@@ -307,13 +307,13 @@ it("renders noindex layout overrides and canonical path", async () => {
 
 it("renders legal layout dates, lists and ordered sections", async () => {
   const document = await renderDocument(LegalLayout, {
-    props: { document: routeFixture.legal, title: "Legal metadata override" },
+    props: { document: legalFixture, title: "Legal metadata override" },
   });
   expectPage(document);
   expectMetadata(
     document,
     `${site.logoText} | Legal metadata override`,
-    routeFixture.legal.description,
+    legalFixture.description,
   );
   expect(document.querySelector("h1")).toHaveTextContent(
     "Fixture legal document",
@@ -336,7 +336,7 @@ it("renders legal layout dates, lists and ordered sections", async () => {
 it("renders a minimal legal layout and native return link", async () => {
   const document = await renderDocument(LegalLayout, {
     props: {
-      document: { ...routeFixture.legal, effectiveDate: "", sections: [] },
+      document: { ...legalFixture, effectiveDate: "", sections: [] },
       showMobileBackLink: true,
     },
   });
@@ -419,7 +419,7 @@ it.each(legalRoutes)(
   "renders minimal legal route $path",
   async ({ component }) => {
     overrides.legal = {
-      ...routeFixture.legal,
+      ...legalFixture,
       effectiveDate: "",
       sections: [],
     };

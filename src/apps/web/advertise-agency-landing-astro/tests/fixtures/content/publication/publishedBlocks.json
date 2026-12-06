@@ -1,0 +1,23 @@
+[
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Approved article topic",
+    "status": "published",
+    "provenance": {
+      "source": "Synthetic route fixture",
+      "approvedBy": "Fixture editor",
+      "approvedAt": "2026-10-18"
+    }
+  },
+  {
+    "type": "paragraph",
+    "paragraphs": ["Approved article copy"],
+    "status": "published",
+    "provenance": {
+      "source": "Synthetic route fixture",
+      "approvedBy": "Fixture editor",
+      "approvedAt": "2026-10-18"
+    }
+  }
+]

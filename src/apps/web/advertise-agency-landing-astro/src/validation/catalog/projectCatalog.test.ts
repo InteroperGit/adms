@@ -1,16 +1,17 @@
+import projectCatalogFixture from "@site-data/contracts/projectCatalog.json";
 // @vitest-environment node
 // Pagination settings must remain positive integral counts.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import { projectCatalogSchema } from "@/validation/catalog/projectCatalog";
 
 it("enforces the project-catalog root contract", () => {
-  expectContentContract(projectCatalogSchema, fixtures["project-catalog"]);
+  expectContentContract(projectCatalogSchema, projectCatalogFixture);
 });
 
 it("parses the smallest valid page size", () => {
-  expect(projectCatalogSchema.parse(fixtures["project-catalog"])).toEqual({
+  expect(projectCatalogSchema.parse(projectCatalogFixture)).toEqual({
     pageSize: 1,
   });
 });

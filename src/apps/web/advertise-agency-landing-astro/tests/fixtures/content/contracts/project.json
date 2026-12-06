@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "category": "sample",
+  "status": "demo",
+  "title": "Sample",
+  "client": "Sample",
+  "attribution": "generic",
+  "description": "Synthetic project",
+  "content": [
+    {
+      "type": "paragraph",
+      "paragraphs": ["Synthetic copy"]
+    }
+  ]
+}

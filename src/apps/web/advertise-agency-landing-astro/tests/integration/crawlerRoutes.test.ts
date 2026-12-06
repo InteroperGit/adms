@@ -7,7 +7,7 @@ import { GET as robots } from "../../src/pages/robots.txt";
 import type { Project } from "../../src/types/catalog/project";
 import type { ServicesContent } from "../../src/types/catalog/services";
 import { buildProject, cloneFixture } from "../helpers/fixtures";
-import fixture from "../fixtures/content/pageRoutes.json";
+import publishedBlocksFixture from "../fixtures/content/publication/publishedBlocks.json";
 
 const content = vi.hoisted(() => ({
   projects: [] as Project[],
@@ -111,7 +111,7 @@ describe("sitemap.xml", () => {
   });
 
   it("includes approved articles and excludes drafts and demos", async () => {
-    const blocks = cloneFixture(fixture.publishedBlocks) as Project["content"];
+    const blocks = cloneFixture(publishedBlocksFixture) as Project["content"];
     content.projects = [
       buildProject({ id: 10, status: "published", content: blocks }),
       buildProject({ id: 11, status: "draft", content: blocks }),

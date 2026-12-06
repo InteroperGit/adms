@@ -1,6 +1,7 @@
 // Fictional prices stay separate from approved current and historical prices.
 import { expect, it } from "vitest";
-import { buildContract } from "../../../tests/helpers/fixtures";
+import { buildFixture } from "../../../tests/helpers/fixtures";
+import fixture from "../../../tests/fixtures/content/contracts/pricing.json";
 import { pricingSchema } from "@/validation/catalog/pricing";
 import {
   formatPricingPrice,
@@ -9,7 +10,7 @@ import {
 } from "./pricingPublication";
 
 it("requires every section, item and image approval for real prices", () => {
-  const content = pricingSchema.parse(buildContract("pricing"));
+  const content = pricingSchema.parse(buildFixture(fixture));
   const item = content.items[0];
   item.price.context = "current";
   item.approval = {
@@ -37,7 +38,7 @@ it("requires every section, item and image approval for real prices", () => {
 });
 
 it("previews only demo entries with images, retaining false approvals", () => {
-  const content = pricingSchema.parse(buildContract("pricing"));
+  const content = pricingSchema.parse(buildFixture(fixture));
   const item = content.items[0];
   content.copyApproved = true;
 
@@ -52,7 +53,7 @@ it("previews only demo entries with images, retaining false approvals", () => {
 });
 
 it("formats exact, fractional and range amounts as Russian rubles", () => {
-  const { price } = pricingSchema.parse(buildContract("pricing")).items[0];
+  const { price } = pricingSchema.parse(buildFixture(fixture)).items[0];
   expect(formatPricingPrice({ ...price, type: "exact", amount: 1234.56 })).toBe(
     "1\u00a0234,56\u00a0₽",
   );

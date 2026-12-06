@@ -1,8 +1,8 @@
+import orderInquiryFixture from "@site-data/contracts/orderInquiry.json";
 // Observable form behavior uses synthetic HTML and an intercepted endpoint.
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { initializeInquiry } from "./orderInquiry";
-import fixtures from "../../../../tests/fixtures/content/unitContracts.json";
 
 function setup(
   enabled = true,
@@ -40,7 +40,7 @@ function setup(
       <p role="status"></p>
     </form>`;
   const form = document.querySelector("form")!;
-  form.dataset.feedback = JSON.stringify(fixtures["order-inquiry"].feedback);
+  form.dataset.feedback = JSON.stringify(orderInquiryFixture.feedback);
   configure?.(form);
   initializeInquiry(form);
   return form;
@@ -79,7 +79,7 @@ it("requires a valid widget token and reuses retry identity", async () => {
   fireEvent.submit(form);
   expect(fetch).not.toHaveBeenCalled();
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.captchaRequired,
+    orderInquiryFixture.feedback.captchaRequired,
   );
 
   issueToken?.("synthetic-token-1");
@@ -131,7 +131,7 @@ it.each([
     const error = document.getElementById(`${name}-error`)!;
     expect(error.hidden).toBe(false);
     if (message) {
-      const feedback = fixtures["order-inquiry"].feedback;
+      const feedback = orderInquiryFixture.feedback;
       expect(error.textContent).toBe(
         feedback[message as keyof typeof feedback],
       );
@@ -160,7 +160,7 @@ it("disables unavailable delivery and tolerates incomplete markup", () => {
   fireEvent.submit(form);
   expect(form.querySelector("button")).toBeDisabled();
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.unavailable,
+    orderInquiryFixture.feedback.unavailable,
   );
 });
 
@@ -227,7 +227,7 @@ it("prevents duplicate sends and resets after confirmed receipt", async () => {
   });
   await waitFor(() => expect(form).not.toHaveAttribute("aria-busy"));
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.success,
+    orderInquiryFixture.feedback.success,
   );
   expect(form.querySelector('[role="status"]')).toHaveFocus();
   expect(form.querySelector("fieldset")).not.toBeDisabled();
@@ -262,7 +262,7 @@ it.each([
   expect(reset).not.toHaveBeenCalled();
   expect(message.value).toBe("Keep my draft");
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.failure,
+    orderInquiryFixture.feedback.failure,
   );
 });
 
@@ -291,9 +291,7 @@ it("enhances controls and announces unavailable delivery with focus", () => {
   expect(form.querySelector("fieldset")).not.toBeDisabled();
   expect(status).toHaveAttribute("tabindex", "-1");
   expect(fireEvent.submit(form)).toBe(false);
-  expect(status).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.unavailable,
-  );
+  expect(status).toHaveTextContent(orderInquiryFixture.feedback.unavailable);
   expect(status).toHaveFocus();
   expect(fetch).not.toHaveBeenCalled();
 });
@@ -309,7 +307,7 @@ it("marks all invalid fields and focuses the first one in DOM order", () => {
   expect(name).toHaveAttribute("aria-invalid", "true");
   expect(consent).toHaveAttribute("aria-invalid", "true");
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.invalid,
+    orderInquiryFixture.feedback.invalid,
   );
 });
 
@@ -373,7 +371,7 @@ it("submits exact FormData with context and safe fetch options", async () => {
   expect(form).toHaveAttribute("aria-busy", "true");
   expect(form.querySelector("button")).toBeDisabled();
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.sending,
+    orderInquiryFixture.feedback.sending,
   );
   await waitFor(() => expect(form).not.toHaveAttribute("aria-busy"));
 });
@@ -412,9 +410,7 @@ it.each(["http", "network", "json", "abort", "uuid"])(
     expect(message.value).toBe("Keep my draft");
     expect(reset).not.toHaveBeenCalled();
     const status = form.querySelector('[role="status"]')!;
-    expect(status).toHaveTextContent(
-      fixtures["order-inquiry"].feedback.failure,
-    );
+    expect(status).toHaveTextContent(orderInquiryFixture.feedback.failure);
     expect(status).toHaveFocus();
   },
 );
@@ -450,9 +446,7 @@ it(
     expect(reset).toHaveBeenCalledOnce();
     expect(message.value).toBe("");
     const status = form.querySelector('[role="status"]')!;
-    expect(status).toHaveTextContent(
-      fixtures["order-inquiry"].feedback.success,
-    );
+    expect(status).toHaveTextContent(orderInquiryFixture.feedback.success);
     expect(status).toHaveFocus();
     message.value = "Keep my draft";
     fetch.mockResolvedValueOnce({ ok: false });
@@ -569,6 +563,6 @@ it("aborts timed out submissions and restores controls", async () => {
   expect(form).not.toHaveAttribute("aria-busy");
   expect(form.querySelector("button")).not.toBeDisabled();
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
-    fixtures["order-inquiry"].feedback.failure,
+    orderInquiryFixture.feedback.failure,
   );
 });

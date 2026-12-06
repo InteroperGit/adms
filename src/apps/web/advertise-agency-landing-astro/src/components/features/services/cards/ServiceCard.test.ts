@@ -3,11 +3,11 @@ import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import ServiceCard from "./ServiceCard.astro";
 import { createServicesSchema } from "../../../../validation/catalog/services";
-import fixtures from "../../../../../tests/fixtures/content/unitContracts.json";
+import servicesFixture from "../../../../../tests/fixtures/content/contracts/services.json";
 import { render } from "../../../../../tests/helpers/render";
 
 const service = () =>
-  createServicesSchema(["/services/sample/"]).parse(fixtures.services).items[0];
+  createServicesSchema(["/services/sample/"]).parse(servicesFixture).items[0];
 
 it("labels the article and preserves its title link and copy", async () => {
   const item = service();

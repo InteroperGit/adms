@@ -1,11 +1,12 @@
+import orderInquiryFixture from "@site-data/contracts/orderInquiry.json";
 // @vitest-environment node
 // Build-time inquiry configuration; browser orderFormSubmission is tested separately.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import { orderInquirySchema } from "@/validation/forms/orderInquiry";
 
-const source = fixtures["order-inquiry"];
+const source = orderInquiryFixture;
 
 it("enforces the inquiry root contract", () => {
   expectContentContract(orderInquirySchema, source);

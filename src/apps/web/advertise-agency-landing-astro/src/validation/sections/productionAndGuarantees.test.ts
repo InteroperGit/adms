@@ -1,11 +1,11 @@
-﻿// @vitest-environment node
+import productionAndGuaranteesFixture from "@site-data/contracts/productionAndGuarantees.json"; // @vitest-environment node
 // Production claims and warranties retain independent evidence constraints.
 import { expect, it } from "vitest";
-import fixtures from "../../../tests/fixtures/content/unitContracts.json";
+
 import { expectContentContract } from "../../../tests/helpers/contentContract";
 import { productionAndGuaranteesSchema } from "@/validation/sections/productionAndGuarantees";
 
-const source = fixtures["production-and-guarantees"];
+const source = productionAndGuaranteesFixture;
 const schema = productionAndGuaranteesSchema;
 
 it("enforces the production root contract", () => {

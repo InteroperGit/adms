@@ -1,0 +1,31 @@
+{
+  "heading": "TEST_HEADING",
+  "summary": "TEST_SUMMARY",
+  "location": "TEST_LOCATION",
+  "copyApproved": false,
+  "action": {
+    "label": "TEST_LABEL",
+    "href": "/#order-inquiry"
+  },
+  "servicesLabel": "TEST_SERVICES",
+  "cards": [
+    {
+      "title": "TEST_TITLE",
+      "description": "TEST_DESCRIPTION",
+      "variant": "dark",
+      "height": 2
+    },
+    {
+      "title": "TEST_TITLE",
+      "description": "TEST_DESCRIPTION",
+      "variant": "light"
+    },
+    {
+      "title": "TEST_TITLE",
+      "description": "TEST_DESCRIPTION",
+      "variant": "accent",
+      "glow": true
+    }
+  ],
+  "cardColumns": 2
+}

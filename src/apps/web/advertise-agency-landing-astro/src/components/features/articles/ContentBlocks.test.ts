@@ -3,7 +3,7 @@
 import { expect, it } from "vitest";
 import { getAllByRole, getByRole, queryByRole } from "@testing-library/dom";
 import ContentBlocks from "./ContentBlocks.astro";
-import fixture from "../../../../tests/fixtures/content/contentBlocks.json";
+import fixture from "../../../../tests/fixtures/content/articles/blocks/renderingBlocks.json";
 import type { ContentBlock } from "@/types/contentBlocks";
 import { render } from "../../../../tests/helpers/render";
 

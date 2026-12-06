@@ -1,0 +1,12 @@
+[
+  {
+    "type": "paragraph",
+    "paragraphs": ["Visible demo article copy"],
+    "status": "demo"
+  },
+  {
+    "type": "paragraph",
+    "paragraphs": ["Withheld draft article copy"],
+    "status": "draft"
+  }
+]

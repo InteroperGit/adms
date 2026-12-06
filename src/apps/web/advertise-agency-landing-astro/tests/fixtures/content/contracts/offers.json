@@ -1,0 +1,44 @@
+{
+  "enabled": false,
+  "autoplay": false,
+  "intervalMs": 7000,
+  "items": [
+    {
+      "id": 1,
+      "enabled": false,
+      "description": "TEST_DESCRIPTION",
+      "presentation": {
+        "fontSizeRem": 1,
+        "textColor": "#ffffff",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "overlay": "dark",
+        "focalPoint": {
+          "x": 1,
+          "y": 1
+        },
+        "mobileFocalPoint": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "image": "/a.png",
+      "imageAlt": "TEST_IMAGEALT",
+      "imageWidth": 1,
+      "imageHeight": 1,
+      "mobileImage": "/mobile.png",
+      "mobileImageWidth": 1,
+      "mobileImageHeight": 1,
+      "linkLabel": "TEST_LINKLABEL",
+      "href": "/#order-inquiry"
+    }
+  ],
+  "labels": {
+    "label": "Предложения",
+    "previousLabel": "Предыдущее предложение",
+    "nextLabel": "Следующее предложение",
+    "dotsLabel": "Выбор предложения",
+    "slideLabel": "Показать предложение",
+    "announcementTemplate": "Предложение {current} из {total}"
+  }
+}

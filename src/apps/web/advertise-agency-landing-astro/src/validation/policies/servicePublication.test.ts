@@ -1,6 +1,7 @@
 // Cards and articles share approvals, with stricter article indexing gates.
 import { expect, it } from "vitest";
-import { buildContract } from "../../../tests/helpers/fixtures";
+import { buildFixture } from "../../../tests/helpers/fixtures";
+import fixture from "../../../tests/fixtures/content/contracts/services.json";
 import { createServicesSchema } from "@/validation/catalog/services";
 import {
   getPublishedServicePaths,
@@ -11,7 +12,7 @@ import {
 
 function approvedContent() {
   const schema = createServicesSchema(["/services/sample/"]);
-  const content = schema.parse(buildContract("services"));
+  const content = schema.parse(buildFixture(fixture));
   content.copyApproved = true;
   const service = content.items[0];
   service.confirmed = true;

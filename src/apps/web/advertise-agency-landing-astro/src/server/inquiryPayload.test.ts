@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Exercise the untrusted delivery boundary without sending customer data.
 import { afterEach, expect, it, vi } from "vitest";
-import fixtures from "../../tests/fixtures/content/inquiryPayload.json";
+import fixtures from "../../tests/fixtures/content/inquiries/inquiryPayload.json";
 import { validateInquiryPayload as validate } from "./inquiryPayload";
 
 const { homepage, lettering, options } = fixtures;

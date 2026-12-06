@@ -1,0 +1,16 @@
+{
+  "title": "Fixture legal document",
+  "description": "Fixture legal description",
+  "effectiveDate": "2026-10-18",
+  "sections": [
+    {
+      "heading": "First legal topic",
+      "content": "First legal paragraph",
+      "list": ["First condition", "Second condition"]
+    },
+    {
+      "heading": "Second legal topic",
+      "content": "Second legal paragraph"
+    }
+  ]
+}

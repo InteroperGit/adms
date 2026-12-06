@@ -47,9 +47,6 @@ export function getContentPaths(environment = process.env, options = {}) {
     articleMedia: join(mediaRoot, "articles"),
     fixtureRoot,
     catalogFixtureRoot,
-    articleFixtures: environment.E2E_CONTENT_ROOT
-      ? join(contentRoot, "fixtures", "articles")
-      : join(fixtureRoot, "articles"),
   });
 }
 

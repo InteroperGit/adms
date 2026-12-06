@@ -43,7 +43,7 @@ async function assertJsonFilenames(directory) {
 }
 
 await assertJsonFilenames(resolve("data"));
-await assertJsonFilenames(resolve("tests/fixtures/content/site"));
+await assertJsonFilenames(resolve("tests/fixtures/content"));
 
 const changed = [
   ...git("diff", "--name-only").split(/\r?\n/),

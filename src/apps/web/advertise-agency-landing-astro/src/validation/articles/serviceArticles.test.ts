@@ -1,6 +1,6 @@
 // Boundary tests for MDX and JSON service article sources.
 import { expect, it } from "vitest";
-import fixture from "../../../tests/fixtures/content/unitContracts.json";
+import servicesFixture from "../../../tests/fixtures/content/contracts/services.json";
 import {
   serviceArticleSourceSchema,
   serviceArticleSchema,
@@ -8,7 +8,7 @@ import {
 } from "@/validation/articles/serviceArticles";
 
 it("parses valid article metadata and JSON fallback content", () => {
-  const service = fixture.services.items[0];
+  const service = servicesFixture.items[0];
   expect(serviceArticleSchema.parse(service.article).title).toBe("Sample");
   expect(
     serviceArticleSourceSchema.parse({
@@ -35,7 +35,7 @@ it("parses stable MDX entries and rejects malformed entry names", () => {
 });
 
 it("rejects empty content, unapproved copy and unknown metadata", () => {
-  const service = fixture.services.items[0];
+  const service = servicesFixture.items[0];
   expect(
     serviceArticleSchema.safeParse({
       ...service.article,
@@ -59,7 +59,7 @@ it("rejects empty content, unapproved copy and unknown metadata", () => {
 });
 
 it("rejects legacy fields, surplus metadata and blank fallback reasons", () => {
-  const article = fixture.services.items[0].article;
+  const article = servicesFixture.items[0].article;
   for (const field of ["lead", "sections", "inquiry"]) {
     expect(
       serviceArticleSchema.safeParse({ ...article, [field]: [] }).success,

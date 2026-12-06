@@ -2,11 +2,11 @@
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import ReviewCard from "./ReviewCard.astro";
-import fixtures from "../../../../tests/fixtures/content/unitContracts.json";
+import reviewsFixture from "../../../../tests/fixtures/content/contracts/reviews.json";
 import { render } from "../../../../tests/helpers/render";
 
 it("renders an attributed quote and sized portrait", async () => {
-  const review = fixtures.reviews[0];
+  const review = reviewsFixture[0];
   const body = await render(ReviewCard, { review });
   const figure = getByRole(body, "figure");
   expect(body.firstElementChild).toBe(figure);
@@ -27,7 +27,7 @@ it("renders an attributed quote and sized portrait", async () => {
 
 it("escapes supplied quotation and attribution as text", async () => {
   const review = {
-    ...fixtures.reviews[0],
+    ...reviewsFixture[0],
     text: "<script>unsafe()</script>",
     name: "<b>Author</b>",
   };

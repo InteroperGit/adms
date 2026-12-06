@@ -1,6 +1,6 @@
 // Shared builders for stable, schema-shaped test data.
-import contracts from "../fixtures/content/unitContracts.json";
-import blocks from "../fixtures/content/contentBlocks.json";
+import projectFixture from "../fixtures/content/contracts/project.json";
+import blocks from "../fixtures/content/articles/blocks/renderingBlocks.json";
 import type { ContentBlock } from "../../src/types/contentBlocks";
 import type { Project } from "../../src/types/catalog/project";
 
@@ -20,14 +20,6 @@ export function buildFixture<T extends object>(
   return { ...cloneFixture(value), ...cloneFixture(overrides) };
 }
 
-/** Return the complete contract fixture for a named content domain. */
-export function buildContract<K extends keyof typeof contracts>(
-  name: K,
-  overrides: Partial<(typeof contracts)[K]> = {},
-): (typeof contracts)[K] {
-  return buildFixture(contracts[name], overrides);
-}
-
 /** Return content blocks that can be passed directly to block components. */
 export function buildContentBlocks(
   overrides: Partial<ContentBlock>[] = [],
@@ -41,9 +33,9 @@ export function buildContentBlocks(
 
 /** Build a minimal project article for catalog and article tests. */
 export function buildProject(overrides: Partial<Project> = {}): Project {
-  const source = contracts.project as unknown as Project;
+  const source = projectFixture as unknown as Project;
   return buildFixture(source, {
-    content: buildContentBlocks([{ type: "paragraph" }]),
+    content: cloneFixture(source.content),
     ...overrides,
   });
 }

@@ -1,6 +1,6 @@
 // Chart enhancement uses mocked ECharts; no canvas, media or network is needed.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import fixture from "../../tests/fixtures/content/chartRuntime.json";
+import fixture from "../../tests/fixtures/content/articles/blocks/chartRuntime.json";
 import { installBrowserMocks } from "../../tests/helpers/browser";
 import { renderChart } from "./chartRuntime";
 
