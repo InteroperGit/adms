@@ -43,12 +43,12 @@ dimensions, permission or delivery. Review those separately.
 ## Restricted article authoring
 
 Use the [MDX compiler](../../../src/content/loaders/mdxBlocks.mjs) and
-[block schema](../../../src/validation/contentBlocks.ts) as the authoritative
-syntax and component allowlist. Treat authored MDX as restricted data: reject
-executable expressions, imports/exports, arbitrary HTML/JSX and unsupported
-markup. Do not strip unsupported content silently or let authored data choose
-executable components. Extend contracts, compiler, renderer, publication policy
-and fixtures together before accepting a new block type.
+[block schema](../../../src/validation/articles/contentBlocks.ts) as the
+authoritative syntax and component allowlist. Treat authored MDX as restricted
+data: reject executable expressions, imports/exports, arbitrary HTML/JSX and
+unsupported markup. Do not strip unsupported content silently or let authored
+data choose executable components. Extend contracts, compiler, renderer,
+publication policy and fixtures together before accepting a new block type.
 
 Article references and frontmatter must agree with their owning catalog record.
 Missing/mismatched entries fail the build. Normalize MDX and explicit JSON

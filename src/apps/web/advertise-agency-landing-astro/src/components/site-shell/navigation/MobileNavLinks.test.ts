@@ -1,4 +1,4 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./MobileNavLinks.astro";
 import { render } from "../../../../tests/helpers/render";

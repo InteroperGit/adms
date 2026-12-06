@@ -4,8 +4,8 @@ const data = {
   ...dataCopy,
   orderFormSubmission: integrations.orderFormSubmission,
 };
-import { orderInquirySchema } from "../../validation/orderInquiry";
-import { parseContent } from "../../validation/parseContent";
+import { orderInquirySchema } from "../../validation/forms/orderInquiry";
+import { parseContent } from "../../validation/core/parseContent";
 import { siteMode } from "../siteMode";
 
 const validatedInquiry = parseContent(

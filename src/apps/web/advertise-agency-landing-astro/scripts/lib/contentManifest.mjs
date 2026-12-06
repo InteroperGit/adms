@@ -1,4 +1,4 @@
-﻿const jsonPaths = new Map(
+const jsonPaths = new Map(
   [
     "site/data/aboutMedia.json",
     "site/content/about.json",

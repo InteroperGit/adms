@@ -2,7 +2,7 @@
 import { expect, it } from "vitest";
 import { getByRole, getAllByRole } from "@testing-library/dom";
 import PricingExample from "./PricingExample.astro";
-import { pricingSchema } from "../../../validation/pricing";
+import { pricingSchema } from "../../../validation/catalog/pricing";
 import fixtures from "../../../../tests/fixtures/content/unitContracts.json";
 import { render } from "../../../../tests/helpers/render";
 

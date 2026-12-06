@@ -1,7 +1,7 @@
 import sectionContent from "@site-data/site/content/reviews.json";
 import data from "@site-data/site/data/reviews.json";
-import { reviewsSchema } from "../../validation/reviews";
-import { parseContent } from "../../validation/parseContent";
+import { reviewsSchema } from "../../validation/sections/reviews";
+import { parseContent } from "../../validation/core/parseContent";
 
 export const reviews = parseContent(
   reviewsSchema,

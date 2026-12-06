@@ -6,9 +6,9 @@ import { getCollection, render } from "astro:content";
 import {
   createServiceRecordsSchema,
   createServicesSchema,
-} from "../../validation/services";
-import { serviceArticleSchema } from "../../validation/serviceArticles";
-import { parseContent } from "../../validation/parseContent";
+} from "../../validation/catalog/services";
+import { serviceArticleSchema } from "../../validation/articles/serviceArticles";
+import { parseContent } from "../../validation/core/parseContent";
 import {
   getVisibleServices,
   isServicePublished,

@@ -1,4 +1,4 @@
-﻿import { JSDOM } from "jsdom";
+import { JSDOM } from "jsdom";
 
 // A switchable gallery has one lead image rendered in two exclusive views.
 export function hasValidLeadImage(html) {

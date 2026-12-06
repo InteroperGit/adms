@@ -1,4 +1,4 @@
-﻿// Static HTML composition; browser scripts remain covered by E2E.
+// Static HTML composition; browser scripts remain covered by E2E.
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
 import OrderInquiry from "../../src/components/sections/order-inquiry/OrderInquirySection.astro";

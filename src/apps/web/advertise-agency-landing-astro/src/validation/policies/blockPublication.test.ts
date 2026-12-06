@@ -1,7 +1,7 @@
 // Editorial gates must preserve safe visibility and independent media review.
 import { expect, it } from "vitest";
 import { buildContentBlocks } from "../../../tests/helpers/fixtures";
-import type { ContentBlock } from "../../types/contentBlocks";
+import type { ContentBlock } from "@/types/contentBlocks";
 import {
   assertPublicationPolicy,
   getPublicationIssues,
@@ -160,21 +160,29 @@ it("requires individual media approvals and rights with source indexes", () => {
   gallery.provenance = approved;
   gallery.images[0].status = "draft";
   expect(getPublicationIssues([paragraph, gallery], "demo")).toEqual([
-    { block: 1, message: "Media 2 needs rights" },
     { block: 1, message: "Media 2 needs approval" },
   ]);
   gallery.images[1].provenance = approved;
   expect(getPublicationIssues([gallery], "draft")).toEqual([]);
   gallery.status = "demo";
+  gallery.images[1].kind = "demo";
   gallery.images[1].provenance = { source: "Evidence", rights: " " };
   expect(getPublicationIssues([gallery], "demo")).toEqual([
     { block: 0, message: "Media 2 needs rights" },
   ]);
   const image = buildContentBlocks().find((b) => b.type === "image")!;
   expect(getPublicationIssues([image], "draft")).toEqual([]);
-  expect(getPublicationIssues([{ ...image, status: "demo" }], "demo")).toEqual([
-    { block: 0, message: "Media 1 needs rights" },
-  ]);
+  expect(
+    getPublicationIssues([{ ...image, status: "demo", kind: "demo" }], "demo"),
+  ).toEqual([{ block: 0, message: "Media 1 needs rights" }]);
+  expect(
+    getPublicationIssues([{ ...image, kind: "demo" }], "draft"),
+  ).toContainEqual({ block: 0, message: "Media 1 needs rights" });
+  gallery.images[1] = { ...gallery.images[1], kind: "demo" };
+  expect(getPublicationIssues([gallery], "draft")).toContainEqual({
+    block: 0,
+    message: "Media 2 needs rights",
+  });
 });
 
 it("throws source-labelled diagnostics and accepts valid copy", () => {

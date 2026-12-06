@@ -12,7 +12,9 @@ afterEach(() => {
 function load(status: string, linked = false, mode = "development") {
   vi.resetModules();
   vi.doMock("../siteMode", () => ({ siteMode: mode }));
-  vi.doMock("./projects", () => ({ projects: [{ id: 1, status }] }));
+  vi.doMock("./projects", () => ({
+    projects: [{ id: 1, status, content: [] }],
+  }));
   const data = structuredClone(fixture);
   if (linked) {
     Object.assign(data.items[0], {

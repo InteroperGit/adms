@@ -1,8 +1,8 @@
 import data from "@site-data/site/data/projects.json";
 import { getCollection, render } from "astro:content";
-import { createProjectSchemas } from "../../validation/projects";
+import { createProjectSchemas } from "../../validation/catalog/projects";
 import { projectCategories } from "./projectCategories";
-import { parseContent } from "../../validation/parseContent";
+import { parseContent } from "../../validation/core/parseContent";
 import {
   getAvailableProjectCategories,
   getVisibleProjects,

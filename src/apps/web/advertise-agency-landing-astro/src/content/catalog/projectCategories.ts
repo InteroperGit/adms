@@ -1,7 +1,7 @@
 import data from "@site-data/site/data/projectCategories.json";
 import { z } from "astro/zod";
 import type { ProjectCategoryConfig } from "@/types/catalog/project";
-import type { AssertContract, SameContract } from "@/validation/shared";
+import type { AssertContract, SameContract } from "@/validation/core/shared";
 
 const cssColor = z
   .string()

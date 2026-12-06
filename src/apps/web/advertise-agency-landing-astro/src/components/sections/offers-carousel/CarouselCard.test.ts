@@ -3,7 +3,7 @@ import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 import { expect, it } from "vitest";
 import { getImageMetadata } from "@/components/ui/media/resolveImage";
 import type { Offer } from "@/types/sections/offer";
-import { carouselOptionsSchema } from "@/validation/imageCarousel";
+import { carouselOptionsSchema } from "@/validation/media/imageCarousel";
 import CarouselCard from "./CarouselCard.astro";
 import { render } from "../../../../tests/helpers/render";
 

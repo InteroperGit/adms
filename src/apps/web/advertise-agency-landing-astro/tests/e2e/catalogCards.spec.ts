@@ -1,4 +1,4 @@
-﻿import { expect, test } from "./fixtures";
+import { expect, test } from "./fixtures";
 
 test("article catalog reaches the last card on mobile", async ({
   page,

@@ -3,7 +3,7 @@ import type {
   ContentBlock,
   ContentBlockMeta,
   ContentImage,
-} from "../../types/contentBlocks";
+} from "@/types/contentBlocks";
 
 export type ArticlePublication = "draft" | "demo" | "published";
 
@@ -55,7 +55,8 @@ export function hasDemoBlocks(blocks: ContentBlock[]): boolean {
   return getVisibleBlocks(blocks).some(
     (block) =>
       block.status === "demo" ||
-      (block.type === "video" && block.kind === "demo") ||
+      ((block.type === "video" || block.type === "image") &&
+        block.kind === "demo") ||
       mediaItems(block).some(
         (image) => image.status === "demo" || image.kind === "demo",
       ),
@@ -112,12 +113,7 @@ export function getPublicationIssues(
       if (block.type === "image-gallery") {
         check(image, label);
       }
-      const needsRights =
-        image.status === "published" ||
-        image.status === "demo" ||
-        block.status === "demo" ||
-        block.status === "published" ||
-        pageStatus === "published";
+      const needsRights = image.kind === "demo";
       if (
         image.status !== "draft" &&
         needsRights &&

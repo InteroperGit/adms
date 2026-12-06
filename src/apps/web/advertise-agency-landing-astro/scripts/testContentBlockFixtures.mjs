@@ -1,10 +1,10 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL } from "./lib/importTypescript.mjs";
 import { compileMdx } from "./lib/compileMdx.mjs";
 
 const { contentBlocksSchema } = await import(
-  await moduleURL("src/validation/contentBlocks.ts")
+  await moduleURL("src/validation/articles/contentBlocks.ts")
 );
 
 const validPath = "tests/fixtures/content/contentBlocks.valid.json";

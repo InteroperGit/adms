@@ -1,4 +1,4 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "./OrderingProcessSection.astro";

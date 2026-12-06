@@ -1,4 +1,4 @@
-﻿import { expect, it, vi } from "vitest";
+import { expect, it, vi } from "vitest";
 
 vi.mock("./projects", () => ({ projects: [] }));
 vi.mock("./services", () => ({ visibleServices: [] }));

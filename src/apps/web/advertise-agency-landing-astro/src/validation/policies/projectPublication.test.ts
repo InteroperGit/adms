@@ -1,7 +1,7 @@
 // Visible demos have public destinations but cannot enter the indexable map.
 import { expect, it } from "vitest";
 import { buildProject } from "../../../tests/helpers/fixtures";
-import { projectCategories } from "../../content/catalog/projectCategories";
+import { projectCategories } from "@/content/catalog/projectCategories";
 import {
   getAvailableProjectCategories,
   getPublishedProjectPaths,

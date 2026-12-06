@@ -1,4 +1,4 @@
-// Exercise production policy and owner schemas through both JSON and MDX.
+﻿// Exercise production policy and owner schemas through both JSON and MDX.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL } from "./lib/importTypescript.mjs";
@@ -9,9 +9,11 @@ const policy = await import(
   await moduleURL("src/validation/policies/blockPublication.ts")
 );
 const { contentBlocksSchema } = await import(
-  await moduleURL("src/validation/contentBlocks.ts")
+  await moduleURL("src/validation/articles/contentBlocks.ts")
 );
-const projects = await import(await moduleURL("src/validation/projects.ts"));
+const projects = await import(
+  await moduleURL("src/validation/catalog/projects.ts")
+);
 const { projectCategories } = await import(
   await moduleURL("src/content/catalog/projectCategories.ts")
 );
@@ -21,12 +23,14 @@ const projectSchemas = projects.createProjectSchemas(
 const projectPolicy = await import(
   await moduleURL("src/validation/policies/projectPublication.ts")
 );
-const services = await import(await moduleURL("src/validation/services.ts"));
+const services = await import(
+  await moduleURL("src/validation/catalog/services.ts")
+);
 const servicePolicy = await import(
   await moduleURL("src/validation/policies/servicePublication.ts")
 );
 const { getArticleFormRegistration } = await import(
-  await moduleURL("src/validation/policies/articleContext.ts")
+  await moduleURL("src/validation/forms/articleContext.ts")
 );
 const fixture = JSON.parse(
   await readFile("tests/fixtures/content/publication.json", "utf8"),
@@ -111,6 +115,7 @@ await check(
   [
     {
       ...image,
+      kind: "demo",
       provenance: {
         ...fixture.approval,
         rights: undefined,
@@ -121,7 +126,7 @@ await check(
 );
 await check([{ ...image, status: undefined, provenance: undefined }], false);
 await check(
-  [{ ...image, status: "demo", provenance: undefined }],
+  [{ ...image, status: "demo", kind: "demo", provenance: undefined }],
   false,
   "demo",
 );

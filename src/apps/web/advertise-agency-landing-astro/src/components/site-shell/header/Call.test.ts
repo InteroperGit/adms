@@ -1,4 +1,4 @@
-﻿// Verify the call component keeps its phone links and accessible icon.
+// Verify the call component keeps its phone links and accessible icon.
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "./Call.astro";

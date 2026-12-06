@@ -1,8 +1,5 @@
-import {
-  type Project,
-  type ProjectCategory,
-} from "../../types/catalog/project";
-import type { ProjectCategoryConfig } from "../../types/catalog/project";
+import { type Project, type ProjectCategory } from "@/types/catalog/project";
+import type { ProjectCategoryConfig } from "@/types/catalog/project";
 import { hasDemoBlocks } from "./blockPublication";
 
 /** Page status alone cannot promote a visible demo block into a real case. */

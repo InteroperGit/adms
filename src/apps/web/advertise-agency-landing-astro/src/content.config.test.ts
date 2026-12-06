@@ -35,9 +35,9 @@ function option(collection: unknown, key: string): unknown {
 it("registers article collections with their metadata schemas", async () => {
   const { collections } = await import("./content.config");
   const { projectArticleMetadataSchema } =
-    await import("./validation/projects");
+    await import("./validation/catalog/projects");
   const { serviceArticleMetadataSchema } =
-    await import("./validation/serviceArticles");
+    await import("./validation/articles/serviceArticles");
   const names = Object.keys(collections);
 
   expect(names).toHaveLength(3);

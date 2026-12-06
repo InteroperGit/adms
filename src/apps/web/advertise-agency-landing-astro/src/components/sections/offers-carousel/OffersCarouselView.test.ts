@@ -1,4 +1,4 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import { expect, it } from "vitest";
 import fixture from "@site-data/site/content/offers.json";
 import Component from "./OffersCarouselView.astro";

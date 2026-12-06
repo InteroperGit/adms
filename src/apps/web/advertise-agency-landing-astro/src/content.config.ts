@@ -2,8 +2,8 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { pathToFileURL } from "node:url";
-import { serviceArticleMetadataSchema } from "./validation/serviceArticles";
-import { projectArticleMetadataSchema } from "./validation/projects";
+import { serviceArticleMetadataSchema } from "./validation/articles/serviceArticles";
+import { projectArticleMetadataSchema } from "./validation/catalog/projects";
 import { contentPaths } from "./content/loaders/contentPaths.mjs";
 
 // E2E builds load only synthetic articles, never deployment content.

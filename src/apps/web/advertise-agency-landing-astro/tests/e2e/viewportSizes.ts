@@ -1,4 +1,4 @@
-﻿import {
+import {
   TABLET_MIN_WIDTH_PX,
   DESKTOP_MIN_WIDTH_PX,
   DESKTOP_WIDE_MIN_WIDTH_PX,

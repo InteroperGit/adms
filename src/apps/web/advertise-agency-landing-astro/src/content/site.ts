@@ -5,7 +5,7 @@ import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 import footer from "@site-data/site/content/footer.json";
 import type { SiteConfig } from "@/types/site/site";
-import { parseContent } from "@/validation/parseContent";
+import { parseContent } from "@/validation/core/parseContent";
 import {
   companyDataSchema,
   footerSchema,
@@ -14,7 +14,7 @@ import {
   siteConfigSchema,
   siteSettingsSchema,
   seoSchema,
-} from "@/validation/site";
+} from "@/validation/site/site";
 import { siteMode } from "./siteMode";
 
 const source = "data/content/data/site";

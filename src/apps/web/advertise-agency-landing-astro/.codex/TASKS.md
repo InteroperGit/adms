@@ -13,6 +13,8 @@ verification.
 
 ## Recent completed work
 
+- [367 - Content validation](../docs/codex/tasks/fixed/2026/12/06/367-reorganize-content-validation.md): validation modules grouped and checks updated; four unrelated WebKit E2E failures remain recorded in the handoff.
+
 - [363 - About media type](../docs/codex/tasks/fixed/2026/12/06/363-move-about-media-contract.md): existing implementation verified.
 
 - [366 - Domain types](../docs/codex/tasks/fixed/2026/12/06/366-reorganize-domain-types.md): archived at user request; browser verification stopped before completion.

@@ -15,28 +15,28 @@ import type { Project as DomainProject } from "@/types/catalog/project";
 import type { Review as DomainReview } from "@/types/sections/review";
 import type { ServicesContent } from "@/types/catalog/services";
 import type { AboutMediaItem } from "@/types/sections/aboutMedia";
-import type { AssertContract, SameContract } from "@/validation/shared";
-import type { businessSolutionsSchema } from "@/validation/businessSolutions";
+import type { AssertContract, SameContract } from "@/validation/core/shared";
+import type { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
 import type {
   contentBlockSchema,
   tableOfContentsBlock,
-} from "@/validation/contentBlocks";
+} from "@/validation/articles/contentBlocks";
 import type { YandexMapConfig } from "@/types/site/site";
-import type { integrationsSchema } from "@/validation/site";
-import type { faqSchema } from "@/validation/faq";
-import type { carouselContentSchema } from "@/validation/imageCarousel";
-import type { mediaItemSchema } from "@/validation/aboutMedia";
-import type { introductionSchema } from "@/validation/introduction";
-import type { offersSchema } from "@/validation/offers";
-import type { orderInquirySchema } from "@/validation/orderInquiry";
-import type { orderingProcessSchema } from "@/validation/orderingProcess";
-import type { pricingSchema } from "@/validation/pricing";
+import type { integrationsSchema } from "@/validation/site/site";
+import type { faqSchema } from "@/validation/sections/faq";
+import type { carouselContentSchema } from "@/validation/media/imageCarousel";
+import type { mediaItemSchema } from "@/validation/sections/aboutMedia";
+import type { introductionSchema } from "@/validation/sections/introduction";
+import type { offersSchema } from "@/validation/sections/offers";
+import type { orderInquirySchema } from "@/validation/forms/orderInquiry";
+import type { orderingProcessSchema } from "@/validation/sections/orderingProcess";
+import type { pricingSchema } from "@/validation/catalog/pricing";
 // prettier-ignore
 import type { productionAndGuaranteesSchema }
-  from '@/validation/productionAndGuarantees';
-import type { createProjectSchemas } from "@/validation/projects";
-import type { reviewSchema } from "@/validation/reviews";
-import type { servicesSchema } from "@/validation/services";
+  from '@/validation/sections/productionAndGuarantees';
+import type { createProjectSchemas } from "@/validation/catalog/projects";
+import type { reviewSchema } from "@/validation/sections/reviews";
+import type { servicesSchema } from "@/validation/catalog/services";
 
 export type Business = AssertContract<
   SameContract<

@@ -2,7 +2,7 @@
 import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import ServiceCard from "./ServiceCard.astro";
-import { createServicesSchema } from "../../../../validation/services";
+import { createServicesSchema } from "../../../../validation/catalog/services";
 import fixtures from "../../../../../tests/fixtures/content/unitContracts.json";
 import { render } from "../../../../../tests/helpers/render";
 

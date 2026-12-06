@@ -1,6 +1,6 @@
 import data from "@site-data/site/content/offers.json";
-import { offersSchema } from "../../validation/offers";
-import { parseContent } from "../../validation/parseContent";
+import { offersSchema } from "../../validation/sections/offers";
+import { parseContent } from "../../validation/core/parseContent";
 
 export const offers = parseContent(
   offersSchema,
