@@ -1,5 +1,5 @@
 import type { CatalogFocalPoint, CatalogImage } from "./catalogImage";
-import type { ContentBlock } from "../contentBlocks";
+import type { ContentBlock } from "@/types/contentBlocks";
 
 export type ServiceFocalPoint = CatalogFocalPoint;
 export type ServiceImage = CatalogImage;

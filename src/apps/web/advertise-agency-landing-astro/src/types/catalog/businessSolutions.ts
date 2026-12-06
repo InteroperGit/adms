@@ -1,4 +1,4 @@
-import type { CarouselContent } from "../media/imageCarousel";
+import type { CarouselContent } from "@/types/media/imageCarousel";
 
 /** Reusable solution copy and optional evidence for business types. */
 export interface BusinessSolutionMedia {

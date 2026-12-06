@@ -1,16 +1,16 @@
 import data from "@site-data/site/data/projects.json";
 import { getCollection, render } from "astro:content";
-import { createProjectSchemas } from "../../validation/catalog/projects";
+import { createProjectSchemas } from "@/validation/catalog/projects";
 import { projectCategories } from "./projectCategories";
-import { parseContent } from "../../validation/core/parseContent";
+import { parseContent } from "@/validation/core/parseContent";
 import {
   getAvailableProjectCategories,
   getVisibleProjects,
-} from "../../validation/policies/projectPublication";
+} from "@/validation/policies/projectPublication";
 // prettier-ignore
 import {
   assertPublicationPolicy,
-} from "../../validation/policies/blockPublication";
+} from "@/validation/policies/blockPublication";
 
 const projectSchemas = createProjectSchemas(
   projectCategories.map(({ slug }) => slug),

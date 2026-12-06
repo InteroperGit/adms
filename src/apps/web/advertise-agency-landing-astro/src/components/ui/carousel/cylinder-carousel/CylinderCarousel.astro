@@ -5,8 +5,8 @@ import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { z } from "astro/zod";
 import CarouselControl from "./CarouselControl.astro";
-import CarouselDots from "../common/indicators/carousel-dots/CarouselDots.astro";
-import CarouselStatus from "../common/indicators/carousel-status/CarouselStatus.astro";
+import CarouselDots from "@/components/ui/carousel/common/indicators/carousel-dots/CarouselDots.astro";
+import CarouselStatus from "@/components/ui/carousel/common/indicators/carousel-status/CarouselStatus.astro";
 interface Props {
   Item: AstroComponentFactory;
   items: Record<string, unknown>[];

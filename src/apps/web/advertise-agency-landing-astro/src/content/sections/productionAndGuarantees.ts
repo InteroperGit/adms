@@ -1,10 +1,10 @@
 import content from "@site-data/site/content/productionAndGuarantees.json";
 import data from "@site-data/site/data/productionAndGuarantees.json";
-import { parseContent } from "../../validation/core/parseContent";
+import { parseContent } from "@/validation/core/parseContent";
 import {
   productionAndGuaranteesContentSchema,
   productionAndGuaranteesSchema,
-} from "../../validation/sections/productionAndGuarantees";
+} from "@/validation/sections/productionAndGuarantees";
 
 export const productionAndGuaranteesContent = parseContent(
   productionAndGuaranteesContentSchema,

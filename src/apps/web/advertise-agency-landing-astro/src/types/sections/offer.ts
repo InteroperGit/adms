@@ -2,7 +2,7 @@
 import type {
   CarouselFocalPoint,
   CarouselPresentation,
-} from "../media/imageCarousel";
+} from "@/types/media/imageCarousel";
 export type OfferFocalPoint = CarouselFocalPoint;
 export type OfferPresentation = CarouselPresentation;
 

@@ -1,22 +1,22 @@
 import dataContent from "@site-data/site/content/services.json";
 import dataMeta from "@site-data/site/data/services.json";
-import { siteMode } from "../siteMode";
+import { siteMode } from "@/content/siteMode";
 const data = { ...dataMeta, ...dataContent };
 import { getCollection, render } from "astro:content";
 import {
   createServiceRecordsSchema,
   createServicesSchema,
-} from "../../validation/catalog/services";
-import { serviceArticleSchema } from "../../validation/articles/serviceArticles";
-import { parseContent } from "../../validation/core/parseContent";
+} from "@/validation/catalog/services";
+import { serviceArticleSchema } from "@/validation/articles/serviceArticles";
+import { parseContent } from "@/validation/core/parseContent";
 import {
   getVisibleServices,
   isServicePublished,
-} from "../../validation/policies/servicePublication";
+} from "@/validation/policies/servicePublication";
 // prettier-ignore
 import {
   assertPublicationPolicy,
-} from "../../validation/policies/blockPublication";
+} from "@/validation/policies/blockPublication";
 
 // The dynamic route is backed by catalog IDs, so route validation can happen
 // without importing or scanning page modules and without a loader cycle.

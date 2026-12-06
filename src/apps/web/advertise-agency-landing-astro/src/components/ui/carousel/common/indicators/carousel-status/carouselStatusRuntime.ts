@@ -1,8 +1,8 @@
 import type {
   CarouselIndicator,
   IndicatorCallbacks,
-} from "../indicatorRuntime";
-import { createDotsIndicator } from "../carousel-dots/carouselDotsRuntime";
+} from "@/components/ui/carousel/common/indicators/indicatorRuntime";
+import { createDotsIndicator } from "@/components/ui/carousel/common/indicators/carousel-dots/carouselDotsRuntime";
 
 // Display timer and selection state supplied by the owning carousel.
 export function createStatusIndicator(

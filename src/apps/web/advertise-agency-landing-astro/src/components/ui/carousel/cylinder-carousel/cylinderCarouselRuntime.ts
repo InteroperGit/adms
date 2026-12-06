@@ -1,7 +1,7 @@
 import {
   createIndicator,
   type CarouselIndicator,
-} from "../common/indicators/indicatorRuntime";
+} from "@/components/ui/carousel/common/indicators/indicatorRuntime";
 import { createSlideRenderer } from "./cylinderCarouselRender";
 import { createAutoplay } from "./cylinderCarouselAutoplay";
 import { bindGestures } from "./cylinderCarouselGestures";

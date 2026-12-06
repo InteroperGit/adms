@@ -1,6 +1,6 @@
-import type { SiteMode } from "../types/site/site";
+import type { SiteMode } from "@/types/site/site";
 import { z } from "astro/zod";
-import { parseContent } from "../validation/core/parseContent";
+import { parseContent } from "@/validation/core/parseContent";
 
 const modeSchema = z.enum(["development", "production"]);
 const source = "SITE_MODE";

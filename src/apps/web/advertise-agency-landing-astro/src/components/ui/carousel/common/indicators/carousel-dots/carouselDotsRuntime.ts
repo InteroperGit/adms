@@ -1,7 +1,7 @@
 import type {
   CarouselIndicator,
   IndicatorCallbacks,
-} from "../indicatorRuntime";
+} from "@/components/ui/carousel/common/indicators/indicatorRuntime";
 
 // Own the marker listeners and selected state for one indicator instance.
 export function createDotsIndicator(
