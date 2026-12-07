@@ -9,8 +9,12 @@ export const aboutSchema = z
         description: text,
         materialsLabel: text,
         materials: z.array(text).min(1),
-        contactsLabel: text,
-        projectsLabel: text,
+        actions: z
+          .object({
+            contacts: z.object({ href: text, label: text }).strict(),
+            projects: z.object({ href: text, label: text }).strict(),
+          })
+          .strict(),
       })
       .strict()
       .optional(),

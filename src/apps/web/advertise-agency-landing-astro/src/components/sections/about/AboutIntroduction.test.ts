@@ -43,8 +43,10 @@ it("renders authored materials and both available actions", async () => {
       description: "Description",
       materialsLabel: "Materials",
       materials: ["Acrylic", "Neon", "LED"],
-      contactsLabel: "Contact",
-      projectsLabel: "Projects",
+      actions: {
+        contacts: { href: "/#contacts", label: "Contact" },
+        projects: { href: "/#projects", label: "Projects" },
+      },
     },
     contacts: { href: "/#contacts", label: "Contact" },
     projects: { href: "/#projects", label: "Projects" },

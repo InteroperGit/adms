@@ -16,7 +16,7 @@ export const introductionSchema = z
         href: z.literal("/#order-inquiry"),
       })
       .strict(),
-    servicesLabel: text,
+    servicesAction: z.object({ href: text, label: text }).strict(),
     cardColumns: z.union([z.literal(2), z.literal(3)]),
     cards: z.array(servicePromoCardSchema).min(1),
   })

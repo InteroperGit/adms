@@ -6,10 +6,9 @@ import OrderingResponsibilities from "./OrderingResponsibilities.astro";
 
 interface Props {
   step: StepData;
-  number: number;
 }
 
-const { step, number } = Astro.props;
+const { step } = Astro.props;
 const headingId = `${step.id}-heading`;
 ---
 
@@ -19,17 +18,21 @@ const headingId = `${step.id}-heading`;
   tabindex="0"
   aria-labelledby={headingId}
 >
-  <span
-    class="ordering-icon"
-    style={{ "--ordering-icon": `url(${step.icon})` }}
-    aria-hidden="true"
-  ></span>
-  <p
-    class="ordering-step-number"
+  <div
+    class="ordering-card-visuals"
     aria-hidden="true"
   >
-    {String(number).padStart(2, "0")}
-  </p>
+    <span
+      class="ordering-step-number"
+      style={{ "--ordering-number": `url(${step.numberIcon})` }}
+    ></span>
+    <span class="ordering-icon-background">
+      <span
+        class="ordering-icon"
+        style={{ "--ordering-icon": `url(${step.icon})` }}
+      ></span>
+    </span>
+  </div>
   <h3 id={headingId}>{step.title}</h3>
   <p class="ordering-description">{step.description}</p>
   <OrderingResponsibilities
@@ -49,32 +52,48 @@ const headingId = `${step.id}-heading`;
     overflow-wrap: anywhere;
   }
 
-  /* Keep the number visible without changing ordered-list semantics. */
-  .ordering-step-number {
-    margin: 0 0 0.5rem;
-    color: var(--color-primary);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-
-  /* Align each decorative mark with the step's heading. */
-  .ordering-icon {
-    display: block;
-    box-sizing: border-box;
-    pointer-events: none;
-    width: 3rem;
-    height: 3rem;
+  /* Place the sequence number and step icon at opposite edges. */
+  .ordering-card-visuals {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-bottom: 0.75rem;
-    background: var(--color-primary);
-    -webkit-mask: var(--ordering-icon) left top / contain no-repeat;
-    mask: var(--ordering-icon) left top / contain no-repeat;
   }
 
-  /* Give each step a clear heading that anchors its article. */
-  .ordering-card h3 {
-    font-size: 1.375rem;
-    font-weight: 700;
+  /* Reserve space for the decorative outlined number. */
+  .ordering-step-number {
+    width: 7rem;
+    max-width: 60%;
+    height: 5rem;
+    background: var(--color-primary);
+    -webkit-mask: var(--ordering-number) left center / contain no-repeat;
+    mask: var(--ordering-number) left center / contain no-repeat;
+  }
+
+  /* Keep the light Terra background in every theme. */
+  .ordering-icon-background {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: #f0e7dd;
+  }
+
+  /* Center the decorative step icon. */
+  .ordering-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--color-primary);
+    -webkit-mask: var(--ordering-icon) center / contain no-repeat;
+    mask: var(--ordering-icon) center / contain no-repeat;
+  }
+
+  /* Keep icons clear against the light badge in dark mode. */
+  :global([data-theme="dark"]) .ordering-icon {
+    background: #000;
   }
 
   /* Keep the step explanation distinct from responsibility lists. */

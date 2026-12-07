@@ -8,9 +8,12 @@ import { services, visibleServices } from "@/content/catalog/services";
 <Layout title={services.heading}>
   <Section
     id="services-index"
-    title={services.heading}
-    subtitle={services.introduction}
+    aria-labelledby="services-index-heading"
   >
+    <header>
+      <h1 id="services-index-heading">{services.heading}</h1>
+      <p>{services.introduction}</p>
+    </header>
     <ul class="service-links">
       {visibleServices.map(
         (service) =>

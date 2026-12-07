@@ -27,7 +27,8 @@ export interface ServicesContent {
   demoNotice: string;
   heading: string;
   introduction: string;
-  actionLabel: string;
+  action: { href: string; label: string };
+  cardActionLabel: string;
   copyApproved: boolean;
   presentation: Record<string, ServicePresentation>;
   items: Service[];

@@ -5,6 +5,7 @@ export const value = {
   demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
+  action: { href: "/test", label: "TEST_ACTION_LABEL" },
   copyApproved: false,
   approvalSource: null,
   pendingInputs: ["TEST_PENDINGINPUTS"],
@@ -12,6 +13,7 @@ export const value = {
     {
       id: "step-0",
       icon: "/icons/guarantees/production.svg",
+      numberIcon: "/icons/ordering-process/step-01.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -20,6 +22,7 @@ export const value = {
     {
       id: "step-1",
       icon: "/icons/guarantees/production.svg",
+      numberIcon: "/icons/ordering-process/step-01.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -28,6 +31,7 @@ export const value = {
     {
       id: "step-2",
       icon: "/icons/guarantees/production.svg",
+      numberIcon: "/icons/ordering-process/step-01.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -36,6 +40,7 @@ export const value = {
     {
       id: "step-3",
       icon: "/icons/guarantees/production.svg",
+      numberIcon: "/icons/ordering-process/step-01.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],
@@ -44,6 +49,7 @@ export const value = {
     {
       id: "step-4",
       icon: "/icons/guarantees/production.svg",
+      numberIcon: "/icons/ordering-process/step-01.svg",
       title: "TEST_TITLE",
       description: "TEST_DESCRIPTION",
       customerProvides: ["TEST_CUSTOMERPROVIDES"],

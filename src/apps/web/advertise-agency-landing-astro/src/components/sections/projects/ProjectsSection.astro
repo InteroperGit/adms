@@ -17,7 +17,7 @@ const featuredProjects = projects.slice(0, 3);
   title={projectSection.title}
   subtitle={projectSection.subtitle}
   background="dark"
-  action={{ href: "/projects/", label: "Все проекты" }}
+  action={projectSection.action}
 >
   {featuredProjects.length > 0 ? (
     <div class="projects-grid grid min-w-0 grid-cols-1 gap-6">

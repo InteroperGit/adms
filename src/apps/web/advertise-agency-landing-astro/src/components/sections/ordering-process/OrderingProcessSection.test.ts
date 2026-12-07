@@ -25,8 +25,7 @@ it("renders the sequence, responsibilities and inquiry action", async () => {
   expect(body.querySelectorAll(".ordering-card h3").length).toBe(
     body.querySelectorAll("ol.card-carousel-list > li").length,
   );
-  expect(getByRole(body, "link", { name: /обсудить задачу/i })).toHaveAttribute(
-    "href",
-    "/#order-inquiry",
-  );
+  expect(
+    getByRole(body, "link", { name: orderingProcess.action.label }),
+  ).toHaveAttribute("href", "/#order-inquiry");
 });

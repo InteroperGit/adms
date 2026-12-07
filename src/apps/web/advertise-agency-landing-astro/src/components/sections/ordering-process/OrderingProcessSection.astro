@@ -13,40 +13,16 @@ import OrderingStepCard from "./OrderingStepCard.astro";
   id="ordering-process"
   title={orderingProcess.heading}
   subtitle={orderingProcess.introduction}
-  headingClass="ordering-introduction"
   background="none"
   class="ordering-process"
-  action={{
-    href: "/#order-inquiry",
-    label: "Обсудить задачу",
-    variant: "cta",
-  }}
+  action={orderingProcess.action}
 >
   {/* Keep native list semantics inside the horizontal process carousel. */}
   <CardCarousel
     layout="ordering"
     Item={OrderingStepCard}
-    items={orderingProcess.steps.map((step, index) => ({
-      step,
-      number: index + 1,
-    }))}
+    items={orderingProcess.steps.map((step) => ({ step }))}
     label="Как проходит заказ"
     ordered
   />
 </Section>
-
-<style>
-  /* Keep the heading readable above the five process cards. */
-  .ordering-process :global(.ordering-introduction) {
-    max-width: 60ch;
-    margin-inline: auto;
-    margin-bottom: 2rem;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  /* Keep the process introduction distinct from the card details. */
-  .ordering-process :global(.ordering-introduction .section-subtitle) {
-    margin-bottom: 0;
-  }
-</style>

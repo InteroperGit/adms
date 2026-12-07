@@ -22,18 +22,8 @@ const contacts = site.menu.find((item) => item.href === "/#contacts");
       introduction={about.introduction}
       description1={about.description1}
       description2={about.description2}
-      contacts={
-        contacts && {
-          href: contacts.href,
-          label: about.introduction?.contactsLabel ?? contacts.label,
-        }
-      }
-      projects={
-        projects && {
-          href: projects.href,
-          label: about.introduction?.projectsLabel ?? projects.label,
-        }
-      }
+      contacts={about.introduction?.actions.contacts ?? contacts}
+      projects={about.introduction?.actions.projects ?? projects}
     />
     <AboutProcessCard
       steps={about.processSteps}

@@ -37,7 +37,11 @@ const presentation = {
 };
 
 it("renders the content matrix and keeps the filled action on the wide card", async () => {
-  const body = await render(ServicesCardGrid, { items, presentation });
+  const body = await render(ServicesCardGrid, {
+    items,
+    presentation,
+    actionLabel: "TEST_CARD_ACTION_LABEL",
+  });
   const cards = [...body.querySelectorAll(".service-grid-item")];
 
   expect(cards).toHaveLength(8);
@@ -48,11 +52,18 @@ it("renders the content matrix and keeps the filled action on the wide card", as
   expect(cards[7]).toHaveClass("service-card--w4", "service-card--h1");
   expect(body.querySelectorAll(".action--filled")).toHaveLength(1);
   expect(cards[7].querySelector(".action--filled")).toBeInTheDocument();
+  expect(cards[7].querySelector(".action--filled")).toHaveTextContent(
+    "TEST_CARD_ACTION_LABEL",
+  );
   expect(body.querySelectorAll(".card--dark")).toHaveLength(3);
 });
 
 it("preserves source order for the narrow one-column layout", async () => {
-  const body = await render(ServicesCardGrid, { items, presentation });
+  const body = await render(ServicesCardGrid, {
+    items,
+    presentation,
+    actionLabel: "TEST_CARD_ACTION_LABEL",
+  });
   const cards = [...body.querySelectorAll(".service-grid-item")];
 
   expect(

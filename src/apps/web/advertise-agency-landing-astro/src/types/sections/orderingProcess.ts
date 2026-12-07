@@ -2,6 +2,7 @@
 export interface OrderingProcessStep {
   id: string;
   icon: string;
+  numberIcon: string;
   title: string;
   description: string;
   customerProvides: string[];
@@ -12,6 +13,7 @@ export interface OrderingProcessContent {
   demoNotice: string;
   heading: string;
   introduction: string;
+  action: { href: string; label: string };
   copyApproved: boolean;
   approvalSource: string | null;
   pendingInputs: string[];

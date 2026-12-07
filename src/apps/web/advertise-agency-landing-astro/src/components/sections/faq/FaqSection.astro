@@ -11,7 +11,7 @@ import { siteMode } from "@/content/siteMode";
     id="faq"
     title={faq.heading}
     ariaLabel={faq.heading}
-    action={{ ...faq.inquiry, variant: "cta" }}
+    action={faq.inquiry}
   >
     <div class="faq-content">
       {siteMode === "development" && <p class="faq-notice">{faq.demoNotice}</p>}

@@ -4,8 +4,10 @@ export interface AboutContent {
     description: string;
     materialsLabel: string;
     materials: string[];
-    contactsLabel: string;
-    projectsLabel: string;
+    actions: {
+      contacts: { href: string; label: string };
+      projects: { href: string; label: string };
+    };
   };
   processSteps: { title: string; description: string }[];
   processStrapline: string;

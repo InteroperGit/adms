@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "@/components/sections/projects/ProjectsSection.astro";
 import { render } from "@tests/helpers/render";
+import { projectSection } from "@/content/catalog/projectCatalog";
 
 const collection = vi.hoisted(() => ({ empty: false }));
 
@@ -33,10 +34,9 @@ it("shows the first three projects with their named detail links", async () => {
       /^\/projects\/\d+\/$/,
     );
   });
-  expect(getByRole(body, "link", { name: /все проекты/i })).toHaveAttribute(
-    "href",
-    "/projects/",
-  );
+  expect(
+    getByRole(body, "link", { name: projectSection.action.label }),
+  ).toHaveAttribute("href", "/projects/");
 });
 
 it("handles an empty project collection", async () => {
@@ -49,10 +49,9 @@ it("handles an empty project collection", async () => {
   expect(section.querySelector('a[href="/projects/"]')).toBeInTheDocument();
 });
 
-it("styles the catalogue link as a large primary action", async () => {
+it("styles the catalogue link as a large CTA", async () => {
   const body = await render(Component, {});
   const link = body.querySelector('a[href="/projects/"]');
 
-  expect(link).toHaveClass("site-button--primary", "site-button--lg");
-  expect(link).not.toHaveClass("site-button--outline");
+  expect(link).toHaveClass("site-button--cta", "site-button--lg");
 });

@@ -1,6 +1,6 @@
 // Check changed or explicitly named text files without modifying them.
 import { execFileSync } from "node:child_process";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -71,12 +71,40 @@ function changedFiles() {
 const brokenText =
   /(?:[РС][А-Яа-яЁёЂ-џ]){3,}|(?:[ÃÂ][\x80-\xBF]){1,}|\u0413\u00A9|\uFFFD|\?{3,}/u;
 
+async function runtimeFiles(directory) {
+  let entries;
+  try {
+    entries = await readdir(resolve(root, directory), { withFileTypes: true });
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+  const files = await Promise.all(
+    entries.map(async (entry) => {
+      const path = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) return runtimeFiles(path);
+      return entry.isFile() &&
+        textExtensions.has(extname(entry.name).toLowerCase())
+        ? [path]
+        : [];
+    }),
+  );
+  return files.flat();
+}
+
 async function main() {
   const explicit = process.argv.slice(2);
   if (explicit[0] === "--") {
     explicit.shift();
   }
-  const files = explicit.length ? explicit : changedFiles();
+  const files = explicit.length
+    ? explicit
+    : [
+        ...new Set([
+          ...changedFiles(),
+          ...(await runtimeFiles("data/content")),
+        ]),
+      ];
   let failed = false;
   for (const file of files) {
     try {

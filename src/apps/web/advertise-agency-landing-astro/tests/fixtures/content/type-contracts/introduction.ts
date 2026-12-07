@@ -6,7 +6,7 @@ export const value = {
   location: "TEST_LOCATION",
   copyApproved: false,
   action: { label: "TEST_LABEL", href: "/#order-inquiry" },
-  servicesLabel: "TEST_SERVICES",
+  servicesAction: { href: "/#services", label: "TEST_SERVICES" },
   cardColumns: 2,
   cards: [{ title: "Title", description: "Description", variant: "dark" }],
 } satisfies Domain.IntroductionContent;

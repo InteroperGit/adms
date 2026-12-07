@@ -7,6 +7,7 @@ const step = z
   .object({
     id: text.regex(/^[a-z0-9-]+$/),
     icon: mediaSource,
+    numberIcon: mediaSource,
     title: text,
     description: text,
     customerProvides: z.array(text).min(1),
@@ -19,6 +20,7 @@ export const orderingProcessSchema = z
     demoNotice: text,
     heading: text,
     introduction: text,
+    action: z.object({ href: text, label: text }).strict(),
     copyApproved: z.boolean(),
     approvalSource: text.nullable(),
     pendingInputs: z.array(text).min(1),

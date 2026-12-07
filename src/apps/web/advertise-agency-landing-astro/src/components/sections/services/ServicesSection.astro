@@ -20,11 +20,12 @@ const { items = services.items } = Astro.props;
     headingClass="services-introduction"
     background="none"
     class="services"
-    action={{ href: "/services", label: services.actionLabel, variant: "cta" }}
+    action={services.action}
   >
     <ServicesCardGrid
       items={items}
       presentation={services.presentation}
+      actionLabel={services.cardActionLabel}
     />
   </Section>
 )}

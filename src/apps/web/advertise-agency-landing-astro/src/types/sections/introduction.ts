@@ -9,7 +9,7 @@ export interface IntroductionContent {
   location: string;
   copyApproved: boolean;
   action: { label: string; href: "/#order-inquiry" };
-  servicesLabel: string;
+  servicesAction: { href: string; label: string };
   cardColumns: CardGridColumns;
   cards: ServicePromoCardContent[];
 }

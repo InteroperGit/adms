@@ -6,9 +6,10 @@ import type { Service, ServicePresentation } from "@/types/catalog/services";
 interface Props {
   items: Service[];
   presentation: Record<string, ServicePresentation>;
+  actionLabel: string;
 }
 
-const { items, presentation } = Astro.props;
+const { items, presentation, actionLabel } = Astro.props;
 ---
 
 <div class="services-grid-container">
@@ -38,7 +39,7 @@ const { items, presentation } = Astro.props;
             actionStyle={layout.action}
             action={
               service.href
-                ? { label: "Подробнее", href: service.href }
+                ? { label: actionLabel, href: service.href }
                 : undefined
             }
           />

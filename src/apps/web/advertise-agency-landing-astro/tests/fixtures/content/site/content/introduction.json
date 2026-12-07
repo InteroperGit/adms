@@ -7,7 +7,6 @@
     "label": "TEST_LABEL",
     "href": "/#order-inquiry"
   },
-  "servicesLabel": "TEST_SERVICES",
   "cards": [
     {
       "title": "TEST_TITLE",
@@ -38,5 +37,9 @@
       "glow": true
     }
   ],
-  "cardColumns": 2
+  "cardColumns": 2,
+  "servicesAction": {
+    "href": "/#services",
+    "label": "TEST_SERVICES"
+  }
 }

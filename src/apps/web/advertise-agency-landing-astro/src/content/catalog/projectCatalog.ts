@@ -1,6 +1,8 @@
 import data from "@site-data/site/content/projects.json";
 import { parseContent } from "@/validation/core/parseContent";
 import { projectCatalogSchema } from "@/validation/catalog/projectCatalog";
+import { text } from "@/validation/core/shared";
+import { z } from "astro/zod";
 
 /** Validated settings shared by the server-rendered and client catalog. */
 export const projectCatalogSettings = parseContent(
@@ -9,4 +11,7 @@ export const projectCatalogSettings = parseContent(
   "data/content/data/site/content/projects.json",
 );
 
-export const projectSection = data;
+export const projectSection = {
+  ...data,
+  action: z.object({ href: text, label: text }).strict().parse(data.action),
+};

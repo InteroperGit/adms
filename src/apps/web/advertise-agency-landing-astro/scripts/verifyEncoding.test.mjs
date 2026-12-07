@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, rm, writeFile, copyFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -48,5 +48,15 @@ test("checks changed files and explicitly named content", async (t) => {
     '{"actionLabel":"\x3f\x3f\x3f\x3f \x3f\x3f\x3f"}',
   );
   assert.match(run("--", "new file.txt").stderr, /new file\.txt:1/);
+  await writeFile(join(root, "tracked.txt"), "Hello\n");
+  await rm(join(root, "new file.txt"));
+  await mkdir(join(root, "data", "content"), { recursive: true });
+  await writeFile(join(root, ".gitignore"), "data/content/\n");
+  await writeFile(
+    join(root, "data", "content", "site.json"),
+    '{"label":"\x3f\x3f\x3f"}',
+  );
+  assert.match(run().stderr, /data.content.site\.json:1/);
+  assert.equal(run("tracked.txt").status, 0);
   assert.notEqual(run("missing.txt").status, 0);
 });

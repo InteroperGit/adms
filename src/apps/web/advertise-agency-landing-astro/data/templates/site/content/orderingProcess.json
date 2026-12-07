@@ -12,7 +12,12 @@
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "customerProvides": ["TEST_CUSTOMERPROVIDES"],
-      "agencyHandles": ["TEST_AGENCYHANDLES"]
+      "agencyHandles": ["TEST_AGENCYHANDLES"],
+      "numberIcon": "/icons/ordering-process/step-01.svg"
     }
-  ]
+  ],
+  "action": {
+    "href": "/#order-inquiry",
+    "label": "TEST_ACTIONLABEL"
+  }
 }

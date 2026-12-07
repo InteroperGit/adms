@@ -2,6 +2,10 @@
   "demoNotice": "TEST_DEMONOTICE",
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
-  "actionLabel": "TEST_ACTIONLABEL",
-  "copyApproved": false
+  "copyApproved": false,
+  "cardActionLabel": "TEST_CARDACTIONLABEL",
+  "action": {
+    "href": "/services",
+    "label": "TEST_ACTIONLABEL"
+  }
 }

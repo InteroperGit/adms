@@ -8,8 +8,16 @@
     "description": "От дизайна и изготовления световых букв, объёмных конструкций до полного монтажа „под ключ“",
     "materialsLabel": "Работаем с:",
     "materials": ["Акрил", "Неон", "Светодиоды"],
-    "contactsLabel": "Свяжитесь с нами",
-    "projectsLabel": "Наши проекты"
+    "actions": {
+      "contacts": {
+        "href": "/#contacts",
+        "label": "Свяжитесь с нами"
+      },
+      "projects": {
+        "href": "/#projects",
+        "label": "Наши проекты"
+      }
+    }
   },
   "processSteps": [
     {

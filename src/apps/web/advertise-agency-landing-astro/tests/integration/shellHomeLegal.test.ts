@@ -4,6 +4,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Header from "@/components/site-shell/header/Header.astro";
 import Homepage from "@/pages/index.astro";
+import ServicesIndex from "@/pages/services/index.astro";
 import CookieBanner from "@/components/features/cookies/CookieBanner.astro";
 import type { ServicesContent } from "@/types/catalog/services";
 import type { LegalDocument } from "@/types/site/legal";
@@ -519,6 +520,17 @@ it.each([false, true])(
   },
 );
 
+it("renders the services index route", async () => {
+  const document = await renderDocument(ServicesIndex, {
+    url: "https://request.test/services/",
+    site: "https://production.test/",
+  });
+  expectPage(document);
+  expect(
+    getByRole(document.body, "heading", { name: services.heading }),
+  ).toBeInTheDocument();
+});
+
 it("keeps every Astro page in the route coverage inventory", () => {
   const pages = import.meta.glob("@/pages/**/*.astro");
   const expected = [
@@ -530,6 +542,7 @@ it("keeps every Astro page in the route coverage inventory", () => {
     "projects/[id]",
     "projects/page/[page]",
     "services/[id]",
-  ].map((path) => `../../src/pages/${path}.astro`);
+    "services/index",
+  ].map((path) => `/src/pages/${path}.astro`);
   expect(Object.keys(pages).sort()).toEqual(expected.sort());
 });

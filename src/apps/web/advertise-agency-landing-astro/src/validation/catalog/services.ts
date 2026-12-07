@@ -122,7 +122,8 @@ function createCatalogSchema<
       demoNotice: text,
       heading: text,
       introduction: text,
-      actionLabel: text,
+      action: z.object({ href: text, label: text }).strict(),
+      cardActionLabel: text,
       copyApproved: z.boolean(),
       presentation: z.record(
         z.string(),

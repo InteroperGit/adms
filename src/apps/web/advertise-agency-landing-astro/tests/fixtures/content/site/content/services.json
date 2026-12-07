@@ -2,7 +2,6 @@
   "demoNotice": "TEST_DEMONOTICE",
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
-  "actionLabel": "TEST_ACTIONLABEL",
   "copyApproved": false,
   "presentation": {
     "vyveski": {
@@ -40,5 +39,10 @@
       "titleSize": "small",
       "cardStyle": "text"
     }
+  },
+  "cardActionLabel": "TEST_CARDACTIONLABEL",
+  "action": {
+    "href": "/services",
+    "label": "TEST_ACTIONLABEL"
   }
 }

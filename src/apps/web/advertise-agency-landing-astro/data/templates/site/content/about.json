@@ -8,8 +8,16 @@
     "description": "Описание компании",
     "materialsLabel": "Материалы:",
     "materials": ["Материал"],
-    "contactsLabel": "Контакты",
-    "projectsLabel": "Проекты"
+    "actions": {
+      "contacts": {
+        "href": "/#contacts",
+        "label": "Контакты"
+      },
+      "projects": {
+        "href": "/#projects",
+        "label": "Проекты"
+      }
+    }
   },
   "processSteps": [
     {

@@ -1,5 +1,9 @@
 {
   "pageSize": 1,
   "title": "Наши проекты",
-  "subtitle": "Реализованные проекты н??ужной рекламы"
+  "subtitle": "Реализованные проекты н??ужной рекламы",
+  "action": {
+    "href": "/projects/",
+    "label": "TEST_ACTIONLABEL"
+  }
 }

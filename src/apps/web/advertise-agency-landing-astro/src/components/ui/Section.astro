@@ -83,7 +83,7 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
       <div class="site-section-action">
         <Button
           href={action.href}
-          variant={action.variant}
+          variant={action.variant ?? "cta"}
           size="lg"
         >
           {action.label}
