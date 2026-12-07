@@ -99,6 +99,9 @@ const combinedClasses = [
     font-weight: 600;
     text-align: center;
     cursor: pointer;
+    transition:
+      background-color 100ms ease,
+      box-shadow 100ms ease;
   }
 
   /* Apply the primary theme to the default action. */
@@ -163,6 +166,18 @@ const combinedClasses = [
     cursor: not-allowed;
   }
 
+  /* Keep keyboard focus as visible as pointer hover feedback. */
+  .site-button:hover,
+  .site-button:focus-visible {
+    box-shadow: 0 0 1rem color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  /* Brighten CTA actions on both pointer hover and keyboard focus. */
+  .site-button--cta:not(:disabled):focus-visible {
+    background: color-mix(in srgb, var(--site-cta) 85%, white);
+    border-color: color-mix(in srgb, var(--site-cta) 85%, white);
+  }
+
   /* Provide pointer feedback while retaining the theme colors. */
   @media (hover: hover) and (pointer: fine) {
     /* Darken filled actions on hover. */
@@ -173,8 +188,8 @@ const combinedClasses = [
 
     /* Keep CTA hover colors consistent with the active theme. */
     .site-button--cta:not(:disabled):hover {
-      background: var(--site-cta-hover);
-      border-color: var(--site-cta-hover);
+      background: color-mix(in srgb, var(--site-cta) 85%, white);
+      border-color: color-mix(in srgb, var(--site-cta) 85%, white);
     }
 
     /* Highlight quiet actions on hover. */
@@ -186,6 +201,13 @@ const combinedClasses = [
     .site-button--outline:hover {
       background: var(--color-primary);
       color: var(--color-primary-content);
+    }
+  }
+
+  /* Respect reduced-motion preferences for shared action feedback. */
+  @media (prefers-reduced-motion: reduce) {
+    .site-button {
+      transition: none;
     }
   }
 </style>

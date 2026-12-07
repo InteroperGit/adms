@@ -11,7 +11,8 @@
   },
   "estimateGuidance": {
     "heading": "TEST_HEADING",
-    "text": "TEST_TEXT"
+    "text": "TEST_TEXT",
+    "actionLabel": "TEST_ACTION_LABEL"
   },
   "inquiry": {
     "href": "/test-destination",

@@ -15,6 +15,7 @@ export const value = {
   estimateGuidance: {
     heading: "TEST_HEADING",
     text: "TEST_TEXT",
+    actionLabel: "TEST_ACTION_LABEL",
   },
   inquiry: { href: "/#order-inquiry", label: "TEST_INQUIRYLABEL" },
   items: [
@@ -93,8 +94,7 @@ export const invalid = {
   demoMode: "yes",
 } satisfies Domain.PricingContent;
 
-export const invalidInquiry = {
+export const alternateInquiry = {
   ...value,
-  // @ts-expect-error Pricing inquiries must target the local inquiry section.
-  inquiry: { ...value.inquiry, href: "/wrong" },
+  inquiry: { ...value.inquiry, href: "/contacts" },
 } satisfies Domain.PricingContent;

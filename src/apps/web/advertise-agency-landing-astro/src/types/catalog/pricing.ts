@@ -44,7 +44,7 @@ export interface PricingContent {
   copyApproved: boolean;
   approvalSource: string | null;
   costFactors: { heading: string; items: string[] };
-  estimateGuidance: { heading: string; text: string };
-  inquiry: { href: "/#order-inquiry"; label: string };
+  estimateGuidance: { heading: string; text: string; actionLabel: string };
+  inquiry: { href: string; label: string };
   items: PricingExample[];
 }

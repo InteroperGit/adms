@@ -130,34 +130,5 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
   .site-section-action :global(.site-button) {
     max-width: 100%;
     white-space: normal;
-    transition:
-      background-color 100ms ease,
-      box-shadow 100ms ease;
-  }
-
-  /* Match the service card action for pointer and keyboard users. */
-  .site-section-action :global(.site-button:hover),
-  .site-section-action :global(.site-button:focus-visible) {
-    box-shadow: 0 0 1rem color-mix(in srgb, currentColor 35%, transparent);
-  }
-
-  /* Brighten each filled button using its own theme surface. */
-  .site-section-action :global(.site-button--cta:hover),
-  .site-section-action :global(.site-button--cta:focus-visible) {
-    background: color-mix(in srgb, var(--site-cta) 85%, white);
-  }
-
-  /* Preserve the primary variant's separate color. */
-  .site-section-action :global(.site-button--primary:hover),
-  .site-section-action :global(.site-button--primary:focus-visible) {
-    background: color-mix(in srgb, var(--color-primary) 85%, white);
-    filter: none;
-  }
-
-  /* Avoid animation when the visitor requests reduced motion. */
-  @media (prefers-reduced-motion: reduce) {
-    .site-section-action :global(.site-button) {
-      transition: none;
-    }
   }
 </style>

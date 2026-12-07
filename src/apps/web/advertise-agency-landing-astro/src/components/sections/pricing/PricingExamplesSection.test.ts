@@ -12,7 +12,11 @@ vi.mock("@/content/catalog/pricing", () => ({
     introduction: "Examples",
     inquiry: { href: "/#order-inquiry", label: "Ask" },
     costFactors: { heading: "Factors", items: ["Size"] },
-    estimateGuidance: { heading: "Estimate", text: "Contact us" },
+    estimateGuidance: {
+      heading: "Estimate",
+      text: "Contact us",
+      actionLabel: "Request estimate",
+    },
   },
   visiblePricingExamples: [
     {

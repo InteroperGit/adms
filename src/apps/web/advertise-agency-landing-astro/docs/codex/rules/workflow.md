@@ -26,7 +26,9 @@ secrets and irreversible operations as explicit boundaries. Finish with
 or changing deployment behavior.
 
 After finishing code edits and before running tests, run `pnpm format` once.
-Repeat it if later code edits require another test run.
+Repeat it if later code edits require another test run. It checks changed text
+files for encoding problems before formatting. To check specific files,
+including ignored runtime content, run `pnpm verify:encoding -- path/to/file`.
 
 While implementing, run only focused checks for the affected behavior. Run the
 applicable final gates in `verification.md` once after implementation and

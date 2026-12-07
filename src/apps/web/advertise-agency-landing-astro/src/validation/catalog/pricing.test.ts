@@ -23,9 +23,28 @@ it("enforces the pricing root contract", () => {
   );
 });
 
-it("requires a local inquiry link and rejects unknown inquiry fields", () => {
+it("requires a nonempty estimate action label", () => {
+  expect(
+    pricingSchema.safeParse({
+      ...source,
+      estimateGuidance: { ...source.estimateGuidance, actionLabel: "" },
+    }).success,
+  ).toBe(false);
+});
+
+it("accepts safe inquiry links and rejects unsafe or unknown fields", () => {
+  for (const href of ["/contacts", "https://example.com/form"]) {
+    expect(
+      pricingSchema.safeParse({
+        ...source,
+        inquiry: { ...source.inquiry, href },
+      }).success,
+    ).toBe(true);
+  }
   for (const inquiry of [
-    { ...source.inquiry, href: "https://example.invalid/" },
+    { ...source.inquiry, href: "javascript:alert(1)" },
+    { ...source.inquiry, href: "//example.invalid/" },
+    { ...source.inquiry, href: "/bad path" },
     { ...source.inquiry, extra: true },
   ]) {
     expect(pricingSchema.safeParse({ ...source, inquiry }).success).toBe(false);

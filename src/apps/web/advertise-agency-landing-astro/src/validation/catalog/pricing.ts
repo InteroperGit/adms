@@ -1,7 +1,12 @@
 import type { SiteMode } from "@/types/site/site";
 import { z } from "astro/zod";
 import type { PricingContent, PricingExample } from "@/types/catalog/pricing";
-import { date, text, uniqueValues } from "@/validation/core/shared";
+import {
+  date,
+  mediaSource,
+  text,
+  uniqueValues,
+} from "@/validation/core/shared";
 import { serviceImageSchema } from "@/validation/catalog/serviceImage";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 
@@ -136,10 +141,10 @@ export function createPricingSchema(
           items: z.array(text).min(1),
         })
         .strict(),
-      estimateGuidance: z.object({ heading: text, text }).strict(),
-      inquiry: z
-        .object({ href: z.literal("/#order-inquiry"), label: text })
+      estimateGuidance: z
+        .object({ heading: text, text, actionLabel: text })
         .strict(),
+      inquiry: z.object({ href: mediaSource, label: text }).strict(),
       items: z.array(example),
     })
     .strict()

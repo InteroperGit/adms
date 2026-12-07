@@ -3,6 +3,7 @@
 // Empty collections omit the section. The loader selects labeled demo and
 // approved examples;
 // this section owns the shared heading and price examples.
+import PricingGuidance from "@/components/sections/pricing/PricingGuidance.astro";
 import PricingExample from "@/components/sections/pricing/PricingExample.astro";
 import Section from "@/components/ui/Section.astro";
 import CardCarousel from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
@@ -14,7 +15,6 @@ import { pricing, visiblePricingExamples } from "@/content/catalog/pricing";
     id="pricing"
     title={pricing.heading}
     subtitle={pricing.introduction}
-    headingClass="pricing-introduction"
     background="none"
     class="pricing"
   >
@@ -32,74 +32,6 @@ import { pricing, visiblePricingExamples } from "@/content/catalog/pricing";
       />
     </div>
     {/* Answer cost questions immediately after the example comparisons. */}
-    <div class="pricing-guidance">
-      <div>
-        <h3 class="pricing-guidance-heading">{pricing.costFactors.heading}</h3>
-        <ul class="pricing-factors">
-          {pricing.costFactors.items.map((factor) => (
-            <li>{factor}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 class="pricing-guidance-heading">
-          {pricing.estimateGuidance.heading}
-        </h3>
-        <p class="pricing-estimate">{pricing.estimateGuidance.text}</p>
-      </div>
-    </div>
+    <PricingGuidance />
   </Section>
 )}
-
-<style>
-  /* Center the pricing heading and subtitle above the examples. */
-  .pricing :global(.pricing-introduction) {
-    max-width: 60ch;
-    margin: 0 auto 2.5rem;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  /* Keep the demo notice close to the shared pricing subtitle. */
-  .pricing :global(.pricing-introduction .section-subtitle) {
-    margin-bottom: 1rem;
-  }
-
-  /* Separate shared estimate guidance from the final example. */
-  .pricing-guidance {
-    display: grid;
-    gap: 2rem;
-    margin-top: 2.5rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--site-control-border);
-    overflow-wrap: anywhere;
-  }
-
-  /* Make the two practical buyer questions easy to locate. */
-
-  /* Present each cost factor as a readable native list item. */
-  .pricing-factors {
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    padding-left: 1.25rem;
-    list-style: disc;
-    color: var(--site-muted);
-  }
-
-  /* Keep the custom-estimate explanation close to its heading. */
-  .pricing-estimate {
-    margin-top: 1rem;
-    color: var(--site-muted);
-    max-width: 48ch;
-  }
-
-  /* Pair the questions only when each has a useful reading width. */
-  @media (--viewport-desktop) {
-    /* Share space equally between cost factors and next-step guidance. */
-    .pricing-guidance {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3rem;
-    }
-  }
-</style>

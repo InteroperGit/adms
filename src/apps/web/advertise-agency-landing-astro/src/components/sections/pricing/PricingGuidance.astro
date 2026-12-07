@@ -1,0 +1,73 @@
+---
+// Render shared pricing factors and estimate guidance.
+import { pricing } from "@/content/catalog/pricing";
+import Button from "@/components/ui/Button.astro";
+---
+
+<div class="pricing-guidance">
+  <div>
+    <h3 class="pricing-guidance-heading">{pricing.costFactors.heading}</h3>
+    <ul class="pricing-factors">
+      {pricing.costFactors.items.map((factor) => (
+        <li>{factor}</li>
+      ))}
+    </ul>
+  </div>
+  <div>
+    <h3 class="pricing-guidance-heading">{pricing.estimateGuidance.heading}</h3>
+    <p class="pricing-estimate">{pricing.estimateGuidance.text}</p>
+    <div class="pricing-guidance-action">
+      <Button
+        href={pricing.inquiry.href}
+        variant="outline"
+      >
+        {pricing.estimateGuidance.actionLabel}
+      </Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Separate shared estimate guidance from the final example. */
+  .pricing-guidance {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--site-control-border);
+    overflow-wrap: anywhere;
+  }
+
+  /* Make the two practical buyer questions easy to locate. */
+
+  /* Present each cost factor as a readable native list item. */
+  .pricing-factors {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--site-muted);
+  }
+
+  /* Keep the custom-estimate explanation close to its heading. */
+  .pricing-estimate {
+    margin-top: 1rem;
+    color: var(--site-muted);
+    max-width: 48ch;
+  }
+
+  /* Separate the inquiry action from its explanatory text. */
+  .pricing-guidance-action {
+    margin-top: 1rem;
+  }
+
+  /* Pair the questions only when each has a useful reading width. */
+  @media (--viewport-desktop) {
+    /* Share space equally between cost factors and next-step guidance. */
+    .pricing-guidance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+</style>
