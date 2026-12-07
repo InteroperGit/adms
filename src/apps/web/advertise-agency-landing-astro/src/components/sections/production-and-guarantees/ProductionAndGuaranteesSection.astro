@@ -1,7 +1,6 @@
 ---
 // Compose production guidance and approved evidence for the home page.
 
-import Button from "@/components/ui/Button.astro";
 import PhotoGrid from "@/components/ui/PhotoGrid.astro";
 import Section from "@/components/ui/Section.astro";
 import {
@@ -45,6 +44,7 @@ const maintenanceReady =
   background="none"
   headingClass="production-introduction"
   ariaLabel={content.ariaLabel}
+  action={{ ...content.inquiry, variant: "cta" }}
 >
   <ProductionGuidance
     items={content.guidance.items}
@@ -75,19 +75,6 @@ const maintenanceReady =
       content={content.maintenance}
     />
   )}
-  <div
-    slot="action"
-    class="production-action"
-  >
-    <Button
-      href={content.inquiry.href}
-      variant="cta"
-      class="production-action-button"
-      size="lg"
-    >
-      {content.inquiry.label}
-    </Button>
-  </div>
 </Section>
 
 <style>
@@ -101,18 +88,5 @@ const maintenanceReady =
     display: grid;
     gap: 1.5rem;
     margin-top: 2rem;
-  }
-
-  /* Align the final question action with the section reading flow. */
-  .production-action {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--site-section-action-space);
-  }
-
-  /* Let the inquiry command wrap in enlarged narrow layouts. */
-  .production-action :global(.production-action-button) {
-    max-width: 100%;
-    white-space: normal;
   }
 </style>

@@ -2,7 +2,6 @@
 // Render the responsive, content-driven service promotion grid.
 import ServicesCardGrid from "@/components/sections/services/ServicesCardGrid.astro";
 import Section from "@/components/ui/Section.astro";
-import Button from "@/components/ui/Button.astro";
 import { services } from "@/content/catalog/services";
 import type { Service } from "@/types/catalog/services";
 
@@ -21,23 +20,12 @@ const { items = services.items } = Astro.props;
     headingClass="services-introduction"
     background="none"
     class="services"
+    action={{ href: "/services", label: services.actionLabel, variant: "cta" }}
   >
     <ServicesCardGrid
       items={items}
       presentation={services.presentation}
     />
-    <div
-      slot="action"
-      class="services-action"
-    >
-      <Button
-        href="/services"
-        variant="cta"
-        size="lg"
-      >
-        {services.actionLabel}
-      </Button>
-    </div>
   </Section>
 )}
 <style>
@@ -53,12 +41,5 @@ const { items = services.items } = Astro.props;
     font-size: var(--site-h1-size);
     font-weight: var(--site-h1-weight);
     line-height: var(--site-h1-leading);
-  }
-
-  /* Center the section-level catalog action below the matrix. */
-  .services-action {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--site-section-action-space);
   }
 </style>

@@ -21,7 +21,7 @@ it("renders the visible service collection in source order", async () => {
       },
     ],
   });
-  expect(body.querySelector(".services-action a")).toHaveAttribute(
+  expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "href",
     "/services",
   );

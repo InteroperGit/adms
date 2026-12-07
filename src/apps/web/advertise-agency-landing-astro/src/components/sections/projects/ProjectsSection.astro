@@ -5,7 +5,6 @@
 
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import Section from "@/components/ui/Section.astro";
-import Button from "@/components/ui/Button.astro";
 import { projectSection } from "@/content/catalog/projectCatalog";
 import { projects } from "@/content/catalog/projects";
 
@@ -18,6 +17,7 @@ const featuredProjects = projects.slice(0, 3);
   title={projectSection.title}
   subtitle={projectSection.subtitle}
   background="dark"
+  action={{ href: "/projects/", label: "Все проекты" }}
 >
   {featuredProjects.length > 0 ? (
     <div class="projects-grid grid min-w-0 grid-cols-1 gap-6">
@@ -28,18 +28,6 @@ const featuredProjects = projects.slice(0, 3);
   ) : (
     <p>Кейсы пока не опубликованы.</p>
   )}
-  {/* Keep the complete catalogue reachable, including when no cards exist. */}
-  <div
-    slot="action"
-    class="projects-catalog-link"
-  >
-    <Button
-      href="/projects/"
-      size="lg"
-    >
-      Все проекты
-    </Button>
-  </div>
 </Section>
 
 <style>
@@ -56,12 +44,5 @@ const featuredProjects = projects.slice(0, 3);
     .projects-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-
-  /* Separate the complete catalogue action from the featured cards. */
-  .projects-catalog-link {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--site-section-action-space);
   }
 </style>

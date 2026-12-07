@@ -69,15 +69,15 @@ it("shows draft answers and the notice in explicit demo mode", async () => {
   expect(body.querySelector(".faq-notice")).toHaveTextContent(
     "TEST_DEMONOTICE",
   );
-  expect(body.querySelector(".faq-inquiry a")).toHaveClass(
+  expect(body.querySelector(".site-section-action a")).toHaveClass(
     "site-button--cta",
     "site-button--lg",
   );
-  expect(body.querySelector(".faq-inquiry a")).toHaveAttribute(
+  expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "href",
     "/#order-inquiry",
   );
-  expect(body.querySelector(".faq-inquiry a")).toHaveTextContent(
+  expect(body.querySelector(".site-section-action a")).toHaveTextContent(
     "TEST_INQUIRYLABEL",
   );
 });

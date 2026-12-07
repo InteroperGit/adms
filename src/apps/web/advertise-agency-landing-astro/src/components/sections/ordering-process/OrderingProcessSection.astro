@@ -3,7 +3,6 @@
 // The content contract keeps agency approval and open inputs explicit.
 // The section has no browser behavior, so it remains available without JS.
 
-import Button from "@/components/ui/Button.astro";
 import Section from "@/components/ui/Section.astro";
 import CardCarousel from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
 import { orderingProcess } from "@/content/sections/orderingProcess";
@@ -17,6 +16,11 @@ import OrderingStepCard from "./OrderingStepCard.astro";
   headingClass="ordering-introduction"
   background="none"
   class="ordering-process"
+  action={{
+    href: "/#order-inquiry",
+    label: "Обсудить задачу",
+    variant: "cta",
+  }}
 >
   {/* Keep native list semantics inside the horizontal process carousel. */}
   <CardCarousel
@@ -29,20 +33,6 @@ import OrderingStepCard from "./OrderingStepCard.astro";
     label="Как проходит заказ"
     ordered
   />
-
-  {/* Keep the next action adjacent to the final process explanation. */}
-  <div
-    slot="action"
-    class="ordering-action"
-  >
-    <Button
-      href="/#order-inquiry"
-      variant="cta"
-      size="lg"
-    >
-      Обсудить задачу
-    </Button>
-  </div>
 </Section>
 
 <style>
@@ -58,12 +48,5 @@ import OrderingStepCard from "./OrderingStepCard.astro";
   /* Keep the process introduction distinct from the card details. */
   .ordering-process :global(.ordering-introduction .section-subtitle) {
     margin-bottom: 0;
-  }
-
-  /* Keep the inquiry action aligned with the section's reading container. */
-  .ordering-action {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--site-section-action-space);
   }
 </style>

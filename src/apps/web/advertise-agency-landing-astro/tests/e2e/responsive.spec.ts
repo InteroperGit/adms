@@ -155,7 +155,7 @@ for (const route of routes) {
             width === viewportWidths.largeDesktop ? 3 : 1,
           );
 
-          const action = page.locator("#projects .projects-catalog-link");
+          const action = page.locator("#projects .site-section-action");
           const button = action.locator('a[href="/projects/"]');
           const [actionBounds, buttonBounds] = await Promise.all([
             action.boundingBox(),
@@ -205,10 +205,10 @@ test("homepage keeps configured surfaces and shared action spacing", async ({
   await page.goto("/");
 
   const actionSelectors = [
-    "#projects .projects-catalog-link",
-    "#ordering-process .ordering-action",
-    "#production-and-guarantees .production-action",
-    "#faq .faq-inquiry",
+    "#projects .site-section-action",
+    "#ordering-process .site-section-action",
+    "#production-and-guarantees .site-section-action",
+    "#faq .site-section-action",
   ];
   const actionMargins = [];
   for (const selector of actionSelectors) {

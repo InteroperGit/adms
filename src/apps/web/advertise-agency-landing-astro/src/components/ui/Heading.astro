@@ -9,3 +9,10 @@ const parts = Astro.props.text.split(/(<b>[^<>]*<\/b>)/);
 {parts.map((part) =>
   part.startsWith("<b>") ? <span>{part.slice(3, -4)}</span> : part,
 )}
+
+<style>
+  /* Highlight the phrases marked in the authored heading. */
+  span {
+    color: var(--site-display-accent);
+  }
+</style>

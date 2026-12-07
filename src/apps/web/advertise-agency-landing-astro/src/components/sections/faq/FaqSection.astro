@@ -1,7 +1,6 @@
 ---
 // Compose the homepage FAQ with its editorial context and inquiry link.
 import Section from "@/components/ui/Section.astro";
-import Button from "@/components/ui/Button.astro";
 import Faq from "@/components/features/faq/Faq.astro";
 import { faq } from "@/content/sections/faq";
 import { siteMode } from "@/content/siteMode";
@@ -12,23 +11,12 @@ import { siteMode } from "@/content/siteMode";
     id="faq"
     title={faq.heading}
     ariaLabel={faq.heading}
+    action={{ ...faq.inquiry, variant: "cta" }}
   >
     <div class="faq-content">
       {siteMode === "development" && <p class="faq-notice">{faq.demoNotice}</p>}
       <div class="faq-questions">
         <Faq items={faq.items} />
-      </div>
-      <div
-        slot="action"
-        class="faq-inquiry"
-      >
-        <Button
-          href={faq.inquiry.href}
-          variant="cta"
-          size="lg"
-        >
-          {faq.inquiry.label}
-        </Button>
       </div>
     </div>
   </Section>
@@ -52,12 +40,5 @@ import { siteMode } from "@/content/siteMode";
   /* Separate questions from the section introduction. */
   .faq-questions {
     margin-top: 2rem;
-  }
-
-  /* Center the project inquiry action below all answers. */
-  .faq-inquiry {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--site-section-action-space);
   }
 </style>

@@ -82,7 +82,7 @@ it("shows guidance and hides unapproved production evidence", async () => {
   ).not.toHaveLength(0);
   expect(body.querySelector(".production-photos")).toBeNull();
   expect(body.querySelector(".production-groups")).toBeInTheDocument();
-  expect(body.querySelector(".production-action a")).toHaveAttribute("href");
+  expect(body.querySelector(".site-section-action a")).toHaveAttribute("href");
   expect(body.querySelector(".warranty-group")).toBeNull();
   expect(body.querySelector(".maintenance-group")).toBeNull();
 });

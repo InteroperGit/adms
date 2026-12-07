@@ -71,6 +71,18 @@ it("renders a trailing action only when supplied", async () => {
   expect(body.querySelector(".site-section-action")).toBeNull();
 });
 
+it("shows a configured action and can hide it", async () => {
+  const action = { href: "/projects/", label: "All projects", variant: "cta" };
+  const visible = await render(Section, { action });
+  const link = getByRole(visible, "link", { name: "All projects" });
+  expect(link).toHaveAttribute("href", "/projects/");
+  expect(link).toHaveClass("site-button--cta", "site-button--lg");
+
+  const hidden = await render(Section, { action, showAction: false });
+  expect(hidden.querySelector(".site-section-action")).toBeNull();
+  expect(hidden.querySelector("a")).toBeNull();
+});
+
 it.each([
   ["default", "bg-base-100"],
   ["gradient", "bg-gradient-to-b"],

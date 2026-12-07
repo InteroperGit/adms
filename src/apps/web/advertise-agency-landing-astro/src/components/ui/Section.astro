@@ -2,6 +2,8 @@
 // Provide a semantic section, optional heading copy, content and action slot.
 // Background defaults to default; id/class pass through to the section.
 // Callers may customize heading presentation or opt out of standard spacing.
+import Button from "@/components/ui/Button.astro";
+import type { Props as ButtonProps } from "@/components/ui/Button.astro";
 
 // Caller-supplied data and presentation options for this component.
 export interface Props {
@@ -14,6 +16,12 @@ export interface Props {
   ariaLabel?: string;
   container?: boolean;
   bare?: boolean;
+  action?: {
+    href: string;
+    label: string;
+    variant?: ButtonProps["variant"];
+  };
+  showAction?: boolean;
 }
 
 const {
@@ -26,6 +34,8 @@ const {
   ariaLabel,
   container = true,
   bare = false,
+  action,
+  showAction = true,
   ...attributes
 } = Astro.props;
 
@@ -68,8 +78,19 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
     )}
     {/* Page content follows the optional section heading and subtitle. */}
     <slot />
-    {/* Optional actions follow section content without an empty wrapper. */}
-    <slot name="action" />
+    {/* Render a configured action after the section content. */}
+    {showAction && action && (
+      <div class="site-section-action">
+        <Button
+          href={action.href}
+          variant={action.variant}
+          size="lg"
+        >
+          {action.label}
+        </Button>
+      </div>
+    )}
+    {showAction && <slot name="action" />}
   </div>
 </section>
 
@@ -82,6 +103,7 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
 
   /* Establish the shared visual hierarchy for left-aligned section titles. */
   .section-title {
+    color: var(--site-section-heading-color);
     text-align: left;
     margin-bottom: 1rem;
     overflow-wrap: anywhere;
@@ -95,5 +117,47 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
     margin: 0 0 3rem;
     font-size: var(--site-section-subtitle-size);
     overflow-wrap: anywhere;
+  }
+
+  /* Center the section action and allow long labels to wrap. */
+  .site-section-action {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--site-section-action-space);
+  }
+
+  /* Keep the action within narrow or enlarged layouts. */
+  .site-section-action :global(.site-button) {
+    max-width: 100%;
+    white-space: normal;
+    transition:
+      background-color 100ms ease,
+      box-shadow 100ms ease;
+  }
+
+  /* Match the service card action for pointer and keyboard users. */
+  .site-section-action :global(.site-button:hover),
+  .site-section-action :global(.site-button:focus-visible) {
+    box-shadow: 0 0 1rem color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  /* Brighten each filled button using its own theme surface. */
+  .site-section-action :global(.site-button--cta:hover),
+  .site-section-action :global(.site-button--cta:focus-visible) {
+    background: color-mix(in srgb, var(--site-cta) 85%, white);
+  }
+
+  /* Preserve the primary variant's separate color. */
+  .site-section-action :global(.site-button--primary:hover),
+  .site-section-action :global(.site-button--primary:focus-visible) {
+    background: color-mix(in srgb, var(--color-primary) 85%, white);
+    filter: none;
+  }
+
+  /* Avoid animation when the visitor requests reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .site-section-action :global(.site-button) {
+      transition: none;
+    }
   }
 </style>
