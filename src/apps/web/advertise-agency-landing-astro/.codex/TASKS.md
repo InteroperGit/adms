@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-12-06
+Updated: 2026-12-07
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -19,6 +19,8 @@ verification.
 - [373 - Перевести импорты Vitest и Playwright на алиасы](../docs/codex/tasks/backlog/373-use-test-import-aliases.md)
 
 ## Recent completed work
+
+- [374 - Extract the services card matrix into a component](../docs/codex/tasks/fixed/2026/12/07/374-services-card-grid-matrix.md): services matrix extracted, row heights configurable, and focused checks passed.
 
 - [371 - Упростить алиасы контента](../docs/codex/tasks/fixed/2026/12/06/371-simplify-content-aliases.md): завершена по запросу; исправления проверены целевыми тестами, полный прогон не повторялся.
 

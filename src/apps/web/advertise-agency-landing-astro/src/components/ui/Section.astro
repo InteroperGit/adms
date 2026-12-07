@@ -80,19 +80,19 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
     scroll-margin-top: var(--site-header-clearance, 5rem);
   }
 
-  /* Establish the shared visual hierarchy for section titles. */
+  /* Establish the shared visual hierarchy for left-aligned section titles. */
   .section-title {
-    text-align: center;
+    text-align: left;
     margin-bottom: 1rem;
     overflow-wrap: anywhere;
   }
 
-  /* Keep supporting section copy readable and centered. */
+  /* Keep supporting section copy readable and aligned with the title. */
   .section-subtitle {
     color: var(--site-muted);
-    text-align: center;
+    text-align: left;
     max-width: 60ch;
-    margin: 0 auto 3rem;
+    margin: 0 0 3rem;
     font-size: var(--site-section-subtitle-size);
     overflow-wrap: anywhere;
   }

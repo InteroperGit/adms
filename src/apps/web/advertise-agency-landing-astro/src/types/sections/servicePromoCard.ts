@@ -10,6 +10,7 @@ export interface ServicePromoCardContent {
   width?: 1 | 2 | 3;
   height?: 1 | 2 | 3;
   titleSize?: CardTitleSize;
+  cardStyle?: "text" | "link";
   href?: string;
   description: string;
   actionLabel?: string;

@@ -36,6 +36,15 @@ it("places a named section heading and subtitle before its slot", async () => {
   ).toHaveTextContent("Details");
 });
 
+it("left-aligns the shared heading and subtitle", async () => {
+  const body = await render(Section, {
+    title: "Services",
+    subtitle: "Our work",
+  });
+  const header = body.querySelector("header");
+  expect(header).not.toHaveAttribute("data-heading-align");
+});
+
 it("renders a trailing action only when supplied", async () => {
   const body = await render(
     Section,

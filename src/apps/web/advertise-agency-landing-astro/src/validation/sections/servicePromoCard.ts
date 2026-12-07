@@ -14,6 +14,7 @@ export const servicePromoCardSchema = z
     width: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     height: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     titleSize: z.enum(["small", "medium", "large"]).optional(),
+    cardStyle: z.enum(["text", "link"]).optional(),
     href: z.union([mediaSource, z.string().trim().length(0)]).optional(),
     description: text,
     actionLabel: z.string().optional(),

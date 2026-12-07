@@ -26,6 +26,7 @@ const { cards, columns } = Astro.props;
           title={card.title}
           headingLevel={2}
           titleSize={card.titleSize}
+          cardStyle={card.cardStyle}
           href={card.href?.trim() || undefined}
           description={card.description}
           variant={card.variant}

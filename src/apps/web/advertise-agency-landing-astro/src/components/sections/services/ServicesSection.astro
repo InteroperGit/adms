@@ -1,14 +1,11 @@
 ---
-// Render the service catalog only when at least one item is available.
-// Optional items default to the validated service collection.
-
-import ServiceCard from "@/components/features/services/cards/ServiceCard.astro";
+// Render the responsive, content-driven service promotion grid.
+import ServicesCardGrid from "@/components/sections/services/ServicesCardGrid.astro";
 import Section from "@/components/ui/Section.astro";
 import Button from "@/components/ui/Button.astro";
 import { services } from "@/content/catalog/services";
 import type { Service } from "@/types/catalog/services";
 
-// Caller-supplied data and presentation options for this component.
 export interface Props {
   items?: Service[];
 }
@@ -25,51 +22,40 @@ const { items = services.items } = Astro.props;
     background="none"
     class="services"
   >
-    {/*
-        Cards share the catalog order without client-side rendering.
-      */}
-    <div class="services-grid">
-      {items.map((service) => (
-        <ServiceCard service={service} />
-      ))}
-    </div>
+    <ServicesCardGrid
+      items={items}
+      presentation={services.presentation}
+    />
     <div
       slot="action"
       class="services-action"
     >
       <Button
-        href="/#order-inquiry"
+        href="/services"
         variant="cta"
         size="lg"
       >
-        Заказать услугу
+        {services.actionLabel}
       </Button>
     </div>
   </Section>
 )}
-
 <style>
-  /* Center the service heading and copy as one readable introduction. */
+  /* Keep the introduction readable above the card matrix. */
   .services :global(.services-introduction) {
     max-width: 60ch;
-    margin: 0 auto 2.5rem;
-    text-align: center;
-    overflow-wrap: anywhere;
+    margin: 0 0 2.5rem;
   }
 
-  /* Keep service cards close to the shared subtitle. */
-  .services :global(.services-introduction .section-subtitle) {
-    margin-bottom: 1rem;
+  /* Match the services heading to the larger page-level heading scale. */
+  .services :global(.services-introduction .section-title) {
+    font-family: var(--site-h1-font-family);
+    font-size: var(--site-h1-size);
+    font-weight: var(--site-h1-weight);
+    line-height: var(--site-h1-leading);
   }
 
-  /* Keep each service fully readable in a narrow single-column layout. */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    align-items: stretch;
-    gap: clamp(1.5rem, 3vw, 2rem);
-  }
-
+  /* Center the section-level catalog action below the matrix. */
   .services-action {
     display: flex;
     justify-content: center;

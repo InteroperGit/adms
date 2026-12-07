@@ -4,7 +4,11 @@ import type * as Domain from "@/types/catalog/services";
 export const value = {
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
+  actionLabel: "TEST_ACTIONLABEL",
   copyApproved: false,
+  presentation: {
+    sample: { width: 1, height: 1, variant: "neutral" },
+  },
   items: [
     {
       id: "sample",

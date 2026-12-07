@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { getByRole } from "@testing-library/dom";
 import Component from "@/components/sections/services/ServicesSection.astro";
 import { services } from "@/content/catalog/services";
 import { render } from "@tests/helpers/render";
@@ -8,30 +7,31 @@ import { render } from "@tests/helpers/render";
 it("renders the visible service collection in source order", async () => {
   const body = await render(Component, {
     items: [
-      { id: "one", name: "First service", description: "First", href: "/one/" },
       {
-        id: "two",
+        id: "vyveski",
+        name: "First service",
+        description: "First",
+        href: "/services/vyveski/",
+      },
+      {
+        id: "neon",
         name: "Second service",
         description: "Second",
-        href: "/two/",
+        href: "/services/neon/",
       },
     ],
   });
-  expect(Component).toBeDefined();
-  expect(getByRole(body, "heading", { level: 2 })).toBeInTheDocument();
-  expect(body.querySelectorAll(".catalog-card")).toHaveLength(2);
-  expect(body.querySelector(".services-demo")).toBeNull();
-  expect(getByRole(body, "link", { name: "Заказать услугу" })).toHaveAttribute(
+  expect(body.querySelector(".services-action a")).toHaveAttribute(
     "href",
-    "/#order-inquiry",
+    "/services",
   );
-  expect(body.querySelectorAll(".catalog-title a")[0]).toHaveAttribute(
+  expect(body.querySelectorAll(".card .action")[0]).toHaveAttribute(
     "href",
-    "/one/",
+    "/services/vyveski/",
   );
-  expect(body.querySelectorAll(".catalog-title a")[1]).toHaveAttribute(
+  expect(body.querySelectorAll(".card .action")[1]).toHaveAttribute(
     "href",
-    "/two/",
+    "/services/neon/",
   );
 });
 
@@ -43,9 +43,7 @@ it("omits the section when the supplied collection is empty", async () => {
 it("renders default services regardless of approval in live mode", async () => {
   const body = await render(Component, {});
 
-  expect(body.querySelectorAll(".catalog-card")).toHaveLength(
-    services.items.length,
-  );
+  expect(body.querySelectorAll(".card")).toHaveLength(services.items.length);
   expect(body.querySelector(".services-demo")).toBeNull();
   expect(body.querySelector("#services")).toBeInTheDocument();
 });

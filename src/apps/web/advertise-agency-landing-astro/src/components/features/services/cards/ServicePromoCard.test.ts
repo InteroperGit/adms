@@ -79,3 +79,19 @@ it("renders a card link alongside independent actions", async () => {
     "/details",
   );
 });
+
+it("does not link the text card surface even when href is supplied", async () => {
+  const body = await render(ServicePromoCard, {
+    title: "Service",
+    description: "Description",
+    variant: "neutral",
+    cardStyle: "text",
+    href: "/service/",
+    action: { label: "Details", href: "/details/" },
+  });
+  expect(queryByRole(body, "link", { name: "Service" })).toBeNull();
+  expect(getByRole(body, "link", { name: "Details" })).toHaveAttribute(
+    "href",
+    "/details/",
+  );
+});

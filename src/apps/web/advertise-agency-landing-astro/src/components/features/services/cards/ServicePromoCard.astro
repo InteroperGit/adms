@@ -8,11 +8,13 @@ export interface Props {
   headingLevel?: 2 | 3 | 4;
   titleSize?: CardTitleSize;
   href?: string;
+  cardStyle?: "text" | "link";
   description: string;
   variant: "dark" | "light" | "accent" | "neutral";
   image?: string;
   tags?: { label: string; href?: string }[];
   action?: { label: string; href: string };
+  actionStyle?: "filled" | "text";
   glow?: boolean;
 }
 
@@ -21,18 +23,20 @@ const {
   headingLevel = 3,
   titleSize = "medium",
   href,
+  cardStyle = "link",
   description,
   variant,
   image,
   tags = [],
   action,
+  actionStyle = "text",
   glow = false,
 } = Astro.props;
 ---
 
 {/* The surface is deliberately not itself a link. */}
 <article class:list={["card", `card--${variant}`, { "card--glow": glow }]}>
-  {href?.trim() && (
+  {cardStyle === "link" && href?.trim() && (
     <a
       class="card-link"
       href={href}
@@ -79,7 +83,7 @@ const {
     )}
     {action && (
       <a
-        class="action"
+        class:list={["action", { "action--filled": actionStyle === "filled" }]}
         href={action.href}
       >
         {action.label}
@@ -102,7 +106,9 @@ const {
     border-radius: var(--site-radius);
     background: var(--card-background);
     color: var(--card-foreground);
-    transition: background-color 180ms ease;
+    transition:
+      background-color 100ms ease,
+      box-shadow 100ms ease;
   }
 
   /* Map the four surfaces to paired theme colors. */
@@ -139,6 +145,11 @@ const {
     object-fit: contain;
     object-position: top right;
     pointer-events: none;
+  }
+
+  /* Let the taller B mark follow the requested three-quarter card height. */
+  .decoration[src$="/b.svg"] {
+    height: 75%;
   }
 
   /* Place content above decorative artwork. */
@@ -221,6 +232,12 @@ const {
     text-decoration: none;
   }
 
+  .action--filled {
+    background: var(--site-cta);
+    color: var(--site-cta-content);
+    border-color: var(--site-cta);
+  }
+
   /* Tags have a pill shape. */
   .tag {
     border-radius: 999px;
@@ -231,12 +248,30 @@ const {
     margin-top: 1rem;
     border-radius: var(--site-button-radius);
     font-weight: 600;
+    transition:
+      background-color 100ms ease,
+      box-shadow 100ms ease;
+  }
+
+  /* Give each action its own hover and keyboard feedback. */
+  .action:hover,
+  .action:focus-visible {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: 0 0 1rem color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  /* Brighten the filled surface while retaining its foreground color. */
+  .action--filled:hover,
+  .action--filled:focus-visible {
+    background: color-mix(in srgb, var(--site-cta) 85%, white);
   }
 
   /* Match pointer and keyboard feedback while preserving contrast. */
   .card:hover,
   .card:focus-within {
     background: color-mix(in srgb, var(--card-background) 94%, white);
+    box-shadow: 0 0 1.25rem
+      color-mix(in srgb, var(--card-background) 45%, transparent);
   }
 
   /* Reinforce the heading when any card action is active. */
@@ -255,7 +290,8 @@ const {
   /* Honor the reduced-motion preference. */
   @media (prefers-reduced-motion: reduce) {
     .card,
-    .title {
+    .title,
+    .action {
       transition: none;
     }
   }

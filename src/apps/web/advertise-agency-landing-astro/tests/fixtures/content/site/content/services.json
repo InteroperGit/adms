@@ -2,5 +2,43 @@
   "demoNotice": "TEST_DEMONOTICE",
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
-  "copyApproved": false
+  "actionLabel": "TEST_ACTIONLABEL",
+  "copyApproved": false,
+  "presentation": {
+    "vyveski": {
+      "width": 2,
+      "height": 1,
+      "variant": "dark",
+      "titleSize": "large",
+      "cardStyle": "text"
+    },
+    "neon": {
+      "width": 1,
+      "height": 1,
+      "variant": "accent",
+      "titleSize": "small",
+      "cardStyle": "text"
+    },
+    "svetovye-bukvy": {
+      "width": 1,
+      "height": 1,
+      "variant": "light",
+      "titleSize": "small",
+      "cardStyle": "text"
+    },
+    "obyomnye-konstruktsii": {
+      "width": 1,
+      "height": 2,
+      "variant": "neutral",
+      "titleSize": "small",
+      "cardStyle": "text"
+    },
+    "montazh": {
+      "width": 1,
+      "height": 2,
+      "variant": "neutral",
+      "titleSize": "small",
+      "cardStyle": "text"
+    }
+  }
 }

@@ -1,0 +1,41 @@
+﻿---
+// List validated service links at the public services route.
+import Layout from "@/layouts/Layout.astro";
+import Section from "@/components/ui/Section.astro";
+import { services, visibleServices } from "@/content/catalog/services";
+---
+
+<Layout title={services.heading}>
+  <Section
+    id="services-index"
+    title={services.heading}
+    subtitle={services.introduction}
+  >
+    <ul class="service-links">
+      {visibleServices.map(
+        (service) =>
+          service.href && (
+            <li>
+              <a href={service.href}>{service.name}</a>
+            </li>
+          ),
+      )}
+    </ul>
+  </Section>
+</Layout>
+<style>
+  .service-links {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .service-links a {
+    display: block;
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+</style>

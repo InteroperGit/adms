@@ -13,6 +13,7 @@
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "medium",
+      "cardStyle": "text",
       "href": "/#order-inquiry",
       "variant": "dark",
       "height": 2
@@ -21,6 +22,7 @@
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "small",
+      "cardStyle": "text",
       "href": "/#order-inquiry",
       "variant": "light"
     },
@@ -28,6 +30,7 @@
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "large",
+      "cardStyle": "text",
       "href": "/#order-inquiry",
       "variant": "accent",
       "glow": true

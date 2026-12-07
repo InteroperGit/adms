@@ -1,0 +1,117 @@
+---
+// Render the content-driven service card matrix with responsive geometry.
+import ServicePromoCard from "@/components/features/services/cards/ServicePromoCard.astro";
+import type { Service, ServicePresentation } from "@/types/catalog/services";
+
+interface Props {
+  items: Service[];
+  presentation: Record<string, ServicePresentation>;
+}
+
+const { items, presentation } = Astro.props;
+---
+
+<div class="services-grid-container">
+  <div class="services-grid">
+    {items.map((service) => {
+      const layout = presentation[service.id];
+      if (!layout) {
+        throw new Error(`Missing service presentation: ${service.id}`);
+      }
+
+      return (
+        <div
+          class:list={[
+            "service-grid-item",
+            `service-card--w${layout.width}`,
+            `service-card--h${layout.height}`,
+          ]}
+        >
+          <ServicePromoCard
+            title={service.name}
+            titleSize={layout.titleSize ?? "small"}
+            cardStyle={layout.cardStyle}
+            description={service.description}
+            href={service.href}
+            variant={layout.variant}
+            image={layout.image}
+            actionStyle={layout.action}
+            action={
+              service.href
+                ? { label: "Подробнее", href: service.href }
+                : undefined
+            }
+          />
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  /* Establish a query container so square cells follow the matrix width. */
+  .services-grid-container {
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  /* Keep source order and one column on narrow screens. */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Equal mobile tracks give cards a stable, readable touch layout. */
+  .service-grid-item {
+    min-width: 0;
+    min-height: 18rem;
+  }
+
+  /* Use four square cells per row for the desktop presentation matrix. */
+  @media (--viewport-desktop) {
+    .services-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      --service-row-height: max(calc((100cqi - 3rem) / 4), 18rem);
+      --service-row-1-height: var(--service-row-height);
+      --service-row-2-height: var(--service-row-height);
+      --service-row-3-height: calc(var(--service-row-height) / 1.5);
+      grid-template-rows:
+        var(--service-row-1-height)
+        var(--service-row-2-height)
+        var(--service-row-3-height);
+      grid-auto-rows: var(--service-row-3-height);
+    }
+
+    .service-grid-item {
+      min-height: 0;
+      grid-column: span var(--service-width);
+      grid-row: span var(--service-height);
+    }
+
+    /* Let every card follow its row track, including the shorter final row. */
+    .service-grid-item :global(.card) {
+      min-height: 0;
+    }
+
+    /* Convert validated presentation dimensions into grid spans. */
+    .service-card--w1 {
+      --service-width: 1;
+    }
+    .service-card--w2 {
+      --service-width: 2;
+    }
+    .service-card--w3 {
+      --service-width: 3;
+    }
+    .service-card--w4 {
+      --service-width: 4;
+    }
+    .service-card--h1 {
+      --service-height: 1;
+    }
+    .service-card--h2 {
+      --service-height: 2;
+    }
+  }
+</style>

@@ -5,7 +5,7 @@ import type {
   CatalogImage,
 } from "@/types/catalog/catalogImage";
 import type { Service, ServicesContent } from "@/types/catalog/services";
-import { text, uniqueValues } from "@/validation/core/shared";
+import { mediaSource, text, uniqueValues } from "@/validation/core/shared";
 import {
   serviceArticleSchema,
   serviceArticleSourceSchema,
@@ -122,7 +122,27 @@ function createCatalogSchema<
       demoNotice: text,
       heading: text,
       introduction: text,
+      actionLabel: text,
       copyApproved: z.boolean(),
+      presentation: z.record(
+        z.string(),
+        z
+          .object({
+            width: z.union([
+              z.literal(1),
+              z.literal(2),
+              z.literal(3),
+              z.literal(4),
+            ]),
+            height: z.union([z.literal(1), z.literal(2)]),
+            variant: z.enum(["dark", "light", "accent", "neutral"]),
+            titleSize: z.enum(["small", "medium", "large"]).optional(),
+            cardStyle: z.enum(["text", "link"]).optional(),
+            action: z.literal("filled").optional(),
+            image: mediaSource.optional(),
+          })
+          .strict(),
+      ),
       items: z.array(itemSchema).superRefine((items, context) => {
         uniqueValues(items, (item) => item.id, context, "id");
         items.forEach((item, index) => {
@@ -138,6 +158,15 @@ function createCatalogSchema<
     })
     .strict()
     .superRefine((content, context) => {
+      content.items.forEach((item) => {
+        if (!content.presentation[item.id]) {
+          context.addIssue({
+            code: "custom",
+            path: ["presentation", item.id],
+            message: "Every service requires presentation settings",
+          });
+        }
+      });
       if (mode !== "development") {
         return;
       }

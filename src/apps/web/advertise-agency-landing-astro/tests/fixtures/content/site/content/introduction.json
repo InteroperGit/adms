@@ -14,6 +14,7 @@
       "description": "TEST_DESCRIPTION",
       "image": "/icons/services/letter-a.svg",
       "titleSize": "medium",
+      "cardStyle": "text",
       "href": "/#order-inquiry",
       "variant": "dark",
       "height": 2
@@ -23,6 +24,7 @@
       "description": "TEST_DESCRIPTION",
       "image": "/icons/services/approved.svg",
       "titleSize": "small",
+      "cardStyle": "text",
       "href": "/#order-inquiry",
       "variant": "light"
     },
@@ -30,6 +32,7 @@
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "large",
+      "cardStyle": "text",
       "href": "/#order-inquiry",
       "variant": "accent",
       "glow": true
