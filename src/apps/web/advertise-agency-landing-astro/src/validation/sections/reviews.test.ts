@@ -3,7 +3,21 @@
 import { expect, it } from "vitest";
 import reviewsFixture from "@site-data/contracts/reviews.json";
 import { expectContentContract } from "@tests/helpers/contentContract";
-import { reviewsSchema } from "@/validation/sections/reviews";
+import {
+  reviewsContentSchema,
+  reviewsSchema,
+} from "@/validation/sections/reviews";
+import sectionFixture from "@site-data/site/content/reviews.json";
+
+it("validates the review action and rejects unsafe destinations", () => {
+  expect(reviewsContentSchema.safeParse(sectionFixture).success).toBe(true);
+  expect(
+    reviewsContentSchema.safeParse({
+      ...sectionFixture,
+      action: { ...sectionFixture.action, href: "javascript:alert(1)" },
+    }).success,
+  ).toBe(false);
+});
 
 it("enforces the reviews root contract", () => {
   expectContentContract(reviewsSchema, reviewsFixture);

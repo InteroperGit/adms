@@ -1,3 +1,4 @@
+import type { Action } from "@/types/common/action";
 import type { CatalogImage } from "./catalogImage";
 
 /** Numeric ruble amounts keep formatting separate from editable copy. */
@@ -37,14 +38,13 @@ export interface PricingExample {
 }
 
 export interface PricingContent {
-  demoNotice: string;
-  demoPriceLabel: string;
+  demo: { notice: string; priceLabel: string };
   heading: string;
   introduction: string;
   copyApproved: boolean;
   approvalSource: string | null;
   costFactors: { heading: string; items: string[] };
   estimateGuidance: { heading: string; text: string; actionLabel: string };
-  inquiry: { href: string; label: string };
+  inquiry: Action;
   items: PricingExample[];
 }

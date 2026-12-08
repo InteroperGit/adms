@@ -3,7 +3,8 @@
 // Background defaults to default; id/class pass through to the section.
 // Callers may customize heading presentation or opt out of standard spacing.
 import Button from "@/components/ui/Button.astro";
-import type { Props as ButtonProps } from "@/components/ui/Button.astro";
+import type { SectionAction } from "@/types/common/sectionAction";
+import type { SectionBackground } from "@/types/common/sectionBackground";
 
 // Caller-supplied data and presentation options for this component.
 export interface Props {
@@ -11,18 +12,12 @@ export interface Props {
   title?: string;
   subtitle?: string;
   headingClass?: string;
-  background?: "default" | "gradient" | "dark" | "none";
+  background?: SectionBackground;
   class?: string;
   ariaLabel?: string;
   container?: boolean;
   bare?: boolean;
-  action?: {
-    href: string;
-    label: string;
-    variant?: ButtonProps["variant"];
-    target?: "_blank";
-    newTabNotice?: string;
-  };
+  action?: SectionAction;
   showAction?: boolean;
 }
 

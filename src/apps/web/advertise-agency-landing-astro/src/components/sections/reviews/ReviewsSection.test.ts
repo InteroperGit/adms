@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "@/components/sections/reviews/ReviewsSection.astro";
 import { render } from "@tests/helpers/render";
+import { reviewsSection } from "@/content/sections/reviews";
 
 const widget = vi.hoisted(() => ({ enabled: false }));
 
@@ -42,6 +43,9 @@ it("renders the configured provider and section heading", async () => {
     "target",
     "_blank",
   );
+  expect(body.querySelector(".site-section-action a")).toHaveTextContent(
+    reviewsSection.action.label,
+  );
 });
 
 it("uses the configured provider when enabled", async () => {
@@ -53,9 +57,10 @@ it("uses the configured provider when enabled", async () => {
     body.querySelector(".yandex-reviews-frame")?.getAttribute("src"),
   ).toMatch(/maps-reviews-widget\/\d+\?comments$/);
   expect(body.querySelector(".yandex-reviews-placeholder")).toBeNull();
-  expect(
-    body.querySelector(".site-section-action a")?.getAttribute("href"),
-  ).toMatch(/^https:\/\//);
+  expect(body.querySelector(".site-section-action a")).toHaveAttribute(
+    "href",
+    reviewsSection.action.href,
+  );
   expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "rel",
     "noopener noreferrer",

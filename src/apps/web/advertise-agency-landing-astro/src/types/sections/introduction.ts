@@ -1,3 +1,4 @@
+import type { Action } from "@/types/common/action";
 import type {
   CardGridColumns,
   ServicePromoCardContent,
@@ -8,8 +9,8 @@ export interface IntroductionContent {
   summary: string;
   location: string;
   copyApproved: boolean;
-  action: { label: string; href: "/#order-inquiry" };
-  servicesAction: { href: string; label: string };
+  action: Action;
+  servicesAction: Action;
   cardColumns: CardGridColumns;
   cards: ServicePromoCardContent[];
 }

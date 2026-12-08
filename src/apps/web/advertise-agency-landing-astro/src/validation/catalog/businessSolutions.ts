@@ -1,3 +1,4 @@
+import { safeLink } from "@/validation/core/shared";
 import { z } from "astro/zod";
 import type { BusinessSolutionsContent } from "@/types/catalog/businessSolutions";
 import { mediaSource, text, uniqueValues } from "@/validation/core/shared";
@@ -69,7 +70,7 @@ const item = z
     inquiry: z
       .object({
         label: text,
-        href: z.literal("/#order-inquiry"),
+        href: safeLink,
       })
       .strict(),
     carousel: carouselContentSchema

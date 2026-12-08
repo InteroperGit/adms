@@ -9,7 +9,7 @@ export const formattedText = text.refine(
 );
 
 export const id = z.number().int().positive();
-export function isSafeMediaUrl(value: string): boolean {
+export function isSafeUrl(value: string): boolean {
   if (
     value !== value.trim() ||
     [...value].some((character) => {
@@ -38,8 +38,13 @@ export function isSafeMediaUrl(value: string): boolean {
 }
 
 export const mediaSource = text.refine(
-  isSafeMediaUrl,
+  isSafeUrl,
   "Must be a safe HTTP(S) URL or a root-relative asset path",
+);
+
+export const safeLink = text.refine(
+  isSafeUrl,
+  "Must be a safe HTTP(S) URL or a root-relative path",
 );
 
 export const date = text.regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {

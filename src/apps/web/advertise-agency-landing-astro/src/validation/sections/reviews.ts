@@ -1,5 +1,6 @@
+import { safeLink } from "@/validation/core/shared";
 import { z } from "astro/zod";
-import type { Review } from "@/types/sections/review";
+import type { Review, ReviewsContent } from "@/types/sections/review";
 import { text, id, mediaSource, uniqueIds } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 
@@ -23,6 +24,7 @@ export const reviewsContentSchema = z
   .object({
     title: z.string(),
     subtitle: z.string(),
+    action: z.object({ label: text, href: safeLink }).strict(),
   })
   .strict();
 
@@ -31,4 +33,7 @@ export type ReviewSchemaContract = AssertContract<
 >;
 export type ReviewsSchemaContract = AssertContract<
   SameContract<z.output<typeof reviewsSchema>, Review[]>
+>;
+export type ReviewsContentSchemaContract = AssertContract<
+  SameContract<z.output<typeof reviewsContentSchema>, ReviewsContent>
 >;

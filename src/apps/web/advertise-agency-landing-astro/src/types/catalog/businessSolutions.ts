@@ -1,4 +1,5 @@
 import type { CarouselContent } from "@/types/media/imageCarousel";
+import type { Action } from "@/types/common/action";
 
 /** Reusable solution copy and optional evidence for business types. */
 export interface BusinessSolutionMedia {
@@ -29,10 +30,7 @@ export interface BusinessSolutionItem {
     title: string;
     text: string[];
   };
-  inquiry: {
-    label: string;
-    href: "/#order-inquiry";
-  };
+  inquiry: Action;
   carousel: BusinessSolutionCarousel;
   attribution: BusinessSolutionAttribution;
 }

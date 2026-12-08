@@ -3,18 +3,17 @@
 import Section from "@/components/ui/Section.astro";
 import Faq from "@/components/features/faq/Faq.astro";
 import { faq } from "@/content/sections/faq";
-import { siteMode } from "@/content/siteMode";
 ---
 
 {faq.items.length > 0 && (
   <Section
     id="faq"
     title={faq.heading}
+    subtitle={faq.subtitle}
     ariaLabel={faq.heading}
     action={faq.inquiry}
   >
     <div class="faq-content">
-      {siteMode === "development" && <p class="faq-notice">{faq.demoNotice}</p>}
       <div class="faq-questions">
         <Faq items={faq.items} />
       </div>
@@ -23,22 +22,16 @@ import { siteMode } from "@/content/siteMode";
 )}
 
 <style>
-  /* Bound the homepage notice and action to the reading measure. */
+  /* Allow long section content to wrap. */
   .faq-content {
     min-width: 0;
-    max-width: var(--site-reading-width);
-    margin-inline: auto;
     overflow-wrap: anywhere;
-  }
-
-  /* Keep preliminary-answer context readable in either theme. */
-  .faq-notice {
-    color: var(--site-muted);
-    line-height: 1.6;
   }
 
   /* Separate questions from the section introduction. */
   .faq-questions {
+    max-width: var(--site-reading-width);
+    margin-inline: auto;
     margin-top: 2rem;
   }
 </style>

@@ -1,3 +1,4 @@
+import type { Action } from "@/types/common/action";
 /** A single stage in the customer's path from inquiry to installation. */
 export interface OrderingProcessStep {
   id: string;
@@ -13,7 +14,7 @@ export interface OrderingProcessContent {
   demoNotice: string;
   heading: string;
   introduction: string;
-  action: { href: string; label: string };
+  action: Action;
   copyApproved: boolean;
   approvalSource: string | null;
   pendingInputs: string[];

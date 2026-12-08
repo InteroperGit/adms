@@ -94,9 +94,20 @@ const { items } = Astro.props;
 
   /* Content-driven answers expand without clipping text or adding motion. */
   .faq-answer {
+    background: color-mix(
+      in srgb,
+      var(--color-base-100) 94%,
+      var(--color-primary)
+    );
+    border-radius: 0 0 var(--radius-field) var(--radius-field);
     padding: clamp(1rem, 3vw, 1.5rem);
     margin: 0;
     line-height: 1.7;
+  }
+
+  /* Retain the existing answer surface in dark mode. */
+  :global(:root[data-theme="dark"]) .faq-answer {
+    background: var(--color-base-300);
   }
 
   /* Keep disclosures immediate for visitors who request reduced motion. */

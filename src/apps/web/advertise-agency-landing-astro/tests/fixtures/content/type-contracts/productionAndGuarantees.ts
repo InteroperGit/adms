@@ -110,6 +110,6 @@ export const content = {
 
 export const invalid = {
   ...content,
-  // @ts-expect-error inquiry href must retain its domain type.
-  inquiry: { label: "TEST_LABEL", href: "/wrong" },
+  // @ts-expect-error inquiry href must be a string.
+  inquiry: { label: "TEST_LABEL", href: 42 },
 } satisfies Domain.ProductionAndGuaranteesContent;

@@ -34,7 +34,7 @@ it("rejects invalid action and unknown keys", () => {
   expect(
     introductionSchema.safeParse({
       ...introductionFixture,
-      action: { label: "Go", href: "/bad" },
+      action: { label: "Go", href: "javascript:alert(1)" },
     }).success,
   ).toBe(false);
   expect(

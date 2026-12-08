@@ -2,8 +2,7 @@
 import type * as Domain from "@/types/catalog/pricing";
 
 export const value = {
-  demoNotice: "TEST_DEMONOTICE",
-  demoPriceLabel: "TEST_DEMOPRICELABEL",
+  demo: { notice: "TEST_DEMONOTICE", priceLabel: "TEST_DEMOPRICELABEL" },
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
   copyApproved: false,

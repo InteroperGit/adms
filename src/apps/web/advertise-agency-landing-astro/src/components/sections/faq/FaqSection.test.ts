@@ -4,14 +4,7 @@ import Component from "@/components/sections/faq/FaqSection.astro";
 import { render } from "@tests/helpers/render";
 
 const visibility = vi.hoisted(() => ({
-  mode: "production" as "development" | "production",
   approved: false,
-}));
-
-vi.mock("@/content/siteMode", () => ({
-  get siteMode() {
-    return visibility.mode;
-  },
 }));
 
 vi.mock("@/content/sections/faq", async (importOriginal) => {
@@ -37,7 +30,6 @@ vi.mock("@/content/sections/faq", async (importOriginal) => {
 });
 
 afterEach(() => {
-  visibility.mode = "production";
   visibility.approved = false;
 });
 
@@ -46,7 +38,6 @@ it("shows draft answers in live mode", async () => {
   expect(Component).toBeDefined();
   expect(body.querySelector("#faq")).toBeInTheDocument();
   expect(body.querySelector("details#faq-sample")).toBeInTheDocument();
-  expect(body.querySelector(".faq-notice")).toBeNull();
 });
 
 it("keeps anchors for approved and draft answers in production", async () => {
@@ -58,17 +49,11 @@ it("keeps anchors for approved and draft answers in production", async () => {
   expect(item?.querySelector("summary")).toHaveTextContent("TEST_QUESTION");
   expect(item?.querySelector(".faq-answer")).toHaveTextContent("TEST_ANSWER");
   expect(body.querySelector("#faq-sample")).toBeInTheDocument();
-  expect(body.querySelector(".faq-notice")).toBeNull();
 });
 
-it("shows draft answers and the notice in explicit demo mode", async () => {
-  visibility.mode = "development";
+it("renders the inquiry action", async () => {
   const body = await render(Component);
 
-  expect(body.querySelector("details#faq-sample")).toBeInTheDocument();
-  expect(body.querySelector(".faq-notice")).toHaveTextContent(
-    "TEST_DEMONOTICE",
-  );
   expect(body.querySelector(".site-section-action a")).toHaveClass(
     "site-button--cta",
     "site-button--lg",

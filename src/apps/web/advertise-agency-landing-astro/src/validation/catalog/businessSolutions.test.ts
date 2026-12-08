@@ -18,6 +18,14 @@ it("parses four versioned solution items and normalizes copy", () => {
   expect(value.items[0].inquiry.href).toBe("/#order-inquiry");
 });
 
+it("accepts configured inquiry links and rejects unsafe links", () => {
+  const source = structuredClone(businessSolutionsFixture);
+  source.items[0].inquiry.href = "/contacts";
+  expect(businessSolutionsSchema.safeParse(source).success).toBe(true);
+  source.items[0].inquiry.href = "javascript:alert(1)";
+  expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
+});
+
 it("requires evidence for named attribution and media", () => {
   const source = structuredClone(businessSolutionsFixture) as z.input<
     typeof businessSolutionsSchema

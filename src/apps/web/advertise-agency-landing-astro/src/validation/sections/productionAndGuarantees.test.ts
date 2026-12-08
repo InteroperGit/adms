@@ -12,6 +12,18 @@ import content from "@site-data/site/content/productionAndGuarantees.json";
 const source = productionAndGuaranteesFixture;
 const schema = productionAndGuaranteesSchema;
 
+it("validates the configured inquiry destination", () => {
+  const input = structuredClone(content);
+  input.inquiry.href = "/contacts";
+  expect(productionAndGuaranteesContentSchema.safeParse(input).success).toBe(
+    true,
+  );
+  input.inquiry.href = "javascript:alert(1)";
+  expect(productionAndGuaranteesContentSchema.safeParse(input).success).toBe(
+    false,
+  );
+});
+
 it("accepts each guarantee icon and rejects unsupported paths", () => {
   const names = [
     "agreement-details",

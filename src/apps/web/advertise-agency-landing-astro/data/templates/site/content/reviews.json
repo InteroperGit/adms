@@ -1,4 +1,8 @@
 {
   "subtitle": "Что говорят о нас наши партнёры и клиенты",
-  "title": "Отзывы клиентов"
+  "title": "Отзывы клиентов",
+  "action": {
+    "label": "Еще отзывы",
+    "href": "https://yandex.ru/maps/org/1/reviews/"
+  }
 }

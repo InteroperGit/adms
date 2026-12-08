@@ -62,11 +62,17 @@ it.each([
   expect(faqSchema.safeParse({ ...source, items: [item] }).success).toBe(false);
 });
 
-it("keeps FAQ inquiry links on the local inquiry section", () => {
+it("accepts configured links and rejects unsafe inquiry links", () => {
   expect(
     faqSchema.safeParse({
       ...faqFixture,
-      inquiry: { ...faqFixture.inquiry, href: "https://example.invalid/" },
+      inquiry: { ...faqFixture.inquiry, href: "/contacts" },
+    }).success,
+  ).toBe(true);
+  expect(
+    faqSchema.safeParse({
+      ...faqFixture,
+      inquiry: { ...faqFixture.inquiry, href: "javascript:alert(1)" },
     }).success,
   ).toBe(false);
 });

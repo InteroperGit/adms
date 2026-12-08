@@ -23,6 +23,16 @@ it("enforces the pricing root contract", () => {
   );
 });
 
+it("requires complete demo copy and rejects unknown demo fields", () => {
+  for (const demo of [
+    { ...source.demo, notice: "" },
+    { ...source.demo, priceLabel: "" },
+    { ...source.demo, extra: true },
+  ]) {
+    expect(pricingSchema.safeParse({ ...source, demo }).success).toBe(false);
+  }
+});
+
 it("requires a nonempty estimate action label", () => {
   expect(
     pricingSchema.safeParse({

@@ -1,3 +1,5 @@
+import type { Action } from "@/types/common/action";
+
 export interface AboutContent {
   introduction?: {
     heading: string;
@@ -5,8 +7,8 @@ export interface AboutContent {
     materialsLabel: string;
     materials: string[];
     actions: {
-      contacts: { href: string; label: string };
-      projects: { href: string; label: string };
+      contacts: Action;
+      projects: Action;
     };
   };
   processSteps: { title: string; description: string }[];

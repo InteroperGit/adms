@@ -1,3 +1,4 @@
+import type { Action } from "@/types/common/action";
 /** Reusable answers remain drafts until the agency confirms their terms. */
 export type FaqApproval =
   | { state: "draft"; source: string | null; approvedBy: string | null }
@@ -13,7 +14,8 @@ export interface FaqItem {
 export interface FaqContent {
   demoNotice: string;
   heading: string;
-  inquiry: { label: string; href: "/#order-inquiry" };
+  subtitle: string;
+  inquiry: Action;
   approval: FaqApproval;
   items: FaqItem[];
 }

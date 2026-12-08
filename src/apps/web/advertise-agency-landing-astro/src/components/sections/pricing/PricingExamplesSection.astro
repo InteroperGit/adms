@@ -25,7 +25,7 @@ import { pricing, visiblePricingExamples } from "@/content/catalog/pricing";
         Item={PricingExample}
         items={visiblePricingExamples.map((example) => ({
           example,
-          demoPriceLabel: pricing.demoPriceLabel,
+          demoPriceLabel: pricing.demo.priceLabel,
           inquiry: pricing.inquiry,
         }))}
         label={pricing.heading}

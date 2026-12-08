@@ -1,3 +1,4 @@
+import { safeLink } from "@/validation/core/shared";
 import { z } from "astro/zod";
 import type { FaqApproval, FaqContent, FaqItem } from "@/types/sections/faq";
 import { text, uniqueValues } from "@/validation/core/shared";
@@ -55,9 +56,8 @@ export const faqSchema = z
   .object({
     demoNotice: text,
     heading: text,
-    inquiry: z
-      .object({ label: text, href: z.literal("/#order-inquiry") })
-      .strict(),
+    subtitle: text,
+    inquiry: z.object({ label: text, href: safeLink }).strict(),
     approval,
     items: z
       .array(item)

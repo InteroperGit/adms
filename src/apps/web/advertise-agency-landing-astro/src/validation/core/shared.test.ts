@@ -5,6 +5,7 @@ import { z } from "astro/zod";
 import {
   id,
   mediaSource,
+  safeLink,
   text,
   uniqueIds,
   uniqueValues,
@@ -23,6 +24,17 @@ describe("text and id schemas", () => {
   it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
     "rejects invalid ID: %s",
     (value) => expect(id.safeParse(value).success).toBe(false),
+  );
+});
+
+describe("safeLink", () => {
+  it.each(["/#order-inquiry", "/contacts", "https://example.test/"])(
+    "accepts a navigation destination: %s",
+    (value) => expect(safeLink.safeParse(value).success).toBe(true),
+  );
+  it.each(["javascript:alert(1)", "//example.test", "relative"])(
+    "rejects an unsafe destination: %s",
+    (value) => expect(safeLink.safeParse(value).success).toBe(false),
   );
 });
 

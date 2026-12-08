@@ -1,4 +1,5 @@
-﻿import { z } from "astro/zod";
+import { safeLink } from "@/validation/core/shared";
+import { z } from "astro/zod";
 // prettier-ignore
 import type { ProductionAndGuaranteesContent, ProductionAndGuaranteesData } from
   '@/types/sections/productionAndGuarantees';
@@ -126,7 +127,7 @@ export const productionAndGuaranteesContentSchema = z
     inquiry: z
       .object({
         label: text,
-        href: z.literal("/#order-inquiry"),
+        href: safeLink,
       })
       .strict(),
   })

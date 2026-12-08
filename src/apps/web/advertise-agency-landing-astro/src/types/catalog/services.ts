@@ -1,6 +1,7 @@
 import type { CatalogFocalPoint, CatalogImage } from "./catalogImage";
 import type { ContentBlock } from "@/types/contentBlocks";
 import type { CardTitleSize } from "@/types/sections/servicePromoCard";
+import type { Action } from "@/types/common/action";
 
 export type ServiceFocalPoint = CatalogFocalPoint;
 export type ServiceImage = CatalogImage;
@@ -27,7 +28,7 @@ export interface ServicesContent {
   demoNotice: string;
   heading: string;
   introduction: string;
-  action: { href: string; label: string };
+  action: Action;
   cardActionLabel: string;
   copyApproved: boolean;
   presentation: Record<string, ServicePresentation>;

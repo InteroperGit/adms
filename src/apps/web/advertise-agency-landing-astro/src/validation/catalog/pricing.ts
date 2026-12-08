@@ -1,12 +1,8 @@
+import { safeLink } from "@/validation/core/shared";
 import type { SiteMode } from "@/types/site/site";
 import { z } from "astro/zod";
 import type { PricingContent, PricingExample } from "@/types/catalog/pricing";
-import {
-  date,
-  mediaSource,
-  text,
-  uniqueValues,
-} from "@/validation/core/shared";
+import { date, text, uniqueValues } from "@/validation/core/shared";
 import { serviceImageSchema } from "@/validation/catalog/serviceImage";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 
@@ -129,8 +125,7 @@ export function createPricingSchema(
 ) {
   return z
     .object({
-      demoNotice: text,
-      demoPriceLabel: text,
+      demo: z.object({ notice: text, priceLabel: text }).strict(),
       heading: text,
       introduction: text,
       copyApproved: z.boolean(),
@@ -144,7 +139,7 @@ export function createPricingSchema(
       estimateGuidance: z
         .object({ heading: text, text, actionLabel: text })
         .strict(),
-      inquiry: z.object({ href: mediaSource, label: text }).strict(),
+      inquiry: z.object({ href: safeLink, label: text }).strict(),
       items: z.array(example),
     })
     .strict()

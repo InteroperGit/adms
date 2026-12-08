@@ -1,3 +1,4 @@
+import type { Action } from "@/types/common/action";
 /** Draft-safe content for production evidence, warranties and maintenance. */
 export type ProductionApproval = "draft" | "approved";
 export type ProductionGuidanceIcon =
@@ -79,7 +80,7 @@ export interface ProductionAndGuaranteesContent {
     exclusions: string;
   };
   maintenance: { title: string; customerResponsibilities: string };
-  inquiry: { label: string; href: "/#order-inquiry" };
+  inquiry: Action;
 }
 
 export interface ProductionAndGuaranteesData {

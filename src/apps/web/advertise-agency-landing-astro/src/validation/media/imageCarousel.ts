@@ -5,7 +5,7 @@ import {
   id,
   uniqueIds,
   uniqueValues,
-  isSafeMediaUrl,
+  isSafeUrl,
 } from "@/validation/core/shared";
 import type {
   CarouselItem,
@@ -18,17 +18,13 @@ export function safeCarouselUrl(
   value: string,
   allowFragment: boolean,
 ): boolean {
-  if (
-    value.startsWith("/") &&
-    !value.startsWith("//") &&
-    isSafeMediaUrl(value)
-  ) {
+  if (value.startsWith("/") && !value.startsWith("//") && isSafeUrl(value)) {
     return true;
   }
   if (allowFragment && value.startsWith("#") && value.length > 1) {
     return true;
   }
-  return isSafeMediaUrl(value);
+  return isSafeUrl(value);
 }
 
 export const carouselFocalPointSchema = z

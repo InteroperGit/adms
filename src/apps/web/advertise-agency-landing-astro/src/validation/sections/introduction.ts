@@ -1,3 +1,4 @@
+import { safeLink } from "@/validation/core/shared";
 import { z } from "astro/zod";
 import type { IntroductionContent } from "@/types/sections/introduction";
 import { formattedText, text } from "@/validation/core/shared";
@@ -13,7 +14,7 @@ export const introductionSchema = z
     action: z
       .object({
         label: text,
-        href: z.literal("/#order-inquiry"),
+        href: safeLink,
       })
       .strict(),
     servicesAction: z.object({ href: text, label: text }).strict(),

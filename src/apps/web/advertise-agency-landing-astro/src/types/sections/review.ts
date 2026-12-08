@@ -1,3 +1,5 @@
+import type { Action } from "@/types/common/action";
+
 export interface Review {
   id: number;
   name: string;
@@ -8,4 +10,9 @@ export interface Review {
   avatarAlt: string;
   avatarWidth: number;
   avatarHeight: number;
+}
+export interface ReviewsContent {
+  title: string;
+  subtitle: string;
+  action: Action;
 }
