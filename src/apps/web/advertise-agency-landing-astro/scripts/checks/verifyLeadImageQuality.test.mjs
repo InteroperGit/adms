@@ -15,6 +15,16 @@ test("accepts one lead or matching views of the same gallery image", () => {
   assert.equal(hasValidLeadImage(gallery(image("/one"), image("/one"))), true);
 });
 
+test("accepts text-only articles but requires priority for article media", () => {
+  assert.equal(hasValidLeadImage('<div class="content-blocks"></div>'), true);
+  for (const type of ["image", "image-gallery"]) {
+    const article = `<div class="content-blocks">
+      <div data-block-type="${type}">${image("/one", "auto")}</div>
+    </div>`;
+    assert.equal(hasValidLeadImage(article), false);
+  }
+});
+
 test("rejects missing, unrelated or low-priority lead images", () => {
   assert.equal(hasValidLeadImage(""), false);
   assert.equal(hasValidLeadImage(image("/one", "auto")), false);

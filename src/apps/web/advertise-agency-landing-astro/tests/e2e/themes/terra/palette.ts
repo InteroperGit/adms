@@ -11,7 +11,7 @@ export const palettes = {
     footer: "rgb(42, 24, 18)",
   },
   dark: {
-    surface: "rgb(23, 21, 20)",
+    surface: "rgb(41, 36, 33)",
     ink: "rgb(241, 236, 232)",
     muted: "rgb(168, 159, 151)",
     boundary: "rgb(138, 129, 121)",

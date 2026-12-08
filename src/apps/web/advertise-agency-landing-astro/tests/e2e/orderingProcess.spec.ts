@@ -31,7 +31,14 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
     "tabindex",
     "0",
   );
-  await expect(items.first().locator(".ordering-step-number")).toHaveText("01");
+  for (let index = 0; index < 5; index += 1) {
+    const number = items.nth(index).locator(".ordering-step-number");
+    await expect(number).toBeVisible();
+    await expect(number).toHaveAttribute(
+      "style",
+      new RegExp(`step-0${index + 1}\\.svg`),
+    );
+  }
   await expect(
     page.locator('#ordering-process a[href="/#order-inquiry"]'),
   ).toBeVisible();

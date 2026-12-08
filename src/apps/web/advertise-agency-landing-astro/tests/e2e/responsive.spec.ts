@@ -44,17 +44,21 @@ for (const [width, mode, columns] of [
       new RegExp(`^(?:[^ ]+ ){${columns - 1}}[^ ]+$`),
     );
     if (mode === "tablet") {
-      const project = await page
-        .locator("#projects .catalog-card")
-        .first()
-        .boundingBox();
-      const service = await page
-        .locator("#services .catalog-card")
-        .first()
-        .boundingBox();
-      expect(project).not.toBeNull();
-      expect(service).not.toBeNull();
-      expect(Math.abs(project!.width - service!.width)).toBeLessThan(1);
+      const grid = page.locator("#services .services-grid");
+      const cards = grid.locator(".service-grid-item .card");
+      await expect(grid).toHaveCSS("grid-template-columns", /^\S+$/);
+      await expect(cards).toHaveCount(5);
+      const gridBox = await grid.boundingBox();
+      const firstCard = await cards.nth(0).boundingBox();
+      const secondCard = await cards.nth(1).boundingBox();
+      expect(gridBox).not.toBeNull();
+      expect(firstCard).not.toBeNull();
+      expect(secondCard).not.toBeNull();
+      expect(Math.abs(firstCard!.width - gridBox!.width)).toBeLessThan(1);
+      expect(Math.abs(secondCard!.width - gridBox!.width)).toBeLessThan(1);
+      expect(secondCard!.y).toBeGreaterThanOrEqual(
+        firstCard!.y + firstCard!.height,
+      );
     }
     await expect(page.locator(".desktop-navigation")).toBeVisible({
       visible: mode !== "mobile",

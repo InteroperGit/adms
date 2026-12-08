@@ -1,5 +1,6 @@
 import { expect, test } from "@tests/e2e/fixtures";
 import { expectNoTypographyUtilityConflicts } from "@tests/e2e/support/themeTypography";
+import { palettes } from "./palette";
 
 const sizes = {
   h3: [24, 28],
@@ -42,7 +43,7 @@ const roleStyles = {
 } as const;
 
 for (const width of [390, 900, 1440]) {
-  for (const theme of ["light", "dark"]) {
+  for (const theme of ["light", "dark"] as const) {
     test(`Terra scale at ${width}px in ${theme}`, async ({
       page,
       browserName,
@@ -59,7 +60,7 @@ for (const width of [390, 900, 1440]) {
       ]);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
-        theme === "light" ? "rgb(250, 247, 244)" : "rgb(23, 21, 20)",
+        palettes[theme].surface,
       );
       for (const [level, size] of [
         [1, Math.min(80, Math.max(40, width * 0.055))],

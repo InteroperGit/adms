@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const root = new URL("..", import.meta.url);
+const root = new URL("../..", import.meta.url);
 const siteUrl = process.env.PUBLIC_SITE_URL?.trim();
 if (!siteUrl) {
   throw new Error("PUBLIC_SITE_URL is required for release verification");

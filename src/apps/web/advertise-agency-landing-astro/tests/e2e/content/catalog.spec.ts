@@ -19,10 +19,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     await card.hover();
     await expect(card).toHaveCSS("transform", /matrix\(.*-2\)$/);
     await expect(card).toHaveCSS("background-color", resting.backgroundColor);
-    await expect(card).not.toHaveCSS(
-      "border-top-color",
-      resting.borderTopColor,
-    );
+    await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
     await expect(card).not.toHaveCSS("box-shadow", resting.boxShadow);
 
     await page.mouse.move(0, 0);
@@ -31,8 +28,12 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);
     await expect(card).toHaveCSS("box-shadow", resting.boxShadow);
 
+    await page.locator("#project-catalog-search").focus();
+    await page.keyboard.press("Tab");
     await link.focus();
     await expect(link).toBeFocused();
+    await expect(link).toHaveCSS("outline-style", "solid");
+    await expect(link).toHaveCSS("outline-width", "2px");
     await expect(card).toHaveCSS("transform", resting.transform);
     await expect(card).toHaveCSS("background-color", resting.backgroundColor);
     await expect(card).toHaveCSS("border-top-color", resting.borderTopColor);

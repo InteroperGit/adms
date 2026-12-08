@@ -9,7 +9,7 @@ scripts см. в `package.json`.
 - `maintenance/cleanTemp.mjs` — показывает временные файлы для очистки;
   `--apply` применяет очистку, `--all` добавляет каталог `output/`.
 - `maintenance/cleanTemp.test.mjs` — тесты безопасной очистки временных файлов.
-- `verifyBuiltQuality.mjs` — проверяет качество HTML после сборки.
+- `checks/verifyBuiltQuality.mjs` — проверяет качество HTML после сборки.
 - `content/verifyContentBoundaries.mjs` — проверяет границы runtime-контента,
   шаблонов и исходников.
 - `content/verifyContentInvariants.mjs` — проверяет инварианты JSON в
@@ -17,7 +17,8 @@ scripts см. в `package.json`.
 - `checks/verifyCoverageThresholds.mjs` — проверяет пороги покрытия по отчёту
   Vitest.
 - `verifyExternalAssets.mjs` — проверяет доступность внешних медиа и стилей.
-- `verifyReleaseMetadata.mjs` — проверяет production URL и SEO-метаданные.
+- `checks/verifyReleaseMetadata.mjs` — проверяет production URL и
+  SEO-метаданные.
 
 ## Контент
 

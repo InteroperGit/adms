@@ -2,11 +2,13 @@ import { JSDOM } from "jsdom";
 
 // A switchable gallery has one lead image rendered in two exclusive views.
 export function hasValidLeadImage(html) {
-  const images = [
-    ...new JSDOM(html).window.document.querySelectorAll(
-      'img[fetchpriority="high"]',
-    ),
-  ];
+  const document = new JSDOM(html).window.document;
+  const images = [...document.querySelectorAll('img[fetchpriority="high"]')];
+  if (images.length === 0 && document.querySelector(".content-blocks")) {
+    return !document.querySelector(
+      '[data-block-type="image"], [data-block-type="image-gallery"]',
+    );
+  }
   if (!images.every((image) => image.getAttribute("loading") === "eager")) {
     return false;
   }

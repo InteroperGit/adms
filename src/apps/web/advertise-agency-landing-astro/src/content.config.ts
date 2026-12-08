@@ -5,21 +5,28 @@ import { pathToFileURL } from "node:url";
 import { serviceArticleMetadataSchema } from "./validation/articles/serviceArticles";
 import { projectArticleMetadataSchema } from "./validation/catalog/projects";
 import { contentPaths } from "./content/loaders/contentPaths.mjs";
+import { isolateLoaderRoot } from "./content/loaders/isolateLoaderRoot";
 
 // E2E builds load only synthetic articles, never deployment content.
 const serviceArticles = defineCollection({
-  loader: glob({
-    pattern: "**/*.mdx",
-    base: pathToFileURL(contentPaths.serviceArticles).href,
-  }),
+  loader: isolateLoaderRoot(
+    glob({
+      pattern: "**/*.mdx",
+      base: pathToFileURL(contentPaths.serviceArticles).href,
+    }),
+    contentPaths.serviceArticles,
+  ),
   schema: serviceArticleMetadataSchema,
 });
 
 const projectArticles = defineCollection({
-  loader: glob({
-    pattern: "**/*.mdx",
-    base: pathToFileURL(contentPaths.projectArticles).href,
-  }),
+  loader: isolateLoaderRoot(
+    glob({
+      pattern: "**/*.mdx",
+      base: pathToFileURL(contentPaths.projectArticles).href,
+    }),
+    contentPaths.projectArticles,
+  ),
   schema: projectArticleMetadataSchema,
 });
 
