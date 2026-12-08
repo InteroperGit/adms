@@ -41,7 +41,7 @@ const NUMBERED_SVG_COUNT = 6;
     </span>
   </div>
   <h3>{title}</h3>
-  <p>{description}</p>
+  <p class="production-card-description">{description}</p>
 </Card>
 
 <style>
@@ -54,6 +54,11 @@ const NUMBERED_SVG_COUNT = 6;
     border-color: var(--site-control-border);
     background-color: var(--site-card-surface);
     box-shadow: none;
+  }
+
+  /* Separate the description from the card heading. */
+  .production-card-description {
+    margin-top: 0.75rem;
   }
 
   /* Place the number and icon at opposite edges. */

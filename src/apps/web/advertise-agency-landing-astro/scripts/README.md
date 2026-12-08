@@ -5,16 +5,17 @@ scripts см. в `package.json`.
 
 ## Проверки и служебные команды
 
-- `checkComponentTests.mjs` — проверяет расположение тестов компонентов.
-- `cleanTemp.mjs` — показывает временные файлы для очистки; `--apply` применяет
-  очистку, `--all` добавляет каталог `output/`.
-- `cleanTemp.test.mjs` — тесты безопасной очистки временных файлов.
+- `checks/checkComponentTests.mjs` — проверяет расположение тестов компонентов.
+- `maintenance/cleanTemp.mjs` — показывает временные файлы для очистки;
+  `--apply` применяет очистку, `--all` добавляет каталог `output/`.
+- `maintenance/cleanTemp.test.mjs` — тесты безопасной очистки временных файлов.
 - `verifyBuiltQuality.mjs` — проверяет качество HTML после сборки.
 - `content/verifyContentBoundaries.mjs` — проверяет границы runtime-контента,
   шаблонов и исходников.
 - `content/verifyContentInvariants.mjs` — проверяет инварианты JSON в
   runtime-каталоге; в CI путь задаёт `CI_CONTENT_ROOT`.
-- `verifyCoverageThresholds.mjs` — проверяет пороги покрытия по отчёту Vitest.
+- `checks/verifyCoverageThresholds.mjs` — проверяет пороги покрытия по отчёту
+  Vitest.
 - `verifyExternalAssets.mjs` — проверяет доступность внешних медиа и стилей.
 - `verifyReleaseMetadata.mjs` — проверяет production URL и SEO-метаданные.
 

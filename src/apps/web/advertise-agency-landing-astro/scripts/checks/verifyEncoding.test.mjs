@@ -8,10 +8,10 @@ import { test } from "node:test";
 test("checks changed files and explicitly named content", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "encoding-check-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  await mkdir(join(root, "scripts"));
+  await mkdir(join(root, "scripts", "checks"), { recursive: true });
   await copyFile(
-    resolve("scripts/verifyEncoding.mjs"),
-    join(root, "scripts/verifyEncoding.mjs"),
+    resolve("scripts/checks/verifyEncoding.mjs"),
+    join(root, "scripts/checks/verifyEncoding.mjs"),
   );
   const git = (...args) => execFileSync("git", args, { cwd: root });
   git("init", "-q");
@@ -21,10 +21,14 @@ test("checks changed files and explicitly named content", async (t) => {
   git("add", ".");
   git("commit", "-qm", "fixture");
   const run = (...args) =>
-    spawnSync(process.execPath, ["scripts/verifyEncoding.mjs", ...args], {
-      cwd: root,
-      encoding: "utf8",
-    });
+    spawnSync(
+      process.execPath,
+      ["scripts/checks/verifyEncoding.mjs", ...args],
+      {
+        cwd: root,
+        encoding: "utf8",
+      },
+    );
 
   assert.equal(run().status, 0);
   await writeFile(
