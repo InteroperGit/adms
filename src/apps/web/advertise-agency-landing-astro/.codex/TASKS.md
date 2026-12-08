@@ -8,6 +8,7 @@ verification.
 ## Active tasks
 
 
+
 - [364 - Direct domain type imports](../docs/codex/tasks/todo/364-use-direct-domain-type-imports.md): verify existing implementation and run required gates.
 
 ## Deferred tasks
@@ -19,6 +20,8 @@ verification.
 - [373 - Перевести импорты Vitest и Playwright на алиасы](../docs/codex/tasks/backlog/373-use-test-import-aliases.md)
 
 ## Recent completed work
+
+- [379 - Organize content generation](../docs/codex/tasks/fixed/2026/12/08/379-organize-content-generation.md): archived on request; full verification remains incomplete.
 
 - [374 - Extract the services card matrix into a component](../docs/codex/tasks/fixed/2026/12/07/374-services-card-grid-matrix.md): services matrix extracted, row heights configurable, and focused checks passed.
 

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import {
   fixtureSourcePath,
   validateContentManifest,
-} from "./lib/contentManifest.mjs";
+} from "./contentManifest.mjs";
 import { generateContentCatalog } from "./generateContentCatalog.mjs";
 import { prepareCiContent } from "./prepareCiContent.mjs";
 

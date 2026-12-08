@@ -20,12 +20,13 @@ scripts см. в `package.json`.
 
 ## Контент
 
-- `generateContentCatalog.mjs` — генерирует базовый runtime-контент из шаблонов.
-- `prepareCiContent.mjs` — помещает manifest-driven fixtures в пустой
+- `content/generateContentCatalog.mjs` — генерирует базовый runtime-контент из
+  шаблонов.
+- `content/prepareCiContent.mjs` — помещает manifest-driven fixtures в пустой
   `output/ci-content`, не затрагивая авторский runtime.
 - `testContentBlockFixtures.mjs` — проверяет допустимые и отклоняемые fixtures
   блоков контента.
-- `testContentCatalog.mjs` — проверяет генерацию каталога контента.
+- `content/testContentCatalog.mjs` — проверяет генерацию каталога контента.
 - `testPublicationPolicy.mjs` — проверяет правила публикации контентных блоков и
   проектов.
 

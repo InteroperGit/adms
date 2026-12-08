@@ -6,7 +6,7 @@ import { preview } from "astro";
 import {
   fixtureSourcePath,
   validateContentManifest,
-} from "../lib/contentManifest.mjs";
+} from "../content/contentManifest.mjs";
 import {
   getContentPaths,
   resolveContentPath,

@@ -256,7 +256,7 @@ async function main() {
   const force = process.argv.includes("--force");
   if (sourceIndex < 0 || outputIndex < 0) {
     fail(
-      "usage: node scripts/generateContentCatalog.mjs " +
+      "usage: node scripts/content/generateContentCatalog.mjs " +
         "--source <dir> --output <dir>",
     );
   }
