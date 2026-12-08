@@ -1,8 +1,8 @@
 ﻿// Exercise production policy and owner schemas through both JSON and MDX.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { moduleURL as loadModuleURL } from "./lib/importTypescript.mjs";
-import { compileMdx } from "./lib/compileMdx.mjs";
+import { moduleURL as loadModuleURL } from "./importTypescript.mjs";
+import { compileMdx } from "./compileMdx.mjs";
 const fixtureRoot = "tests/fixtures/content";
 const moduleURL = (path) => loadModuleURL(path, fixtureRoot);
 

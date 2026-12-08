@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { moduleURL } from "./lib/importTypescript.mjs";
-import { compileMdx } from "./lib/compileMdx.mjs";
+import { moduleURL } from "./importTypescript.mjs";
+import { compileMdx } from "./compileMdx.mjs";
 
 const { contentBlocksSchema, contentBlockSchema } = await import(
   await moduleURL("src/validation/articles/contentBlocks.ts")

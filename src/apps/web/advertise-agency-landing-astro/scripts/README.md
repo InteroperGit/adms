@@ -24,11 +24,11 @@ scripts см. в `package.json`.
   шаблонов.
 - `content/prepareCiContent.mjs` — помещает manifest-driven fixtures в пустой
   `output/ci-content`, не затрагивая авторский runtime.
-- `testContentBlockFixtures.mjs` — проверяет допустимые и отклоняемые fixtures
-  блоков контента.
+- `content/testContentBlockFixtures.mjs` — проверяет допустимые и отклоняемые
+  fixtures блоков контента.
 - `content/testContentCatalog.mjs` — проверяет генерацию каталога контента.
-- `testPublicationPolicy.mjs` — проверяет правила публикации контентных блоков и
-  проектов.
+- `content/testPublicationPolicy.mjs` — проверяет правила публикации контентных
+  блоков и проектов.
 
 ## E2E
 
@@ -39,6 +39,6 @@ scripts см. в `package.json`.
 
 ## Вспомогательные модули
 
-- `lib/compileMdx.mjs` — компилирует MDX через production-процессор контента для
-  регрессионных проверок.
-- `lib/importTypescript.mjs` — загружает TypeScript-контракты в Node-тестах.
+- `content/compileMdx.mjs` — компилирует MDX через production-процессор контента
+  для регрессионных проверок.
+- `content/importTypescript.mjs` — загружает TypeScript-контракты в Node-тестах.
