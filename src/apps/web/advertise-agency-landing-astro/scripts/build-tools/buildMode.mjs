@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 
 const mode = process.argv[2];
 if (mode !== "development" && mode !== "production") {
-  throw new Error("Usage: node scripts/buildMode.mjs development|production");
+  throw new Error(
+    "Usage: node scripts/build-tools/buildMode.mjs development|production",
+  );
 }
 
 const node = process.execPath;
@@ -26,5 +28,5 @@ function run(script, args = []) {
   });
 }
 
-await run("scripts/prepareImages.mjs");
+await run("scripts/build-tools/prepareImages.mjs");
 await run("node_modules/astro/bin/astro.mjs", ["build", "--mode", mode]);

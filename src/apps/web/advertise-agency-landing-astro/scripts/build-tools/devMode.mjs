@@ -1,10 +1,13 @@
 import { spawn, spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
-if (process.argv[2] !== "stop") {
+const command = process.argv[2];
+const astroArgs = process.argv.slice(2).filter((argument) => argument !== "--");
+
+if (command !== "stop") {
   const prepared = spawnSync(
     process.execPath,
-    [resolve("scripts/prepareImages.mjs")],
+    [resolve("scripts/build-tools/prepareImages.mjs")],
     { stdio: "inherit" },
   );
   if (prepared.status !== 0) {
@@ -17,7 +20,9 @@ const child = spawn(
   [
     resolve("node_modules/astro/bin/astro.mjs"),
     "dev",
-    ...(process.argv[2] === "stop" ? ["stop"] : ["--mode", "development"]),
+    ...(command === "stop"
+      ? ["stop"]
+      : ["--mode", "development", ...astroArgs]),
   ],
   {
     env: { ...process.env, SITE_MODE: "development" },
