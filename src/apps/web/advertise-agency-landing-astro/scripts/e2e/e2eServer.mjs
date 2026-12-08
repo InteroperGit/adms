@@ -6,11 +6,11 @@ import { preview } from "astro";
 import {
   fixtureSourcePath,
   validateContentManifest,
-} from "./lib/contentManifest.mjs";
+} from "../lib/contentManifest.mjs";
 import {
   getContentPaths,
   resolveContentPath,
-} from "../src/content/loaders/contentPaths.mjs";
+} from "../../src/content/loaders/contentPaths.mjs";
 
 const root = resolve("output/playwright/content");
 const sourcePaths = getContentPaths();
@@ -166,6 +166,7 @@ const env = {
   PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY: "e2e-public-key",
 };
 const astro = resolve("node_modules/astro/bin/astro.mjs");
+const configFile = "scripts/e2e/e2eConfig.mjs";
 let child;
 for (const signal of ["SIGTERM", "SIGINT"]) {
   process.on(signal, () => {
@@ -205,7 +206,7 @@ for (const file of sharedAstroFiles) {
 }
 
 try {
-  await run(["build", "--config", "scripts/e2eConfig.mjs"]);
+  await run(["build", "--config", configFile]);
 } finally {
   for (const file of sharedAstroFiles) {
     const original = originalAstroFiles.get(file);
@@ -218,7 +219,7 @@ try {
 }
 // The API avoids the CLI daemon and leaves existing preview servers alone.
 const server = await preview({
-  configFile: "scripts/e2eConfig.mjs",
+  configFile: configFile,
   server: { host: "127.0.0.1", port: 4327 },
 });
 for (const signal of ["SIGTERM", "SIGINT"]) {

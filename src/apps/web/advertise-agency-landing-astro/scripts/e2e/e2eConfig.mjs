@@ -2,7 +2,7 @@
 import { mergeConfig } from "astro/config";
 import { resolve } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
-import config from "../astro.config.mjs";
+import config from "../../astro.config.mjs";
 
 export default mergeConfig(config, {
   outDir: "./output/playwright/site",
