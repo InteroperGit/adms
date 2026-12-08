@@ -39,7 +39,7 @@ export const value = {
       enabled: false,
       organizationId: "1",
       placeholder: {
-        src: "/favicon.svg",
+        src: { light: "/favicon.svg", dark: "/favicon.svg" },
         alt: "Synthetic review placeholder",
         width: 760,
         height: 700,

@@ -18,7 +18,10 @@
     "enabled": false,
     "organizationId": "1",
     "placeholder": {
-      "src": "https://example.test/test-asset",
+      "src": {
+        "light": "https://example.test/test-asset",
+        "dark": "https://example.test/test-asset"
+      },
       "alt": "TEST_ALT",
       "width": 1,
       "height": 1

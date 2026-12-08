@@ -168,3 +168,27 @@ it("reports the source when a physical site node is invalid", () => {
   );
   expect(invalid).toThrow(/yandexMap\.fallback\.width/);
 });
+
+it("normalizes legacy review images and validates both theme sources", () => {
+  const placeholder = integrations.yandexReviews.placeholder;
+  const legacy = integrationsSchema.parse({
+    ...integrations,
+    yandexReviews: {
+      ...integrations.yandexReviews,
+      placeholder: { ...placeholder, src: "/legacy.svg" },
+    },
+  });
+  expect(legacy.yandexReviews.placeholder.src).toEqual({
+    light: "/legacy.svg",
+    dark: "/legacy.svg",
+  });
+  expect(
+    integrationsSchema.safeParse({
+      ...integrations,
+      yandexReviews: {
+        ...integrations.yandexReviews,
+        placeholder: { ...placeholder, src: { light: "/light.svg", dark: "" } },
+      },
+    }).success,
+  ).toBe(false);
+});

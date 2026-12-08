@@ -6,6 +6,9 @@ import Section from "@/components/ui/Section.astro";
 import YandexReviews from "@/components/features/reviews/YandexReviews.astro";
 import { site } from "@/content/site";
 import { reviewsSection } from "@/content/sections/reviews";
+
+const organizationId = site.integrations.yandexReviews.organizationId;
+const reviewsUrl = `https://yandex.ru/maps/org/${organizationId}/reviews/`;
 ---
 
 {/* Section copy and Yandex settings come from site configuration. */}
@@ -14,6 +17,12 @@ import { reviewsSection } from "@/content/sections/reviews";
   title={reviewsSection.title}
   subtitle={reviewsSection.subtitle}
   background="default"
+  action={{
+    href: reviewsUrl,
+    label: "Читать отзывы на Яндекс Картах",
+    target: "_blank",
+    newTabNotice: "(откроется в новой вкладке)",
+  }}
 >
   <YandexReviews
     {...site.integrations.yandexReviews}

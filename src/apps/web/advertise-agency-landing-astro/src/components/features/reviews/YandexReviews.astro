@@ -1,14 +1,13 @@
 ---
-// Embed live Yandex reviews and keep a direct link outside the remote frame.
+// Embed live Yandex reviews or render a theme-aware placeholder.
 // Callers must supply the numeric ID from the agency's Yandex Maps profile.
-import Button from "@/components/ui/Button.astro";
 
 interface Props {
   enabled: boolean;
   organizationId: string;
   companyName: string;
   placeholder: {
-    src: string;
+    src: { light: string; dark: string };
     alt: string;
     width: number;
     height: number;
@@ -22,7 +21,6 @@ if (!/^[1-9]\d*$/.test(organizationId)) {
   throw new Error("Yandex reviews require a numeric organization ID");
 }
 
-const reviewsUrl = `https://yandex.ru/maps/org/${organizationId}/reviews/`;
 const widgetSrc =
   "https://yandex.ru/maps-reviews-widget/" + `${organizationId}?comments`;
 ---
@@ -41,25 +39,15 @@ const widgetSrc =
   ) : (
     <img
       class="yandex-reviews-placeholder"
-      src={placeholder.src}
+      src={placeholder.src.light}
+      data-theme-light-src={placeholder.src.light}
+      data-theme-dark-src={placeholder.src.dark}
       alt={placeholder.alt}
       width={placeholder.width}
       height={placeholder.height}
       loading="lazy"
     />
   )}
-  {/* Remain usable if Yandex is unavailable or blocked by the browser. */}
-  <p class="yandex-reviews-link">
-    <Button
-      href={reviewsUrl}
-      size="lg"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Читать отзывы на Яндекс Картах
-      <span class="sr-only">(откроется в новой вкладке)</span>
-    </Button>
-  </p>
 </div>
 
 <style>
@@ -94,12 +82,5 @@ const widgetSrc =
     border-radius: var(--radius-panel);
     border: 1px solid var(--color-base-300);
     background: var(--color-base-200);
-  }
-
-  /* The fallback link remains readable and wraps on narrow screens. */
-  .yandex-reviews-link {
-    margin-top: 1rem;
-    text-align: center;
-    overflow-wrap: anywhere;
   }
 </style>

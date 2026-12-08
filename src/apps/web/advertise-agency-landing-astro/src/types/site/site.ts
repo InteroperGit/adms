@@ -26,7 +26,7 @@ export interface YandexReviewsConfig {
   enabled: boolean;
   organizationId: string;
   placeholder: {
-    src: string;
+    src: { light: string; dark: string };
     alt: string;
     width: number;
     height: number;

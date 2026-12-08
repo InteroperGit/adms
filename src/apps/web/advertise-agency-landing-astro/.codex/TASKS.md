@@ -27,6 +27,7 @@ verification.
 
 ## Recent completed work
 
+- [386 - Обновить секцию «Отзывы»](../docs/codex/tasks/fixed/2026/12/09/386-refine-reviews-section.md): закрыта по запросу; браузерная и полная проверка не завершены.
 - [385 - Retire site data migration](../docs/codex/tasks/fixed/2026/12/08/385-retire-site-data-migration.md): archived on request; E2E interrupted.
 
 - [384 - Fix external asset check](../docs/codex/tasks/fixed/2026/12/08/384-fix-external-asset-check.md): archived on request; external and browser verification remains incomplete.

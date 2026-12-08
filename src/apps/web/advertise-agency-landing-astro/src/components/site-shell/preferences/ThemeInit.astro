@@ -27,6 +27,16 @@
         preference === "system" ? (systemTheme ? "dark" : "light") : preference;
       document.documentElement.dataset.theme = effective;
       document.documentElement.style.colorScheme = effective;
+      // Use the configured source for the resolved theme when images exist.
+      document.querySelectorAll("img[data-theme-dark-src]").forEach((image) => {
+        const source =
+          effective === "dark"
+            ? image.dataset.themeDarkSrc
+            : image.dataset.themeLightSrc;
+        if (source && image.getAttribute("src") !== source) {
+          image.setAttribute("src", source);
+        }
+      });
       document.querySelectorAll("[data-theme-radio]").forEach((control) => {
         control.checked = control.value === preference;
       });

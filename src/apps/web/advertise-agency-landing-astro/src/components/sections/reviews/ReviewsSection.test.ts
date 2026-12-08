@@ -38,6 +38,10 @@ it("renders the configured provider and section heading", async () => {
     body.querySelector(".yandex-reviews-frame, .yandex-reviews-placeholder"),
   ).toBeInTheDocument();
   expect(body.querySelector(".yandex-reviews-placeholder")).toBeInTheDocument();
+  expect(body.querySelector(".site-section-action a")).toHaveAttribute(
+    "target",
+    "_blank",
+  );
 });
 
 it("uses the configured provider when enabled", async () => {
@@ -49,7 +53,14 @@ it("uses the configured provider when enabled", async () => {
     body.querySelector(".yandex-reviews-frame")?.getAttribute("src"),
   ).toMatch(/maps-reviews-widget\/\d+\?comments$/);
   expect(body.querySelector(".yandex-reviews-placeholder")).toBeNull();
-  expect(body.querySelector(".yandex-reviews a")?.getAttribute("href")).toMatch(
-    /^https:\/\//,
+  expect(
+    body.querySelector(".site-section-action a")?.getAttribute("href"),
+  ).toMatch(/^https:\/\//);
+  expect(body.querySelector(".site-section-action a")).toHaveAttribute(
+    "rel",
+    "noopener noreferrer",
+  );
+  expect(body.querySelector(".site-section-action a")).toHaveTextContent(
+    "(откроется в новой вкладке)",
   );
 });

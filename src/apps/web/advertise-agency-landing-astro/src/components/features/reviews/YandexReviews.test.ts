@@ -7,14 +7,14 @@ const props = {
   organizationId: "123456",
   companyName: "North Studio",
   placeholder: {
-    src: "/reviews.webp",
+    src: { light: "/reviews.webp", dark: "/reviews-dark.webp" },
     alt: "Recent customer reviews",
     width: 760,
     height: 700,
   },
 };
 
-it("embeds the live reviews widget and keeps its direct link", async () => {
+it("embeds the live reviews widget", async () => {
   const body = await render(YandexReviews, { ...props, enabled: true });
   expect(body.querySelector("iframe")).toHaveAttribute(
     "src",
@@ -22,13 +22,15 @@ it("embeds the live reviews widget and keeps its direct link", async () => {
   );
   expect(body.querySelector("iframe")).toHaveAttribute("loading", "lazy");
   expect(body.querySelector("img")).toBeNull();
-  expect(body.querySelector("a")).toHaveAttribute(
-    "href",
-    "https://yandex.ru/maps/org/123456/reviews/",
-  );
-  expect(body.querySelector(".yandex-reviews-link a")).toHaveClass(
-    "site-button--primary",
-    "site-button--lg",
+  expect(body.querySelector("a")).toBeNull();
+});
+
+it("provides theme sources on one placeholder image", async () => {
+  const body = await render(YandexReviews, { ...props, enabled: false });
+  expect(body.querySelectorAll("img")).toHaveLength(1);
+  expect(body.querySelector("img")).toHaveAttribute(
+    "data-theme-dark-src",
+    "/reviews-dark.webp",
   );
 });
 

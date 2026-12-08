@@ -103,7 +103,12 @@ export const integrationsSchema = z
       .object({
         enabled: z.boolean(),
         organizationId: z.string(),
-        placeholder: imageSchema,
+        placeholder: imageSchema.extend({
+          src: z.union([
+            mediaSource.transform((src) => ({ light: src, dark: src })),
+            z.object({ light: mediaSource, dark: mediaSource }).strict(),
+          ]),
+        }),
       })
       .strict(),
     orderFormSubmission: z

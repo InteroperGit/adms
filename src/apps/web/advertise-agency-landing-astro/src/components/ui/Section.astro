@@ -20,6 +20,8 @@ export interface Props {
     href: string;
     label: string;
     variant?: ButtonProps["variant"];
+    target?: "_blank";
+    newTabNotice?: string;
   };
   showAction?: boolean;
 }
@@ -85,8 +87,13 @@ const sectionClasses = [bare ? "" : "section", bgClasses[background], className]
           href={action.href}
           variant={action.variant ?? "cta"}
           size="lg"
+          target={action.target}
+          rel={action.target === "_blank" ? "noopener noreferrer" : undefined}
         >
           {action.label}
+          {action.newTabNotice && (
+            <span class="sr-only"> {action.newTabNotice}</span>
+          )}
         </Button>
       </div>
     )}

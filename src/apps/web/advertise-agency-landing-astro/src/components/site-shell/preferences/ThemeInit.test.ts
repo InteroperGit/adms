@@ -25,7 +25,9 @@ async function setup(
     "<html><body><div data-theme-control hidden></div>" +
       '<input type="radio" data-theme-radio value="light">' +
       '<input type="radio" data-theme-radio value="dark">' +
-      '<input type="radio" data-theme-radio value="system"></body></html>',
+      '<input type="radio" data-theme-radio value="system">' +
+      '<img src="/light.svg" data-theme-light-src="/light.svg" ' +
+      'data-theme-dark-src="/dark.svg"></body></html>',
     { runScripts: "outside-only", url: "https://example.test" },
   );
   windows.push(dom);
@@ -116,6 +118,10 @@ it("follows media changes only while system mode is selected", async () => {
   });
   listener(darkEvent);
   expect(dom.window.document.documentElement.dataset.theme).toBe("dark");
+  expect(dom.window.document.querySelector("img")).toHaveAttribute(
+    "src",
+    "/dark.svg",
+  );
   dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
   const dark =
     dom.window.document.querySelector<HTMLInputElement>('[value="dark"]')!;
@@ -128,6 +134,17 @@ it("follows media changes only while system mode is selected", async () => {
   });
   listener(lightEvent);
   expect(dom.window.document.documentElement.dataset.theme).toBe("dark");
+});
+
+it("updates image sources when the user switches themes", async () => {
+  const { dom } = await setup({ "site-theme": "dark" });
+  dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
+  const image = dom.window.document.querySelector("img");
+  expect(image).toHaveAttribute("src", "/dark.svg");
+  const light =
+    dom.window.document.querySelector<HTMLInputElement>('[value="light"]')!;
+  light.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  expect(image).toHaveAttribute("src", "/light.svg");
 });
 
 it("accepts cross-tab changes and ignores unrelated storage keys", async () => {
