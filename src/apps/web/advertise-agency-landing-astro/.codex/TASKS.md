@@ -11,6 +11,8 @@ verification.
 
 
 
+
+
 - [364 - Direct domain type imports](../docs/codex/tasks/todo/364-use-direct-domain-type-imports.md): verify existing implementation and run required gates.
 
 ## Deferred tasks
@@ -22,6 +24,8 @@ verification.
 - [373 - Перевести импорты Vitest и Playwright на алиасы](../docs/codex/tasks/backlog/373-use-test-import-aliases.md)
 
 ## Recent completed work
+
+- [384 - Fix external asset check](../docs/codex/tasks/fixed/2026/12/08/384-fix-external-asset-check.md): archived on request; external and browser verification remains incomplete.
 
 - [382 - Organize project checks](../docs/codex/tasks/fixed/2026/12/08/382-organize-project-checks.md): archived on request; full verification remains incomplete.
 

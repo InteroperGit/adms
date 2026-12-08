@@ -16,7 +16,8 @@ scripts см. в `package.json`.
   runtime-каталоге; в CI путь задаёт `CI_CONTENT_ROOT`.
 - `checks/verifyCoverageThresholds.mjs` — проверяет пороги покрытия по отчёту
   Vitest.
-- `verifyExternalAssets.mjs` — проверяет доступность внешних медиа и стилей.
+- `checks/verifyExternalAssets.mjs` — проверяет доступность внешних медиа и
+  стилей.
 - `checks/verifyReleaseMetadata.mjs` — проверяет production URL и
   SEO-метаданные.
 

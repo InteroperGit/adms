@@ -43,7 +43,7 @@
     "verify:encoding": "node scripts/checks/verifyEncoding.mjs",
     "verify:css": "node --test scripts/checks/verifyAstroStyles.test.mjs && node scripts/checks/verifyAstroStyles.mjs",
     "verify:coverage": "node scripts/checks/verifyCoverageThresholds.mjs",
-    "verify:external": "node scripts/verifyExternalAssets.mjs",
+    "verify:external": "node scripts/checks/verifyExternalAssets.mjs",
     "verify:quality": "node scripts/checks/verifyBuiltQuality.mjs",
     "verify:release": "node scripts/checks/verifyReleaseMetadata.mjs"
   },
