@@ -17,6 +17,7 @@ it.each(["dark", "light", "accent", "neutral"] as const)(
       glow: true,
     });
     expect(getByRole(body, "article")).toHaveClass(`card--${variant}`);
+    expect(getByRole(body, "article")).toHaveClass("card-surface");
     expect(getByRole(body, "heading")).toHaveTextContent("Service");
     expect(body).toHaveTextContent("Description");
     expect(getByRole(body, "link", { name: "Related" })).toHaveAttribute(
