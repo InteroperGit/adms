@@ -71,18 +71,34 @@ function changedFiles() {
 const brokenText =
   /(?:[РС][А-Яа-яЁёЂ-џ]){3,}|(?:[ÃÂ][\x80-\xBF]){1,}|\u0413\u00A9|\uFFFD|\?{3,}/u;
 
+function checkMojibake(text) {
+  return text
+    .split(/\r\n|\n|\r/)
+    .flatMap((line, index) =>
+      brokenText.test(line)
+        ? [{ line: index + 1, message: "possible broken encoding" }]
+        : [],
+    );
+}
+
+const textChecks = [checkMojibake];
+
 async function runtimeFiles(directory) {
   let entries;
   try {
     entries = await readdir(resolve(root, directory), { withFileTypes: true });
   } catch (error) {
-    if (error.code === "ENOENT") return [];
+    if (error.code === "ENOENT") {
+      return [];
+    }
     throw error;
   }
   const files = await Promise.all(
     entries.map(async (entry) => {
       const path = `${directory}/${entry.name}`;
-      if (entry.isDirectory()) return runtimeFiles(path);
+      if (entry.isDirectory()) {
+        return runtimeFiles(path);
+      }
       return entry.isFile() &&
         textExtensions.has(extname(entry.name).toLowerCase())
         ? [path]
@@ -92,7 +108,7 @@ async function runtimeFiles(directory) {
   return files.flat();
 }
 
-async function main() {
+async function collectFiles() {
   const explicit = process.argv.slice(2);
   if (explicit[0] === "--") {
     explicit.shift();
@@ -105,36 +121,46 @@ async function main() {
           ...(await runtimeFiles("data/content")),
         ]),
       ];
+  return { files, explicit: explicit.length > 0 };
+}
+
+async function readTextFile(file, explicit) {
+  const path = resolve(explicit ? process.cwd() : root, file);
+  if (!(await stat(path)).isFile()) {
+    throw new Error("not a file");
+  }
+  const bytes = await readFile(path);
+  if (bytes.includes(0)) {
+    if (explicit) {
+      throw new Error("binary file or invalid UTF-8 (NUL byte)");
+    }
+    return null;
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error("invalid UTF-8 bytes");
+  }
+}
+
+async function main() {
+  const { files, explicit } = await collectFiles();
   let failed = false;
   for (const file of files) {
     try {
-      const path = resolve(explicit.length ? process.cwd() : root, file);
-      if (!(await stat(path)).isFile()) {
-        throw new Error("not a file");
-      }
-      const bytes = await readFile(path);
-      if (bytes.includes(0)) {
-        if (explicit.length) {
-          throw new Error("binary file or invalid UTF-8 (NUL byte)");
-        }
+      const text = await readTextFile(file, explicit);
+      if (text === null) {
         continue;
       }
-      let text;
-      try {
-        text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-      } catch {
-        throw new Error("invalid UTF-8 bytes");
-      }
-      const lines = text.split(/\r\n|\n|\r/);
-      lines.forEach((line, index) => {
-        if (brokenText.test(line)) {
-          console.error(`${file}:${index + 1}: possible broken encoding`);
+      for (const check of textChecks) {
+        for (const issue of check(text)) {
+          console.error(`${file}:${issue.line}: ${issue.message}`);
           failed = true;
         }
-      });
+      }
     } catch (error) {
       // A staged file may have been deleted from the working tree.
-      if (!explicit.length && error.code === "ENOENT") {
+      if (!explicit && error.code === "ENOENT") {
         continue;
       }
       console.error(`${file}: ${error.message}`);

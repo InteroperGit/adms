@@ -14,7 +14,7 @@ const TOUCH_START_INSET_PX = 30;
 const TOUCH_POINTER_ID = 1;
 const GEOMETRY_TOLERANCE_PX = 1;
 
-test("guidance cards use a mobile carousel and wide-screen grid", async ({
+test("guidance cards use a carousel at every screen size", async ({
   page,
   browserName,
 }) => {
@@ -181,10 +181,15 @@ test("guidance cards use a mobile carousel and wide-screen grid", async ({
       await carousel
         .locator(".card-carousel-track")
         .evaluate((track) => getComputedStyle(track).display),
-    ).toBe("grid");
+    ).toBe("flex");
     expect(
       await viewport.evaluate((node) => node.scrollWidth - node.clientWidth),
-    ).toBeLessThanOrEqual(GEOMETRY_TOLERANCE_PX);
+    ).toBeGreaterThan(GEOMETRY_TOLERANCE_PX);
+    await viewport.focus();
+    await viewport.press("End");
+    await expect
+      .poll(() => viewport.evaluate((node) => node.scrollLeft))
+      .toBeGreaterThan(0);
     await expect(cards).toHaveCount(GUIDANCE_CARD_COUNT);
   }
 });

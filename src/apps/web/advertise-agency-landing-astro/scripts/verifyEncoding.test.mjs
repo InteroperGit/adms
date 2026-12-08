@@ -48,7 +48,14 @@ test("checks changed files and explicitly named content", async (t) => {
     '{"actionLabel":"\x3f\x3f\x3f\x3f \x3f\x3f\x3f"}',
   );
   assert.match(run("--", "new file.txt").stderr, /new file\.txt:1/);
+  await writeFile(join(root, "new file.txt"), "ok\n\x3f\x3f\x3f\r\x3f\x3f\x3f");
+  const multipleLines = run("new file.txt");
+  assert.match(multipleLines.stderr, /new file\.txt:2/);
+  assert.match(multipleLines.stderr, /new file\.txt:3/);
+  await writeFile(join(root, "new file.txt"), Buffer.from([0, 1]));
+  assert.match(run("new file.txt").stderr, /NUL byte/);
   await writeFile(join(root, "tracked.txt"), "Hello\n");
+  assert.equal(run().status, 0);
   await rm(join(root, "new file.txt"));
   await mkdir(join(root, "data", "content"), { recursive: true });
   await writeFile(join(root, ".gitignore"), "data/content/\n");

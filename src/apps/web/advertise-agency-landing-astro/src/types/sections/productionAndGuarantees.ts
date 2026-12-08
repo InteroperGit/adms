@@ -1,6 +1,12 @@
 /** Draft-safe content for production evidence, warranties and maintenance. */
 export type ProductionApproval = "draft" | "approved";
 export type ProductionGuidanceIcon =
+  | "/icons/guarantees/agreement-details.svg"
+  | "/icons/guarantees/result-check.svg"
+  | "/icons/guarantees/clear-terms.svg"
+  | "/icons/guarantees/aftercare.svg"
+  | "/icons/guarantees/contract.svg"
+  | "/icons/guarantees/warranty.svg"
   | "/icons/guarantees/design-approval.svg"
   | "/icons/guarantees/inquiry.svg"
   | "/icons/guarantees/installation.svg"

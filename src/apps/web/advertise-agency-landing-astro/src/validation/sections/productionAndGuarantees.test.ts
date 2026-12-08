@@ -3,10 +3,42 @@ import productionAndGuaranteesFixture from "@site-data/contracts/productionAndGu
 import { expect, it } from "vitest";
 
 import { expectContentContract } from "@tests/helpers/contentContract";
-import { productionAndGuaranteesSchema } from "@/validation/sections/productionAndGuarantees";
+import {
+  productionAndGuaranteesContentSchema,
+  productionAndGuaranteesSchema,
+} from "@/validation/sections/productionAndGuarantees";
+import content from "@site-data/site/content/productionAndGuarantees.json";
 
 const source = productionAndGuaranteesFixture;
 const schema = productionAndGuaranteesSchema;
+
+it("accepts each guarantee icon and rejects unsupported paths", () => {
+  const names = [
+    "agreement-details",
+    "result-check",
+    "clear-terms",
+    "aftercare",
+    "contract",
+    "warranty",
+  ];
+  const item = content.guidance.items[0];
+  const withIcon = (icon: string) => ({
+    ...content,
+    guidance: { ...content.guidance, items: [{ ...item, icon }] },
+  });
+  for (const name of names) {
+    expect(
+      productionAndGuaranteesContentSchema.safeParse(
+        withIcon(`/icons/guarantees/${name}.svg`),
+      ).success,
+    ).toBe(true);
+  }
+  expect(
+    productionAndGuaranteesContentSchema.safeParse(
+      withIcon("/icons/guarantees/unknown.svg"),
+    ).success,
+  ).toBe(false);
+});
 
 it("enforces the production root contract", () => {
   expectContentContract(schema, source);

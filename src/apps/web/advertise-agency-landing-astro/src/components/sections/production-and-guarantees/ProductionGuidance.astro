@@ -17,7 +17,7 @@ const { items, label } = Astro.props;
   <CardCarousel
     layout="guidance"
     Item={GuidanceCard}
-    items={items}
+    items={items.map((item, index) => ({ ...item, number: index + 1 }))}
     label={label}
   />
 </div>

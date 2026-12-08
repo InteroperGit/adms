@@ -15,7 +15,7 @@ it("renders supplied general guidance and its decorative icon", async () => {
   expect(body.querySelector(".production-card h3")).toHaveTextContent(
     productionAndGuaranteesContent.guidance.items[0].title,
   );
-  expect(body.querySelector(".production-card-icon")).toHaveAttribute(
+  expect(body.querySelector(".production-card-visuals")).toHaveAttribute(
     "aria-hidden",
     "true",
   );
@@ -23,6 +23,7 @@ it("renders supplied general guidance and its decorative icon", async () => {
     "aria-label",
     productionAndGuaranteesContent.guidance.ariaLabel,
   );
+  expect(body.querySelector(".card-carousel-controls")).toBeNull();
   expect(body.querySelectorAll(".production-card h3")).toHaveLength(
     productionAndGuaranteesContent.guidance.items.length,
   );

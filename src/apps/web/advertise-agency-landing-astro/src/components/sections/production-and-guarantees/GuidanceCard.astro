@@ -7,9 +7,11 @@ interface Props {
   icon: ProductionGuidanceIcon;
   title: string;
   description: string;
+  number: number;
 }
 
-const { icon, title, description } = Astro.props;
+const { icon, title, description, number } = Astro.props;
+const NUMBERED_SVG_COUNT = 6;
 ---
 
 <Card
@@ -17,11 +19,27 @@ const { icon, title, description } = Astro.props;
   class="production-card"
   tabindex="0"
 >
-  <span
-    class="production-card-icon"
-    style={{ "--production-icon": `url(${icon})` }}
+  <div
+    class="production-card-visuals"
     aria-hidden="true"
-  ></span>
+  >
+    {number <= NUMBERED_SVG_COUNT ? (
+      <span
+        class="production-card-number"
+        style={{
+          "--production-number": `url(/icons/production-and-guarantees/step-${String(number).padStart(2, "0")}.svg)`,
+        }}
+      />
+    ) : (
+      <span class="production-card-number-fallback">{number}</span>
+    )}
+    <span class="production-card-icon-background">
+      <span
+        class="production-card-icon"
+        style={{ "--production-icon": `url(${icon})` }}
+      ></span>
+    </span>
+  </div>
   <h3>{title}</h3>
   <p>{description}</p>
 </Card>
@@ -38,19 +56,57 @@ const { icon, title, description } = Astro.props;
     box-shadow: none;
   }
 
-  /* Keep card headings subordinate to the section title. */
-  .production-card h3 {
-    font-size: 1.125rem;
+  /* Place the number and icon at opposite edges. */
+  .production-card-visuals {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
   }
 
-  /* Make each guidance icon visible without adding textual decoration. */
+  /* Match the outlined numbers in the ordering cards. */
+  .production-card-number {
+    width: 7rem;
+    max-width: 60%;
+    height: 5rem;
+    background: var(--color-primary);
+    -webkit-mask: var(--production-number) left center / contain no-repeat;
+    mask: var(--production-number) left center / contain no-repeat;
+  }
+
+  /* Keep additional cards numbered when no dedicated SVG exists. */
+  .production-card-number-fallback {
+    max-width: 60%;
+    height: 5rem;
+    color: transparent;
+    font-size: 4rem;
+    line-height: 5rem;
+    -webkit-text-stroke: 1.5px var(--color-primary);
+  }
+
+  /* Keep the light icon badge consistent across themes. */
+  .production-card-icon-background {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: #f0e7dd;
+  }
+
+  /* Center the decorative icon inside its badge. */
   .production-card-icon {
-    display: block;
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
     background: var(--color-primary);
     -webkit-mask: var(--production-icon) center / contain no-repeat;
     mask: var(--production-icon) center / contain no-repeat;
+  }
+
+  /* Keep the icon legible on the light badge in dark mode. */
+  :global([data-theme="dark"]) .production-card-icon {
+    background: #000;
   }
 </style>

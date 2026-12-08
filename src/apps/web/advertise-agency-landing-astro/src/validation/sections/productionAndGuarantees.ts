@@ -8,6 +8,12 @@ import type { AssertContract, SameContract } from "@/validation/core/shared";
 const approval = z.enum(["draft", "approved"]);
 const guaranteeIconPath = "/icons/guarantees/";
 const guaranteeIcons = [
+  `${guaranteeIconPath}agreement-details.svg`,
+  `${guaranteeIconPath}result-check.svg`,
+  `${guaranteeIconPath}clear-terms.svg`,
+  `${guaranteeIconPath}aftercare.svg`,
+  `${guaranteeIconPath}contract.svg`,
+  `${guaranteeIconPath}warranty.svg`,
   `${guaranteeIconPath}design-approval.svg`,
   `${guaranteeIconPath}inquiry.svg`,
   `${guaranteeIconPath}installation.svg`,

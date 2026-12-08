@@ -171,6 +171,11 @@ const { items, label, ordered: isOrdered } = props;
     -webkit-overflow-scrolling: touch;
   }
 
+  /* Keep guarantee cards closer to their section content. */
+  .card-carousel-guidance .card-carousel-viewport {
+    --card-carousel-shadow-space: 0.25rem;
+  }
+
   /* Handle horizontal gestures while retaining vertical scroll and zoom. */
   .card-carousel-viewport.is-enhanced {
     touch-action: pan-y pinch-zoom;
@@ -279,25 +284,6 @@ const { items, label, ordered: isOrdered } = props;
 
     .card-carousel-business .card-carousel-list {
       grid-auto-columns: calc((100% - 2rem) / 2.5);
-    }
-
-    .card-carousel-guidance .card-carousel-viewport {
-      cursor: auto;
-      overflow: visible;
-      scroll-snap-type: none;
-    }
-
-    .card-carousel-guidance .card-carousel-track {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-      gap: 1rem;
-      min-width: 0;
-    }
-
-    .card-carousel-guidance .card-carousel-track :global(> *) {
-      flex: initial;
-      height: 100%;
-      scroll-snap-align: none;
     }
   }
 
