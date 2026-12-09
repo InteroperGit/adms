@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import seo from "@site-data/site/content/seo.json";
 import settings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
@@ -17,12 +16,10 @@ import {
   navigationSchema,
   siteConfigSchema,
   siteSettingsSchema,
-  seoSchema,
 } from "@/validation/site/site";
 
 const physical = {
   settings: siteSettingsSchema.parse(settings),
-  seo: seoSchema.parse(seo),
   company: companyDataSchema.parse(company),
   navigation: navigationSchema.parse(navigation),
   integrations: integrationsSchema.parse(integrations),
@@ -38,7 +35,8 @@ it("validates each physical site JSON node and the assembled config", () => {
   }
   expectContentContract(homeSchema, physical.sections);
   expect(siteConfigSchema.parse(sitePhysical)).toEqual(fixture);
-  expect(fixture.title).toBe(seo.title);
+  expect(fixture.title).toBe(settings.title);
+  expect(fixture.description).toBe(settings.description);
   expect(fixture.integrations.yandexMap).toEqual(integrations.yandexMap);
   expect(
     siteConfigSchema.safeParse({
@@ -191,4 +189,18 @@ it("normalizes legacy review images and validates both theme sources", () => {
       },
     }).success,
   ).toBe(false);
+});
+
+it("requires string SEO fields in site settings", () => {
+  for (const field of ["title", "description"]) {
+    for (const value of [undefined, 42]) {
+      expect(() =>
+        parseContent(
+          siteSettingsSchema,
+          { ...settings, [field]: value },
+          "site/settings/site.json",
+        ),
+      ).toThrow("site/settings/site.json");
+    }
+  }
 });

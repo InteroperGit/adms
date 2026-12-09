@@ -1,4 +1,6 @@
 {
+  "title": "TEST_TITLE",
+  "description": "TEST_DESCRIPTION",
   "articleReveal": {
     "effect": "fade",
     "delayMs": 200

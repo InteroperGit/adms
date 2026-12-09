@@ -53,16 +53,14 @@ export const siteSettingsSchema = z
           !value.split("/").includes(".."),
         "Must be a relative directory within the project",
       ),
+    title: z.string(),
+    description: z.string(),
     titleTemplate: z.string().min(1),
     actionRails: actionRailConfigSchema,
     imageGallery: z
       .object({ carouselThreshold: z.number().int().positive() })
       .strict(),
   })
-  .strict();
-
-export const seoSchema = z
-  .object({ title: z.string(), description: z.string() })
   .strict();
 
 export const companyDataSchema = z
@@ -178,7 +176,6 @@ export const homeSchema = z
 const siteConfigInputSchema = z
   .object({
     settings: siteSettingsSchema,
-    seo: seoSchema,
     company: companyDataSchema,
     navigation: navigationSchema,
     integrations: integrationsSchema,
@@ -187,9 +184,8 @@ const siteConfigInputSchema = z
   .strict();
 
 export const siteConfigSchema = siteConfigInputSchema.transform(
-  ({ settings, seo, company, navigation, integrations, footer }) => ({
+  ({ settings, company, navigation, integrations, footer }) => ({
     ...settings,
-    ...seo,
     company: { contacts: company.contacts },
     logoText: company.logoText,
     ...navigation,

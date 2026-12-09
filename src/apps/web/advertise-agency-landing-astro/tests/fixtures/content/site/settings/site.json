@@ -1,4 +1,6 @@
 {
+  "title": "TEST_TITLE",
+  "description": "TEST_DESCRIPTION",
   "articleReveal": {
     "effect": "slide-up",
     "delayMs": 125

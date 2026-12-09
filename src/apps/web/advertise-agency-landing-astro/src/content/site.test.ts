@@ -1,6 +1,6 @@
 // Site navigation retains the configured entries independently of services.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/content/seo.json";
+import fixture from "@site-data/site/settings/site.json";
 import navigation from "@site-data/site/content/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 
@@ -26,6 +26,7 @@ it.each([false, true])(
     const { site } = await import("@/content/site");
     expect(site.menu).toEqual(menu);
     expect(site.title).toBe(fixture.title);
+    expect(site.description).toBe(fixture.description);
   },
 );
 

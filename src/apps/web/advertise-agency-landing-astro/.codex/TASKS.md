@@ -21,13 +21,17 @@ verification.
 
 
 
+
+
 ## Deferred tasks
+
+- [392 - Вынести примеры цен в site/data/pricing.json](../docs/codex/tasks/backlog/392-extract-pricing-data.md)
 
 - [394 - Вынести текст страницы 404 в site/content/pages/](../docs/codex/tasks/backlog/394-extract-not-found-page-content.md)
 
 - [393 - Перенести юридические документы в site/content/pages/legal/](../docs/codex/tasks/backlog/393-move-legal-content-to-pages.md)
 
-- [392 - Вынести примеры цен в site/data/pricing.json](../docs/codex/tasks/backlog/392-extract-pricing-data.md)
+
 
 - [391 - Перенести navigation.json в site/settings/](../docs/codex/tasks/backlog/391-move-navigation-to-site-settings.md)
 

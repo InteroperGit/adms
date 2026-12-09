@@ -1,4 +1,3 @@
-import seo from "@site-data/site/content/seo.json";
 import siteSettings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/content/navigation.json";
@@ -13,7 +12,6 @@ import {
   navigationSchema,
   siteConfigSchema,
   siteSettingsSchema,
-  seoSchema,
 } from "@/validation/site/site";
 import { siteMode } from "./siteMode";
 
@@ -26,7 +24,6 @@ const validatedSite = parseContent(
       siteSettings,
       `${source}/settings/site.json`,
     ),
-    seo: parseContent(seoSchema, seo, `${source}/content/seo.json`),
     company: parseContent(
       companyDataSchema,
       company,
