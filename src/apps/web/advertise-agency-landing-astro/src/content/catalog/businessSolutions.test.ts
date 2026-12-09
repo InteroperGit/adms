@@ -1,15 +1,34 @@
-import { expect, it } from "vitest";
-import fixture from "@site-data/site/content/businessSolutions.json";
+import { afterEach, expect, it, vi } from "vitest";
+import fixture from "@site-data/site/data/businessSolutions.json";
 import { businessSolutions } from "@/content/catalog/businessSolutions";
 
+afterEach(() => {
+  vi.doUnmock("@site-data/site/data/businessSolutions.json");
+  vi.doUnmock("@site-data/site/content/businessSolutions.json");
+  vi.resetModules();
+});
+
 it("preserves authored business solution copy and media", () => {
-  expect(businessSolutions.items.map(({ id }) => id)).toEqual(
-    fixture.items.map(({ id }) => id),
+  expect(businessSolutions.map(({ id }) => id)).toEqual(
+    fixture.map(({ id }) => id),
   );
-  expect(businessSolutions.items[0]?.carousel).toEqual(
-    fixture.items[0]?.carousel,
-  );
-  expect(businessSolutions.items[0]?.attribution).toEqual(
-    fixture.items[0]?.attribution,
+  expect(businessSolutions[0]?.carousel).toEqual(fixture[0]?.carousel);
+  expect(businessSolutions[0]?.attribution).toEqual(fixture[0]?.attribution);
+});
+
+it.each([
+  [
+    "@site-data/site/data/businessSolutions.json",
+    "site/data/businessSolutions.json",
+  ],
+  [
+    "@site-data/site/content/businessSolutions.json",
+    "site/content/businessSolutions.json",
+  ],
+])("reports the invalid source path for %s", async (modulePath, sourcePath) => {
+  vi.resetModules();
+  vi.doMock(modulePath, () => ({ default: null }));
+  await expect(import("@/content/catalog/businessSolutions")).rejects.toThrow(
+    sourcePath,
   );
 });

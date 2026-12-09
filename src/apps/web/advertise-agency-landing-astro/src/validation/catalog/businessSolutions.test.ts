@@ -1,28 +1,42 @@
-import businessSolutionsFixture from "@site-data/contracts/businessSolutions.json";
+import businessSolutionsFixture from "@site-data/site/data/businessSolutions.json";
+import businessSolutionsContentFixture from "@site-data/contracts/businessSolutionsContent.json";
 // @vitest-environment node
 // Boundary tests for business solution copy and attribution evidence.
 import { expect, it } from "vitest";
 import type { z } from "astro/zod";
 
 import { expectContentContract } from "@tests/helpers/contentContract";
-import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
+import {
+  businessSolutionsContentSchema,
+  businessSolutionsSchema,
+} from "@/validation/catalog/businessSolutions";
 
-it("enforces the business-solutions root contract", () => {
+it("enforces the business-solutions array contract", () => {
   expectContentContract(businessSolutionsSchema, businessSolutionsFixture);
+});
+
+it("requires only heading and introduction for section content", () => {
+  expectContentContract(
+    businessSolutionsContentSchema,
+    businessSolutionsContentFixture,
+  );
+  expect(
+    businessSolutionsContentSchema.safeParse(businessSolutionsFixture).success,
+  ).toBe(false);
 });
 
 it("parses four versioned solution items and normalizes copy", () => {
   const value = businessSolutionsSchema.parse(businessSolutionsFixture);
-  expect(value.items).toHaveLength(4);
-  expect(value.items[0].summary).toEqual(["TEST_SUMMARY"]);
-  expect(value.items[0].inquiry.href).toBe("/#order-inquiry");
+  expect(value).toHaveLength(4);
+  expect(value[0].summary).toEqual(["TEST_SUMMARY"]);
+  expect(value[0].inquiry.href).toBe("/#order-inquiry");
 });
 
 it("accepts configured inquiry links and rejects unsafe links", () => {
   const source = structuredClone(businessSolutionsFixture);
-  source.items[0].inquiry.href = "/contacts";
+  source[0].inquiry.href = "/contacts";
   expect(businessSolutionsSchema.safeParse(source).success).toBe(true);
-  source.items[0].inquiry.href = "javascript:alert(1)";
+  source[0].inquiry.href = "javascript:alert(1)";
   expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
 });
 
@@ -30,11 +44,11 @@ it("requires evidence for named attribution and media", () => {
   const source = structuredClone(businessSolutionsFixture) as z.input<
     typeof businessSolutionsSchema
   >;
-  source.items[0].attribution.customerName = "Customer";
-  source.items[0].attribution.evidence = null;
+  source[0].attribution.customerName = "Customer";
+  source[0].attribution.evidence = null;
   expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
-  source.items[0].attribution.evidence = "Evidence";
-  source.items[0].attribution.media = [
+  source[0].attribution.evidence = "Evidence";
+  source[0].attribution.media = [
     {
       src: "/image.png",
       alt: "Image",
@@ -44,7 +58,7 @@ it("requires evidence for named attribution and media", () => {
       rights: "Rights",
     },
   ];
-  source.items[0].attribution.customerName = null;
+  source[0].attribution.customerName = null;
   expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
 });
 
@@ -52,12 +66,31 @@ it("rejects wrong item counts, IDs and unsafe project links", () => {
   const source = structuredClone(businessSolutionsFixture) as z.input<
     typeof businessSolutionsSchema
   >;
-  source.items.pop();
+  source.pop();
   expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
   const invalid = structuredClone(businessSolutionsFixture) as z.input<
     typeof businessSolutionsSchema
   >;
-  invalid.items[0].id = "Bad ID";
-  invalid.items[0].attribution.href = "https://example.test/project";
+  invalid[0].id = "Bad ID";
+  invalid[0].attribution.href = "https://example.test/project";
   expect(businessSolutionsSchema.safeParse(invalid).success).toBe(false);
+});
+
+it("rejects duplicate IDs, extra item fields, and the old combined section", () => {
+  const duplicate = structuredClone(businessSolutionsFixture);
+  duplicate[1].id = duplicate[0].id;
+  expect(businessSolutionsSchema.safeParse(duplicate).success).toBe(false);
+  const extra = structuredClone(businessSolutionsFixture);
+  expect(
+    businessSolutionsSchema.safeParse([
+      { ...extra[0], extra: true },
+      ...extra.slice(1),
+    ]).success,
+  ).toBe(false);
+  expect(
+    businessSolutionsContentSchema.safeParse({
+      ...businessSolutionsContentFixture,
+      items: extra,
+    }).success,
+  ).toBe(false);
 });

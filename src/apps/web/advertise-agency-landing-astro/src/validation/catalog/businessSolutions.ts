@@ -1,6 +1,9 @@
 import { safeLink } from "@/validation/core/shared";
 import { z } from "astro/zod";
-import type { BusinessSolutionsContent } from "@/types/catalog/businessSolutions";
+import type {
+  BusinessSolutionItem,
+  BusinessSolutionsContent,
+} from "@/types/catalog/businessSolutions";
 import { mediaSource, text, uniqueValues } from "@/validation/core/shared";
 import { carouselContentSchema } from "@/validation/media/imageCarousel";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
@@ -84,22 +87,25 @@ const item = z
   })
   .strict();
 
-export const businessSolutionsSchema = z
-  .object({
-    heading: text,
-    introduction: copy,
-    items: z
-      .array(item)
-      .length(4)
-      .superRefine((items, context) => {
-        uniqueValues(items, (entry) => entry.id, context, "id");
-      }),
-  })
+const uniqueItems = z
+  .array(item)
+  .length(4)
+  .superRefine((items, context) => {
+    uniqueValues(items, (entry) => entry.id, context, "id");
+  });
+
+export const businessSolutionsContentSchema = z
+  .object({ heading: text, introduction: copy })
   .strict();
 
+export const businessSolutionsSchema = uniqueItems;
+
 export type BusinessSolutionsSchemaContract = AssertContract<
+  SameContract<z.output<typeof businessSolutionsSchema>, BusinessSolutionItem[]>
+>;
+export type BusinessSolutionsContentSchemaContract = AssertContract<
   SameContract<
-    z.output<typeof businessSolutionsSchema>,
+    z.output<typeof businessSolutionsContentSchema>,
     BusinessSolutionsContent
   >
 >;

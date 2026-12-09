@@ -5,21 +5,24 @@
 import Section from "@/components/ui/Section.astro";
 import CardCarousel from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
 import SolutionCard from "./BusinessSolutionCard.astro";
-import { businessSolutions } from "@/content/catalog/businessSolutions";
+import {
+  businessSolutions,
+  businessSolutionsContent,
+} from "@/content/catalog/businessSolutions";
 ---
 
 {/* Keep the business types in the editorial order from the content source. */}
 <Section
   id="business-solutions"
-  title={businessSolutions.heading}
-  subtitle={businessSolutions.introduction.join(" ")}
-  ariaLabel={businessSolutions.heading}
+  title={businessSolutionsContent.heading}
+  subtitle={businessSolutionsContent.introduction.join(" ")}
+  ariaLabel={businessSolutionsContent.heading}
 >
   <CardCarousel
     layout="business"
     Item={SolutionCard}
-    items={businessSolutions.items.map((item) => ({ item }))}
-    label={businessSolutions.heading}
+    items={businessSolutions.map((item) => ({ item }))}
+    label={businessSolutionsContent.heading}
     ordered
   />
 </Section>

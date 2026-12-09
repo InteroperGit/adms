@@ -35,7 +35,7 @@ for (const entry of validateContentManifest(templates)) {
     );
     continue;
   }
-  const value = JSON.parse(
+  let value = JSON.parse(
     await readFile(
       resolve(sourcePaths.catalogFixtureRoot, fixtureSourcePath(entry)),
       "utf8",
@@ -110,10 +110,10 @@ for (const entry of validateContentManifest(templates)) {
       })),
     );
   }
-  if (path === "site/content/businessSolutions.json") {
+  if (path === "site/data/businessSolutions.json") {
     const fixture = overrides.businessSolutions;
-    const item = value.items[0];
-    value.items = Array.from({ length: fixture.solutionCount }, (_, index) => {
+    const item = value[0];
+    value = Array.from({ length: fixture.solutionCount }, (_, index) => {
       const solution = structuredClone(item);
       solution.id = `e2e-solution-${index + 1}`;
       solution.title = `Synthetic solution ${index + 1}`;

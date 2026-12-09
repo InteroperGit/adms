@@ -47,5 +47,4 @@ export interface BusinessSolutionCarousel extends CarouselContent {
 export interface BusinessSolutionsContent {
   heading: string;
   introduction: string[];
-  items: BusinessSolutionItem[];
 }

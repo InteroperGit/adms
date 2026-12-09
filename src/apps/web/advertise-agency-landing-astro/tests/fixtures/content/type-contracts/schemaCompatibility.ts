@@ -1,7 +1,10 @@
 // Compile schema outputs together with their plain browser domain contracts.
 // These checks also load each schema's existing nested contract assertions.
 import type { z } from "astro/zod";
-import type { BusinessSolutionsContent } from "@/types/catalog/businessSolutions";
+import type {
+  BusinessSolutionItem,
+  BusinessSolutionsContent,
+} from "@/types/catalog/businessSolutions";
 import type { ContentBlock, TableOfContentsBlock } from "@/types/contentBlocks";
 import type { FaqContent } from "@/types/sections/faq";
 import type { CarouselContent } from "@/types/media/imageCarousel";
@@ -17,6 +20,7 @@ import type { ServicesContent } from "@/types/catalog/services";
 import type { AboutMediaItem } from "@/types/sections/aboutMedia";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import type { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
+import type { businessSolutionsContentSchema } from "@/validation/catalog/businessSolutions";
 import type {
   contentBlockSchema,
   tableOfContentsBlock,
@@ -39,8 +43,11 @@ import type { reviewSchema } from "@/validation/sections/reviews";
 import type { servicesSchema } from "@/validation/catalog/services";
 
 export type Business = AssertContract<
+  SameContract<z.output<typeof businessSolutionsSchema>, BusinessSolutionItem[]>
+>;
+export type BusinessSection = AssertContract<
   SameContract<
-    z.output<typeof businessSolutionsSchema>,
+    z.output<typeof businessSolutionsContentSchema>,
     BusinessSolutionsContent
   >
 >;

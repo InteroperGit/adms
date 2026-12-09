@@ -21,13 +21,13 @@ export function resolveCatalogCard(
     project: projectRecords,
     service: services.items,
     pricing: pricing.items,
-    "business-solution": businessSolutions.items,
+    businessSolution: businessSolutions,
   }[block.catalog];
   const visible = {
     project: projects,
     service: visibleServices,
     pricing: visiblePricingExamples,
-    "business-solution": businessSolutions.items,
+    businessSolution: businessSolutions,
   }[block.catalog];
   const record = all.find((item) => String(item.id) === recordId);
   if (!record) {
@@ -49,7 +49,7 @@ export function assertCatalogReferences(
         project: projects.filter(isProjectPublished),
         service: publishedServices,
         pricing: publishedPricingExamples,
-        "business-solution": businessSolutions.items,
+        businessSolution: businessSolutions,
       }[block.catalog];
       block.recordIds.forEach((recordId) => {
         const visible = resolveCatalogCard(block, recordId, source);

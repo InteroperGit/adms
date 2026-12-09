@@ -7,7 +7,7 @@ vi.mock("@/content/catalog/pricing", () => ({
   visiblePricingExamples: [],
 }));
 vi.mock("@/content/catalog/businessSolutions", () => ({
-  businessSolutions: {},
+  businessSolutions: [],
 }));
 vi.mock("@/content/catalog/catalogCards", () => ({
   resolveCatalogCard: () => true,

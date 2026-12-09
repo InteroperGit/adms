@@ -131,7 +131,7 @@ export interface FaqBlock extends ContentBlockMeta {
 
 export interface CatalogCardsBlock extends ContentBlockMeta {
   type: "catalog-cards";
-  catalog: "project" | "service" | "pricing" | "business-solution";
+  catalog: "project" | "service" | "pricing" | "businessSolution";
   recordIds: string[];
 }
 

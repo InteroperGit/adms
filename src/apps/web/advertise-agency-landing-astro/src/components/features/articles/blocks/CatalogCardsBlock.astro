@@ -43,7 +43,7 @@ const pricingItems = ids.flatMap((id) => {
     : [];
 });
 const solutionItems = ids.flatMap((id) => {
-  const item = businessSolutions.items.find((entry) => entry.id === id);
+  const item = businessSolutions.find((entry) => entry.id === id);
   return item ? [{ item }] : [];
 });
 ---
@@ -76,7 +76,7 @@ const solutionItems = ids.flatMap((id) => {
       showControls
     />
   )}
-  {block.catalog === "business-solution" && solutionItems.length > 0 && (
+  {block.catalog === "businessSolution" && solutionItems.length > 0 && (
     <CardCarousel
       Item={BusinessSolutionCard}
       items={solutionItems}

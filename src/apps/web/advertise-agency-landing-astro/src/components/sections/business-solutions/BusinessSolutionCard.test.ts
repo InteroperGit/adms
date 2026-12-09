@@ -3,12 +3,12 @@ import { expect, it } from "vitest";
 import { getByRole, queryByText } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/data/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
 import Component from "@/components/sections/business-solutions/BusinessSolutionCard.astro";
 import { render } from "@tests/helpers/render";
 
-const item = businessSolutionsSchema.parse(fixture).items[0];
+const item = businessSolutionsSchema.parse(fixture)[0];
 
 if (!item) {
   throw new Error("Business solutions fixture needs an item");

@@ -296,7 +296,7 @@ export const catalogCardsBlock = z
   .object({
     ...meta,
     type: z.literal("catalog-cards"),
-    catalog: z.enum(["project", "service", "pricing", "business-solution"]),
+    catalog: z.enum(["project", "service", "pricing", "businessSolution"]),
     recordIds: z
       .array(text)
       .min(1)

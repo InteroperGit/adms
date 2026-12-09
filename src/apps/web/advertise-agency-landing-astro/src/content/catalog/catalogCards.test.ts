@@ -19,7 +19,7 @@ vi.mock("@/content/catalog/pricing", () => ({
   publishedPricingExamples: [],
 }));
 vi.mock("@/content/catalog/businessSolutions", () => ({
-  businessSolutions: { items: [{ id: "solution" }] },
+  businessSolutions: [{ id: "solution" }],
 }));
 
 import {
@@ -31,7 +31,7 @@ it.each([
   ["project", "1"],
   ["service", "service"],
   ["pricing", "price"],
-  ["business-solution", "solution"],
+  ["businessSolution", "solution"],
 ] as const)("resolves visible %s references", (catalog, recordId) => {
   expect(
     resolveCatalogCard(

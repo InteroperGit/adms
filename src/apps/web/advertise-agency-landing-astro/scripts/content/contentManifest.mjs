@@ -3,6 +3,7 @@ const jsonPaths = new Map(
     "site/data/aboutMedia.json",
     "site/content/about.json",
     "site/content/businessSolutions.json",
+    "site/data/businessSolutions.json",
     "site/content/faq.json",
     "site/content/footer.json",
     "site/content/introduction.json",
@@ -102,8 +103,8 @@ export function validateContentManifest(manifest) {
   const mdxCount = manifest.files.filter(
     (entry) => entry.kind === "mdx",
   ).length;
-  if (jsonCount !== 30 || mdxCount !== 2) {
-    fail("manifest must contain 30 JSON files and 2 MDX starters");
+  if (jsonCount !== 31 || mdxCount !== 2) {
+    fail("manifest must contain 31 JSON files and 2 MDX starters");
   }
   return manifest.files;
 }

@@ -23,7 +23,7 @@ it("renders a catalog project using its native destination", async () => {
 it.each([
   ["service", "montazh", "TEST_NAME"],
   ["pricing", "sample", "TEST_DEMOPRICELABEL"],
-  ["business-solution", "solution-0", "TEST_TITLE"],
+  ["businessSolution", "solution-0", "TEST_TITLE"],
 ] as const)("renders the existing %s card", async (catalog, recordId, text) => {
   const body = await render(CatalogCardsBlock, {
     block: { type: "catalog-cards", catalog, recordIds: [recordId] },

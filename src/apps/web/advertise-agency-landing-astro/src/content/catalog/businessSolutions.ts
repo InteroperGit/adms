@@ -1,9 +1,18 @@
-import data from "@site-data/site/content/businessSolutions.json";
+import contentData from "@site-data/site/content/businessSolutions.json";
+import itemsData from "@site-data/site/data/businessSolutions.json";
 import { parseContent } from "@/validation/core/parseContent";
-import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
+import {
+  businessSolutionsContentSchema,
+  businessSolutionsSchema,
+} from "@/validation/catalog/businessSolutions";
 
 export const businessSolutions = parseContent(
   businessSolutionsSchema,
-  data,
+  itemsData,
+  "data/content/data/site/data/businessSolutions.json",
+);
+export const businessSolutionsContent = parseContent(
+  businessSolutionsContentSchema,
+  contentData,
   "data/content/data/site/content/businessSolutions.json",
 );

@@ -3,12 +3,12 @@ import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 // prettier-ignore
 import fixture
-  from "@/../tests/fixtures/content/site/content/businessSolutions.json";
+  from "@/../tests/fixtures/content/site/data/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
 import Component from "@/components/sections/business-solutions/media/BusinessSolutionGallery.astro";
 import { render } from "@tests/helpers/render";
 
-const carousel = businessSolutionsSchema.parse(fixture).items[0]?.carousel;
+const carousel = businessSolutionsSchema.parse(fixture)[0]?.carousel;
 
 if (!carousel) {
   throw new Error("Business solutions fixture needs a carousel");
