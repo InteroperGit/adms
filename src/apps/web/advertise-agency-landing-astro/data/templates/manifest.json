@@ -52,14 +52,14 @@
       "output": "site/content/sections/introduction.json"
     },
     {
-      "path": "site/content/legal/privacyPolicy.json",
+      "path": "site/content/pages/legal/privacyPolicy.json",
       "kind": "json",
-      "output": "site/content/legal/privacyPolicy.json"
+      "output": "site/content/pages/legal/privacyPolicy.json"
     },
     {
-      "path": "site/content/legal/termsOfUse.json",
+      "path": "site/content/pages/legal/termsOfUse.json",
       "kind": "json",
-      "output": "site/content/legal/termsOfUse.json"
+      "output": "site/content/pages/legal/termsOfUse.json"
     },
     {
       "path": "site/content/sections/offers.json",

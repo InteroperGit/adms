@@ -1,7 +1,7 @@
 // Legal exports preserve their separate privacy and terms documents.
 import { expect, it } from "vitest";
-import privacyFixture from "@site-data/site/content/legal/privacyPolicy.json";
-import termsFixture from "@site-data/site/content/legal/termsOfUse.json";
+import privacyFixture from "@site-data/site/content/pages/legal/privacyPolicy.json";
+import termsFixture from "@site-data/site/content/pages/legal/termsOfUse.json";
 import { privacyPolicy, termsOfUse } from "@/content/common/legal";
 
 it("pairs each legal export with its matching authored document", () => {
