@@ -3,7 +3,7 @@
 Date: 2026-11-14. Updated: 2026-11-17. Status: complete.
 
 Мастер автоматической серии:
-[204](../fixed/2026/11/17/204-automate-content-migration-161-170.md).
+[204](../../tasks/fixed/2026/11/17/204-automate-content-migration-161-170.md).
 Создание мастера не запускает миграцию.
 
 ## Цель
@@ -36,20 +36,18 @@ data/templates/
 
 Site fixtures — `tests/fixtures/content/site/`. JSON лежат прямо в его
 `settings/`, `sections/`, `pages/` и `lists/`, без вложенного site. Runtime,
-templates и fixtures используют одинаковые относительные пути и camelCase
-имена JSON.
-Article fixtures остаются в
-`tests/fixtures/content/articles/`.
+templates и fixtures используют одинаковые относительные пути и camelCase имена
+JSON. Article fixtures остаются в `tests/fixtures/content/articles/`.
 
 ## Распределение файлов
 
-| Конечный каталог | Файлы |
-| --- | --- |
-| `site/settings/` | `site.json`, `icons.json` |
+| Конечный каталог | Файлы                                                                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site/settings/` | `site.json`, `icons.json`                                                                                                                                                                               |
 | `site/sections/` | `about.json`, `aboutCarousel.json`, `actionRail.json`, `businessSolutions.json`, `faq.json`, `introduction.json`, `offers.json`, `orderingProcess.json`, `pricing.json`, `productionAndGuarantees.json` |
-| `site/pages/` | `legal/privacyPolicy.json`, `legal/termsOfUse.json`, `projects.json`, `orderInquiry.json` |
-| `site/lists/` | `services.json`, `projects.json`, `reviews.json`, `projectCategories.json` |
-| `articles/` | существующие MDX без переименования и изменения содержимого |
+| `site/pages/`    | `legal/privacyPolicy.json`, `legal/termsOfUse.json`, `projects.json`, `orderInquiry.json`                                                                                                               |
+| `site/lists/`    | `services.json`, `projects.json`, `reviews.json`, `projectCategories.json`                                                                                                                              |
+| `articles/`      | существующие MDX без переименования и изменения содержимого                                                                                                                                             |
 
 `sections/` означает данные, которые описывают секцию и её presentation/content
 configuration, даже если внутри есть `items` (например, offers). `lists/`
@@ -73,28 +71,37 @@ configuration, даже если внутри есть `items` (например
 - Компоненты не получают прямой доступ к JSON. Они продолжают импортировать
   `@/content/*`; компонентные изменения ограничиваются обновлением найденных
   прямых путей и проверкой существующих render contracts.
-- Конечная структура не содержит `config/`; JSON basenames используют
-  camelCase, включая отдельные `pages/projects.json` и `lists/projects.json`.
+- Конечная структура не содержит `config/`; JSON basenames используют camelCase,
+  включая отдельные `pages/projects.json` и `lists/projects.json`.
 - Исторические документы в `docs/codex/tasks/fixed/` не переписываются;
   поддерживаемые README, scripts и актуальные планы получают новые пути.
 
 ## Последовательность задач
 
 Серия запущена через задачу
-[204](../fixed/2026/11/17/204-automate-content-migration-161-170.md).
+[204](../../tasks/fixed/2026/11/17/204-automate-content-migration-161-170.md).
 Задачи 161–170 приняты; серия завершена.
 
-- [161 — Исходное состояние миграции](../fixed/2026/11/17/161-content-migration-baseline.md)
+- [161 — Исходное состояние миграции](../../tasks/fixed/2026/11/17/161-content-migration-baseline.md)
   — MIG-000.
-- [162 — Подготовка tooling и полных шаблонов](../fixed/2026/11/17/162-content-migration-tooling.md) — MIG-001.
-- [163 — Перенос общих настроек](../fixed/2026/11/17/163-content-migration-settings.md) — MIG-002.
-- [164 — Перенос базовых секций](../fixed/2026/11/17/164-content-migration-primary-sections.md) — MIG-003.
-- [165 — Перенос остальных секций главной](../fixed/2026/11/17/165-content-migration-home-sections.md) — MIG-004.
-- [166 — Перенос цен и гарантий](../fixed/2026/11/17/166-content-migration-commercial-sections.md) — MIG-005.
-- [167 — Перенос каталогов услуг и проектов](../fixed/2026/11/17/167-content-migration-primary-lists.md) — MIG-006.
-- [168 — Перенос отзывов и категорий](../fixed/2026/11/17/168-content-migration-supporting-lists.md) — MIG-007.
-- [169 — Перенос данных страниц и формы](../fixed/2026/11/17/169-content-migration-pages.md) — MIG-008.
-- [170 — Удаление config и итоговая приёмка](../fixed/2026/11/17/170-content-migration-remove-config.md) — MIG-009.
+- [162 — Подготовка tooling и полных шаблонов](../../tasks/fixed/2026/11/17/162-content-migration-tooling.md)
+  — MIG-001.
+- [163 — Перенос общих настроек](../../tasks/fixed/2026/11/17/163-content-migration-settings.md)
+  — MIG-002.
+- [164 — Перенос базовых секций](../../tasks/fixed/2026/11/17/164-content-migration-primary-sections.md)
+  — MIG-003.
+- [165 — Перенос остальных секций главной](../../tasks/fixed/2026/11/17/165-content-migration-home-sections.md)
+  — MIG-004.
+- [166 — Перенос цен и гарантий](../../tasks/fixed/2026/11/17/166-content-migration-commercial-sections.md)
+  — MIG-005.
+- [167 — Перенос каталогов услуг и проектов](../../tasks/fixed/2026/11/17/167-content-migration-primary-lists.md)
+  — MIG-006.
+- [168 — Перенос отзывов и категорий](../../tasks/fixed/2026/11/17/168-content-migration-supporting-lists.md)
+  — MIG-007.
+- [169 — Перенос данных страниц и формы](../../tasks/fixed/2026/11/17/169-content-migration-pages.md)
+  — MIG-008.
+- [170 — Удаление config и итоговая приёмка](../../tasks/fixed/2026/11/17/170-content-migration-remove-config.md)
+  — MIG-009.
 
 Выполнять строго по порядку. Каждая задача должна заканчиваться отдельным
 коммитом/результатом, чтобы при остановке оставалась рабочая смешанная схема.
@@ -128,8 +135,8 @@ configuration, даже если внутри есть `items` (например
 - обновить CI/E2E provisioning: manifest output `config/*` читать из
   `tests/fixtures/content/site/config/*`, а `site/*` из
   `tests/fixtures/content/site/*`; записывать по runtime output без изменений;
-- не копировать весь fixture root: scenario/type-contract fixtures
-  не должны попадать в runtime; отказывать при непустом destination;
+- не копировать весь fixture root: scenario/type-contract fixtures не должны
+  попадать в runtime; отказывать при непустом destination;
 - добавить безопасный action-rail template и manifest entry;
 - подготовить aliases для обоих путей, используя только synthetic fixtures;
 - изменить fixture `scripts/test-content-catalog.mjs` на вложенный пример
@@ -146,12 +153,12 @@ configuration, даже если внутри есть `items` (например
 ### MIG-002 — settings
 
 **Перенести:** `site.json`, `icons.json` в `site/settings/` одновременно в
-`data/content/` и `data/templates/`; в fixtures конечные файлы лежат
-в `tests/fixtures/content/site/settings/`.
+`data/content/` и `data/templates/`; в fixtures конечные файлы лежат в
+`tests/fixtures/content/site/settings/`.
 
-**Обновить:** `src/content/site.ts`, `src/content/icons.ts`,
-`vitest.config.ts`, `tsconfig.type-contracts.json`, прямые mocks/imports в
-тестах, `scripts/verify-external-assets.mjs` и все source-aware paths.
+**Обновить:** `src/content/site.ts`, `src/content/icons.ts`, `vitest.config.ts`,
+`tsconfig.type-contracts.json`, прямые mocks/imports в тестах,
+`scripts/verify-external-assets.mjs` и все source-aware paths.
 
 **Приёмка:** hashes и parsed JSON совпадают с baseline; `pnpm test:types`,
 `pnpm verify:content`, `pnpm verify:boundaries`, affected component/integration
@@ -162,11 +169,10 @@ tests, `pnpm check`, `pnpm build`.
 **Перенести:** `about.json`, `about-carousel.json`, `introduction.json`,
 `action-rail.json` в `site/sections/` во всех трёх JSON-источниках.
 
-**Обновить:** loaders `src/content/about*.ts`,
-`src/content/introduction.ts`, `src/content/action-rail.ts`, их diagnostic
-paths, asset list в `scripts/verify-external-assets.mjs`, aliases/mocks и
-affected section component tests. Публичные exports для `About`, `Introduction`
-и `ActionRail` не менять.
+**Обновить:** loaders `src/content/about*.ts`, `src/content/introduction.ts`,
+`src/content/action-rail.ts`, их diagnostic paths, asset list в
+`scripts/verify-external-assets.mjs`, aliases/mocks и affected section component
+tests. Публичные exports для `About`, `Introduction` и `ActionRail` не менять.
 
 **Приёмка:** соответствующие `src/content` и `src/components/sections` suites,
 `pnpm verify:content`, `pnpm test:types`, `pnpm check`, `pnpm build`.
@@ -177,8 +183,8 @@ affected section component tests. Публичные exports для `About`, `In
 `ordering-process.json` в `site/sections/`.
 
 **Обновить:** соответствующие loaders, publication tests/helpers, E2E override
-path matching, asset verification и section component tests. Сохранить
-editorial order, defaults и disabled/draft semantics.
+path matching, asset verification и section component tests. Сохранить editorial
+order, defaults и disabled/draft semantics.
 
 **Приёмка:** `pnpm test -- src/content src/components/sections`,
 `pnpm test:types`, `pnpm verify:content`, `pnpm check`, `pnpm build` и
@@ -191,9 +197,9 @@ editorial order, defaults и disabled/draft semantics.
 
 **Обновить:** `src/content/pricing.ts`,
 `src/content/production-and-guarantees.ts`, их validators' diagnostic paths,
-pricing/publication tests, `PricingExamples` и
-`ProductionAndGuarantees` render tests. Проверить, что pricing по-прежнему
-ссылается только на опубликованные project routes и не меняет формат цен.
+pricing/publication tests, `PricingExamples` и `ProductionAndGuarantees` render
+tests. Проверить, что pricing по-прежнему ссылается только на опубликованные
+project routes и не меняет формат цен.
 
 **Приёмка:** focused validation/publication suites, `pnpm test:types`,
 `pnpm verify:content`, `pnpm check`, `pnpm build`.
@@ -209,9 +215,9 @@ tests. MDX остаётся в `articles/services` и `articles/projects`; пр�
 совпадение IDs, `article.entry`, href и publication gates.
 
 **Приёмка:** service/project validation and publication suites,
-`pnpm test:publication-policy`, `pnpm test:types`,
-`pnpm verify:content`, `pnpm check`, `pnpm build`, crawler and catalog
-integration tests, затем focused Chromium E2E для services/projects.
+`pnpm test:publication-policy`, `pnpm test:types`, `pnpm verify:content`,
+`pnpm check`, `pnpm build`, crawler and catalog integration tests, затем focused
+Chromium E2E для services/projects.
 
 ### MIG-007 — supporting lists
 
@@ -258,15 +264,16 @@ E2E for catalog navigation and inquiry validation.
   `articles/**`;
 - повторить inventory/hash audit и убедиться, что содержимое JSON не изменено.
 
-**Приёмка:** focused checks, boundary/content audit и runtime build.
-Полный verification только по явному запросу пользователя после реализации;
-без него записать ограничение. При таком запросе выполнить набор из `docs/codex/rules/verification.md` в указанном
-порядке, включая `pnpm format:check`, `pnpm lint`, `pnpm verify:boundaries`,
+**Приёмка:** focused checks, boundary/content audit и runtime build. Полный
+verification только по явному запросу пользователя после реализации; без него
+записать ограничение. При таком запросе выполнить набор из
+`docs/codex/rules/verification.md` в указанном порядке, включая
+`pnpm format:check`, `pnpm lint`, `pnpm verify:boundaries`,
 `pnpm verify:content`, `pnpm check`, `pnpm test:types`,
 `pnpm verify:component-tests`, `pnpm test`, coverage gates, `pnpm build`,
 `pnpm verify:quality` и `pnpm test:e2e`. Дополнительно выполнить
-`rg -n "data/content/config|data/templates/config|site/config|config/"`
-с исключением исторических task records и убедиться, что остаются только
+`rg -n "data/content/config|data/templates/config|site/config|config/"` с
+исключением исторических task records и убедиться, что остаются только
 обоснованные исторические ссылки.
 
 ## Матрица затрагиваемых слоёв
@@ -275,9 +282,8 @@ E2E for catalog navigation and inquiry validation.
   `tests/fixtures/content/site/**`; только перемещение и manifest paths.
 - **Loaders/exports:** все `src/content/*.ts`; имена экспортов и схемы не
   меняются.
-- **Types/validation:** `src/types/` и `src/validation/` не редизайнить;
-  менять только embedded source paths в diagnostics, если они участвуют в
-  проверках.
+- **Types/validation:** `src/types/` и `src/validation/` не редизайнить; менять
+  только embedded source paths в diagnostics, если они участвуют в проверках.
 - **Компоненты/pages:** сохраняют импорты `@/content/*`; проверить и менять
   только найденные прямые JSON imports, а затем прогнать colocated tests,
   integration и affected E2E.
@@ -299,8 +305,9 @@ E2E for catalog navigation and inquiry validation.
   затем выполнить write-операцию только после успешной проверки источников.
 - После каждой принятой задачи: отдельный локальный коммит до следующей.
 - После каждой задачи: `git diff --check`, просмотр полного diff, `rg` старых
-  путей в изменённых файлах, focused checks из задачи и как минимум `pnpm
-  build`. Не считать E2E или build заменой `verify:content`/`verify:boundaries`.
+  путей в изменённых файлах, focused checks из задачи и как минимум
+  `pnpm build`. Не считать E2E или build заменой
+  `verify:content`/`verify:boundaries`.
 - Не добавлять production compatibility aliases, которые скрывают ошибку
   классификации. В переходный период совместимость достигается смешанной
   раскладкой разных файлов, а не дублированием одного файла.
@@ -310,10 +317,10 @@ E2E for catalog navigation and inquiry validation.
 
 ## Готовность плана
 
-- [x] Для каждой MIG-задачи создан отдельный файл в
-  `docs/codex/tasks/backlog/` с scope, зависимостями и acceptance commands.
+- [x] Для каждой MIG-задачи создан отдельный файл в `docs/codex/tasks/backlog/`
+      с scope, зависимостями и acceptance commands.
 - [x] После выполнения задачи её task file архивирован в
-  `docs/codex/tasks/fixed/yyyyMMdd/`, а `.codex/TASKS.md` обновлён.
+      `docs/codex/tasks/fixed/yyyyMMdd/`, а `.codex/TASKS.md` обновлён.
 - [x] После MIG-009 в рабочем runtime/template/fixture дереве нет `config/`;
-  manifest, CI provisioning, E2E, loaders, tests и документация используют
-  одну конечную структуру.
+      manifest, CI provisioning, E2E, loaders, tests и документация используют
+      одну конечную структуру.

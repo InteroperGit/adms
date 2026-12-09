@@ -48,20 +48,21 @@ Read the task and applicable rules; search before loading files. Reuse evidence
 until a change invalidates it. Keep handoffs to decisions, changed files,
 commands/results and risks. Use the least expensive reliable model per step:
 
-- Luna (`gpt-6-luna`): low for searches, mechanical docs/formatting; medium for
-  scoped edits, pure modules, focused checks, browser diagnosis and clear-diff
-  review. Extra high is for defined many-file or external-state reconciliation.
+- Terra (`gpt-6.1-terra`): low for searches, mechanical docs/formatting; medium
+  for scoped edits, pure modules, focused checks, browser diagnosis and
+  clear-diff review. Extra high is for defined many-file or external-state
+  reconciliation.
 - Sol (`gpt-6.1-sol`): medium for cross-file contracts, coordinated refactors,
   architecture/security judgment or failures spanning systems; extra high for
   large defined implementations with interacting behavior.
 - Astra (`gpt-6-astra`): only unresolved architecture, difficult multi-system
-  debugging or high-risk review after concrete Luna/Sol evidence. Supply the
+  debugging or high-risk review after concrete Terra/Sol evidence. Supply the
   distilled problem, attempts, constraints and results; never use as a default
   reviewer or parallel worker.
 
 Escalate on concrete failures or conflicting evidence, not uncertainty alone;
-return to Luna once the design is settled. Do not repeat a passing review or use
-a larger model for explicit checks. Record escalations in the task with the
+return to Terra once the design is settled. Do not repeat a passing review or
+use a larger model for explicit checks. Record escalations in the task with the
 failure, evidence, model/effort, decision and verification. Do not present
 speculative model comparisons or token estimates as facts.
 
@@ -69,12 +70,12 @@ The primary agent owns scope, shared state, integration and acceptance. Delegate
 independent bounded work only when it saves time/context; prefer one focused
 worker and keep inseparable shared mutations with the primary. Each prompt names
 files, objective, constraints, output, smallest useful check and report
-(changes, results, risks). Use Luna by default, Sol for cross-file judgment;
+(changes, results, risks). Use Terra by default, Sol for cross-file judgment;
 never assign two workers the same files. Integrate sequentially before final
 gates. Budget never permits reducing tests, a11y, formatting, boundaries,
 content validation or build checks. These defaults follow official
 [model selection](https://developers.openai.com/api/docs/guides/model-selection)
-and [Luna guidance](https://developers.openai.com/api/docs/models/gpt-6-luna).
+guidance.
 
 ## Tasks and handoff
 
@@ -91,10 +92,12 @@ Desktop, OneDrive or another synchronized folder.
 
 - `.codex/{agents,skills,prompts}/`: custom agent TOML basename matches its
   name.
-- `docs/codex/tasks/{plan,todo,backlog,learn}/`: plans, active tasks, queued
-  tasks and lessons. Number task names with leading zeros in execution order
+- `docs/codex/tasks/{todo,backlog,learn}/`: active tasks, queued tasks and
+  lessons. Number task names with leading zeros in execution order
   (`001-feature.md`); structured Plan-Todo-Learn records use
   `YYYYMMDD_HHMMSS_<type>.md` (e.g. `20231027_100000_plan.md`).
+- Store active plans in `docs/codex/plans/current/` and move completed plans to
+  `docs/codex/plans/done/`. Search current plans first; consult done as needed.
 - Do not edit previously archived `fixed` tasks when moving or updating another
   task. Preserve their historical contents, including old links.
 - Create tasks in `backlog`; at execution start, move them to `todo` before
@@ -140,9 +143,9 @@ and reviewer; add coordinator, security, accessibility or other roles only when
 the task needs them. Every role must state the model name, exact model ID and
 reasoning effort (`low`, `medium`, `high` or `xhigh`). Example:
 
-- **Executor:** Luna (`gpt-6-luna`), reasoning: `medium`.
-- **Tester:** Luna (`gpt-6-luna`), reasoning: `medium`.
-- **Reviewer:** Luna (`gpt-6-luna`), reasoning: `medium`.
+- **Executor:** Terra (`gpt-6.1-terra`), reasoning: `medium`.
+- **Tester:** Terra (`gpt-6.1-terra`), reasoning: `medium`.
+- **Reviewer:** Terra (`gpt-6.1-terra`), reasoning: `medium`.
 
 Choose each assignment using Working context and models above, according to that
 role's actual work. Do not assign a larger model solely for review. These are

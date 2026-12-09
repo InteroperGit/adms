@@ -1,7 +1,7 @@
 # Модели для задач TODO
 
-Дата оценки: 2026-10-18. Область: все 11 файлов в `docs/codex/tasks/todo/`, задачи
-103–113. Цель — экономить ресурсы, выбирая Luna для ограниченной работы с
+Дата оценки: 2026-10-18. Область: все 11 файлов в `docs/codex/tasks/todo/`,
+задачи 103–113. Цель — экономить ресурсы, выбирая Luna для ограниченной работы с
 понятными contracts и критериями готовности.
 
 ## Выбор модели
@@ -86,14 +86,14 @@ Luna остаётся основным исполнителем, пока раб
 Astra. Astra выбирать только при новом основании: неустранённая сложная проблема
 архитектуры или диагностики после предметной работы Sol.
 
-[t103]: ../fixed/2026/10/18/103-card-components-tests.md
-[t104]: ../fixed/2026/10/18/104-basic-content-block-components.md
-[t105]: ../fixed/2026/10/18/105-media-and-form-block-components.md
-[t106]: ../fixed/2026/10/18/106-form-components.md
-[t107]: ../fixed/2026/10/18/107-home-sections.md
-[t108]: ../fixed/2026/10/18/108-article-and-contact-sections.md
-[t109]: ../fixed/2026/10/18/109-project-catalog-components.md
-[t110]: ../fixed/2026/10/18/110-project-catalog-script.md
-[t111]: ../fixed/2026/10/18/111-global-components.md
-[t112]: ../fixed/2026/10/18/112-layouts-and-pages.md
-[t113]: ../fixed/2026/10/18/113-route-and-type-contracts.md
+[t103]: ../../tasks/fixed/2026/10/18/103-card-components-tests.md
+[t104]: ../../tasks/fixed/2026/10/18/104-basic-content-block-components.md
+[t105]: ../../tasks/fixed/2026/10/18/105-media-and-form-block-components.md
+[t106]: ../../tasks/fixed/2026/10/18/106-form-components.md
+[t107]: ../../tasks/fixed/2026/10/18/107-home-sections.md
+[t108]: ../../tasks/fixed/2026/10/18/108-article-and-contact-sections.md
+[t109]: ../../tasks/fixed/2026/10/18/109-project-catalog-components.md
+[t110]: ../../tasks/fixed/2026/10/18/110-project-catalog-script.md
+[t111]: ../../tasks/fixed/2026/10/18/111-global-components.md
+[t112]: ../../tasks/fixed/2026/10/18/112-layouts-and-pages.md
+[t113]: ../../tasks/fixed/2026/10/18/113-route-and-type-contracts.md

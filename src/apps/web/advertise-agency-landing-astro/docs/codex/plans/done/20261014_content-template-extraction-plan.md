@@ -54,18 +54,18 @@ Date: 2026-10-14. Status: planned.
 
 ## Задачи
 
-- [083](../fixed/2026/10/14/083-inventory-content-history.md) — completed
-  inventory and data policy.
-- [084](../fixed/2026/10/14/084-create-content-templates.md) — completed
-  templates and deterministic generator.
-- [084a](../fixed/2026/10/14/084a-document-template-comments-and-examples.md) —
-  Russian template comments, field types, enum guidance, and MDX examples.
-- [085](../todo/085-switch-runtime-content-source.md) — новый источник и
-  загрузчики.
-- [086](../fixed/2026/10/14/086-update-validation-ci-docs.md) — проверки, CI и
-  документация.
-- [087](../fixed/2026/10/14/087-remove-content-and-rewrite-history.md) —
-  удаление и очистка Git-истории после отдельного согласования.
+- [083](../../tasks/fixed/2026/10/14/083-inventory-content-history.md) —
+  completed inventory and data policy.
+- [084](../../tasks/fixed/2026/10/14/084-create-content-templates.md) —
+  completed templates and deterministic generator.
+- [084a](../../tasks/fixed/2026/10/14/084a-document-template-comments-and-examples.md)
+  — Russian template comments, field types, enum guidance, and MDX examples.
+- [085](../../tasks/todo/085-switch-runtime-content-source.md) — новый источник
+  и загрузчики.
+- [086](../../tasks/fixed/2026/10/14/086-update-validation-ci-docs.md) —
+  проверки, CI и документация.
+- [087](../../tasks/fixed/2026/10/14/087-remove-content-and-rewrite-history.md)
+  — удаление и очистка Git-истории после отдельного согласования.
 
 ## Data preservation constraint
 

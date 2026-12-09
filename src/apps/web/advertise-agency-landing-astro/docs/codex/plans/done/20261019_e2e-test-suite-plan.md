@@ -93,24 +93,24 @@ redesign harness, сохранить минимальное воспроизве
 output. Запуски проверок выполняются последовательно. Shared files меняют только
 121/122/131, в этом порядке. Статусы и архивирование ведёт один координатор.
 
-| Задача                                                | Файл задания                                                       | Статус               |
-| ----------------------------------------------------- | ------------------------------------------------------------------ | -------------------- |
-| 121: Общая блокировка внешних запросов                | [121](../fixed/2026/10/19/121-e2e-network-fixture.md)              | completed 2026-10-19 |
-| 122: Разделить исходные сценарии по файлам            | [122](../fixed/2026/10/19/122-e2e-split-site-suite.md)             | completed 2026-10-19 |
-| 123: Cookie и тема в настоящем браузере               | [123](../fixed/2026/10/19/123-e2e-cookie-and-theme.md)             | completed 2026-10-19 |
-| 124: Mobile menu and page transitions                 | [124](../fixed/2026/10/19/124-e2e-navigation.md)                   | completed 2026-10-19 |
-| 125: Manual carousel controls and reduced motion      | [125](../fixed/2026/10/19/125-e2e-carousel.md)                     | completed 2026-10-19 |
-| 126: Catalog search, categories and state restoration | [126](../fixed/2026/10/19/126-e2e-catalog-search.md)               | completed 2026-10-19 |
-| 127: Пагинация каталога через ссылки и reload         | [127](../fixed/2026/10/19/127-e2e-catalog-pagination.md)           | completed 2026-10-19 |
-| 128: Галерея: клавиатура, миниатюры и фокус           | [128](../fixed/2026/10/19/128-e2e-gallery.md)                      | completed 2026-10-19 |
-| 129: Валидация общей формы                            | [129](../fixed/2026/10/19/129-e2e-inquiry-validation.md)           | completed 2026-10-19 |
-| 130: Доставка, повтор и подтверждение приёма          | [130](../fixed/2026/10/19/130-e2e-inquiry-delivery.md)             | completed 2026-10-19 |
-| 131: Изолированные данные для формы и медиаблоков     | [131](../fixed/2026/10/19/131-e2e-rich-content-fixtures.md)        | completed 2026-10-19 |
-| 132: Форма световых букв и условный email             | [132](../fixed/2026/10/19/132-e2e-led-letters-form.md)             | completed 2026-10-19 |
-| 133: Диаграмма и fallback видео                       | [133](../fixed/2026/10/23/133-e2e-chart-and-video.md)              | completed 2026-10-23 |
-| 134: Пользовательские пути без JavaScript             | [134](../fixed/2026/10/23/134-e2e-without-javascript.md)           | completed 2026-10-23 |
-| 135: Адаптивность и геометрия при отказе изображения  | [135](../fixed/2026/10/23/135-e2e-responsive-and-media-failure.md) | completed 2026-10-23 |
-| 136: Полный прогон и документация покрытия            | [136](../fixed/2026/10/20/136-e2e-final-acceptance.md)             | completed 2026-10-20 |
+| Задача                                                | Файл задания                                                                | Статус               |
+| ----------------------------------------------------- | --------------------------------------------------------------------------- | -------------------- |
+| 121: Общая блокировка внешних запросов                | [121](../../tasks/fixed/2026/10/19/121-e2e-network-fixture.md)              | completed 2026-10-19 |
+| 122: Разделить исходные сценарии по файлам            | [122](../../tasks/fixed/2026/10/19/122-e2e-split-site-suite.md)             | completed 2026-10-19 |
+| 123: Cookie и тема в настоящем браузере               | [123](../../tasks/fixed/2026/10/19/123-e2e-cookie-and-theme.md)             | completed 2026-10-19 |
+| 124: Mobile menu and page transitions                 | [124](../../tasks/fixed/2026/10/19/124-e2e-navigation.md)                   | completed 2026-10-19 |
+| 125: Manual carousel controls and reduced motion      | [125](../../tasks/fixed/2026/10/19/125-e2e-carousel.md)                     | completed 2026-10-19 |
+| 126: Catalog search, categories and state restoration | [126](../../tasks/fixed/2026/10/19/126-e2e-catalog-search.md)               | completed 2026-10-19 |
+| 127: Пагинация каталога через ссылки и reload         | [127](../../tasks/fixed/2026/10/19/127-e2e-catalog-pagination.md)           | completed 2026-10-19 |
+| 128: Галерея: клавиатура, миниатюры и фокус           | [128](../../tasks/fixed/2026/10/19/128-e2e-gallery.md)                      | completed 2026-10-19 |
+| 129: Валидация общей формы                            | [129](../../tasks/fixed/2026/10/19/129-e2e-inquiry-validation.md)           | completed 2026-10-19 |
+| 130: Доставка, повтор и подтверждение приёма          | [130](../../tasks/fixed/2026/10/19/130-e2e-inquiry-delivery.md)             | completed 2026-10-19 |
+| 131: Изолированные данные для формы и медиаблоков     | [131](../../tasks/fixed/2026/10/19/131-e2e-rich-content-fixtures.md)        | completed 2026-10-19 |
+| 132: Форма световых букв и условный email             | [132](../../tasks/fixed/2026/10/19/132-e2e-led-letters-form.md)             | completed 2026-10-19 |
+| 133: Диаграмма и fallback видео                       | [133](../../tasks/fixed/2026/10/23/133-e2e-chart-and-video.md)              | completed 2026-10-23 |
+| 134: Пользовательские пути без JavaScript             | [134](../../tasks/fixed/2026/10/23/134-e2e-without-javascript.md)           | completed 2026-10-23 |
+| 135: Адаптивность и геометрия при отказе изображения  | [135](../../tasks/fixed/2026/10/23/135-e2e-responsive-and-media-failure.md) | completed 2026-10-23 |
+| 136: Полный прогон и документация покрытия            | [136](../../tasks/fixed/2026/10/20/136-e2e-final-acceptance.md)             | completed 2026-10-20 |
 
 ## Приёмка всего плана
 

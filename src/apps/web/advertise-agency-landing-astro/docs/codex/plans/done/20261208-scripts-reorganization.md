@@ -6,17 +6,23 @@
 
 ## Очередь работ
 
-- [377](../todo/377-organize-build-scripts.md) `build`, 215 строк.
-- [378](../fixed/2026/12/08/378-organize-e2e-scripts.md) `e2e`, 320 строк.
-- [379](../fixed/2026/12/08/379-organize-content-generation.md) `content`, 685 строк.
-- [380](../fixed/2026/12/08/380-organize-content-checks.md) `content`, 205 строк.
-- [381](../fixed/2026/12/08/381-organize-content-regressions.md) `content`, 583 строк.
-- [382](../fixed/2026/12/08/382-organize-project-checks.md) `checks`, `maintenance`, 727
+- [377](../../tasks/todo/377-organize-build-scripts.md) `build`, 215 строк.
+- [378](../../tasks/fixed/2026/12/08/378-organize-e2e-scripts.md) `e2e`, 320
   строк.
-- [383](../fixed/2026/12/08/383-organize-build-checks.md) `checks`, 316 строк.
-- [384](../fixed/2026/12/08/384-fix-external-asset-check.md) `checks`, 130 строк.
-- [385](../fixed/2026/12/08/385-retire-site-data-migration.md) Разовая миграция, 59
+- [379](../../tasks/fixed/2026/12/08/379-organize-content-generation.md)
+  `content`, 685 строк.
+- [380](../../tasks/fixed/2026/12/08/380-organize-content-checks.md) `content`,
+  205 строк.
+- [381](../../tasks/fixed/2026/12/08/381-organize-content-regressions.md)
+  `content`, 583 строк.
+- [382](../../tasks/fixed/2026/12/08/382-organize-project-checks.md) `checks`,
+  `maintenance`, 727 строк.
+- [383](../../tasks/fixed/2026/12/08/383-organize-build-checks.md) `checks`, 316
   строк.
+- [384](../../tasks/fixed/2026/12/08/384-fix-external-asset-check.md) `checks`,
+  130 строк.
+- [385](../../tasks/fixed/2026/12/08/385-retire-site-data-migration.md) Разовая
+  миграция, 59 строк.
 
 Начать с 377. Выполнить 380 после 379 из-за импорта `contentManifest`. Обновлять
 общие файлы `package.json` и `scripts/README.md` последовательно. Сохранять

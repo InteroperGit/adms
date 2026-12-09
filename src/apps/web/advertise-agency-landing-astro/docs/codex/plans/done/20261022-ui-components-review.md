@@ -36,15 +36,15 @@
 
 ## Задачи
 
-- [148 — Button](../fixed/2026/10/22/148-refactor-button-native-props.md) —
-  выполнено.
-- [149 — ImageCarousel](../fixed/2026/10/22/149-refactor-image-carousel-style-scope.md)
+- [148 — Button](../../tasks/fixed/2026/10/22/148-refactor-button-native-props.md)
   — выполнено.
-- [150 — MobileMenuDialog](../fixed/2026/10/23/150-refactor-mobile-menu-dialog-handlers.md)
+- [149 — ImageCarousel](../../tasks/fixed/2026/10/22/149-refactor-image-carousel-style-scope.md)
   — выполнено.
-- [151 — Settings](../fixed/2026/10/23/151-refactor-settings-popup-handlers.md)
+- [150 — MobileMenuDialog](../../tasks/fixed/2026/10/23/150-refactor-mobile-menu-dialog-handlers.md)
   — выполнено.
-- [152 — ThemeInit](../fixed/2026/10/23/152-refactor-theme-init-control-flow.md)
+- [151 — Settings](../../tasks/fixed/2026/10/23/151-refactor-settings-popup-handlers.md)
+  — выполнено.
+- [152 — ThemeInit](../../tasks/fixed/2026/10/23/152-refactor-theme-init-control-flow.md)
   — выполнено.
 
 Задачи независимы; изменение API CarouselControl по задаче 145 не повторяется.

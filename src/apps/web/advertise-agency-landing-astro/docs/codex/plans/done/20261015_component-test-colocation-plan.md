@@ -127,10 +127,11 @@ focus trap, no-JS, responsive layout, browser storage и внешние fallback
 
 - [102: Добавить волнообразные переходы между секциями][task-102]
 
-[task-096]: ../fixed/2026/10/16/096-colocated-test-infrastructure.md
-[task-097]: ../fixed/2026/10/16/097-migrate-existing-component-tests.md
-[task-098]: ../fixed/2026/10/16/098-test-content-and-form-components.md
-[task-099]: ../fixed/2026/10/16/099-test-sections-projects-and-ui.md
-[task-100]: ../fixed/2026/10/16/100-preserve-integration-browser-coverage.md
-[task-101]: ../fixed/2026/10/16/101-update-component-test-gates.md
-[task-102]: ../fixed/2026/10/16/102-wavy-section-transitions.md
+[task-096]: ../../tasks/fixed/2026/10/16/096-colocated-test-infrastructure.md
+[task-097]: ../../tasks/fixed/2026/10/16/097-migrate-existing-component-tests.md
+[task-098]: ../../tasks/fixed/2026/10/16/098-test-content-and-form-components.md
+[task-099]: ../../tasks/fixed/2026/10/16/099-test-sections-projects-and-ui.md
+[task-100]:
+  ../../tasks/fixed/2026/10/16/100-preserve-integration-browser-coverage.md
+[task-101]: ../../tasks/fixed/2026/10/16/101-update-component-test-gates.md
+[task-102]: ../../tasks/fixed/2026/10/16/102-wavy-section-transitions.md

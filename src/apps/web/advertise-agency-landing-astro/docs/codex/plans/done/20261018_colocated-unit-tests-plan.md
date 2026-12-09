@@ -79,9 +79,9 @@ Vitest уже ищет оба дерева (`tests/**/*.{test,spec}.{ts,tsx}` и
 - [120 — remove legacy unit tree and update gates][task-120] — completed
   2026-10-19; unit, component, integration and full suites pass.
 
-[task-118]: ../fixed/2026/10/19/118-colocate-validation-suites.md
-[task-119]: ../fixed/2026/10/19/119-colocate-content-runtime-suites.md
-[task-120]: ../fixed/2026/10/19/120-remove-legacy-unit-tree.md
+[task-118]: ../../tasks/fixed/2026/10/19/118-colocate-validation-suites.md
+[task-119]: ../../tasks/fixed/2026/10/19/119-colocate-content-runtime-suites.md
+[task-120]: ../../tasks/fixed/2026/10/19/120-remove-legacy-unit-tree.md
 
 ## Оценка моделей — 2026-10-19
 
