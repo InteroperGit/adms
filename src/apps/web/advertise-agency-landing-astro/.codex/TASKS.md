@@ -11,6 +11,8 @@ verification.
 
 ## Deferred tasks
 
+- [397 - Сократить обязательный контекст агента](../docs/codex/tasks/backlog/397-reduce-agent-context-overhead.md): уменьшить предварительную загрузку правил без ослабления quality gates.
+
 ## Recent completed work
 
 ## Task index

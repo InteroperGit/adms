@@ -4,9 +4,10 @@ Keep runtime content in `data/content/` and versioned test fixtures in
 `tests/fixtures/content/`. Keep loaders, validators, and typed exports in
 `src/`.
 
-Before making a change, follow the scenario-specific reading route in the
-[rules index](docs/codex/rules/index.md), including style and sound
-notifications.
+Before making a change, use the [rules index](docs/codex/rules/index.md) to
+identify the reading route for the change. Read only the rule sections that
+apply, then finish with the required verification guidance. Follow workflow
+notification rules when requesting user action or returning the final result.
 
 ## Model and agent routing
 

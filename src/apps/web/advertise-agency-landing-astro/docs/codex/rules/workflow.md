@@ -6,15 +6,18 @@ and final gates belong to [verification](verification.md).
 
 ## Change lifecycle
 
-Read the applicable instructions and affected code before editing. Identify the
-observable outcome, constraints, callers and acceptance checks; find repository
-facts yourself. Ask only for missing decisions that cannot be inferred. Respect
+Read the task, `AGENTS.md`, and the applicable rule sections before editing. Use
+the index to choose those sections; do not preload every rules document. Search
+first, then read the affected files and contracts. Identify the observable
+outcome, constraints, callers and acceptance checks; find repository facts
+yourself. Ask only for missing decisions that cannot be inferred. Respect
 explicit exclusions such as task files, deployment or external messages.
 
 During task execution, post a brief commentary update before each action or
 tightly related batch of actions, naming what you are doing. After each batch,
 report material findings, changes and the next step. Do not leave work
-unexplained in the development log.
+unexplained in the development log. Ordinary progress commentary does not need
+an audible notification.
 
 Prefer the smallest complete change using existing conventions and installed
 capabilities. Do not add abstractions, dependencies or configuration without a
@@ -216,7 +219,10 @@ Before **each** user-action request (approval/confirmation/input/manual step,
 user-input tool, sandbox escalation or retry), finish an attention sound in a
 separate preceding call. Never put it inside the command awaiting approval; an
 earlier alert/completion sound does not cover another request. Immediately
-before the final response play one distinct completion sound. On PowerShell:
+before the final response play one distinct completion sound. User-action
+requests include only moments that require the user to decide, authorize,
+provide input, or perform a manual step; routine progress updates do not. On
+PowerShell:
 
 ```powershell
 # Attention, before asking.
