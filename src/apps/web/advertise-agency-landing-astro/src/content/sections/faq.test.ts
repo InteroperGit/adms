@@ -1,28 +1,25 @@
-// The FAQ export joins answer lines while preserving authored question order.
+// Validate both FAQ files and their source-aware errors.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/content/faq.json";
-import { faq } from "@/content/sections/faq";
+import fixture from "@site-data/site/data/faq.json";
+import { faq, faqContent } from "@/content/sections/faq";
 
 afterEach(() => {
+  vi.doUnmock("@site-data/site/data/faq.json");
   vi.doUnmock("@site-data/site/content/faq.json");
   vi.resetModules();
 });
 
-it("exports normalized FAQ copy in authored order", () => {
-  expect(faq.items.map(({ id }) => id)).toEqual(
-    fixture.items.map(({ id }) => id),
-  );
-  expect(faq.items[0].answer).toBe(fixture.items[0].answer.join(" "));
-  expect(faq.approval.state).toBe("draft");
+it("exports normalized questions in authored order", () => {
+  expect(faq.map(({ id }) => id)).toEqual(fixture.map(({ id }) => id));
+  expect(faq[0].answer).toBe(fixture[0].answer.join(" "));
+  expect(faqContent.approval.state).toBe("draft");
 });
 
-it("rejects an empty FAQ list at the export boundary", async () => {
+it.each([
+  ["@site-data/site/data/faq.json", [], "site/data/faq.json"],
+  ["@site-data/site/content/faq.json", {}, "site/content/faq.json"],
+])("reports the invalid source %s", async (path, value, source) => {
   vi.resetModules();
-  vi.doMock("@site-data/site/content/faq.json", () => ({
-    default: { ...fixture, items: [] },
-  }));
-
-  await expect(import("@/content/sections/faq")).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/faq.json",
-  );
+  vi.doMock(path, () => ({ default: value }));
+  await expect(import("@/content/sections/faq")).rejects.toThrow(source);
 });

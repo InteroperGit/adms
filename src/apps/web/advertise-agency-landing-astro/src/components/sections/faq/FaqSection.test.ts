@@ -8,7 +8,7 @@ const visibility = vi.hoisted(() => ({
 }));
 
 vi.mock("@/content/sections/faq", async (importOriginal) => {
-  const { faq } =
+  const { faq, faqContent } =
     await importOriginal<typeof import("@/content/sections/faq")>();
   const approval = {
     state: "approved",
@@ -17,14 +17,11 @@ vi.mock("@/content/sections/faq", async (importOriginal) => {
   };
 
   return {
+    faqContent,
     get faq() {
-      return {
-        ...faq,
-        approval: visibility.approved ? approval : faq.approval,
-        items: visibility.approved
-          ? [...faq.items, { ...faq.items[0], id: "approved", approval }]
-          : faq.items,
-      };
+      return visibility.approved
+        ? [...faq, { ...faq[0], id: "approved", approval }]
+        : faq;
     },
   };
 });

@@ -6,7 +6,7 @@ import type {
   BusinessSolutionsContent,
 } from "@/types/catalog/businessSolutions";
 import type { ContentBlock, TableOfContentsBlock } from "@/types/contentBlocks";
-import type { FaqContent } from "@/types/sections/faq";
+import type { FaqContent, FaqItem } from "@/types/sections/faq";
 import type { CarouselContent } from "@/types/media/imageCarousel";
 import type { IntroductionContent } from "@/types/sections/introduction";
 import type { Offers as DomainOffers } from "@/types/sections/offer";
@@ -27,7 +27,7 @@ import type {
 } from "@/validation/articles/contentBlocks";
 import type { YandexMapConfig } from "@/types/site/site";
 import type { integrationsSchema } from "@/validation/site/site";
-import type { faqSchema } from "@/validation/sections/faq";
+import type { faqSchema, faqContentSchema } from "@/validation/sections/faq";
 import type { carouselContentSchema } from "@/validation/media/imageCarousel";
 import type { mediaItemSchema } from "@/validation/sections/aboutMedia";
 import type { introductionSchema } from "@/validation/sections/introduction";
@@ -58,7 +58,10 @@ export type TableOfContents = AssertContract<
   SameContract<z.output<typeof tableOfContentsBlock>, TableOfContentsBlock>
 >;
 export type Faq = AssertContract<
-  SameContract<z.output<typeof faqSchema>, FaqContent>
+  SameContract<z.output<typeof faqSchema>, FaqItem[]>
+>;
+export type FaqSection = AssertContract<
+  SameContract<z.output<typeof faqContentSchema>, FaqContent>
 >;
 export type Carousel = AssertContract<
   SameContract<z.output<typeof carouselContentSchema>, CarouselContent>

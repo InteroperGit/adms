@@ -2,20 +2,20 @@
 // Compose the homepage FAQ with its editorial context and inquiry link.
 import Section from "@/components/ui/Section.astro";
 import Faq from "@/components/features/faq/Faq.astro";
-import { faq } from "@/content/sections/faq";
+import { faq, faqContent } from "@/content/sections/faq";
 ---
 
-{faq.items.length > 0 && (
+{faq.length > 0 && (
   <Section
     id="faq"
-    title={faq.heading}
-    subtitle={faq.subtitle}
-    ariaLabel={faq.heading}
-    action={faq.inquiry}
+    title={faqContent.heading}
+    subtitle={faqContent.subtitle}
+    ariaLabel={faqContent.heading}
+    action={faqContent.inquiry}
   >
     <div class="faq-content">
       <div class="faq-questions">
-        <Faq items={faq.items} />
+        <Faq items={faq} />
       </div>
     </div>
   </Section>

@@ -17,5 +17,4 @@ export interface FaqContent {
   subtitle: string;
   inquiry: Action;
   approval: FaqApproval;
-  items: FaqItem[];
 }

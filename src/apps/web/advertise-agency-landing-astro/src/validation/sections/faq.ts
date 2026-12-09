@@ -53,23 +53,27 @@ const item = z
   .strict();
 
 export const faqSchema = z
+  .array(item)
+  .min(1)
+  .superRefine((items, context) => {
+    uniqueValues(items, (entry) => entry.id, context, "id");
+  });
+
+export const faqContentSchema = z
   .object({
     demoNotice: text,
     heading: text,
     subtitle: text,
     inquiry: z.object({ label: text, href: safeLink }).strict(),
     approval,
-    items: z
-      .array(item)
-      .min(1)
-      .superRefine((items, context) => {
-        uniqueValues(items, (entry) => entry.id, context, "id");
-      }),
   })
   .strict();
 
 export type FaqSchemaContract = AssertContract<
-  SameContract<z.output<typeof faqSchema>, FaqContent>
+  SameContract<z.output<typeof faqSchema>, FaqItem[]>
+>;
+export type FaqContentSchemaContract = AssertContract<
+  SameContract<z.output<typeof faqContentSchema>, FaqContent>
 >;
 
 export type FaqApprovalSchemaContract = AssertContract<
@@ -81,5 +85,8 @@ export type FaqItemSchemaContract = AssertContract<
 >;
 
 export type FaqInquirySchemaContract = AssertContract<
-  SameContract<z.output<typeof faqSchema>["inquiry"], FaqContent["inquiry"]>
+  SameContract<
+    z.output<typeof faqContentSchema>["inquiry"],
+    FaqContent["inquiry"]
+  >
 >;

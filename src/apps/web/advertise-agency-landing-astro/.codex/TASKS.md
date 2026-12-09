@@ -20,6 +20,7 @@ verification.
 
 
 
+
 ## Deferred tasks
 
 - [394 - Вынести текст страницы 404 в site/content/pages/](../docs/codex/tasks/backlog/394-extract-not-found-page-content.md)
@@ -34,10 +35,11 @@ verification.
 
 - [389 - Перенести SEO-поля в корень settings/site.json](../docs/codex/tasks/backlog/389-move-seo-to-site-settings.md)
 
-- [388 - Вынести вопросы FAQ в site/data](../docs/codex/tasks/backlog/388-extract-faq-data.md)
 
 
 ## Recent completed work
+
+- [388 - Вынести вопросы FAQ в site/data](../docs/codex/tasks/fixed/2026/12/09/388-extract-faq-data.md): archived on request; full verification and browser acceptance remain unverified.
 
 - [387 - Extract business solutions data](../docs/codex/tasks/fixed/2026/12/09/387-extract-business-solutions-data.md): archived on request; full verification has two coverage failures.
 

@@ -10,17 +10,5 @@
     "source": null,
     "approvedBy": null
   },
-  "items": [
-    {
-      "id": "TEST_ID",
-      "question": "TEST_QUESTION",
-      "answer": ["TEST_ANSWER"],
-      "approval": {
-        "state": "TEST_STATE",
-        "source": null,
-        "approvedBy": null
-      }
-    }
-  ],
   "subtitle": "Ответы на частые вопросы о работе и заказе."
 }

@@ -32,6 +32,11 @@
       "output": "site/data/businessSolutions.json"
     },
     {
+      "path": "site/data/faq.json",
+      "kind": "json",
+      "output": "site/data/faq.json"
+    },
+    {
       "path": "site/content/faq.json",
       "kind": "json",
       "output": "site/content/faq.json"
