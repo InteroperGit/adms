@@ -1,6 +1,6 @@
 import siteSettings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
-import navigation from "@site-data/site/content/navigation.json";
+import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 import footer from "@site-data/site/content/footer.json";
 import type { SiteConfig } from "@/types/site/site";
@@ -32,7 +32,7 @@ const validatedSite = parseContent(
     navigation: parseContent(
       navigationSchema,
       navigation,
-      `${source}/content/navigation.json`,
+      `${source}/settings/navigation.json`,
     ),
     integrations: parseContent(
       integrationsSchema,

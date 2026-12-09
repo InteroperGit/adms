@@ -2,7 +2,7 @@
 import { expect, it } from "vitest";
 import settings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
-import navigation from "@site-data/site/content/navigation.json";
+import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 import footer from "@site-data/site/content/footer.json";
 import home from "@site-data/site/settings/home.json";

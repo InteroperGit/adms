@@ -37,16 +37,21 @@ const widgetSrc =
       loading="lazy"
     ></iframe>
   ) : (
-    <img
-      class="yandex-reviews-placeholder"
-      src={placeholder.src.light}
-      data-theme-light-src={placeholder.src.light}
-      data-theme-dark-src={placeholder.src.dark}
-      alt={placeholder.alt}
-      width={placeholder.width}
-      height={placeholder.height}
-      loading="lazy"
-    />
+    <a
+      class="yandex-reviews-placeholder-link"
+      href={`https://yandex.ru/maps/org/${organizationId}/reviews/`}
+    >
+      <img
+        class="yandex-reviews-placeholder"
+        src={placeholder.src.light}
+        data-theme-light-src={placeholder.src.light}
+        data-theme-dark-src={placeholder.src.dark}
+        alt={placeholder.alt}
+        width={placeholder.width}
+        height={placeholder.height}
+        loading="lazy"
+      />
+    </a>
   )}
 </div>
 
@@ -72,6 +77,11 @@ const widgetSrc =
     border-radius: var(--radius-panel);
     background: #ffffff;
     color-scheme: light;
+  }
+
+  /* Keep the disabled preview clickable without changing its geometry. */
+  .yandex-reviews-placeholder-link {
+    display: block;
   }
 
   /* Keep development builds local and make the disabled state obvious. */

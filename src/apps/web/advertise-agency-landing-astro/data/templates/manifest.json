@@ -122,9 +122,9 @@
       "output": "site/settings/icons.json"
     },
     {
-      "path": "site/content/navigation.json",
+      "path": "site/settings/navigation.json",
       "kind": "json",
-      "output": "site/content/navigation.json"
+      "output": "site/settings/navigation.json"
     },
     {
       "path": "site/settings/integrations.json",

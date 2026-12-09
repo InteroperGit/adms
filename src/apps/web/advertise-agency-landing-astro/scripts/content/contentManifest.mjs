@@ -25,7 +25,7 @@ const jsonPaths = new Map(
     "site/settings/icons.json",
     "site/settings/home.json",
     "site/settings/about.json",
-    "site/content/navigation.json",
+    "site/settings/navigation.json",
     "site/settings/integrations.json",
     "site/content/sections/projects.json",
     "site/content/sections/reviews.json",

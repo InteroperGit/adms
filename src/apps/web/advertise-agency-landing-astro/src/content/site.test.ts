@@ -1,13 +1,13 @@
 // Site navigation retains the configured entries independently of services.
 import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/settings/site.json";
-import navigation from "@site-data/site/content/navigation.json";
+import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 
 afterEach(() => {
   vi.doUnmock("@/content/catalog/services");
   vi.doUnmock("@/content/siteMode");
-  vi.doUnmock("@site-data/site/content/navigation.json");
+  vi.doUnmock("@site-data/site/settings/navigation.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
   vi.resetModules();
 });
@@ -20,7 +20,7 @@ it.each([false, true])(
       visibleServices: visible ? [{ id: "sample" }] : [],
     }));
     const menu = [...navigation.menu, { label: "Услуги", href: "/#services" }];
-    vi.doMock("@site-data/site/content/navigation.json", () => ({
+    vi.doMock("@site-data/site/settings/navigation.json", () => ({
       default: { ...navigation, menu },
     }));
     const { site } = await import("@/content/site");
@@ -54,3 +54,13 @@ it.each(["development", "production"] as const)(
     }
   },
 );
+
+it("reports the navigation source when validation fails", async () => {
+  vi.resetModules();
+  vi.doMock("@site-data/site/settings/navigation.json", () => ({
+    default: { ...navigation, menu: null },
+  }));
+  await expect(import("@/content/site")).rejects.toThrow(
+    "site/settings/navigation.json",
+  );
+});

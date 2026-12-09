@@ -169,6 +169,18 @@ try {
     /unknown JSON path/,
   );
 
+  const oldNavigation = structuredClone(productionManifest);
+  const navigationEntry = oldNavigation.files.find(
+    (entry) => entry.path === "site/settings/navigation.json",
+  );
+  assert.ok(navigationEntry);
+  navigationEntry.path = "site/content/navigation.json";
+  navigationEntry.output = navigationEntry.path;
+  assert.throws(
+    () => validateContentManifest(oldNavigation),
+    /unknown JSON path/,
+  );
+
   const hyphenatedManifest = structuredClone(productionManifest);
   const renamedEntry = hyphenatedManifest.files.find(
     (entry) => entry.path === "site/content/sections/projects.json",

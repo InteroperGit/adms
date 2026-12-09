@@ -7,6 +7,7 @@ verification.
 
 ## Active tasks
 
+
 - [390 - Собрать JSON секций](../docs/codex/tasks/todo/390-group-site-section-content.md): перенос выполнен; остаются проверка приёмки и handoff.
 
 
@@ -35,7 +36,6 @@ verification.
 
 
 
-- [391 - Перенести navigation.json в site/settings/](../docs/codex/tasks/backlog/391-move-navigation-to-site-settings.md)
 
 
 - [389 - Перенести SEO-поля в корень settings/site.json](../docs/codex/tasks/backlog/389-move-seo-to-site-settings.md)
@@ -43,6 +43,8 @@ verification.
 
 
 ## Recent completed work
+
+- [391 - Перенести navigation.json в site/settings/](../docs/codex/tasks/fixed/2026/12/09/391-move-navigation-to-site-settings.md): archived on 2026-12-09; navigation paths, manifest, loader, tests, and review fallback updated.
 
 - [388 - Вынести вопросы FAQ в site/data](../docs/codex/tasks/fixed/2026/12/09/388-extract-faq-data.md): archived on request; full verification and browser acceptance remain unverified.
 
