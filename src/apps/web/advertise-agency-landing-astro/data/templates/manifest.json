@@ -170,6 +170,11 @@
       "path": "site/data/pricing.json",
       "kind": "json",
       "output": "site/data/pricing.json"
+    },
+    {
+      "path": "site/content/pages/notFound.json",
+      "kind": "json",
+      "output": "site/content/pages/notFound.json"
     }
   ],
   "placeholders": {

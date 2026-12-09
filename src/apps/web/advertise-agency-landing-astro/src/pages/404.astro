@@ -4,13 +4,13 @@
 import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import Layout from "@/layouts/Layout.astro";
+import { notFound } from "@/content/common/notFound";
 import { visibleServices } from "@/content/catalog/services";
 ---
 
 <Layout
-  title="Страница не найдена"
-  description="Запрошенная страница не найдена. Вернитесь на главную или
-    выберите другой раздел сайта."
+  title={notFound.title}
+  description={notFound.description}
   noindex
 >
   {/* Give the error page one named region for assistive technology. */}
@@ -30,11 +30,9 @@ import { visibleServices } from "@/content/catalog/services";
         id="not-found-title"
         class="not-found-title"
       >
-        Страница не найдена
+        {notFound.heading}
       </h1>
-      <p class="not-found-description">
-        Возможно, ссылка устарела или адрес был введён с ошибкой.
-      </p>
+      <p class="not-found-description">{notFound.message}</p>
 
       {/* Make the homepage the primary recovery action. */}
       <div class="not-found-actions">
@@ -42,27 +40,27 @@ import { visibleServices } from "@/content/catalog/services";
           href="/"
           size="lg"
         >
-          На главную
+          {notFound.homeLabel}
         </Button>
       </div>
 
       {/* Offer existing routes without introducing a second primary action. */}
       <nav
         class="not-found-links"
-        aria-label="Полезные ссылки"
+        aria-label={notFound.navigation.ariaLabel}
       >
-        <span class="not-found-links__label">Или перейдите в раздел:</span>
+        <span class="not-found-links__label">{notFound.navigation.label}</span>
         <ul class="not-found-links__list">
           {visibleServices.length > 0 && (
             <li>
-              <Link href="/#services">Услуги</Link>
+              <Link href="/#services">{notFound.navigation.servicesLabel}</Link>
             </li>
           )}
           <li>
-            <Link href="/projects/">Проекты</Link>
+            <Link href="/projects/">{notFound.navigation.projectsLabel}</Link>
           </li>
           <li>
-            <Link href="/#contacts">Контакты</Link>
+            <Link href="/#contacts">{notFound.navigation.contactsLabel}</Link>
           </li>
         </ul>
       </nav>
