@@ -46,5 +46,4 @@ export interface PricingContent {
   costFactors: { heading: string; items: string[] };
   estimateGuidance: { heading: string; text: string; actionLabel: string };
   inquiry: Action;
-  items: PricingExample[];
 }

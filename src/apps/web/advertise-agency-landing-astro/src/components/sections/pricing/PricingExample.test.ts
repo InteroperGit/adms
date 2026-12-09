@@ -2,11 +2,11 @@
 import { expect, it } from "vitest";
 import { getByRole, getAllByRole } from "@testing-library/dom";
 import PricingExample from "@/components/sections/pricing/PricingExample.astro";
-import { pricingSchema } from "@/validation/catalog/pricing";
+import { pricingExamplesSchema } from "@/validation/catalog/pricing";
 import pricingFixture from "@site-data/contracts/pricing.json";
 import { render } from "@tests/helpers/render";
 
-const example = () => pricingSchema.parse(pricingFixture).items[0];
+const example = () => pricingExamplesSchema.parse(pricingFixture.items)[0];
 const labels = {
   demoPriceLabel: "Demo price",
   inquiry: { href: "/#order-inquiry", label: "Get estimate" },

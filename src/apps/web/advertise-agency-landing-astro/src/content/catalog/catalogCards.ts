@@ -2,7 +2,7 @@
 import { projectRecords, projects } from "./projects";
 import { services, visibleServices, publishedServices } from "./services";
 import {
-  pricing,
+  pricingExamples,
   visiblePricingExamples,
   publishedPricingExamples,
 } from "./pricing";
@@ -20,7 +20,7 @@ export function resolveCatalogCard(
   const all = {
     project: projectRecords,
     service: services.items,
-    pricing: pricing.items,
+    pricing: pricingExamples,
     businessSolution: businessSolutions,
   }[block.catalog];
   const visible = {

@@ -14,7 +14,7 @@ vi.mock("@/content/catalog/services", () => ({
   publishedServices: [],
 }));
 vi.mock("@/content/catalog/pricing", () => ({
-  pricing: { items: [{ id: "price" }] },
+  pricingExamples: [{ id: "price" }],
   visiblePricingExamples: [{ id: "price" }],
   publishedPricingExamples: [],
 }));

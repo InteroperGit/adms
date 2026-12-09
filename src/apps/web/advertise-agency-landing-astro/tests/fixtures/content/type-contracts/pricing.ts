@@ -1,7 +1,7 @@
 // Compile-only examples; this file is never executed.
 import type * as Domain from "@/types/catalog/pricing";
 
-export const value = {
+const combined: Domain.PricingContent & { items: Domain.PricingExample[] } = {
   demo: { notice: "TEST_DEMONOTICE", priceLabel: "TEST_DEMOPRICELABEL" },
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
@@ -62,7 +62,11 @@ export const value = {
       },
     },
   ],
-} satisfies Domain.PricingContent;
+};
+
+export const { items, ...value } = combined;
+value satisfies Domain.PricingContent;
+items satisfies Domain.PricingExample[];
 
 export const range = {
   type: "range",
@@ -80,11 +84,10 @@ const missingBound = {
 // @ts-expect-error A range requires both bounds.
 export const missingMaximum = missingBound satisfies Domain.PricingAmount;
 
-export const PricingExample = value.items[0] satisfies Domain.PricingExample;
-export const PricingPrice = value.items[0].price satisfies Domain.PricingPrice;
-export const PricingAmount = value.items[0]
-  .price satisfies Domain.PricingAmount;
-export const PricingApproval = value.items[0]
+export const PricingExample = items[0] satisfies Domain.PricingExample;
+export const PricingPrice = items[0].price satisfies Domain.PricingPrice;
+export const PricingAmount = items[0].price satisfies Domain.PricingAmount;
+export const PricingApproval = items[0]
   .approval satisfies Domain.PricingApproval;
 
 export const invalid = {

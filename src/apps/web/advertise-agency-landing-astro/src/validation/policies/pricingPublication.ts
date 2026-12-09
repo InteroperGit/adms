@@ -1,11 +1,14 @@
-import type { PricingContent, PricingPrice } from "@/types/catalog/pricing";
+import type { PricingExample, PricingPrice } from "@/types/catalog/pricing";
 
 /** Agency publication always excludes fictional amounts, even after edits. */
-export function getPublishedPricingExamples(content: PricingContent) {
-  if (!content.copyApproved) {
+export function getPublishedPricingExamples(
+  items: PricingExample[],
+  copyApproved: boolean,
+) {
+  if (!copyApproved) {
     return [];
   }
-  return content.items.filter(
+  return items.filter(
     (item) =>
       item.price.context !== "demo" &&
       item.approval.specifications &&
@@ -16,9 +19,12 @@ export function getPublishedPricingExamples(content: PricingContent) {
 }
 
 /** Show labeled demo entries alongside approved prices in either mode. */
-export function getVisiblePricingExamples(content: PricingContent) {
-  const published = new Set(getPublishedPricingExamples(content));
-  return content.items.filter(
+export function getVisiblePricingExamples(
+  items: PricingExample[],
+  copyApproved: boolean,
+) {
+  const published = new Set(getPublishedPricingExamples(items, copyApproved));
+  return items.filter(
     (item) =>
       published.has(item) || (item.price.context === "demo" && item.image),
   );

@@ -1,10 +1,11 @@
 // Pricing links accept published project destinations only.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/content/sections/pricing.json";
+import fixture from "@site-data/site/data/pricing.json";
 
 afterEach(() => {
   vi.doUnmock("@/content/siteMode");
   vi.doUnmock("@/content/catalog/projects");
+  vi.doUnmock("@site-data/site/data/pricing.json");
   vi.doUnmock("@site-data/site/content/sections/pricing.json");
   vi.resetModules();
 });
@@ -17,16 +18,16 @@ function load(status: string, linked = false, mode = "development") {
   }));
   const data = structuredClone(fixture);
   if (linked) {
-    Object.assign(data.items[0], {
+    Object.assign(data[0], {
       href: "/projects/1",
       price: {
-        ...data.items[0].price,
+        ...data[0].price,
         context: "current",
         asOf: "2026-01-01",
       },
     });
   }
-  vi.doMock("@site-data/site/content/sections/pricing.json", () => ({
+  vi.doMock("@site-data/site/data/pricing.json", () => ({
     default: data,
   }));
   return import("@/content/catalog/pricing");
@@ -36,14 +37,14 @@ it.each(["development", "production"])(
   "exports demo prices without promotion in %s mode",
   async (mode) => {
     const parsed = await load("demo", false, mode);
-    expect(parsed.pricing.items.map(({ id }) => id)).toEqual(
-      fixture.items.map(({ id }) => id),
+    expect(parsed.pricingExamples.map(({ id }) => id)).toEqual(
+      fixture.map(({ id }) => id),
     );
     expect(parsed.publishedPricingExamples).toEqual([]);
-    expect(parsed.visiblePricingExamples).toEqual(parsed.pricing.items);
-    expect(parsed.formatPricingPrice(parsed.pricing.items[0].price)).toContain(
-      "1",
-    );
+    expect(parsed.visiblePricingExamples).toEqual(parsed.pricingExamples);
+    expect(
+      parsed.formatPricingPrice(parsed.pricingExamples[0].price),
+    ).toContain("1");
   },
 );
 
@@ -55,5 +56,20 @@ it.each(["demo", "draft"])("rejects links to %s projects", async (status) => {
 
 it("accepts a link to a published project", async () => {
   const parsed = await load("published", true);
-  expect(parsed.pricing.items[0].href).toBe("/projects/1");
+  expect(parsed.pricingExamples[0].href).toBe("/projects/1");
+});
+
+it.each([
+  [
+    "@site-data/site/content/sections/pricing.json",
+    { items: [] },
+    "site/content/sections/pricing.json",
+  ],
+  ["@site-data/site/data/pricing.json", [{}], "site/data/pricing.json"],
+])("reports invalid content from %s", async (module, data, path) => {
+  vi.resetModules();
+  vi.doMock("@/content/siteMode", () => ({ siteMode: "production" }));
+  vi.doMock("@/content/catalog/projects", () => ({ projects: [] }));
+  vi.doMock(module, () => ({ default: data }));
+  await expect(import("@/content/catalog/pricing")).rejects.toThrow(path);
 });

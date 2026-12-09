@@ -76,9 +76,11 @@ for (const entry of validateContentManifest(templates)) {
     value.warrantyTerms[0].sourceType = "agency-workmanship";
   }
   if (path === "site/content/sections/pricing.json") {
-    const example = value.items[0];
     value.copyApproved = true;
     value.approvalSource = "Synthetic E2E fixture";
+  }
+  if (path === "site/data/pricing.json") {
+    const example = value[0];
     example.price.context = "current";
     example.price.asOf = "2026-01-01";
     example.approval = {
@@ -90,7 +92,7 @@ for (const entry of validateContentManifest(templates)) {
     };
     example.image.approved = true;
     example.image.src = "/src/assets/introduction/storefront-sign.webp";
-    value.items.push(
+    value.push(
       ...Array.from({ length: 4 }, (_, index) => ({
         ...structuredClone(example),
         id: `sample-${index + 2}`,

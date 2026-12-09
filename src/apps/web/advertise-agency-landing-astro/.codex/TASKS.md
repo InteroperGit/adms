@@ -8,6 +8,7 @@ verification.
 ## Active tasks
 
 
+
 - [390 - Собрать JSON секций](../docs/codex/tasks/todo/390-group-site-section-content.md): перенос выполнен; остаются проверка приёмки и handoff.
 
 
@@ -28,7 +29,7 @@ verification.
 
 ## Deferred tasks
 
-- [392 - Вынести примеры цен в site/data/pricing.json](../docs/codex/tasks/backlog/392-extract-pricing-data.md)
+
 
 - [394 - Вынести текст страницы 404 в site/content/pages/](../docs/codex/tasks/backlog/394-extract-not-found-page-content.md)
 
@@ -43,6 +44,8 @@ verification.
 
 
 ## Recent completed work
+
+- [392 - Extract pricing data](../docs/codex/tasks/fixed/2026/12/09/392-extract-pricing-data.md): archived on request; browser verification incomplete.
 
 - [391 - Перенести navigation.json в site/settings/](../docs/codex/tasks/fixed/2026/12/09/391-move-navigation-to-site-settings.md): archived on 2026-12-09; navigation paths, manifest, loader, tests, and review fallback updated.
 

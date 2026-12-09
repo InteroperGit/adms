@@ -118,67 +118,70 @@ const example = z
     }
   });
 
-/** Callers supply only generated, approved agency project destinations. */
-export function createPricingSchema(
+export const pricingSchema = z
+  .object({
+    demo: z.object({ notice: text, priceLabel: text }).strict(),
+    heading: text,
+    introduction: text,
+    copyApproved: z.boolean(),
+    approvalSource: text.nullable(),
+    costFactors: z
+      .object({
+        heading: text,
+        items: z.array(text).min(1),
+      })
+      .strict(),
+    estimateGuidance: z
+      .object({ heading: text, text, actionLabel: text })
+      .strict(),
+    inquiry: z.object({ href: safeLink, label: text }).strict(),
+  })
+  .strict()
+  .superRefine((content, context) => {
+    if (content.copyApproved && !content.approvalSource) {
+      context.addIssue({
+        code: "custom",
+        path: ["approvalSource"],
+        message: "Approved section copy requires an evidence reference",
+      });
+    }
+  });
+
+/** Callers supply generated, approved agency project destinations. */
+export function createPricingExamplesSchema(
   projectPaths: readonly string[],
   mode: SiteMode = "production",
 ) {
-  return z
-    .object({
-      demo: z.object({ notice: text, priceLabel: text }).strict(),
-      heading: text,
-      introduction: text,
-      copyApproved: z.boolean(),
-      approvalSource: text.nullable(),
-      costFactors: z
-        .object({
-          heading: text,
-          items: z.array(text).min(1),
-        })
-        .strict(),
-      estimateGuidance: z
-        .object({ heading: text, text, actionLabel: text })
-        .strict(),
-      inquiry: z.object({ href: safeLink, label: text }).strict(),
-      items: z.array(example),
-    })
-    .strict()
-    .superRefine((content, context) => {
-      if (content.copyApproved && !content.approvalSource) {
+  return z.array(example).superRefine((items, context) => {
+    uniqueValues(items, (item) => item.id, context, "id", []);
+    items.forEach((item, index) => {
+      const report = (field: string, message: string) =>
         context.addIssue({
           code: "custom",
-          path: ["approvalSource"],
-          message: "Approved section copy requires an evidence reference",
+          path: [index, field],
+          message,
         });
+      const normalizedHref = item.href?.replace(/\/$/, "");
+      const validPaths = projectPaths.map((path) => path.replace(/\/$/, ""));
+      if (normalizedHref && !validPaths.includes(normalizedHref)) {
+        report("href", "Requires a generated approved agency project route");
       }
-      uniqueValues(content.items, (item) => item.id, context, "id", ["items"]);
-      content.items.forEach((item, index) => {
-        const report = (field: string, message: string) =>
-          context.addIssue({
-            code: "custom",
-            path: ["items", index, field],
-            message,
-          });
-        const normalizedHref = item.href?.replace(/\/$/, "");
-        const validPaths = projectPaths.map((path) => path.replace(/\/$/, ""));
-        if (normalizedHref && !validPaths.includes(normalizedHref)) {
-          report("href", "Requires a generated approved agency project route");
+      if (mode === "development" && item.price.context === "demo") {
+        if (!item.image) {
+          report("image", "Visible demo examples require a local test image");
+        } else if (!item.image.src.startsWith("/src/assets/")) {
+          report("image", "Demo images must use local /src/assets/ originals");
         }
-        if (mode === "development" && item.price.context === "demo") {
-          if (!item.image) {
-            report("image", "Visible demo examples require a local test image");
-          } else if (!item.image.src.startsWith("/src/assets/")) {
-            report(
-              "image",
-              "Demo images must use local /src/assets/ originals",
-            );
-          }
-        }
-      });
+      }
     });
+  });
 }
 
-export const pricingSchema = createPricingSchema([]);
+export const pricingExamplesSchema = createPricingExamplesSchema([]);
+
+export type PricingExamplesSchemaContract = AssertContract<
+  SameContract<z.output<typeof pricingExamplesSchema>, PricingExample[]>
+>;
 
 export type PricingSchemaContract = AssertContract<
   SameContract<z.output<typeof pricingSchema>, PricingContent>

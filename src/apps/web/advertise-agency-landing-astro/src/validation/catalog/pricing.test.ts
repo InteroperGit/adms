@@ -4,20 +4,18 @@ import { expect, it } from "vitest";
 import pricingFixture from "@site-data/contracts/pricing.json";
 import { expectContentContract } from "@tests/helpers/contentContract";
 import {
-  createPricingSchema,
+  createPricingExamplesSchema,
   pricingSchema,
 } from "@/validation/catalog/pricing";
 
-const source = pricingFixture;
-const item = source.items[0];
-const schema = createPricingSchema(["/projects/1"]);
-const withItem = (change: object) => ({
-  ...source,
-  items: [{ ...item, ...change }],
-});
+const { items, ...source } = pricingFixture;
+const item = items[0];
+const schema = createPricingExamplesSchema(["/projects/1"]);
+const withItem = (change: object) => [{ ...item, ...change }];
 
 it("enforces the pricing root contract", () => {
   expectContentContract(pricingSchema, source);
+  expect(pricingSchema.safeParse({ ...source, items }).success).toBe(false);
   expect(pricingSchema.safeParse({ ...source, demoMode: true }).success).toBe(
     false,
   );
@@ -63,7 +61,7 @@ it("accepts safe inquiry links and rejects unsafe or unknown fields", () => {
 
 it("accepts exact, range and empty catalogs", () => {
   expect(pricingSchema.parse(source)).toEqual(source);
-  expect(schema.safeParse({ ...source, items: [] }).success).toBe(true);
+  expect(schema.safeParse([]).success).toBe(true);
   expect(
     schema.safeParse(
       withItem({
@@ -150,38 +148,34 @@ it("rejects demo approvals and links independently", () => {
 });
 
 it("requires local originals for visible demos", () => {
-  const setup = createPricingSchema(["/projects/1"], "development");
+  const setup = createPricingExamplesSchema(["/projects/1"], "development");
   for (const image of [null, item.image]) {
-    expect(
-      setup.safeParse({
-        ...withItem({ image }),
-      }).success,
-    ).toBe(false);
+    expect(setup.safeParse(withItem({ image })).success).toBe(false);
     expect(schema.safeParse(withItem({ image })).success).toBe(true);
   }
   expect(
-    setup.safeParse({
-      ...withItem({ image: { ...item.image, src: "/src/assets/demo.png" } }),
-    }).success,
+    setup.safeParse(
+      withItem({ image: { ...item.image, src: "/src/assets/demo.png" } }),
+    ).success,
   ).toBe(true);
 });
 
 it("checks approval, uniqueness, project paths and image geometry", () => {
-  expect(schema.safeParse({ ...source, copyApproved: true }).success).toBe(
-    false,
-  );
   expect(
-    schema.safeParse({
+    pricingSchema.safeParse({ ...source, copyApproved: true }).success,
+  ).toBe(false);
+  expect(
+    pricingSchema.safeParse({
       ...source,
       copyApproved: true,
       approvalSource: "Evidence",
     }).success,
   ).toBe(true);
-  const duplicate = schema.safeParse({ ...source, items: [item, item] });
+  const duplicate = schema.safeParse([item, item]);
   expect(duplicate.success).toBe(false);
   if (!duplicate.success) {
     expect(duplicate.error.issues).toContainEqual(
-      expect.objectContaining({ path: ["items", 1, "id"] }),
+      expect.objectContaining({ path: [1, "id"] }),
     );
   }
   for (const href of ["/projects/999", "/projects/0", "/projects/1?q=x"]) {

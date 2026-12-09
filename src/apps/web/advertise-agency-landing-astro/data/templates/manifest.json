@@ -165,6 +165,11 @@
       "path": "site/content/sections/contacts.json",
       "kind": "json",
       "output": "site/content/sections/contacts.json"
+    },
+    {
+      "path": "site/data/pricing.json",
+      "kind": "json",
+      "output": "site/data/pricing.json"
     }
   ],
   "placeholders": {
