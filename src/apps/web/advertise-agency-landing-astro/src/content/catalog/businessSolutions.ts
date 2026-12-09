@@ -1,4 +1,4 @@
-import contentData from "@site-data/site/content/businessSolutions.json";
+import contentData from "@site-data/site/content/sections/businessSolutions.json";
 import itemsData from "@site-data/site/data/businessSolutions.json";
 import { parseContent } from "@/validation/core/parseContent";
 import {
@@ -14,5 +14,5 @@ export const businessSolutions = parseContent(
 export const businessSolutionsContent = parseContent(
   businessSolutionsContentSchema,
   contentData,
-  "data/content/data/site/content/businessSolutions.json",
+  "data/content/data/site/content/sections/businessSolutions.json",
 );

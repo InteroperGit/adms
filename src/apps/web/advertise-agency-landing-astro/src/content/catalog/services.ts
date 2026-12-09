@@ -1,4 +1,4 @@
-import dataContent from "@site-data/site/content/services.json";
+import dataContent from "@site-data/site/content/sections/services.json";
 import dataMeta from "@site-data/site/data/services.json";
 import { siteMode } from "@/content/siteMode";
 const data = { ...dataMeta, ...dataContent };

@@ -17,14 +17,14 @@
       "output": "site/data/aboutMedia.json"
     },
     {
-      "path": "site/content/about.json",
+      "path": "site/content/sections/about.json",
       "kind": "json",
-      "output": "site/content/about.json"
+      "output": "site/content/sections/about.json"
     },
     {
-      "path": "site/content/businessSolutions.json",
+      "path": "site/content/sections/businessSolutions.json",
       "kind": "json",
-      "output": "site/content/businessSolutions.json"
+      "output": "site/content/sections/businessSolutions.json"
     },
     {
       "path": "site/data/businessSolutions.json",
@@ -37,9 +37,9 @@
       "output": "site/data/faq.json"
     },
     {
-      "path": "site/content/faq.json",
+      "path": "site/content/sections/faq.json",
       "kind": "json",
-      "output": "site/content/faq.json"
+      "output": "site/content/sections/faq.json"
     },
     {
       "path": "site/content/footer.json",
@@ -47,9 +47,9 @@
       "output": "site/content/footer.json"
     },
     {
-      "path": "site/content/introduction.json",
+      "path": "site/content/sections/introduction.json",
       "kind": "json",
-      "output": "site/content/introduction.json"
+      "output": "site/content/sections/introduction.json"
     },
     {
       "path": "site/content/legal/privacyPolicy.json",
@@ -62,34 +62,34 @@
       "output": "site/content/legal/termsOfUse.json"
     },
     {
-      "path": "site/content/offers.json",
+      "path": "site/content/sections/offers.json",
       "kind": "json",
-      "output": "site/content/offers.json"
+      "output": "site/content/sections/offers.json"
     },
     {
-      "path": "site/content/orderInquiry.json",
+      "path": "site/content/sections/orderInquiry.json",
       "kind": "json",
-      "output": "site/content/orderInquiry.json"
+      "output": "site/content/sections/orderInquiry.json"
     },
     {
-      "path": "site/content/orderingProcess.json",
+      "path": "site/content/sections/orderingProcess.json",
       "kind": "json",
-      "output": "site/content/orderingProcess.json"
+      "output": "site/content/sections/orderingProcess.json"
     },
     {
-      "path": "site/content/pricing.json",
+      "path": "site/content/sections/pricing.json",
       "kind": "json",
-      "output": "site/content/pricing.json"
+      "output": "site/content/sections/pricing.json"
     },
     {
-      "path": "site/content/productionAndGuarantees.json",
+      "path": "site/content/sections/productionAndGuarantees.json",
       "kind": "json",
-      "output": "site/content/productionAndGuarantees.json"
+      "output": "site/content/sections/productionAndGuarantees.json"
     },
     {
-      "path": "site/content/services.json",
+      "path": "site/content/sections/services.json",
       "kind": "json",
-      "output": "site/content/services.json"
+      "output": "site/content/sections/services.json"
     },
     {
       "path": "site/data/company.json",
@@ -132,9 +132,9 @@
       "output": "site/settings/integrations.json"
     },
     {
-      "path": "site/content/projects.json",
+      "path": "site/content/sections/projects.json",
       "kind": "json",
-      "output": "site/content/projects.json"
+      "output": "site/content/sections/projects.json"
     },
     {
       "path": "site/settings/site.json",
@@ -157,14 +157,14 @@
       "output": "site/settings/home.json"
     },
     {
-      "path": "site/content/reviews.json",
+      "path": "site/content/sections/reviews.json",
       "kind": "json",
-      "output": "site/content/reviews.json"
+      "output": "site/content/sections/reviews.json"
     },
     {
-      "path": "site/content/contacts.json",
+      "path": "site/content/sections/contacts.json",
       "kind": "json",
-      "output": "site/content/contacts.json"
+      "output": "site/content/sections/contacts.json"
     }
   ],
   "placeholders": {

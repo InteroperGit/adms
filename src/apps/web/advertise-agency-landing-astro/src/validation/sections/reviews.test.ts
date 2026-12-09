@@ -7,7 +7,7 @@ import {
   reviewsContentSchema,
   reviewsSchema,
 } from "@/validation/sections/reviews";
-import sectionFixture from "@site-data/site/content/reviews.json";
+import sectionFixture from "@site-data/site/content/sections/reviews.json";
 
 it("validates the review action and rejects unsafe destinations", () => {
   expect(reviewsContentSchema.safeParse(sectionFixture).success).toBe(true);

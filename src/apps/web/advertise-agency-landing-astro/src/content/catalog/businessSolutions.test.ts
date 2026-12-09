@@ -4,7 +4,7 @@ import { businessSolutions } from "@/content/catalog/businessSolutions";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/data/businessSolutions.json");
-  vi.doUnmock("@site-data/site/content/businessSolutions.json");
+  vi.doUnmock("@site-data/site/content/sections/businessSolutions.json");
   vi.resetModules();
 });
 
@@ -22,8 +22,8 @@ it.each([
     "site/data/businessSolutions.json",
   ],
   [
-    "@site-data/site/content/businessSolutions.json",
-    "site/content/businessSolutions.json",
+    "@site-data/site/content/sections/businessSolutions.json",
+    "site/content/sections/businessSolutions.json",
   ],
 ])("reports the invalid source path for %s", async (modulePath, sourcePath) => {
   vi.resetModules();

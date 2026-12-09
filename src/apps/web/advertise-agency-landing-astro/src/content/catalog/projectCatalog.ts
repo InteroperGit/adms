@@ -1,4 +1,4 @@
-import data from "@site-data/site/content/projects.json";
+import data from "@site-data/site/content/sections/projects.json";
 import { parseContent } from "@/validation/core/parseContent";
 import { projectCatalogSchema } from "@/validation/catalog/projectCatalog";
 import { text } from "@/validation/core/shared";
@@ -8,7 +8,7 @@ import { z } from "astro/zod";
 export const projectCatalogSettings = parseContent(
   projectCatalogSchema,
   { pageSize: data.pageSize },
-  "data/content/data/site/content/projects.json",
+  "data/content/data/site/content/sections/projects.json",
 );
 
 export const projectSection = {

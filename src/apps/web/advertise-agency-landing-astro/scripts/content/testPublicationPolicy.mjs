@@ -246,7 +246,7 @@ assert.deepEqual(
 );
 
 const catalogContent = JSON.parse(
-  await readFile(`${fixtureRoot}/site/content/services.json`, "utf8"),
+  await readFile(`${fixtureRoot}/site/content/sections/services.json`, "utf8"),
 );
 const catalogData = JSON.parse(
   await readFile(`${fixtureRoot}/site/data/services.json`, "utf8"),

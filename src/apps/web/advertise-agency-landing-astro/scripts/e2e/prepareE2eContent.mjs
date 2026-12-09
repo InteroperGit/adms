@@ -46,7 +46,7 @@ for (const entry of validateContentManifest(templates)) {
       value.yandexReviews.enabled = true;
     }
   }
-  if (path === "site/content/services.json") {
+  if (path === "site/content/sections/services.json") {
     value.copyApproved = overrides.services.copyApproved;
   }
   if (path === "site/data/services.json") {
@@ -75,7 +75,7 @@ for (const entry of validateContentManifest(templates)) {
     value.warrantyTerms[0].approval = "approved";
     value.warrantyTerms[0].sourceType = "agency-workmanship";
   }
-  if (path === "site/content/pricing.json") {
+  if (path === "site/content/sections/pricing.json") {
     const example = value.items[0];
     value.copyApproved = true;
     value.approvalSource = "Synthetic E2E fixture";

@@ -1,10 +1,10 @@
 // Preserve editorial steps without approval claims.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/content/orderingProcess.json";
+import fixture from "@site-data/site/content/sections/orderingProcess.json";
 import { orderingProcess } from "@/content/sections/orderingProcess";
 
 afterEach(() => {
-  vi.doUnmock("@site-data/site/content/orderingProcess.json");
+  vi.doUnmock("@site-data/site/content/sections/orderingProcess.json");
   vi.resetModules();
 });
 
@@ -27,12 +27,12 @@ it("rejects a step missing required description", async () => {
     return missingDescription;
   });
   vi.resetModules();
-  vi.doMock("@site-data/site/content/orderingProcess.json", () => ({
+  vi.doMock("@site-data/site/content/sections/orderingProcess.json", () => ({
     default: { ...fixture, steps },
   }));
 
   await expect(import("@/content/sections/orderingProcess")).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/orderingProcess.json",
+    "Invalid content in data/content/data/site/content/sections/orderingProcess.json",
   );
 });
 
@@ -41,11 +41,11 @@ it("rejects a malformed step ID at the export boundary", async () => {
     index === 0 ? { ...step, id: "INVALID ID" } : step,
   );
   vi.resetModules();
-  vi.doMock("@site-data/site/content/orderingProcess.json", () => ({
+  vi.doMock("@site-data/site/content/sections/orderingProcess.json", () => ({
     default: { ...fixture, steps },
   }));
 
   await expect(import("@/content/sections/orderingProcess")).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/orderingProcess.json",
+    "Invalid content in data/content/data/site/content/sections/orderingProcess.json",
   );
 });

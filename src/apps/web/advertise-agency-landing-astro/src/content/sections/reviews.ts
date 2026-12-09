@@ -1,4 +1,4 @@
-import sectionContent from "@site-data/site/content/reviews.json";
+import sectionContent from "@site-data/site/content/sections/reviews.json";
 import data from "@site-data/site/data/reviews.json";
 import {
   reviewsContentSchema,
@@ -15,5 +15,5 @@ export const reviews = parseContent(
 export const reviewsSection = parseContent(
   reviewsContentSchema,
   sectionContent,
-  "data/content/data/site/content/reviews.json",
+  "data/content/data/site/content/sections/reviews.json",
 );

@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import dataFixture from "@site-data/site/data/services.json";
 // prettier-ignore
 import contentFixture from
-  "@site-data/site/content/services.json";
+  "@site-data/site/content/sections/services.json";
 
 const fixture = { ...contentFixture, ...dataFixture };
 
@@ -19,7 +19,7 @@ vi.mock("astro:content", () => ({
 
 afterEach(() => {
   vi.doUnmock("@/content/siteMode");
-  vi.doUnmock("@site-data/site/content/services.json");
+  vi.doUnmock("@site-data/site/content/sections/services.json");
   vi.doUnmock("@site-data/site/data/services.json");
   vi.resetModules();
 });
@@ -40,11 +40,11 @@ it.each(["development", "production"] as const)(
 function load(data: Record<string, unknown>, entries: unknown[] = []) {
   vi.resetModules();
   const { items, ...content } = data;
-  vi.doUnmock("@site-data/site/content/services.json");
+  vi.doUnmock("@site-data/site/content/sections/services.json");
   vi.doMock("@site-data/site/data/services.json", () => ({
     default: { items },
   }));
-  vi.doMock("@site-data/site/content/services.json", () => ({
+  vi.doMock("@site-data/site/content/sections/services.json", () => ({
     default: content,
   }));
   collection.entries = entries;

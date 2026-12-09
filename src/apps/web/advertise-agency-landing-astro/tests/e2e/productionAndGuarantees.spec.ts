@@ -3,7 +3,7 @@ import { viewportWidths, viewportHeights } from "./viewportSizes";
 import { expect, test } from "./fixtures";
 // prettier-ignore
 import content from
-  "@site-data/site/content/productionAndGuarantees.json"
+  "@site-data/site/content/sections/productionAndGuarantees.json"
   with { type: "json" };
 
 const GUIDANCE_CARD_COUNT = 6;

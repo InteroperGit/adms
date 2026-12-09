@@ -1,4 +1,4 @@
-import data from "@site-data/site/content/pricing.json";
+import data from "@site-data/site/content/sections/pricing.json";
 import { siteMode } from "@/content/siteMode";
 import { projects } from "./projects";
 import { createPricingSchema } from "@/validation/catalog/pricing";
@@ -14,7 +14,7 @@ import { getPublishedProjectPaths } from "@/validation/policies/projectPublicati
 export const pricing = parseContent(
   createPricingSchema(getPublishedProjectPaths(projects), siteMode),
   data,
-  "data/content/data/site/content/pricing.json",
+  "data/content/data/site/content/sections/pricing.json",
 );
 
 export const publishedPricingExamples = getPublishedPricingExamples(pricing);

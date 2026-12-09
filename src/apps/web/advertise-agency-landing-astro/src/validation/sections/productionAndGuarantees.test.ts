@@ -7,7 +7,7 @@ import {
   productionAndGuaranteesContentSchema,
   productionAndGuaranteesSchema,
 } from "@/validation/sections/productionAndGuarantees";
-import content from "@site-data/site/content/productionAndGuarantees.json";
+import content from "@site-data/site/content/sections/productionAndGuarantees.json";
 
 const source = productionAndGuaranteesFixture;
 const schema = productionAndGuaranteesSchema;

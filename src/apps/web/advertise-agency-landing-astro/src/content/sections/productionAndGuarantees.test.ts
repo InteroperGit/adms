@@ -18,20 +18,23 @@ const fixture = JSON.parse(
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/data/productionAndGuarantees.json");
-  vi.doUnmock("@site-data/site/content/productionAndGuarantees.json");
+  vi.doUnmock("@site-data/site/content/sections/productionAndGuarantees.json");
   vi.resetModules();
 });
 
 it("rejects missing interface text in the content file", async () => {
   vi.resetModules();
-  vi.doMock("@site-data/site/content/productionAndGuarantees.json", () => ({
-    default: { ...productionAndGuaranteesContent, ariaLabel: "" },
-  }));
+  vi.doMock(
+    "@site-data/site/content/sections/productionAndGuarantees.json",
+    () => ({
+      default: { ...productionAndGuaranteesContent, ariaLabel: "" },
+    }),
+  );
 
   await expect(
     import("@/content/sections/productionAndGuarantees"),
   ).rejects.toThrow(
-    "Invalid content in data/content/data/site/content/" +
+    "Invalid content in data/content/data/site/content/sections/" +
       "productionAndGuarantees.json",
   );
 });

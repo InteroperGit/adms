@@ -7,6 +7,8 @@ verification.
 
 ## Active tasks
 
+- [390 - Собрать JSON секций](../docs/codex/tasks/todo/390-group-site-section-content.md): перенос выполнен; остаются проверка приёмки и handoff.
+
 
 
 
@@ -35,7 +37,6 @@ verification.
 
 - [391 - Перенести navigation.json в site/settings/](../docs/codex/tasks/backlog/391-move-navigation-to-site-settings.md)
 
-- [390 - Собрать JSON секций в site/content/sections/](../docs/codex/tasks/backlog/390-group-site-section-content.md)
 
 - [389 - Перенести SEO-поля в корень settings/site.json](../docs/codex/tasks/backlog/389-move-seo-to-site-settings.md)
 

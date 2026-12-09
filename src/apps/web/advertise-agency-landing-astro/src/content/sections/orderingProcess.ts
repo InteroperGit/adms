@@ -1,4 +1,4 @@
-import data from "@site-data/site/content/orderingProcess.json";
+import data from "@site-data/site/content/sections/orderingProcess.json";
 import { orderingProcessSchema } from "@/validation/sections/orderingProcess";
 import { parseContent } from "@/validation/core/parseContent";
 
@@ -6,5 +6,5 @@ import { parseContent } from "@/validation/core/parseContent";
 export const orderingProcess = parseContent(
   orderingProcessSchema,
   data,
-  "data/content/data/site/content/orderingProcess.json",
+  "data/content/data/site/content/sections/orderingProcess.json",
 );

@@ -1,11 +1,11 @@
 // Pricing links accept published project destinations only.
 import { afterEach, expect, it, vi } from "vitest";
-import fixture from "@site-data/site/content/pricing.json";
+import fixture from "@site-data/site/content/sections/pricing.json";
 
 afterEach(() => {
   vi.doUnmock("@/content/siteMode");
   vi.doUnmock("@/content/catalog/projects");
-  vi.doUnmock("@site-data/site/content/pricing.json");
+  vi.doUnmock("@site-data/site/content/sections/pricing.json");
   vi.resetModules();
 });
 
@@ -26,7 +26,7 @@ function load(status: string, linked = false, mode = "development") {
       },
     });
   }
-  vi.doMock("@site-data/site/content/pricing.json", () => ({
+  vi.doMock("@site-data/site/content/sections/pricing.json", () => ({
     default: data,
   }));
   return import("@/content/catalog/pricing");

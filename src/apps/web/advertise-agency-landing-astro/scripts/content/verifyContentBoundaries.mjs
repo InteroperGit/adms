@@ -68,7 +68,7 @@ if (runtimeChanges.includes(movedTrackedService)) {
   ).trim();
   const currentBlob = git(
     "hash-object",
-    "data/content/data/site/content/services.json",
+    "data/content/data/site/content/sections/services.json",
   ).trim();
   if (previousBlob === currentBlob) {
     runtimeChanges.splice(runtimeChanges.indexOf(movedTrackedService), 1);

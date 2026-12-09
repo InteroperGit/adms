@@ -5,7 +5,7 @@ import { faq, faqContent } from "@/content/sections/faq";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/data/faq.json");
-  vi.doUnmock("@site-data/site/content/faq.json");
+  vi.doUnmock("@site-data/site/content/sections/faq.json");
   vi.resetModules();
 });
 
@@ -17,7 +17,11 @@ it("exports normalized questions in authored order", () => {
 
 it.each([
   ["@site-data/site/data/faq.json", [], "site/data/faq.json"],
-  ["@site-data/site/content/faq.json", {}, "site/content/faq.json"],
+  [
+    "@site-data/site/content/sections/faq.json",
+    {},
+    "site/content/sections/faq.json",
+  ],
 ])("reports the invalid source %s", async (path, value, source) => {
   vi.resetModules();
   vi.doMock(path, () => ({ default: value }));

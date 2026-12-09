@@ -1,4 +1,4 @@
-import dataCopy from "@site-data/site/content/orderInquiry.json";
+import dataCopy from "@site-data/site/content/sections/orderInquiry.json";
 import integrations from "@site-data/site/settings/integrations.json";
 const data = {
   ...dataCopy,
@@ -11,7 +11,7 @@ import { siteMode } from "@/content/siteMode";
 const validatedInquiry = parseContent(
   orderInquirySchema,
   data,
-  "data/content/data/site/content/orderInquiry.json",
+  "data/content/data/site/content/sections/orderInquiry.json",
 );
 
 export const orderInquiry = {

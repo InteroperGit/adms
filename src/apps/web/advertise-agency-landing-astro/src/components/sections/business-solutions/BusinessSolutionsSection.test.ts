@@ -4,7 +4,7 @@ import { getByRole } from "@testing-library/dom";
 // prettier-ignore
 import fixture
   from "@/../tests/fixtures/content/site/data/businessSolutions.json";
-import contentFixture from "@/../tests/fixtures/content/site/content/businessSolutions.json";
+import contentFixture from "@/../tests/fixtures/content/site/content/sections/businessSolutions.json";
 import { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
 import { businessSolutionsContentSchema } from "@/validation/catalog/businessSolutions";
 import Component from "@/components/sections/business-solutions/BusinessSolutionsSection.astro";
