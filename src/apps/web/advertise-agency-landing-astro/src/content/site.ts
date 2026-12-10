@@ -2,12 +2,10 @@ import siteSettings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
-import footer from "@site-data/site/content/footer.json";
 import type { SiteConfig } from "@/types/site/site";
 import { parseContent } from "@/validation/core/parseContent";
 import {
   companyDataSchema,
-  footerSchema,
   integrationsSchema,
   navigationSchema,
   siteConfigSchema,
@@ -39,7 +37,6 @@ const validatedSite = parseContent(
       integrations,
       `${source}/settings/integrations.json`,
     ),
-    footer: parseContent(footerSchema, footer, `${source}/content/footer.json`),
   },
   "data/content/data/site",
 );

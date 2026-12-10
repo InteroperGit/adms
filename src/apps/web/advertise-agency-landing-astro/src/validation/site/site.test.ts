@@ -4,13 +4,11 @@ import settings from "@site-data/site/settings/site.json";
 import company from "@site-data/site/data/company.json";
 import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
-import footer from "@site-data/site/content/footer.json";
 import home from "@site-data/site/settings/home.json";
 import { expectContentContract } from "@tests/helpers/contentContract";
 import { parseContent } from "@/validation/core/parseContent";
 import {
   companyDataSchema,
-  footerSchema,
   homeSchema,
   integrationsSchema,
   navigationSchema,
@@ -23,7 +21,6 @@ const physical = {
   company: companyDataSchema.parse(company),
   navigation: navigationSchema.parse(navigation),
   integrations: integrationsSchema.parse(integrations),
-  footer: footerSchema.parse(footer),
   sections: homeSchema.parse(home),
 };
 const { sections: _sections, ...sitePhysical } = physical;

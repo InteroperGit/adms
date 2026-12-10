@@ -60,6 +60,9 @@ export const siteSettingsSchema = z
     imageGallery: z
       .object({ carouselThreshold: z.number().int().positive() })
       .strict(),
+    footer: z
+      .object({ description: z.string(), copyright: z.string() })
+      .strict(),
   })
   .strict();
 
@@ -119,14 +122,6 @@ export const integrationsSchema = z
   })
   .strict();
 
-export const footerSchema = z
-  .object({
-    footer: z
-      .object({ description: z.string(), copyright: z.string() })
-      .strict(),
-  })
-  .strict();
-
 const homeSectionIds = [
   "offers",
   "introduction",
@@ -179,12 +174,11 @@ const siteConfigInputSchema = z
     company: companyDataSchema,
     navigation: navigationSchema,
     integrations: integrationsSchema,
-    footer: footerSchema,
   })
   .strict();
 
 export const siteConfigSchema = siteConfigInputSchema.transform(
-  ({ settings, company, navigation, integrations, footer }) => ({
+  ({ settings, company, navigation, integrations }) => ({
     ...settings,
     company: { contacts: company.contacts },
     logoText: company.logoText,
@@ -193,7 +187,6 @@ export const siteConfigSchema = siteConfigInputSchema.transform(
       yandexMap: integrations.yandexMap,
       yandexReviews: integrations.yandexReviews,
     },
-    ...footer,
   }),
 );
 

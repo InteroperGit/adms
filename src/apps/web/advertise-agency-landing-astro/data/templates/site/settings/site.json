@@ -12,5 +12,9 @@
   },
   "imageGallery": {
     "carouselThreshold": 6
+  },
+  "footer": {
+    "description": "TEST_DESCRIPTION",
+    "copyright": "TEST_COPYRIGHT"
   }
 }

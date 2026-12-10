@@ -6,7 +6,6 @@
     "site/data/businessSolutions.json",
     "site/content/sections/faq.json",
     "site/data/faq.json",
-    "site/content/footer.json",
     "site/content/sections/introduction.json",
     "site/content/pages/notFound.json",
     "site/content/pages/legal/privacyPolicy.json",
@@ -39,13 +38,23 @@ const mdxPaths = new Set([
   "articles/projects/1.mdx",
   "articles/services/starter-service.mdx",
 ]);
+const EXPECTED_JSON_COUNT = 32;
+const EXPECTED_MDX_COUNT = 2;
+const MANIFEST_SCHEMA_VERSION = "1.0.0";
+const JSON_FILENAME_PATTERN = /^[a-z][A-Za-z0-9]*\.json$/;
+const ARTICLES_PATH_PREFIX = "articles/";
+const JSON_KIND = "json";
+const MDX_KIND = "mdx";
 
 function fail(message) {
   throw new Error(`Content manifest is invalid: ${message}`);
 }
 
 export function validateContentManifest(manifest) {
-  if (manifest?.schemaVersion !== "1.0.0" || !Array.isArray(manifest.files)) {
+  const hasRequiredManifestShape =
+    manifest?.schemaVersion === MANIFEST_SCHEMA_VERSION &&
+    Array.isArray(manifest.files);
+  if (!hasRequiredManifestShape) {
     fail("schemaVersion 1.0.0 and files are required");
   }
 
@@ -53,31 +62,41 @@ export function validateContentManifest(manifest) {
   const outputs = new Set();
   const domains = new Set();
   for (const [index, entry] of manifest.files.entries()) {
-    if (
+    const hasRequiredEntryShape =
       !entry ||
       typeof entry.path !== "string" ||
-      typeof entry.output !== "string"
-    ) {
+      typeof entry.output !== "string";
+    if (hasRequiredEntryShape) {
       fail(`files[${index}] must define path and output`);
     }
     let domain;
-    if (entry.kind === "json") {
-      if (!/^[a-z][A-Za-z0-9]*\.json$/.test(entry.path.split("/").at(-1))) {
+    const isJsonEntry = entry.kind === JSON_KIND;
+    const isMdxEntry = entry.kind === MDX_KIND;
+    if (isJsonEntry) {
+      const hasValidJsonFilename = JSON_FILENAME_PATTERN.test(
+        entry.path.split("/").at(-1),
+      );
+      if (!hasValidJsonFilename) {
         fail(`files[${index}] JSON filename must use camelCase`);
       }
       const pathDomain = jsonPaths.get(entry.path);
       const outputDomain = jsonPaths.get(entry.output);
-      if (!pathDomain || !outputDomain) {
+      const hasApprovedJsonPaths = Boolean(pathDomain && outputDomain);
+      if (!hasApprovedJsonPaths) {
         fail(`files[${index}] uses an unknown JSON path`);
       }
-      if (entry.path !== entry.output || pathDomain !== outputDomain) {
+      const usesApprovedJsonLayout =
+        entry.path === entry.output && pathDomain === outputDomain;
+      if (!usesApprovedJsonLayout) {
         fail(
           `files[${index}] path and output must use the same approved layout`,
         );
       }
       domain = pathDomain;
-    } else if (entry.kind === "mdx") {
-      if (!mdxPaths.has(entry.path) || entry.path !== entry.output) {
+    } else if (isMdxEntry) {
+      const usesApprovedMdxLayout =
+        mdxPaths.has(entry.path) && entry.path === entry.output;
+      if (!usesApprovedMdxLayout) {
         fail(`files[${index}] uses an unknown MDX starter path`);
       }
       domain = entry.path;
@@ -85,13 +104,16 @@ export function validateContentManifest(manifest) {
       fail(`files[${index}].kind must be json or mdx`);
     }
 
-    if (paths.has(entry.path)) {
+    const hasDuplicatePath = paths.has(entry.path);
+    if (hasDuplicatePath) {
       fail(`duplicate path: ${entry.path}`);
     }
-    if (outputs.has(entry.output)) {
+    const hasDuplicateOutput = outputs.has(entry.output);
+    if (hasDuplicateOutput) {
       fail(`duplicate output: ${entry.output}`);
     }
-    if (domains.has(domain)) {
+    const hasDuplicateDomain = domains.has(domain);
+    if (hasDuplicateDomain) {
       fail(`duplicate content domain: ${domain}`);
     }
     paths.add(entry.path);
@@ -100,19 +122,25 @@ export function validateContentManifest(manifest) {
   }
 
   const jsonCount = manifest.files.filter(
-    (entry) => entry.kind === "json",
+    (entry) => entry.kind === JSON_KIND,
   ).length;
   const mdxCount = manifest.files.filter(
-    (entry) => entry.kind === "mdx",
+    (entry) => entry.kind === MDX_KIND,
   ).length;
-  if (jsonCount !== 33 || mdxCount !== 2) {
-    fail("manifest must contain 33 JSON files and 2 MDX starters");
+  const hasExpectedFileCounts =
+    jsonCount === EXPECTED_JSON_COUNT && mdxCount === EXPECTED_MDX_COUNT;
+  if (!hasExpectedFileCounts) {
+    fail(
+      `manifest must contain ${EXPECTED_JSON_COUNT} JSON files and ` +
+        `${EXPECTED_MDX_COUNT} MDX starters`,
+    );
   }
   return manifest.files;
 }
 
 export function fixtureSourcePath(entry) {
-  if (entry.path.startsWith("articles/")) {
+  const isArticlePath = entry.path.startsWith(ARTICLES_PATH_PREFIX);
+  if (isArticlePath) {
     return `site/${entry.path}`;
   }
   return entry.path;
