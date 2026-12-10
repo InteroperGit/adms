@@ -79,7 +79,12 @@ describe("catalog browser state", () => {
           <button type="button" data-catalog-reset>Reset</button>
         </section>
         <div data-catalog-results tabindex="-1"></div>
-        <nav data-catalog-pagination><div data-catalog-pages></div></nav>
+        <nav data-catalog-pagination>
+          <a data-catalog-previous aria-label="Назад"><span>Назад</span></a>
+          <span data-catalog-page-count></span>
+          <div data-catalog-pages></div>
+          <a data-catalog-next aria-label="Вперёд"><span>Вперёд</span></a>
+        </nav>
       </section>`;
     const form = document.querySelector("form")!;
     const input = document.querySelector("input")!;
@@ -176,7 +181,7 @@ describe("catalog browser state", () => {
     expect(
       window.location.pathname + window.location.search + window.location.hash,
     ).toBe(url);
-    expect(link("Next page").getAttribute("href")).toBe(
+    expect(link("Вперёд").getAttribute("href")).toBe(
       "/projects/page/3/?keep=1#results",
     );
   });
@@ -274,43 +279,62 @@ describe("catalog browser state", () => {
   });
 
   it.each([
-    [1, ["←", "1", "2", "3", "4", "5", "…", "12", "→"]],
-    [6, ["←", "1", "…", "5", "6", "7", "…", "12", "→"]],
-    [12, ["←", "1", "…", "8", "9", "10", "11", "12", "→"]],
+    [1, ["1", "2", "3", "4", "5", "…", "20"]],
+    [6, ["1", "…", "5", "6", "7", "…", "20"]],
+    [20, ["1", "…", "16", "17", "18", "19", "20"]],
   ])("renders pagination for page %s", async (page, labels) => {
-    await start(`/projects/page/${page}/`);
+    const path = page === 1 ? "/projects/" : `/projects/page/${page}/`;
+    await start(path, 40);
     const pages = document.querySelector("[data-catalog-pages]")!;
     expect([...pages.children].map((item) => item.textContent)).toEqual(labels);
-    expect(pages.firstElementChild).toHaveClass(
-      "catalog-pagination__direction",
-    );
-    expect(pages.lastElementChild).toHaveClass("catalog-pagination__direction");
-    expect(pages.querySelector('[aria-current="page"]')).not.toHaveClass(
-      "catalog-pagination__direction",
-    );
     expect(pages.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
-    expect(pages.querySelector('[aria-current="page"]')?.textContent).toBe(
+    expect(pages.querySelector('[aria-current="page"]')).toHaveTextContent(
       String(page),
     );
+    expect(
+      document.querySelector("[data-catalog-page-count]"),
+    ).toHaveTextContent(`${page} из 20`);
     pages.querySelectorAll("span").forEach((ellipsis) => {
-      expect(ellipsis.getAttribute("aria-hidden")).toBe("true");
+      expect(ellipsis).toHaveAttribute("aria-hidden", "true");
     });
-    const disabled =
-      page === 1
-        ? link("Previous page")
-        : page === 12
-          ? link("Next page")
-          : null;
-    if (disabled) {
-      expect(disabled.tabIndex).toBe(-1);
-      expect(fireEvent.click(disabled)).toBe(false);
-      expect(window.location.pathname).toBe(`/projects/page/${page}/`);
+    for (const [direction, enabled] of [
+      [link("Назад"), page > 1],
+      [link("Вперёд"), page < 20],
+    ] as const) {
+      if (enabled) {
+        expect(direction).toHaveAttribute("href");
+        expect(direction).not.toHaveAttribute("aria-disabled");
+      } else {
+        expect(direction).not.toHaveAttribute("href");
+        expect(direction).toHaveAttribute("aria-disabled", "true");
+        expect(direction.tabIndex).toBe(-1);
+        fireEvent.click(direction);
+        expect(window.location.pathname).toBe(path);
+      }
     }
+  });
+
+  it("updates the number window, directions and compact count on filtering", async () => {
+    const elements = await start("/projects/page/3/", 6);
+    const pages = document.querySelector("[data-catalog-pages]")!;
+    const count = document.querySelector("[data-catalog-page-count]")!;
+    expect(count).toHaveTextContent("3 из 3");
+    expect(link("Вперёд")).not.toHaveAttribute("href");
+    elements.input.value = "Alpha";
+    fireEvent.submit(elements.form);
+    expect(count).toHaveTextContent("1 из 2");
+    expect(pages.children).toHaveLength(2);
+    expect(link("Назад")).not.toHaveAttribute("href");
+    expect(link("Вперёд")).toHaveAttribute("href", "/projects/page/2/?q=Alpha");
+    elements.input.value = "Alpha bright";
+    fireEvent.submit(elements.form);
+    expect(elements.pagination.hidden).toBe(true);
+    expect(pages.children).toHaveLength(0);
   });
 
   it("pages a small catalog and focuses its results", async () => {
     const elements = await start("/projects/?keep=1#results", 6);
-    fireEvent.click(link("Next page"));
+    fireEvent.click(link("Вперёд").querySelector("span")!);
     expect(visible(elements.cards)).toEqual([2, 3]);
     expect(window.location.pathname).toBe("/projects/page/2/");
     expect(window.location.search).toBe("?keep=1");
@@ -334,7 +358,7 @@ describe("catalog browser state", () => {
       cancelable: true,
       ...options,
     });
-    link("Next page").dispatchEvent(event);
+    link("Вперёд").dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
     expect(push).not.toHaveBeenCalled();
   });
@@ -346,7 +370,7 @@ describe("catalog browser state", () => {
       cancelable: true,
     });
     event.preventDefault();
-    link("Next page").dispatchEvent(event);
+    link("Вперёд").dispatchEvent(event);
     expect(window.location.pathname).toBe("/projects/");
   });
 
@@ -354,7 +378,7 @@ describe("catalog browser state", () => {
     const elements = await start();
     elements.input.value = "Alpha";
     fireEvent.input(elements.input);
-    fireEvent.click(link("Next page"));
+    fireEvent.click(link("Вперёд"));
     expect(visible(elements.cards)).toEqual([5, 6]);
     await vi.advanceTimersByTimeAsync(300);
     expect(visible(elements.cards)).toEqual([5, 6]);
@@ -363,7 +387,7 @@ describe("catalog browser state", () => {
 
   it("restores history and cancels pending searches", async () => {
     const elements = await start("/projects/?keep=1#results");
-    fireEvent.click(link("Next page"));
+    fireEvent.click(link("Вперёд"));
     elements.input.value = "Alpha";
     fireEvent.submit(elements.form);
     elements.input.value = "missing";

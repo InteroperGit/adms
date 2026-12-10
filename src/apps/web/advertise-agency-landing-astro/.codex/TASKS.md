@@ -1,17 +1,22 @@
 # Codex Task Handoff
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
 
 ## Active tasks
 
+Нет активных задач.
+
 ## Deferred tasks
 
 - [398 - Доработать секцию «Как нас найти»](../docs/codex/tasks/backlog/398-improve-contacts-section.md): контраст карточки, иконки и тематические изображения карты.
 
 ## Recent completed work
+
+- [401. Заменить пагинацию каталога проектов по макету Paging](../docs/codex/tasks/fixed/2026/12/11/401-redesign-catalog-pagination.md).
+  Целевые проверки прошли. В задаче записаны сбои общей проверки.
 
 - [400. Рефакторинг футера и контактных иконок](../docs/codex/tasks/fixed/2026/12/10/400-refactor-footer-contact-icons.md).
   Общая проверка остановилась на тесте секции отзывов.

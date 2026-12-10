@@ -31,6 +31,9 @@ interface CatalogElements {
   reset: HTMLButtonElement;
   pagination: HTMLElement;
   pages: HTMLElement;
+  pageCount: HTMLElement;
+  previous: HTMLAnchorElement;
+  next: HTMLAnchorElement;
   pageSize: number;
   basePath: string;
   /** Cancel superseded input when a visitor commits another navigation. */
@@ -75,6 +78,13 @@ function getElements(): CatalogElements | undefined {
     "[data-catalog-pagination]",
   );
   const pages = root.querySelector<HTMLElement>("[data-catalog-pages]");
+  const pageCount = root.querySelector<HTMLElement>(
+    "[data-catalog-page-count]",
+  );
+  const previous = root.querySelector<HTMLAnchorElement>(
+    "[data-catalog-previous]",
+  );
+  const next = root.querySelector<HTMLAnchorElement>("[data-catalog-next]");
   const rawPageSize = root.dataset.catalogPageSize;
   const pageSize = Number(rawPageSize);
   const cards = Array.from(
@@ -90,6 +100,9 @@ function getElements(): CatalogElements | undefined {
     !reset ||
     !pagination ||
     !pages ||
+    !pageCount ||
+    !previous ||
+    !next ||
     !Number.isInteger(pageSize) ||
     pageSize < 1
   ) {
@@ -107,6 +120,9 @@ function getElements(): CatalogElements | undefined {
     reset,
     pagination,
     pages,
+    pageCount,
+    previous,
+    next,
     pageSize,
     basePath: root.dataset.catalogBasePath ?? "/projects/",
   };
@@ -169,89 +185,53 @@ function renderPagination(
   current: number,
   total: number,
 ): void {
-  elements.pages.replaceChildren();
   elements.pagination.hidden = total <= 1;
-  if (total <= 1) {
-    return;
-  }
-  const add = ({
-    kind,
-    page,
-    disabled = false,
-  }: {
-    kind: "previous" | "page" | "next";
-    page: number;
-    disabled?: boolean;
-  }) => {
-    const label =
-      kind === "previous" ? "←" : kind === "next" ? "→" : String(page);
-    const accessibleLabel =
-      kind === "previous"
-        ? "Previous page"
-        : kind === "next"
-          ? "Next page"
-          : page === 1
-            ? "First page"
-            : page === total
-              ? "Last page"
-              : `Page ${page}`;
-    const link = document.createElement("a");
-    link.className =
-      kind !== "page"
-        ? "catalog-pagination__link catalog-pagination__direction"
-        : "catalog-pagination__link";
-    link.textContent = label;
-    link.setAttribute("aria-label", accessibleLabel);
-    link.setAttribute("aria-disabled", String(disabled));
-    link.href = pageUrl(elements, page);
-    if (page === current && !disabled) {
-      link.setAttribute("aria-current", "page");
-    }
-    if (disabled) {
+  elements.pageCount.textContent = `${current} из ${total}`;
+  const directions = [
+    { link: elements.previous, page: current - 1, enabled: current > 1 },
+    { link: elements.next, page: current + 1, enabled: current < total },
+  ];
+  for (const { link, page, enabled } of directions) {
+    if (enabled) {
+      link.href = pageUrl(elements, page);
+      link.dataset.catalogPage = String(page);
+      link.removeAttribute("aria-disabled");
+      link.removeAttribute("tabindex");
+    } else {
+      link.removeAttribute("href");
+      delete link.dataset.catalogPage;
+      link.setAttribute("aria-disabled", "true");
       link.tabIndex = -1;
     }
-    link.addEventListener("click", (event) => {
-      if (disabled) {
-        event.preventDefault();
-        return;
-      }
-      // Modified clicks keep native new-tab/window behavior and link URLs.
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
-      event.preventDefault();
-      update(elements, page, true, true);
-    });
-    elements.pages.append(link);
-  };
-  add({
-    kind: "previous",
-    page: Math.max(1, current - 1),
-    disabled: current === 1,
-  });
-  for (const page of getPaginationItems(total, current)) {
-    if (page === "ellipsis") {
-      const ellipsis = document.createElement("span");
-      ellipsis.className = "catalog-pagination__ellipsis";
-      ellipsis.textContent = "…";
-      ellipsis.setAttribute("aria-hidden", "true");
-      elements.pages.append(ellipsis);
-      continue;
-    }
-    add({ kind: "page", page });
   }
-  add({
-    kind: "next",
-    page: Math.min(total, current + 1),
-    disabled: current === total,
-  });
+
+  elements.pages.replaceChildren(
+    ...getPaginationItems(total, current).map((page) => {
+      if (page === "ellipsis") {
+        const ellipsis = document.createElement("span");
+        ellipsis.className = "catalog-pagination__ellipsis";
+        ellipsis.textContent = "…";
+        ellipsis.setAttribute("aria-hidden", "true");
+        return ellipsis;
+      }
+      const link = document.createElement("a");
+      link.className = "catalog-pagination__link";
+      link.dataset.catalogPage = String(page);
+      link.textContent = String(page);
+      const label =
+        page === 1
+          ? "First page"
+          : page === total
+            ? "Last page"
+            : `Page ${page}`;
+      link.setAttribute("aria-label", label);
+      link.href = pageUrl(elements, page);
+      if (page === current) {
+        link.setAttribute("aria-current", "page");
+      }
+      return link;
+    }),
+  );
 }
 
 function pageUrl(elements: CatalogElements, page: number): string {
@@ -343,6 +323,27 @@ function initializeCatalog(): void {
     elements.category.value = "";
     resetPage(true);
     elements.input.focus();
+  });
+  elements.pagination.addEventListener("click", (event) => {
+    // Modified clicks keep native new-tab/window behavior and link URLs.
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+    const link = event.target.closest<HTMLAnchorElement>(
+      "a[href][data-catalog-page]",
+    );
+    if (link) {
+      event.preventDefault();
+      update(elements, Number(link.dataset.catalogPage), true, true);
+    }
   });
   window.addEventListener("popstate", () => {
     // Restored history wins over input scheduled on the page being left.

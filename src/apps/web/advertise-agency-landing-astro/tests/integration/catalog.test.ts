@@ -183,18 +183,20 @@ it.each(catalogRoutes)(
       "/projects/page/3/?q=sign&category=sample#results",
     );
     if (current === 1) {
-      expect(
-        pagination.querySelector('a[aria-label="Previous page"]'),
-      ).toHaveAttribute("aria-disabled", "true");
+      expect(pagination.querySelector('a[aria-label="Назад"]')).toHaveAttribute(
+        "aria-disabled",
+        "true",
+      );
     }
     if (current === 2) {
-      expect(
-        pagination.querySelector('a[aria-label="Previous page"]'),
-      ).toHaveAttribute("href", "/projects/?q=sign&category=sample#results");
+      expect(pagination.querySelector('a[aria-label="Назад"]')).toHaveAttribute(
+        "href",
+        "/projects/?q=sign&category=sample#results",
+      );
     }
     if (current < 3) {
       expect(
-        pagination.querySelector('a[aria-label="Next page"]'),
+        pagination.querySelector('a[aria-label="Вперёд"]'),
       ).toHaveAttribute(
         "href",
         "/projects/page/" + `${current + 1}/?q=sign&category=sample#results`,
@@ -202,11 +204,9 @@ it.each(catalogRoutes)(
     }
     if (current === 3) {
       expect(
-        pagination.querySelector('a[aria-label="Next page"]'),
+        pagination.querySelector('a[aria-label="Вперёд"]'),
       ).toHaveAttribute("aria-disabled", "true");
-      expect(
-        pagination.querySelector('a[aria-label="Previous page"]'),
-      ).toHaveAttribute(
+      expect(pagination.querySelector('a[aria-label="Назад"]')).toHaveAttribute(
         "href",
         "/projects/page/2/?q=sign&category=sample#results",
       );
@@ -312,7 +312,7 @@ it.each([
     expect(
       document.querySelector("[data-catalog-item]:not([hidden]) h3"),
     ).toHaveTextContent(`Route project ${current}`);
-    const edge = current === 1 ? "Previous page" : "Next page";
+    const edge = current === 1 ? "Назад" : "Вперёд";
     expect(document.querySelector(`[aria-label="${edge}"]`)).toHaveAttribute(
       "aria-disabled",
       "true",

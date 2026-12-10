@@ -1,6 +1,6 @@
 ---
 // Render accessible native pagination links for any static route family.
-import Link from "@/components/ui/Link.astro";
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import { getPaginationItems } from "./pagination";
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
 
 const { currentPage, label, pageCount, pageHref } = Astro.props;
 const items = getPaginationItems(pageCount, currentPage);
+const hasPrevious = currentPage > 1;
+const hasNext = currentPage < pageCount;
 ---
 
 <nav
@@ -20,174 +22,209 @@ const items = getPaginationItems(pageCount, currentPage);
   aria-label={label}
   hidden={pageCount <= 1}
 >
-  <div class="catalog-pagination__panel">
-    <div
-      class="catalog-pagination__pages"
-      data-catalog-pages
-    >
-      <Link
-        class="catalog-pagination__link catalog-pagination__direction"
-        href={pageHref(Math.max(1, currentPage - 1))}
-        aria-label="Previous page"
-        aria-disabled={currentPage === 1 ? "true" : undefined}
-        tabindex={currentPage === 1 ? -1 : undefined}
-      >
-        &larr;
-      </Link>
-      {items.map((item) =>
-        item === "ellipsis" ? (
-          <span
-            class="catalog-pagination__ellipsis"
-            aria-hidden="true"
-          >
-            &hellip;
-          </span>
-        ) : (
-          <Link
-            class="catalog-pagination__link"
-            href={pageHref(item)}
-            aria-label={
-              item === 1
-                ? "First page"
-                : item === pageCount
-                  ? "Last page"
-                  : `Page ${item}`
-            }
-            aria-current={item === currentPage ? "page" : undefined}
-          >
-            {item}
-          </Link>
-        ),
-      )}
-      <Link
-        class="catalog-pagination__link catalog-pagination__direction"
-        href={pageHref(Math.min(pageCount, currentPage + 1))}
-        aria-label="Next page"
-        aria-disabled={currentPage === pageCount ? "true" : undefined}
-        tabindex={currentPage === pageCount ? -1 : undefined}
-      >
-        &rarr;
-      </Link>
-    </div>
+  {/* Keep the direction controls mounted so filtering only updates state. */}
+  <a
+    class="catalog-pagination__link catalog-pagination__direction"
+    data-catalog-previous
+    role="link"
+    href={hasPrevious ? pageHref(currentPage - 1) : undefined}
+    aria-label="Назад"
+    aria-disabled={hasPrevious ? undefined : "true"}
+    tabindex={hasPrevious ? undefined : -1}
+  >
+    <ArrowLeft aria-hidden="true" />
+    <span class="catalog-pagination__label">Назад</span>
+  </a>
+
+  {/* CSS shows either the compact count or the page window. */}
+  <span
+    class="catalog-pagination__count"
+    data-catalog-page-count
+  >
+    {currentPage} из {pageCount}
+  </span>
+  <div
+    class="catalog-pagination__pages"
+    data-catalog-pages
+  >
+    {items.map((item) =>
+      item === "ellipsis" ? (
+        <span
+          class="catalog-pagination__ellipsis"
+          aria-hidden="true"
+        >
+          &hellip;
+        </span>
+      ) : (
+        <a
+          class="catalog-pagination__link"
+          data-catalog-page={item}
+          href={pageHref(item)}
+          aria-label={
+            item === 1
+              ? "First page"
+              : item === pageCount
+                ? "Last page"
+                : `Page ${item}`
+          }
+          aria-current={item === currentPage ? "page" : undefined}
+        >
+          {item}
+        </a>
+      ),
+    )}
   </div>
+
+  <a
+    class="catalog-pagination__link catalog-pagination__direction"
+    data-catalog-next
+    role="link"
+    href={hasNext ? pageHref(currentPage + 1) : undefined}
+    aria-label="Вперёд"
+    aria-disabled={hasNext ? undefined : "true"}
+    tabindex={hasNext ? undefined : -1}
+  >
+    <span class="catalog-pagination__label">Вперёд</span>
+    <ArrowRight aria-hidden="true" />
+  </a>
 </nav>
 
 <style>
-  /* Separate pagination from the cards with a quiet, structured panel. */
+  /* Center pagination below the cards and reserve room for the focus ring. */
   .catalog-pagination {
+    --paging-size: 48px;
+    --paging-gap: 8px;
+    --paging-surface: var(--site-card-surface);
     margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-base-300);
-  }
-
-  /* Keep the control group aligned with the catalog grid. */
-  .catalog-pagination__panel {
-    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
-  }
-
-  /* Keep controls together and allow wrapping on narrow screens. */
-  .catalog-pagination__pages {
-    display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.375rem;
+    gap: var(--paging-gap);
   }
 
-  /* Give every link the same touch-friendly dimensions and baseline. */
-  .catalog-pagination__link {
-    display: inline-grid;
-    min-width: 44px;
-    min-height: 44px;
-    place-items: center;
-    padding: 0.5rem;
+  /* Leave hidden pagination out of layout and keyboard navigation. */
+  .catalog-pagination:not([hidden]) {
+    display: flex;
+  }
+
+  /* Group the numbered window independently of the two arrows. */
+  .catalog-pagination__pages {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--paging-gap);
+  }
+
+  /* Give touch and pointer controls the same geometry after DOM updates. */
+  .catalog-pagination__link,
+  .catalog-pagination__pages :global(.catalog-pagination__link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--paging-gap);
+    min-width: var(--paging-size);
+    min-height: var(--paging-size);
+    padding: 0.375rem;
     color: var(--color-base-content);
-    background: var(--color-base-100);
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--site-button-radius);
-    cursor: pointer;
-    font-weight: 600;
+    background: var(--paging-surface);
+    border: 1px solid var(--site-pagination-border);
+    border-radius: 12px;
+    font-weight: 700;
+    line-height: 1.25;
     text-decoration: none;
-    transition:
-      border-color 160ms ease,
-      background-color 160ms ease,
-      color 160ms ease,
-      transform 160ms ease;
   }
 
-  /* Apply the themed border to initial and dynamically rendered links. */
-  .catalog-pagination__pages
-    :global(.catalog-pagination__link:not([aria-current="page"])) {
-    border-color: var(--site-pagination-border);
-  }
-
-  /* Distinguish direction arrows from numbered page controls. */
+  /* Add horizontal space for arrow labels in the desktop version. */
   .catalog-pagination__direction {
-    font-size: 1.25rem;
-    font-weight: 500;
+    padding-inline: 0.875rem;
   }
 
-  /* Make pointer feedback distinct while retaining the site focus treatment. */
-  .catalog-pagination__link:hover {
-    text-decoration: none;
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    transform: translateY(-1px);
+  /* Keep arrows optically centered with or without their labels. */
+  .catalog-pagination__direction :global(svg) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
   }
 
-  /* Highlight available page borders for precise pointer devices. */
-  @media (hover: hover) and (pointer: fine) {
-    .catalog-pagination__pages
-      :global(.catalog-pagination__link:not([aria-current="page"]):hover) {
-      border-color: var(--color-primary);
-    }
+  /* The icon-only controls have accessible names on the links. */
+  .catalog-pagination__label {
+    display: none;
   }
 
-  /* Keep the keyboard position visible against either site theme. */
-  .catalog-pagination__link:focus-visible {
-    outline-offset: 3px;
+  /* Match the compact mockup and allow the count to grow with its text. */
+  .catalog-pagination__count {
+    min-width: 6rem;
+    text-align: center;
+    font-weight: 700;
   }
 
-  /* Include links created when the catalog updates its pagination. */
-  .catalog-pagination__pages :global(.catalog-pagination__link:focus-visible) {
-    outline: var(--site-focus-ring);
-  }
-
-  /* Make the active page clear to sighted and assistive technology users. */
-  .catalog-pagination__link[aria-current="page"] {
+  /* Highlight the current page in both the static and updated windows. */
+  .catalog-pagination__pages
+    :global(.catalog-pagination__link[aria-current="page"]) {
     color: var(--color-primary-content);
     background: var(--color-primary);
     border-color: var(--color-primary);
   }
 
-  /* Explain unavailable edge controls without removing their context. */
-  .catalog-pagination__link[aria-disabled="true"] {
-    cursor: not-allowed;
-    opacity: 0.5;
-    pointer-events: none;
-    transform: none;
+  /* Keep unavailable directions visible without suggesting a destination. */
+  .catalog-pagination__direction[aria-disabled="true"] {
+    color: var(--color-muted);
+    background: var(--site-placeholder);
+    border-color: var(--color-base-300);
   }
 
-  /* Reserve a stable slot for skipped page ranges without adding a control. */
-  .catalog-pagination__ellipsis {
+  /* Preserve a visible gap between each control and its keyboard outline. */
+  .catalog-pagination__link:focus-visible,
+  .catalog-pagination__pages :global(.catalog-pagination__link:focus-visible) {
+    outline: var(--site-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Align skipped ranges with the page numbers. */
+  .catalog-pagination__pages :global(.catalog-pagination__ellipsis) {
     display: inline-grid;
-    min-width: 1.5rem;
-    min-height: 44px;
+    min-width: 2.25rem;
+    min-height: var(--paging-size);
     place-items: center;
     color: var(--color-muted);
+    font-weight: 700;
   }
 
-  /* Stack page controls when narrow screens cannot fit one row. */
-  @media (max-width: 30rem) {
-    .catalog-pagination__panel {
-      align-items: stretch;
-      flex-direction: column;
+  /* Apply hover feedback only on devices with a precise pointer. */
+  @media (hover: hover) and (pointer: fine) {
+    /* Keep the current and disabled states distinct on hover. */
+    .catalog-pagination__direction:any-link:hover,
+    .catalog-pagination__pages
+      :global(.catalog-pagination__link:not([aria-current]):hover) {
+      color: var(--color-primary);
+      background: color-mix(
+        in srgb,
+        var(--color-primary) 9%,
+        var(--paging-surface)
+      );
+      border-color: var(--color-primary);
+      text-decoration: none;
+    }
+  }
+
+  /* Show the numbered window from tablet width. */
+  @media (--viewport-tablet-up) {
+    /* Display the page numbers and skipped ranges. */
+    .catalog-pagination__pages {
+      display: flex;
     }
 
-    .catalog-pagination__pages {
-      justify-content: center;
+    /* Remove the compact count when the page numbers are visible. */
+    .catalog-pagination__count {
+      display: none;
+    }
+  }
+
+  /* Include the direction labels at desktop width, including at page edges. */
+  @media (--viewport-desktop) {
+    /* Restore the labels to the visual layout. */
+    .catalog-pagination__label {
+      display: inline;
     }
   }
 </style>

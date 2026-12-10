@@ -32,35 +32,62 @@ it("renders accessible links from the supplied route builder", async () => {
   const nav = body.querySelector("nav");
 
   expect(nav).toHaveAttribute("aria-label", "Article pages");
+  expect(nav?.querySelector("[data-catalog-page-count]")).toHaveTextContent(
+    "2 из 4",
+  );
   expect(nav?.querySelector('[aria-current="page"]')).toHaveTextContent("2");
-  expect(nav?.querySelector('[aria-label="Previous page"]')).toHaveAttribute(
+  expect(nav?.querySelector('[aria-label="Назад"]')).toHaveAttribute(
     "href",
     "/articles/page/1/?topic=design#list",
   );
-  expect(nav?.querySelector('[aria-label="Next page"]')).toHaveAttribute(
+  expect(nav?.querySelector('[aria-label="Вперёд"]')).toHaveAttribute(
     "href",
     "/articles/page/3/?topic=design#list",
   );
 });
 
-it("disables edge controls and hides a single-page navigation", async () => {
-  const first = await render(Component, {
-    currentPage: 1,
+it.each([
+  [1, "Назад"],
+  [3, "Вперёд"],
+])("disables the edge control on page %s", async (currentPage, label) => {
+  const body = await render(Component, {
+    currentPage,
     label: "Project pages",
-    pageCount: 2,
+    pageCount: 3,
     pageHref: (page: number) => `/projects/page/${page}/`,
   });
-  const previous = first.querySelector('[aria-label="Previous page"]');
+  const edge = body.querySelector(`[aria-label="${label}"]`);
+  expect(edge).not.toHaveAttribute("href");
+  expect(edge).toHaveAttribute("aria-disabled", "true");
+  expect(edge).toHaveAttribute("tabindex", "-1");
+});
 
-  expect(previous).toHaveAttribute("href", "/projects/page/1/");
-  expect(previous).toHaveAttribute("aria-disabled", "true");
-  expect(previous).toHaveAttribute("tabindex", "-1");
-
-  const single = await render(Component, {
+it.each([0, 1])("hides navigation for %s pages", async (pageCount) => {
+  const body = await render(Component, {
     currentPage: 1,
     label: "Project pages",
-    pageCount: 1,
+    pageCount,
     pageHref: (page: number) => `/projects/page/${page}/`,
   });
-  expect(single.querySelector("nav")).toHaveAttribute("hidden");
+  expect(body.querySelector("nav")).toHaveAttribute("hidden");
+});
+
+it("renders the shortened window for page 6 of 20", async () => {
+  const body = await render(Component, {
+    currentPage: 6,
+    label: "Project pages",
+    pageCount: 20,
+    pageHref: (page: number) => `/projects/page/${page}/`,
+  });
+  const pages = body.querySelector("[data-catalog-pages]")!;
+  expect([...pages.children].map((item) => item.textContent?.trim())).toEqual([
+    "1",
+    "…",
+    "5",
+    "6",
+    "7",
+    "…",
+    "20",
+  ]);
+  expect(pages.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(2);
 });
