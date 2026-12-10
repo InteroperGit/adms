@@ -4,5 +4,14 @@
   "action": {
     "label": "Еще отзывы",
     "href": "https://yandex.ru/maps/org/1/reviews/"
+  },
+  "placeholder": {
+    "src": {
+      "light": "/favicon.svg",
+      "dark": "/favicon.svg"
+    },
+    "alt": "Synthetic review placeholder",
+    "width": 760,
+    "height": 700
   }
 }

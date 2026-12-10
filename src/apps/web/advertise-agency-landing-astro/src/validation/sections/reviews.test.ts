@@ -19,6 +19,30 @@ it("validates the review action and rejects unsafe destinations", () => {
   ).toBe(false);
 });
 
+it("validates the review placeholder contract", () => {
+  expect(
+    reviewsContentSchema.safeParse({
+      ...sectionFixture,
+      placeholder: {
+        ...sectionFixture.placeholder,
+        src: { ...sectionFixture.placeholder.src, light: "" },
+      },
+    }).success,
+  ).toBe(false);
+  expect(
+    reviewsContentSchema.safeParse({
+      ...sectionFixture,
+      placeholder: { ...sectionFixture.placeholder, extra: true },
+    }).success,
+  ).toBe(false);
+  expect(
+    reviewsContentSchema.safeParse({
+      ...sectionFixture,
+      placeholder: { ...sectionFixture.placeholder, width: 0 },
+    }).success,
+  ).toBe(false);
+});
+
 it("enforces the reviews root contract", () => {
   expectContentContract(reviewsSchema, reviewsFixture);
 });

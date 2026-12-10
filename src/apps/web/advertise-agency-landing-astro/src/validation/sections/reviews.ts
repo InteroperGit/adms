@@ -25,6 +25,14 @@ export const reviewsContentSchema = z
     title: z.string(),
     subtitle: z.string(),
     action: z.object({ label: text, href: safeLink }).strict(),
+    placeholder: z
+      .object({
+        src: z.object({ light: mediaSource, dark: mediaSource }).strict(),
+        alt: text,
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      })
+      .strict(),
   })
   .strict();
 

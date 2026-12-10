@@ -44,6 +44,30 @@ it("renders the local placeholder when the widget is disabled", async () => {
   );
 });
 
+it("resolves runtime SVG placeholders to bundled asset URLs", async () => {
+  const body = await render(YandexReviews, {
+    ...props,
+    enabled: false,
+    placeholder: {
+      ...props.placeholder,
+      src: {
+        light: "/media/site/reviews/reviews-placeholder.svg",
+        dark: "/media/site/reviews/reviews-placeholder-dark.svg",
+      },
+    },
+  });
+  const image = body.querySelector("img");
+
+  expect(image).not.toHaveAttribute(
+    "src",
+    "/media/site/reviews/reviews-placeholder.svg",
+  );
+  expect(image?.getAttribute("src")).toMatch(/^data:image\/svg\+xml/);
+  expect(image?.getAttribute("data-theme-dark-src")).toMatch(
+    /^data:image\/svg\+xml/,
+  );
+});
+
 it("rejects a nonnumeric organization ID", async () => {
   await expect(
     render(YandexReviews, {

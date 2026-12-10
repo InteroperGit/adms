@@ -25,12 +25,6 @@ export interface SectionContent {
 export interface YandexReviewsConfig {
   enabled: boolean;
   organizationId: string;
-  placeholder: {
-    src: { light: string; dark: string };
-    alt: string;
-    width: number;
-    height: number;
-  };
 }
 export interface YandexMapConfig {
   enabled: boolean;

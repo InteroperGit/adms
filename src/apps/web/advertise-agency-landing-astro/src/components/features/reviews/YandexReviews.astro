@@ -2,6 +2,8 @@
 // Embed live Yandex reviews or render a theme-aware placeholder.
 // Callers must supply the numeric ID from the agency's Yandex Maps profile.
 
+import { resolveImage } from "@/components/ui/media/resolveImage";
+
 interface Props {
   enabled: boolean;
   organizationId: string;
@@ -15,6 +17,19 @@ interface Props {
 }
 
 const { enabled, organizationId, companyName, placeholder } = Astro.props;
+
+const resolvedLightPlaceholder = await resolveImage({
+  src: placeholder.src.light,
+  alt: placeholder.alt,
+  width: placeholder.width,
+  height: placeholder.height,
+});
+const resolvedDarkPlaceholder = await resolveImage({
+  src: placeholder.src.dark,
+  alt: placeholder.alt,
+  width: placeholder.width,
+  height: placeholder.height,
+});
 
 // Reject incomplete IDs instead of embedding another or missing organization.
 if (!/^[1-9]\d*$/.test(organizationId)) {
@@ -43,9 +58,9 @@ const widgetSrc =
     >
       <img
         class="yandex-reviews-placeholder"
-        src={placeholder.src.light}
-        data-theme-light-src={placeholder.src.light}
-        data-theme-dark-src={placeholder.src.dark}
+        src={resolvedLightPlaceholder.src}
+        data-theme-light-src={resolvedLightPlaceholder.src}
+        data-theme-dark-src={resolvedDarkPlaceholder.src}
         alt={placeholder.alt}
         width={placeholder.width}
         height={placeholder.height}

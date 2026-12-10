@@ -38,12 +38,6 @@ export const value = {
     yandexReviews: {
       enabled: false,
       organizationId: "1",
-      placeholder: {
-        src: { light: "/favicon.svg", dark: "/favicon.svg" },
-        alt: "Synthetic review placeholder",
-        width: 760,
-        height: 700,
-      },
     },
   },
   menu: [

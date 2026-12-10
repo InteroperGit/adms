@@ -15,4 +15,10 @@ export interface ReviewsContent {
   title: string;
   subtitle: string;
   action: Action;
+  placeholder: {
+    src: { light: string; dark: string };
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
