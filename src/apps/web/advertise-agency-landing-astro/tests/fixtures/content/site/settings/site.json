@@ -15,6 +15,28 @@
   },
   "footer": {
     "description": "TEST_DESCRIPTION",
-    "copyright": "TEST_COPYRIGHT"
+    "copyright": "TEST_COPYRIGHT",
+    "servicesTitle": "Услуги",
+    "agencyTitle": "Агентство",
+    "contactsTitle": "Контакты",
+    "legalLabel": "Правовая информация",
+    "cookieSettingsLabel": "Настройки cookie",
+    "sitemapLabel": "Карта сайта",
+    "socialsLabel": "Социальные сети и мессенджеры",
+    "disclaimer": "TEST_DISCLAIMER",
+    "socials": {
+      "vk": {
+        "label": "vk",
+        "href": "https://example.test/vk/"
+      },
+      "max": {
+        "label": "max",
+        "href": "https://example.test/max/"
+      },
+      "telegram": {
+        "label": "telegram",
+        "href": "https://example.test/telegram/"
+      }
+    }
   }
 }

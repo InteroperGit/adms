@@ -16,7 +16,7 @@ it.each([
 ])("omits absent and empty contact rows: %j", async (props) => {
   const body = await render(ContactInfo, props);
   expect(body.querySelector(".contact-info")?.children).toHaveLength(0);
-  expect(body.querySelector("a, i, p")).toBeNull();
+  expect(body.querySelector("a, svg, p")).toBeNull();
 });
 
 it("renders native destinations, details and decorative icons", async () => {
@@ -38,7 +38,9 @@ it("renders native destinations, details and decorative icons", async () => {
   expect(body).toHaveTextContent("Mon–Fri 9–18");
   expect(body).toHaveTextContent("Weekend closed");
   expect(body.querySelector(".contact-info")).toHaveClass("custom");
-  expect(body.querySelectorAll('i[aria-hidden="true"]')).toHaveLength(4);
+  expect(
+    body.querySelectorAll('.contact-icon[aria-hidden="true"] svg'),
+  ).toHaveLength(4);
 });
 
 it("omits weekend-only copy and supports hours without weekend", async () => {

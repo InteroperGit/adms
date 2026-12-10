@@ -66,6 +66,15 @@ export interface IntegrationsConfig {
 export interface FooterConfig {
   description: string;
   copyright: string;
+  servicesTitle: string;
+  agencyTitle: string;
+  contactsTitle: string;
+  legalLabel: string;
+  cookieSettingsLabel: string;
+  sitemapLabel: string;
+  socialsLabel: string;
+  disclaimer: string;
+  socials: Record<"vk" | "max" | "telegram", { label: string; href: string }>;
 }
 
 export interface SiteConfig {

@@ -45,19 +45,22 @@ it("renders the configured footer content", async () => {
       link.querySelector("img")?.getAttribute("src"),
     ]),
   ).toEqual([
-    ["ВКонтакте", "https://vk.com/", "/icons/social/vk.svg"],
-    ["MAX", "https://max.ru/", "/icons/social/max.svg"],
-    ["Telegram", "https://t.me/", "/icons/social/telegram.svg"],
+    ...(["vk", "max", "telegram"] as const).map((key) => [
+      site.footer.socials[key].label,
+      site.footer.socials[key].href,
+      `/icons/social/${key}.svg`,
+    ]),
   ]);
   const servicesLink = footer?.querySelector('a[href="/#services"]');
-  expect(servicesLink).not.toBeNull();
+  expect(servicesLink).toBeNull();
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Услуги"] a')].map((link) =>
       link.getAttribute("href"),
     ),
-  ).toEqual(
-    services.items.map((service) => service.href).concat(["/#services"]),
-  );
+  ).toEqual(services.items.map((service) => service.href));
+  expect(
+    [...footer!.querySelectorAll("h3")].map((heading) => heading.textContent),
+  ).toEqual(["Услуги", "Агентство", "Контакты"]);
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Агентство"] a')].map((link) =>
       link.getAttribute("href"),

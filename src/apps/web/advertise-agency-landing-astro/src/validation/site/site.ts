@@ -29,6 +29,13 @@ export const linkSchema = z
   })
   .strict();
 
+const footerSocialLinkSchema = linkSchema.extend({
+  href: z
+    .string()
+    .url()
+    .regex(/^https:\/\//i),
+});
+
 export const siteSettingsSchema = z
   .object({
     articleReveal: z
@@ -61,7 +68,25 @@ export const siteSettingsSchema = z
       .object({ carouselThreshold: z.number().int().positive() })
       .strict(),
     footer: z
-      .object({ description: z.string(), copyright: z.string() })
+      .object({
+        description: z.string(),
+        copyright: z.string(),
+        servicesTitle: z.string().min(1),
+        agencyTitle: z.string().min(1),
+        contactsTitle: z.string().min(1),
+        legalLabel: z.string().min(1),
+        cookieSettingsLabel: z.string().min(1),
+        sitemapLabel: z.string().min(1),
+        socialsLabel: z.string().min(1),
+        disclaimer: z.string().min(1),
+        socials: z
+          .object({
+            vk: footerSocialLinkSchema,
+            max: footerSocialLinkSchema,
+            telegram: footerSocialLinkSchema,
+          })
+          .strict(),
+      })
       .strict(),
   })
   .strict();

@@ -7,12 +7,14 @@ verification.
 
 ## Active tasks
 
-
 ## Deferred tasks
 
 - [398 - Доработать секцию «Как нас найти»](../docs/codex/tasks/backlog/398-improve-contacts-section.md): контраст карточки, иконки и тематические изображения карты.
 
 ## Recent completed work
+
+- [400. Рефакторинг футера и контактных иконок](../docs/codex/tasks/fixed/2026/12/10/400-refactor-footer-contact-icons.md).
+  Общая проверка остановилась на тесте секции отзывов.
 
 - [399 - Обновить секцию «Форма заказа»](../docs/codex/tasks/fixed/2026/12/10/399-redesign-order-inquiry-section.md): адаптивная раскладка, подсказки и множественный выбор видов рекламы. Открытые проверки перечислены в задаче.
 

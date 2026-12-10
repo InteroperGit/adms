@@ -61,6 +61,19 @@ export const value = {
   footer: {
     description: "TEST_DESCRIPTION",
     copyright: "TEST_COPYRIGHT",
+    servicesTitle: "TEST_SERVICESTITLE",
+    agencyTitle: "TEST_AGENCYTITLE",
+    contactsTitle: "TEST_CONTACTSTITLE",
+    legalLabel: "TEST_LEGALLABEL",
+    cookieSettingsLabel: "TEST_COOKIESETTINGSLABEL",
+    sitemapLabel: "TEST_SITEMAPLABEL",
+    socialsLabel: "TEST_SOCIALSLABEL",
+    disclaimer: "TEST_DISCLAIMER",
+    socials: {
+      vk: { label: "VK", href: "https://example.test/vk/" },
+      max: { label: "MAX", href: "https://example.test/max/" },
+      telegram: { label: "Telegram", href: "https://example.test/telegram/" },
+    },
   },
 } satisfies Domain.SiteConfig;
 

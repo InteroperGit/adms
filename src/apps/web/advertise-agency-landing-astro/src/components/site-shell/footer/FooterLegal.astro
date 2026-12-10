@@ -7,15 +7,12 @@ import Link from "@/components/ui/Link.astro";
 
 {/* End the shared footer with supplied copyright and the build year. */}
 <div class="footer-copyright border-t mt-10 pt-6 text-sm">
-  <p class="footer-disclaimer">
-    Информация на сайте носит справочный характер. Итоговая стоимость услуг
-    уточняется после консультации менеджера.
-  </p>
+  <p>{site.footer.disclaimer}</p>
   <p>
     © {new Date().getFullYear()} {site.logoText}. {site.footer.copyright}.
   </p>
   <nav
-    aria-label="Правовая информация"
+    aria-label={site.footer.legalLabel}
     class="footer-legal"
   >
     <ul>
@@ -35,7 +32,7 @@ import Link from "@/components/ui/Link.astro";
           class="footer-link footer-cookie-settings"
           data-cookie-settings-trigger
         >
-          Настройки cookie
+          {site.footer.cookieSettingsLabel}
         </button>
       </li>
       <li>
@@ -43,7 +40,7 @@ import Link from "@/components/ui/Link.astro";
           href="/sitemap.xml"
           class="footer-link"
         >
-          Карта сайта
+          {site.footer.sitemapLabel}
         </Link>
       </li>
     </ul>
@@ -51,33 +48,11 @@ import Link from "@/components/ui/Link.astro";
 </div>
 
 <style>
-  /* Adapt footer presentation to this display condition. */
-  @media (--viewport-mobile) {
-    /* Keep the legal row from forcing the copyright into a narrow measure. */
-
-    .footer-legal {
-      width: 100%;
-    }
-    /* Keep legal actions together at the right of the copyright row. */
-    .footer-legal ul {
-      width: 100%;
-      align-items: flex-start;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    /* Keep this footer layout consistent at this viewport. */
-
-    .footer-legal li {
-      width: 100%;
-    }
-  }
-  /* Keep legal actions together at the right of the copyright row. */
+  /* Wrap the legal actions within their own row. */
   .footer-legal ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
-    justify-content: flex-end;
   }
   /* Let the cookie settings command match the neighboring legal links. */
   .footer-cookie-settings {
@@ -91,20 +66,12 @@ import Link from "@/components/ui/Link.astro";
   }
   /* Separate the copyright without introducing a light-theme border. */
   .footer-copyright {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
+    display: grid;
+    gap: 0.5rem;
     border-color: var(--footer-divider);
     color: var(--footer-muted);
   }
 
-  /* Keep this footer layout consistent at this viewport. */
-
-  .footer-disclaimer {
-    flex-basis: 100%;
-  }
   /* Keep the legal row from forcing the copyright into a narrow measure. */
   .footer-legal {
     min-width: 0;
@@ -115,44 +82,18 @@ import Link from "@/components/ui/Link.astro";
     align-items: center;
     min-height: 44px;
   }
-  /* Keep copyright and legal actions in the mobile stack. */
+  /* Stack the legal actions on mobile. */
   @media (--viewport-mobile) {
-    /* Align the stacked items with the rest of the footer. */
-    .footer-copyright {
-      align-items: flex-start;
+    /* Give each legal action its own line. */
+    .footer-legal ul {
       flex-direction: column;
     }
   }
 
-  /* Allow the legal row to fill the tablet footer width. */
+  /* Match the tablet spacing between footer sections. */
   @media (--viewport-tablet) {
-    /* Keep the legal row from forcing the copyright into a narrow measure. */
-
-    .footer-legal {
-      width: 100%;
-    }
-
-    /* Keep legal actions together at the right of the copyright row. */
-
-    .footer-legal ul {
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: space-between;
-      gap: 0 0.75rem;
-    }
-
-    /* Keep this footer layout consistent at this viewport. */
-
-    .footer-legal li {
-      min-width: 0;
-      flex: 0 1 auto;
-    }
-
-    /* Separate the copyright without introducing a light-theme border. */
-
+    /* Match the separation above the legal section to the tablet dividers. */
     .footer-copyright {
-      align-items: flex-start;
-      flex-direction: column;
       margin-top: var(--footer-tablet-divider-space);
       padding-top: var(--footer-tablet-divider-space);
     }

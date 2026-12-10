@@ -8,13 +8,9 @@ import TelegramIcon from "@/components/ui/social/TelegramIcon.astro";
 import SocialLinks from "@/components/ui/social/SocialLinks.astro";
 
 const socials = [
-  { label: "ВКонтакте", href: "https://vk.com/", icon: VkIcon },
-  { label: "MAX", href: "https://max.ru/", icon: MaxIcon },
-  {
-    label: "Telegram",
-    href: "https://t.me/",
-    icon: TelegramIcon,
-  },
+  { ...site.footer.socials.vk, icon: VkIcon },
+  { ...site.footer.socials.max, icon: MaxIcon },
+  { ...site.footer.socials.telegram, icon: TelegramIcon },
 ];
 ---
 
@@ -27,7 +23,7 @@ const socials = [
   </div>
   <SocialLinks
     class="footer-socials"
-    label="Социальные сети и мессенджеры"
+    label={site.footer.socialsLabel}
     links={socials}
   />
 </div>

@@ -5,9 +5,8 @@
 // Callers can set --contact-row-gap, --contact-row-min-height,
 // --contact-row-min-width and --contact-muted-color on an ancestor.
 
-import { icons } from "@/content/media/icons";
+import { Clock, Mail, MapPin, Phone } from "@lucide/astro";
 import Link from "@/components/ui/Link.astro";
-import IconBadge from "@/components/ui/IconBadge.astro";
 
 // Caller-supplied data and presentation options for this component.
 export interface Props {
@@ -34,14 +33,24 @@ const {
   {/* Omit the location row when no address is supplied. */}
   {address && (
     <div class="contact-row flex items-center gap-3">
-      <IconBadge icon={icons.address} />
+      <span
+        class="contact-icon"
+        aria-hidden="true"
+      >
+        <MapPin size={20} />
+      </span>
       <span class="min-w-0 [overflow-wrap:anywhere]">{address}</span>
     </div>
   )}
   {/* Strip display spaces only; preserve the telephone destination. */}
   {phone && (
     <div class="contact-row flex items-center gap-3">
-      <IconBadge icon={icons.phone} />
+      <span
+        class="contact-icon"
+        aria-hidden="true"
+      >
+        <Phone size={20} />
+      </span>
       <Link
         href={`tel:${phone.replace(/\s/g, "")}`}
         class="contact-action"
@@ -53,7 +62,12 @@ const {
   {/* Use a native mail link without intercepting its behavior. */}
   {email && (
     <div class="contact-row flex items-center gap-3">
-      <IconBadge icon={icons.email} />
+      <span
+        class="contact-icon"
+        aria-hidden="true"
+      >
+        <Mail size={20} />
+      </span>
       <Link
         href={`mailto:${email}`}
         class="contact-action"
@@ -65,10 +79,12 @@ const {
   {/* Keep weekend details subordinate to the supplied opening hours. */}
   {workHours && (
     <div class="contact-row flex items-center gap-3">
-      <IconBadge
-        family="far"
-        icon={icons.clock}
-      />
+      <span
+        class="contact-icon"
+        aria-hidden="true"
+      >
+        <Clock size={20} />
+      </span>
       <div class="min-w-0 [overflow-wrap:anywhere]">
         <p>{workHours}</p>
         {workHoursWeekend && (
@@ -80,6 +96,18 @@ const {
 </div>
 
 <style>
+  /* Use the FAQ action surface for decorative contact icons. */
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(var(--spacing) * 10);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--site-cta);
+    color: white;
+  }
+
   /* Allow surfaces to tune row density without selecting internal markup. */
   .contact-row {
     min-height: var(--contact-row-min-height, auto);
