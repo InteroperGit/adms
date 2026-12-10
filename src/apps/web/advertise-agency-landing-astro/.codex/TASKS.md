@@ -15,6 +15,9 @@ verification.
 
 ## Recent completed work
 
+- [402. Базовые стили заголовков](../docs/codex/tasks/fixed/2026/12/11/402-use-base-heading-styles.md).
+  Перенесено в `fixed` без повторного запуска тестов.
+
 - [401. Заменить пагинацию каталога проектов по макету Paging](../docs/codex/tasks/fixed/2026/12/11/401-redesign-catalog-pagination.md).
   Целевые проверки прошли. В задаче записаны сбои общей проверки.
 
