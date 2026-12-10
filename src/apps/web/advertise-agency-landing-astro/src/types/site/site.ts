@@ -29,16 +29,17 @@ export interface YandexReviewsConfig {
 export interface YandexMapConfig {
   enabled: boolean;
   src: string;
-  fallback: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
 }
 
 export interface ContactSectionContent extends SectionContent {
   panelTitle: string;
+  fallback: {
+    src: string;
+    darkSrc?: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 export interface ContactConfig {

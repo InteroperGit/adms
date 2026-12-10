@@ -3,6 +3,7 @@
 // Callers must supply the numeric ID from the agency's Yandex Maps profile.
 
 import { resolveImage } from "@/components/ui/media/resolveImage";
+import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 
 interface Props {
   enabled: boolean;
@@ -56,15 +57,10 @@ const widgetSrc =
       class="yandex-reviews-placeholder-link"
       href={`https://yandex.ru/maps/org/${organizationId}/reviews/`}
     >
-      <img
-        class="yandex-reviews-placeholder"
-        src={resolvedLightPlaceholder.src}
-        data-theme-light-src={resolvedLightPlaceholder.src}
-        data-theme-dark-src={resolvedDarkPlaceholder.src}
-        alt={placeholder.alt}
-        width={placeholder.width}
-        height={placeholder.height}
-        loading="lazy"
+      <ResponsiveImage
+        {...resolvedLightPlaceholder}
+        themeLightSrc={resolvedLightPlaceholder.src}
+        themeDarkSrc={resolvedDarkPlaceholder.src}
       />
     </a>
   )}
@@ -100,10 +96,9 @@ const widgetSrc =
   }
 
   /* Keep development builds local and make the disabled state obvious. */
-  .yandex-reviews-placeholder {
+  .yandex-reviews-placeholder-link :global(.responsive-image-frame) {
     display: block;
     width: 100%;
-    height: auto;
     border-radius: var(--radius-panel);
     border: 1px solid var(--color-base-300);
     background: var(--color-base-200);

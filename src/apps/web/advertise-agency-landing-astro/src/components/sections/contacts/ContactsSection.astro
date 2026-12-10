@@ -24,7 +24,7 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
     <div class="min-w-0">
       <div
         class:list={[
-          "contact-panel rounded-[var(--radius-field)] bg-base-100",
+          "contact-panel rounded-[var(--radius-field)]",
           "border border-base-300 h-full",
         ]}
       >
@@ -45,7 +45,7 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
         title={`Карта расположения ${site.logoText}: ${
           site.company.contacts.address
         }`}
-        fallback={site.integrations.yandexMap.fallback}
+        fallback={contactsSection.fallback}
       />
     </div>
   </div>
@@ -63,22 +63,9 @@ import ContactsMap from "@/components/sections/contacts/ContactsMap.astro";
     }
   }
 
-  /* Keep contact details readable on the panel surface in both themes. */
+  /* Match the shared card surface in the active theme. */
   .contact-panel {
-    --contact-muted-color: var(--site-promo-dark-content);
     padding: clamp(1rem, 2vw, 1.5rem);
-    background: var(--site-promo-dark);
-    color: var(--site-promo-dark-content);
-  }
-
-  /* Match nested links and icons to the panel foreground. */
-  .contact-panel :global(:is(.contact-action, i)) {
-    --link-color: var(--site-promo-dark-content);
-    color: var(--site-promo-dark-content);
-  }
-
-  /* Keep keyboard focus visible against the panel surface. */
-  .contact-panel :global(:focus-visible) {
-    outline-color: var(--site-promo-dark-content);
+    background-color: var(--site-card-surface);
   }
 </style>

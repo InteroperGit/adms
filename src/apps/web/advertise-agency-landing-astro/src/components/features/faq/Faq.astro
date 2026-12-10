@@ -75,8 +75,14 @@ const { items } = Astro.props;
   /* Highlight a question under a precise pointer without affecting touch. */
   @media (hover: hover) and (pointer: fine) {
     /* Use the raised surface token to distinguish the hovered question. */
-    .faq-item:has(> :global(summary:hover)) {
-      background: var(--color-base-200);
+    /* Keep the hovered question distinct from the section surface in both themes. */
+    .faq-item :global(> summary:hover) {
+      background: color-mix(
+        in srgb,
+        var(--color-primary) 12%,
+        var(--color-base-100)
+      );
+      border-radius: var(--radius-field);
     }
   }
 

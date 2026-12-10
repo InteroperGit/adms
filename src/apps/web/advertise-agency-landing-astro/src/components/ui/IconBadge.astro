@@ -1,0 +1,17 @@
+---
+// Render a decorative icon with the shared circular treatment.
+
+interface Props {
+  icon: string;
+  family?: "fas" | "far";
+}
+
+const { icon, family = "fas" } = Astro.props;
+---
+
+<span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-brand bg-[color-mix(in_srgb,var(--site-cta)_20%,white)]">
+  <i
+    class:list={[family, icon, "block text-center text-xl leading-none"]}
+    aria-hidden="true"
+  ></i>
+</span>

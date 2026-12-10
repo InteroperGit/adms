@@ -7,11 +7,10 @@ verification.
 
 ## Active tasks
 
-- [390 - Собрать JSON секций](../docs/codex/tasks/todo/390-group-site-section-content.md): перенос выполнен; остаются проверка приёмки и handoff.
 
 ## Deferred tasks
 
-- [397 - Сократить обязательный контекст агента](../docs/codex/tasks/backlog/397-reduce-agent-context-overhead.md): уменьшить предварительную загрузку правил без ослабления quality gates.
+- [398 - Доработать секцию «Как нас найти»](../docs/codex/tasks/backlog/398-improve-contacts-section.md): контраст карточки, иконки и тематические изображения карты.
 
 ## Recent completed work
 

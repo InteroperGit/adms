@@ -1,12 +1,6 @@
 {
   "yandexMap": {
     "enabled": false,
-    "fallback": {
-      "src": "https://example.test/test-asset",
-      "alt": "TEST_ALT",
-      "width": 1,
-      "height": 1
-    },
     "src": "https://example.test/test-asset"
   },
   "orderFormSubmission": {

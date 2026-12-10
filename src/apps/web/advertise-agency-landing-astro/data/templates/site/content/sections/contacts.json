@@ -1,5 +1,11 @@
 {
   "title": "Как нас найти",
   "subtitle": "Свяжитесь с нами удобным для вас способом",
-  "panelTitle": "Свяжитесь с нами"
+  "panelTitle": "Свяжитесь с нами",
+  "fallback": {
+    "src": "https://example.test/test-asset",
+    "alt": "TEST_ALT",
+    "width": 1,
+    "height": 1
+  }
 }

@@ -123,45 +123,13 @@ it("validates homepage transition and surface settings", () => {
   }
 });
 
-it("requires valid site image URLs and positive integer dimensions", () => {
-  for (const change of [
-    { src: "//evil.test/image.png" },
-    { src: "https://user:pass@example.test/image.png" },
-    { width: 0 },
-    { height: 2.5 },
-  ]) {
-    expect(
-      siteConfigSchema.safeParse({
-        ...sitePhysical,
-        integrations: {
-          ...integrations,
-          yandexMap: {
-            ...integrations.yandexMap,
-            fallback: { ...integrations.yandexMap.fallback, ...change },
-          },
-        },
-      }).success,
-    ).toBe(false);
-  }
-});
-
-it("reports the source when a physical site node is invalid", () => {
-  const invalid = () =>
-    parseContent(
-      integrationsSchema,
-      {
-        ...integrations,
-        yandexMap: {
-          ...integrations.yandexMap,
-          fallback: { ...integrations.yandexMap.fallback, width: "wide" },
-        },
-      },
-      "data/content/data/site/settings/integrations.json",
-    );
-  expect(invalid).toThrow(
-    `Invalid content in data/content/data/site/settings/integrations.json`,
-  );
-  expect(invalid).toThrow(/yandexMap\.fallback\.width/);
+it("rejects legacy map fallback settings", () => {
+  expect(
+    integrationsSchema.safeParse({
+      ...integrations,
+      yandexMap: { ...integrations.yandexMap, fallback: {} },
+    }).success,
+  ).toBe(false);
 });
 
 it("keeps review integration settings independent from section media", () => {

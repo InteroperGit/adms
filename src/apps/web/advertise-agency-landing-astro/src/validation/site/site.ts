@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import type { ArticleReveal, YandexMapConfig } from "@/types/site/site";
+import type { ArticleReveal } from "@/types/site/site";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import { actionRailConfigSchema } from "@/validation/site/actionRail";
 import { mediaSource } from "@/validation/core/shared";
@@ -97,9 +97,7 @@ export const navigationSchema = z
 
 export const integrationsSchema = z
   .object({
-    yandexMap: z
-      .object({ enabled: z.boolean(), src: z.string(), fallback: imageSchema })
-      .strict(),
+    yandexMap: z.object({ enabled: z.boolean(), src: z.string() }).strict(),
     yandexReviews: z
       .object({
         enabled: z.boolean(),
@@ -188,12 +186,5 @@ export type ArticleRevealSchemaContract = AssertContract<
   SameContract<
     z.output<typeof siteSettingsSchema>["articleReveal"],
     ArticleReveal
-  >
->;
-
-export type YandexMapFallbackSchemaContract = AssertContract<
-  SameContract<
-    z.output<typeof integrationsSchema>["yandexMap"]["fallback"],
-    YandexMapConfig["fallback"]
   >
 >;

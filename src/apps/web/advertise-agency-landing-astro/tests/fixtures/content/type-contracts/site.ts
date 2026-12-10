@@ -28,12 +28,6 @@ export const value = {
     yandexMap: {
       enabled: false,
       src: "https://example.test/test-asset",
-      fallback: {
-        src: "/favicon.svg",
-        alt: "TEST_ALT",
-        width: 1,
-        height: 1,
-      },
     },
     yandexReviews: {
       enabled: false,
@@ -86,3 +80,24 @@ export const invalid = {
     },
   },
 } satisfies Domain.SiteConfig;
+
+export const ContactSectionContent = {
+  title: "Contacts",
+  panelTitle: "Contact us",
+  fallback: {
+    src: "/favicon.svg",
+    darkSrc: "/favicon.svg",
+    alt: "Map",
+    width: 1,
+    height: 1,
+  },
+} satisfies Domain.ContactSectionContent;
+
+export const invalidFallback = {
+  ...ContactSectionContent,
+  fallback: {
+    ...ContactSectionContent.fallback,
+    // @ts-expect-error Dark source must be a string when provided.
+    darkSrc: 1,
+  },
+} satisfies Domain.ContactSectionContent;

@@ -8,7 +8,8 @@ for (const [theme, colors] of Object.entries({
     field: "rgb(255, 255, 255)",
     error: "rgb(179, 38, 30)",
     focus: "rgb(179, 58, 8)",
-    tile: "rgb(82, 42, 29)",
+    contactHeading: "rgb(35, 32, 30)",
+    contactLink: "rgb(179, 58, 8)",
     description: "rgb(61, 56, 53)",
     price: "rgb(227, 30, 36)",
   },
@@ -16,7 +17,8 @@ for (const [theme, colors] of Object.entries({
     field: "rgb(33, 30, 28)",
     error: "rgb(255, 138, 128)",
     focus: "rgb(255, 176, 103)",
-    tile: "rgb(74, 40, 28)",
+    contactHeading: "rgb(241, 236, 232)",
+    contactLink: "rgb(255, 138, 76)",
     description: "rgb(217, 209, 202)",
     price: "rgb(255, 75, 79)",
   },
@@ -61,12 +63,15 @@ for (const [theme, colors] of Object.entries({
       element.setAttribute("aria-invalid", "true"),
     );
     await expect(field).toHaveCSS("border-color", colors.error);
-    await expect(page.locator(".contact-panel")).toHaveCSS(
-      "background-color",
-      colors.tile,
+    const contactPanel = page.locator(".contact-panel");
+    await expect(contactPanel).toHaveCSS("background-color", colors.field);
+    await expect(contactPanel.getByRole("heading", { level: 3 })).toHaveCSS(
+      "color",
+      colors.contactHeading,
     );
-    await expect(
-      page.locator(".contact-panel .contact-action").first(),
-    ).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(contactPanel.getByRole("link").first()).toHaveCSS(
+      "color",
+      colors.contactLink,
+    );
   });
 }

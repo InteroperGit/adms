@@ -2,14 +2,15 @@
 import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Render the configured lazy map or its local image fallback.
 
-import type { SiteConfig } from "@/types/site/site";
+import type { ContactSectionContent } from "@/types/site/site";
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
+import { resolveImage } from "@/components/ui/media/resolveImage";
 
 interface Props {
   enabled: boolean;
   src: string;
   title: string;
-  fallback: SiteConfig["integrations"]["yandexMap"]["fallback"];
+  fallback: ContactSectionContent["fallback"];
 }
 
 const MAP_WIDE_MIN_WIDTH = "80rem";
@@ -18,6 +19,10 @@ const MAP_DESKTOP_IMAGE_SIZE = "66vw";
 const MAP_MOBILE_IMAGE_SIZE = "94vw";
 
 const { enabled, src, title, fallback } = Astro.props;
+const lightFallback = await resolveImage(fallback);
+const darkFallback = fallback.darkSrc
+  ? await resolveImage({ ...fallback, src: fallback.darkSrc })
+  : undefined;
 const imageSizes =
   `(min-width: ${MAP_WIDE_MIN_WIDTH}) ${MAP_WIDE_IMAGE_SIZE}, ` +
   `${viewportQueries.desktop} ${MAP_DESKTOP_IMAGE_SIZE}, ` +
@@ -42,7 +47,9 @@ const imageSizes =
     ></iframe>
   ) : (
     <ResponsiveImage
-      {...fallback}
+      {...lightFallback}
+      themeLightSrc={lightFallback.src}
+      themeDarkSrc={darkFallback?.src}
       sizes={imageSizes}
     />
   )}

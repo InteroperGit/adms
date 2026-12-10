@@ -25,8 +25,8 @@ import type {
   contentBlockSchema,
   tableOfContentsBlock,
 } from "@/validation/articles/contentBlocks";
-import type { YandexMapConfig } from "@/types/site/site";
-import type { integrationsSchema } from "@/validation/site/site";
+import type { ContactSectionContent } from "@/types/site/site";
+import type { contactsContentSchema } from "@/validation/sections/contacts";
 import type { faqSchema, faqContentSchema } from "@/validation/sections/faq";
 import type { carouselContentSchema } from "@/validation/media/imageCarousel";
 import type { mediaItemSchema } from "@/validation/sections/aboutMedia";
@@ -113,9 +113,9 @@ export type Media = AssertContract<
   SameContract<z.output<typeof mediaItemSchema>, AboutMediaItem>
 >;
 
-type MapFallback = z.output<typeof integrationsSchema>["yandexMap"]["fallback"];
+type MapFallback = z.output<typeof contactsContentSchema>["fallback"];
 type FallbackWithExtra = MapFallback & { accidental?: string };
 export type ExtraMapFallback = AssertContract<
   // @ts-expect-error Optional keys also count within the map fallback.
-  SameContract<FallbackWithExtra, YandexMapConfig["fallback"]>
+  SameContract<FallbackWithExtra, ContactSectionContent["fallback"]>
 >;
