@@ -1,0 +1,59 @@
+---
+import type { OrderInquiryContent } from "@/types/orderInquiry";
+import InquiryAdvertisingTypeOption from "./InquiryAdvertisingTypeOption.astro";
+
+interface Props {
+  advertisingTypes: OrderInquiryContent["advertisingTypes"];
+}
+
+const { advertisingTypes } = Astro.props;
+---
+
+<fieldset
+  class="inquiry-types"
+  aria-describedby="inquiry-types-hint"
+>
+  <legend>{advertisingTypes.label}</legend>
+  <p
+    id="inquiry-types-hint"
+    class="inquiry-note"
+  >
+    {advertisingTypes.hint}
+  </p>
+  <div class="inquiry-options">
+    {advertisingTypes.options.map(({ id, label }) => (
+      <InquiryAdvertisingTypeOption
+        id={id}
+        label={label}
+      />
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .inquiry-types {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  legend {
+    font-size: 1rem;
+    line-height: 1.375rem;
+    font-weight: 700;
+  }
+
+  .inquiry-note {
+    color: var(--site-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .inquiry-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+</style>

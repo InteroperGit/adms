@@ -1,0 +1,52 @@
+---
+import type { OrderInquiryContent } from "@/types/orderInquiry";
+import InquiryAdvertisingTypes from "./InquiryAdvertisingTypes.astro";
+import InquiryTextField from "./InquiryTextField.astro";
+
+interface Props {
+  title: OrderInquiryContent["detailsTitle"];
+  advertisingTypes: OrderInquiryContent["advertisingTypes"];
+  message: OrderInquiryContent["fields"]["message"];
+  files: OrderInquiryContent["files"];
+}
+
+const { title, advertisingTypes, message, files } = Astro.props;
+---
+
+<div class="inquiry-block">
+  <h3 class="inquiry-block-heading">
+    <span aria-hidden="true">1</span>
+    {title}
+  </h3>
+  <InquiryAdvertisingTypes advertisingTypes={advertisingTypes} />
+  <InquiryTextField
+    name="message"
+    field={message}
+  />
+  <div class="inquiry-files">
+    <strong>{files.label}</strong>
+    <p class="inquiry-note">{files.hint}</p>
+  </div>
+</div>
+
+<style>
+  .inquiry-files strong {
+    font-size: 1rem;
+    line-height: 1.375rem;
+    font-weight: 700;
+  }
+
+  .inquiry-note {
+    color: var(--site-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .inquiry-files {
+    min-height: 3.25rem;
+    padding: 1rem;
+    border: 1px dashed var(--site-control-border);
+    border-radius: 0.75rem;
+    background: var(--color-base-100);
+  }
+</style>

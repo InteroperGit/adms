@@ -13,25 +13,29 @@
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
       "required": true,
-      "maxLength": 100
+      "maxLength": 100,
+      "placeholder": "Например, Анна"
     },
     "email": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
       "required": true,
-      "maxLength": 100
+      "maxLength": 100,
+      "placeholder": "name@company.ru"
     },
     "phone": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
       "required": false,
-      "maxLength": 40
+      "maxLength": 40,
+      "placeholder": "+7 (___) ___-__-__"
     },
     "message": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
       "required": true,
-      "maxLength": 100
+      "maxLength": 100,
+      "placeholder": "Например: световые буквы «Кофейня» на фасад, общая ширина около 2,4 м, нужно к середине июня"
     }
   },
   "feedback": {
@@ -48,5 +52,59 @@
     "captchaUnavailable": "TEST_CAPTCHA_UNAVAILABLE",
     "captchaRequired": "TEST_CAPTCHA_REQUIRED",
     "captchaExpired": "TEST_CAPTCHA_EXPIRED"
-  }
+  },
+  "guidance": {
+    "title": "Что указать в заявке",
+    "items": ["Вид рекламы", "Размеры", "Место установки", "Сроки"],
+    "callTitle": "Удобнее по телефону?"
+  },
+  "detailsTitle": "Что вам нужно",
+  "advertisingTypes": {
+    "label": "Вид рекламы",
+    "hint": "можно выбрать несколько",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Вывеска"
+      },
+      {
+        "id": "letters",
+        "label": "Световые буквы"
+      },
+      {
+        "id": "neon",
+        "label": "Неон"
+      },
+      {
+        "id": "vehicle",
+        "label": "Реклама на транспорте"
+      },
+      {
+        "id": "interior",
+        "label": "Интерьерный логотип"
+      },
+      {
+        "id": "print",
+        "label": "Полиграфия"
+      },
+      {
+        "id": "souvenirs",
+        "label": "Сувениры"
+      },
+      {
+        "id": "stands",
+        "label": "Стенды и таблички"
+      },
+      {
+        "id": "other",
+        "label": "Другое"
+      }
+    ]
+  },
+  "files": {
+    "label": "Файлы",
+    "hint": "Загрузка файлов пока недоступна"
+  },
+  "contactTitle": "Как с вами связаться",
+  "submitHint": "Мы свяжемся с вами по указанному email"
 }

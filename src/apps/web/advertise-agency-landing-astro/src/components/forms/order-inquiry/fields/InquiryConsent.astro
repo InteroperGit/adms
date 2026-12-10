@@ -9,6 +9,10 @@ interface Props {
 
 const { content } = Astro.props;
 const privacy = site.legal.find((item) => item.href === "/privacy-policy");
+const phrase = content.consent.label.match(/политикой конфиденциальности/iu);
+const [before, after] = phrase
+  ? content.consent.label.split(phrase[0])
+  : [content.consent.label, ""];
 ---
 
 <div class="inquiry-consent">
@@ -24,15 +28,26 @@ const privacy = site.legal.find((item) => item.href === "/privacy-policy");
       aria-describedby="inquiry-consent-error"
     />
     <span>
-      {content.consent.label} <span aria-hidden="true">*</span>
+      {before}
+      {phrase && (
+        <Link
+          class="inquiry-link"
+          href={privacy?.href ?? "/privacy-policy"}
+        >
+          {phrase[0]}
+        </Link>
+      )}
+      {after} <span aria-hidden="true">*</span>
     </span>
   </label>
-  <Link
-    class="inquiry-link"
-    href={privacy?.href ?? "/privacy-policy"}
-  >
-    {content.privacyLabel}
-  </Link>
+  {!phrase && (
+    <Link
+      class="inquiry-link"
+      href={privacy?.href ?? "/privacy-policy"}
+    >
+      {content.privacyLabel}
+    </Link>
+  )}
   <p
     id="inquiry-consent-error"
     class="inquiry-error"
@@ -72,12 +87,13 @@ const privacy = site.legal.find((item) => item.href === "/privacy-policy");
 
   /* Keep the privacy destination aligned with the agreement copy. */
   .inquiry-link {
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    max-width: calc(100% - 2.25rem);
-    margin-left: 2.25rem;
-    min-height: 2.75rem;
     font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .inquiry-consent-label input:focus-visible,
+  .inquiry-link:focus-visible {
+    outline: var(--site-focus-ring);
+    outline-offset: 3px;
   }
 </style>

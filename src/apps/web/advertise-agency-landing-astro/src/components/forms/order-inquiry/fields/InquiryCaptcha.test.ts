@@ -8,6 +8,7 @@ it("keeps the CAPTCHA hook without a site key", async () => {
   const captcha = body.querySelector("[data-smartcaptcha]")!;
 
   expect(captcha).toHaveAttribute("data-sitekey", "");
+  expect(captcha).toHaveAttribute("hidden");
   expect(captcha).toHaveAttribute("role", "group");
   expect(captcha).toHaveAttribute("tabindex", "-1");
 });

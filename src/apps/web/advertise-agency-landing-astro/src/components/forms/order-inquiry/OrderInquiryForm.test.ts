@@ -4,6 +4,20 @@ import Component from "@/components/forms/order-inquiry/OrderInquiryForm.astro";
 import { orderInquiry } from "@/content/common/orderInquiry";
 import { render } from "@tests/helpers/render";
 
+it("groups both subsections and protected controls in the disabled fieldset", async () => {
+  const body = await render(Component, { content: orderInquiry });
+  const fieldset = body.querySelector("form > fieldset")!;
+  const headings = fieldset.querySelectorAll(":scope > .inquiry-block > h3");
+
+  expect(fieldset).toBeDisabled();
+  expect(headings).toHaveLength(2);
+  expect(headings[0]).toHaveTextContent(orderInquiry.detailsTitle);
+  expect(headings[1]).toHaveTextContent(orderInquiry.contactTitle);
+  expect(fieldset.querySelectorAll("[name]")).toHaveLength(5);
+  expect(fieldset.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
+  expect(fieldset.querySelector('[name="consent"]')).toBeRequired();
+});
+
 it("keeps delivery disabled and provides live and no-JS feedback", async () => {
   const body = await render(Component, { content: orderInquiry });
   const form = body.querySelector("form[data-inquiry]")!;

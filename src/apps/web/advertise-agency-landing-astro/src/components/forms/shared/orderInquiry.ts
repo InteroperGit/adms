@@ -50,6 +50,23 @@ export function initializeInquiry(form: HTMLFormElement): void {
       'input:not([type="hidden"]), textarea, select',
     ),
   ];
+  const typeLabel = form.dataset.inquiryTypesLabel;
+  const types = [
+    ...form.querySelectorAll<HTMLInputElement>("[data-inquiry-type]"),
+  ];
+  const description = form.elements.namedItem("message");
+
+  function inquiryMessage(control: Control): string {
+    if (control !== description || !typeLabel) {
+      return control.value;
+    }
+    const labels = types
+      .filter((option) => option.checked)
+      .map((option) => option.dataset.inquiryType);
+    return labels.length
+      ? `${typeLabel}: ${labels.join(", ")}\n${control.value}`
+      : control.value;
+  }
   let sending = false;
   let previousPayload = "";
   let requestId = "";
@@ -71,7 +88,7 @@ export function initializeInquiry(form: HTMLFormElement): void {
     } else if (
       "maxLength" in control &&
       control.maxLength > 0 &&
-      control.value.length > control.maxLength
+      inquiryMessage(control).length > control.maxLength
     ) {
       message = feedback.tooLong;
     } else if (control.validity.typeMismatch) {
@@ -135,6 +152,9 @@ export function initializeInquiry(form: HTMLFormElement): void {
     }
 
     const payload = Object.fromEntries(new FormData(form));
+    if (typeLabel && description instanceof HTMLTextAreaElement) {
+      payload.message = inquiryMessage(description);
+    }
     // New CAPTCHA tokens leave the retry-stable inquiry identity unchanged.
     const identityPayload = { ...payload };
     delete identityPayload.captchaToken;
@@ -197,6 +217,13 @@ export function initializeInquiry(form: HTMLFormElement): void {
 
   controls.forEach((control) =>
     control.addEventListener("input", () => {
+      if (
+        types.includes(control as HTMLInputElement) &&
+        description instanceof HTMLTextAreaElement &&
+        description.getAttribute("aria-invalid") === "true"
+      ) {
+        showError(description);
+      }
       if (control.getAttribute("aria-invalid") === "true") {
         showError(control);
       }

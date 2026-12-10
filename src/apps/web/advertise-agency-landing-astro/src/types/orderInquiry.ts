@@ -3,11 +3,22 @@ export interface InquiryField {
   hint: string;
   required: boolean;
   maxLength: number;
+  placeholder: string;
 }
 
 export interface OrderInquiryContent {
   title: string;
   subtitle: string;
+  guidance: { title: string; items: string[]; callTitle: string };
+  detailsTitle: string;
+  advertisingTypes: {
+    label: string;
+    hint: string;
+    options: { id: string; label: string }[];
+  };
+  files: { label: string; hint: string };
+  contactTitle: string;
+  submitHint: string;
   requiredNote: string;
   privacyLabel: string;
   submitLabel: string;

@@ -86,27 +86,39 @@ export async function initializeSmartCaptcha(
   token.name = "captchaToken";
   container.closest("form")?.append(token);
 
-  const widgetId = api.render(container, {
-    sitekey: siteKey,
-    hl: "ru",
-    callback: (value) => {
-      token.value = value;
-      token.dispatchEvent(new Event("captcha-token", { bubbles: true }));
-    },
-  });
+  const wasHidden = container.hidden;
+  container.hidden = false;
+  try {
+    return renderWidget();
+  } catch (error) {
+    container.hidden = wasHidden;
+    token.remove();
+    throw error;
+  }
 
-  api.subscribe(widgetId, "token-expired", () => {
-    token.value = "";
-    onTokenExpired();
-  });
-  api.subscribe(widgetId, "network-error", onFailure);
-  api.subscribe(widgetId, "javascript-error", onFailure);
+  function renderWidget(): SmartCaptchaControls {
+    const widgetId = api.render(container, {
+      sitekey: siteKey,
+      hl: "ru",
+      callback: (value) => {
+        token.value = value;
+        token.dispatchEvent(new Event("captcha-token", { bubbles: true }));
+      },
+    });
 
-  return {
-    getToken: () => token.value,
-    reset: () => {
+    api.subscribe(widgetId, "token-expired", () => {
       token.value = "";
-      api.reset(widgetId);
-    },
-  };
+      onTokenExpired();
+    });
+    api.subscribe(widgetId, "network-error", onFailure);
+    api.subscribe(widgetId, "javascript-error", onFailure);
+
+    return {
+      getToken: () => token.value,
+      reset: () => {
+        token.value = "";
+        api.reset(widgetId);
+      },
+    };
+  }
 }

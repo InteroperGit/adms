@@ -1,13 +1,18 @@
 ---
 import type { OrderInquiryContent } from "@/types/orderInquiry";
-import OrderInquiryFields from "./OrderInquiryFields.astro";
 import Button from "@/components/ui/Button.astro";
+import InquiryCaptcha from "./fields/InquiryCaptcha.astro";
+import InquiryConsent from "./fields/InquiryConsent.astro";
+import InquiryContactFields from "./fields/InquiryContactFields.astro";
+import InquiryDetailsFields from "./fields/InquiryDetailsFields.astro";
 
 interface Props {
   content: OrderInquiryContent;
 }
 
 const { content } = Astro.props;
+const smartCaptchaSiteKey =
+  import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
 ---
 
 <div class="inquiry">
@@ -19,6 +24,7 @@ const { content } = Astro.props;
     data-endpoint={content.orderFormSubmission.endpoint}
     data-timeout={content.orderFormSubmission.timeoutMs}
     data-feedback={JSON.stringify(content.feedback)}
+    data-inquiry-types-label={content.advertisingTypes.label}
     aria-describedby="inquiry-required inquiry-status"
   >
     <p
@@ -27,16 +33,40 @@ const { content } = Astro.props;
     >
       {content.requiredNote}
     </p>
-    <OrderInquiryFields content={content} />
-    <Button
-      class="inquiry-submit"
-      type="submit"
-      variant="cta"
+    <fieldset
+      class="inquiry-fields"
       disabled
-      aria-describedby="inquiry-status"
     >
-      {content.submitLabel}
-    </Button>
+      <InquiryDetailsFields
+        title={content.detailsTitle}
+        advertisingTypes={content.advertisingTypes}
+        message={content.fields.message}
+        files={content.files}
+      />
+      <InquiryContactFields
+        title={content.contactTitle}
+        fields={content.fields}
+      />
+      <InquiryCaptcha siteKey={smartCaptchaSiteKey} />
+      <InquiryConsent content={content} />
+    </fieldset>
+    <div class="inquiry-actions">
+      <Button
+        class="inquiry-submit"
+        type="submit"
+        variant="cta"
+        disabled
+        aria-describedby="inquiry-submit-hint inquiry-status"
+      >
+        {content.submitLabel}
+      </Button>
+      <p
+        id="inquiry-submit-hint"
+        class="inquiry-note"
+      >
+        {content.submitHint}
+      </p>
+    </div>
     <p
       id="inquiry-status"
       class="inquiry-status"
@@ -64,8 +94,7 @@ const { content } = Astro.props;
 <style>
   /* Bound the writing area so long labels cannot stretch the page. */
   .inquiry {
-    max-width: 56rem;
-    margin-inline: auto;
+    min-width: 0;
     overflow-wrap: anywhere;
   }
 
@@ -74,17 +103,76 @@ const { content } = Astro.props;
     min-width: 0;
     display: grid;
     gap: 1.5rem;
-    padding: clamp(1.25rem, 4vw, 2.5rem);
+    padding: 1.25rem;
     border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-panel);
-    background: var(--color-base-200);
-    box-shadow: var(--shadow-panel);
+    border-radius: 1rem;
+    background: var(--site-card-surface);
+  }
+
+  :global(:root[data-theme="dark"]) .inquiry-form {
+    border-color: var(--site-control-border);
   }
 
   /* Give the required-field note a clear start to the form. */
-  .inquiry-required {
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--color-base-300);
+  .inquiry-note {
+    color: var(--site-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .inquiry-actions {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .inquiry-fields {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .inquiry-fields :global(.inquiry-block) {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .inquiry-fields :global(.inquiry-block-heading) {
+    --inquiry-heading-line-height: 1.75rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font: 700 1.375rem / var(--inquiry-heading-line-height)
+      var(--font-family-heading);
+    text-transform: uppercase;
+  }
+
+  .inquiry-fields :global(.inquiry-block-heading > span) {
+    --inquiry-number-size: calc(var(--inquiry-heading-line-height) - 0.25rem);
+
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--inquiry-number-size);
+    height: var(--inquiry-number-size);
+    border-radius: 50%;
+    background: var(--site-promo-light);
+    color: var(--color-primary);
+    font: 700 1rem / 1.25rem var(--font-family-body);
+  }
+
+  :global(:root[data-theme="dark"])
+    .inquiry-fields
+    :global(.inquiry-block-heading > span) {
+    background: color-mix(
+      in srgb,
+      var(--site-promo-light) 75%,
+      var(--color-primary)
+    );
+    color: var(--color-base-content);
   }
 
   /* Keep the final action full width on narrow screens. */
@@ -92,10 +180,13 @@ const { content } = Astro.props;
     width: 100%;
     max-width: 100%;
     height: auto;
-    min-height: 3.25rem;
+    min-height: 3.5rem;
     padding: 0.875rem 1.5rem;
     white-space: normal;
-    font-size: 1rem;
+    border-radius: 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 700;
   }
 
   /* Disabled sending remains legible and visibly unavailable. */
@@ -119,13 +210,46 @@ const { content } = Astro.props;
 
   /* Empty live feedback reserves no visible panel. */
   .inquiry-status:empty {
+    position: absolute;
+    min-height: 0;
     padding: 0;
     border: 0;
     background: transparent;
   }
 
-  /* Align the desktop action with the form's left edge. */
-  @media (--viewport-tablet-up) {
+  /* Keep more room for fields on mobile. */
+  @media (--viewport-mobile) {
+    .inquiry-form {
+      padding: 1rem;
+    }
+  }
+
+  @media (--viewport-desktop) {
+    .inquiry-form {
+      padding: 2.25rem;
+      border-radius: 1.25rem;
+      gap: 2rem;
+    }
+
+    .inquiry-actions {
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+    }
+
+    .inquiry-fields {
+      gap: 2rem;
+    }
+
+    .inquiry-fields :global(.inquiry-block) {
+      row-gap: 1.5rem;
+    }
+
+    .inquiry-fields :global(.inquiry-block-heading) {
+      gap: 0.75rem;
+      margin-bottom: -0.25rem;
+      font-size: 1.625rem;
+      --inquiry-heading-line-height: 2rem;
+    }
     /* Keep a stable action width on wider layouts. */
     .inquiry-form :global(.inquiry-submit) {
       width: fit-content;

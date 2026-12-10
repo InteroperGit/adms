@@ -30,6 +30,7 @@ const id = `inquiry-${name}`;
       rows="6"
       required={field.required}
       maxlength={field.maxLength}
+      placeholder={field.placeholder}
       aria-describedby={`${id}-hint ${id}-error`}
     ></textarea>
   ) : (
@@ -40,6 +41,7 @@ const id = `inquiry-${name}`;
       autocomplete={autocomplete}
       required={field.required}
       maxlength={field.maxLength}
+      placeholder={field.placeholder}
       aria-describedby={`${id}-hint ${id}-error`}
     />
   )}
@@ -61,13 +63,15 @@ const id = `inquiry-${name}`;
   .inquiry-field {
     min-width: 0;
     display: grid;
-    gap: 0.625rem;
+    gap: 0.5rem;
     align-content: start;
   }
 
   /* Give labels a clear emphasis above each control. */
   .inquiry-field label {
-    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.375rem;
+    font-weight: 700;
     color: var(--color-base-content);
   }
 
@@ -82,12 +86,18 @@ const id = `inquiry-${name}`;
     min-width: 0;
     width: 100%;
     min-height: 3.25rem;
-    padding: 0.875rem 1rem;
+    padding: 0.75rem 1rem;
     border: 1px solid var(--site-control-border);
-    border-radius: var(--radius-field);
+    border-radius: 0.75rem;
     background: var(--site-card-surface);
     color: var(--color-base-content);
-    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .inquiry-field :is(input, textarea)::placeholder {
+    color: var(--site-muted);
+    opacity: 1;
   }
 
   /* Keyboard focus stays visible while visitors enter details. */
@@ -100,7 +110,7 @@ const id = `inquiry-${name}`;
 
   /* Let visitors enlarge the message without widening the form. */
   .inquiry-field textarea {
-    min-height: 10rem;
+    min-height: 9rem;
     resize: vertical;
   }
 
@@ -114,7 +124,7 @@ const id = `inquiry-${name}`;
   .inquiry-note {
     color: var(--site-muted);
     font-size: 0.875rem;
-    line-height: 1.6;
+    line-height: 1.25rem;
   }
 
   /* Error copy stays legible in either theme. */
@@ -131,5 +141,11 @@ const id = `inquiry-${name}`;
   /* The phone control follows the parent group's column layout. */
   .inquiry-phone {
     grid-column: var(--inquiry-phone-column, auto);
+  }
+
+  @media (--viewport-desktop) {
+    .inquiry-field textarea {
+      min-height: 10.5rem;
+    }
   }
 </style>

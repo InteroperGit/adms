@@ -16,23 +16,50 @@ async function setupInquiry(page: Page): Promise<Array<unknown>> {
   return requests;
 }
 
-test("empty inquiry focuses the first error without sending", async ({
+test("empty inquiry focuses the description without sending", async ({
   page,
 }) => {
   const requests = await setupInquiry(page);
   await page.goto("/");
   const form = page.locator("#order-inquiry form");
-  const name = form.locator('[name="name"]');
-  const error = form.locator("#inquiry-name-error");
+  const message = form.locator('[name="message"]');
+  const error = form.locator("#inquiry-message-error");
 
   await form.locator('[type="submit"]').click();
   await expect(form.locator('[role="status"]')).toHaveText("TEST_INVALID");
-  await expect(name).toBeFocused();
-  await expect(name).toHaveAttribute("aria-invalid", "true");
-  await expect(name).toHaveAttribute("aria-describedby", /inquiry-name-error/);
+  await expect(message).toBeFocused();
+  await expect(message).toHaveAttribute("aria-invalid", "true");
+  await expect(message).toHaveAttribute(
+    "aria-describedby",
+    /inquiry-message-error/,
+  );
   await expect(error).toBeVisible();
   await expect(error).toHaveText("TEST_REQUIRED");
   expect(requests).toHaveLength(0);
+});
+
+test("advertising types count against the description limit", async ({
+  page,
+}) => {
+  const requests = await setupInquiry(page);
+  await page.goto("/");
+  const form = page.locator("#order-inquiry form");
+  const message = form.locator('[name="message"]');
+  const limit = Number(await message.getAttribute("maxlength"));
+  const description = "x".repeat(limit);
+  await fillInquiry(page, { message: description });
+  const option = form.locator('[data-inquiry-type][value="sign"]');
+  await option.focus();
+  await option.press("Space");
+  await form.locator('[type="submit"]').click();
+  await expect(message).toBeFocused();
+  await expect(message).toHaveValue(description);
+  await expect(option).toBeChecked();
+  await expect(form.locator("#inquiry-message-error")).toBeVisible();
+  expect(requests).toHaveLength(0);
+  await option.focus();
+  await option.press("Space");
+  await expect(form.locator("#inquiry-message-error")).toBeHidden();
 });
 
 test("invalid email blocks a partially completed inquiry", async ({ page }) => {

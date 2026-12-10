@@ -7,6 +7,7 @@ const field = z
   .object({
     label: text,
     hint: text,
+    placeholder: text,
     required: z.boolean(),
     maxLength: z.number().int().positive(),
   })
@@ -37,6 +38,20 @@ export const orderInquirySchema = z
   .object({
     title: text,
     subtitle: text,
+    guidance: z
+      .object({ title: text, items: z.array(text).min(1), callTitle: text })
+      .strict(),
+    detailsTitle: text,
+    advertisingTypes: z
+      .object({
+        label: text,
+        hint: text,
+        options: z.array(z.object({ id: text, label: text }).strict()).min(1),
+      })
+      .strict(),
+    files: z.object({ label: text, hint: text }).strict(),
+    contactTitle: text,
+    submitHint: text,
     requiredNote: text,
     privacyLabel: text,
     submitLabel: text,
@@ -93,6 +108,14 @@ export const orderInquirySchema = z
   })
   .strict()
   .superRefine((value, context) => {
+    const options = value.advertisingTypes.options;
+    if (new Set(options.map(({ id }) => id)).size !== options.length) {
+      context.addIssue({
+        code: "custom",
+        path: ["advertisingTypes", "options"],
+        message: "Advertising type IDs must be unique",
+      });
+    }
     if (
       value.orderFormSubmission.endpoint &&
       !safeEndpoint(value.orderFormSubmission.endpoint)

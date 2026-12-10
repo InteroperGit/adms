@@ -1,0 +1,47 @@
+---
+import type { OrderInquiryContent } from "@/types/orderInquiry";
+import InquiryTextField from "./InquiryTextField.astro";
+
+interface Props {
+  title: string;
+  fields: Pick<OrderInquiryContent["fields"], "name" | "email" | "phone">;
+}
+
+const { title, fields } = Astro.props;
+const inputs = [
+  { key: "name", type: "text", autocomplete: "name" },
+  { key: "email", type: "email", autocomplete: "email" },
+  { key: "phone", type: "tel", autocomplete: "tel" },
+] as const;
+---
+
+<div class="inquiry-block">
+  <h3 class="inquiry-block-heading">
+    <span aria-hidden="true">2</span>
+    {title}
+  </h3>
+  <div class="inquiry-contacts">
+    {inputs.map(({ key, type, autocomplete }) => (
+      <InquiryTextField
+        name={key}
+        type={type}
+        autocomplete={autocomplete}
+        field={fields[key]}
+      />
+    ))}
+  </div>
+</div>
+
+<style>
+  .inquiry-contacts {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (--viewport-desktop) {
+    .inquiry-contacts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.5rem;
+    }
+  }
+</style>

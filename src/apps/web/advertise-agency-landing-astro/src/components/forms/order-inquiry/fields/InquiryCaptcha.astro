@@ -7,7 +7,7 @@ const { siteKey } = Astro.props;
 ---
 
 <div
-  class="inquiry-captcha"
+  hidden
   data-smartcaptcha
   data-sitekey={siteKey}
   role="group"
@@ -21,11 +21,3 @@ const { siteKey } = Astro.props;
     </p>
   )}
 </div>
-
-<style>
-  /* Reserve space for the provider challenge and its data notice. */
-  .inquiry-captcha {
-    grid-column: 1 / -1;
-    min-height: 100px;
-  }
-</style>

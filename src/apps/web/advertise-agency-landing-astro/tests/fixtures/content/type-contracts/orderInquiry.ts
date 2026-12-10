@@ -4,6 +4,16 @@ import type * as Domain from "@/types/orderInquiry";
 export const value = {
   title: "TEST_TITLE",
   subtitle: "TEST_SUBTITLE",
+  guidance: { title: "TEST_TITLE", items: ["TEST_ITEM"], callTitle: "Call" },
+  detailsTitle: "TEST_DETAILS",
+  advertisingTypes: {
+    label: "TEST_LABEL",
+    hint: "TEST_HINT",
+    options: [{ id: "sign", label: "TEST_LABEL" }],
+  },
+  files: { label: "TEST_LABEL", hint: "TEST_HINT" },
+  contactTitle: "TEST_CONTACT",
+  submitHint: "TEST_HINT",
   requiredNote: "TEST_REQUIREDNOTE",
   privacyLabel: "TEST_PRIVACYLABEL",
   submitLabel: "TEST_SUBMITLABEL",
@@ -19,24 +29,28 @@ export const value = {
   fields: {
     name: {
       label: "TEST_LABEL",
+      placeholder: "TEST_PLACEHOLDER",
       hint: "TEST_HINT",
       required: true,
       maxLength: 1,
     },
     email: {
       label: "TEST_LABEL",
+      placeholder: "TEST_PLACEHOLDER",
       hint: "TEST_HINT",
       required: true,
       maxLength: 1,
     },
     phone: {
       label: "TEST_LABEL",
+      placeholder: "TEST_PLACEHOLDER",
       hint: "TEST_HINT",
       required: false,
       maxLength: 1,
     },
     message: {
       label: "TEST_LABEL",
+      placeholder: "TEST_PLACEHOLDER",
       hint: "TEST_HINT",
       required: true,
       maxLength: 1,

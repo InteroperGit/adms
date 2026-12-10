@@ -28,17 +28,31 @@ test("inquiry retries errors and resets after receipt", async ({ page }) => {
   await page.goto("/");
   const form = page.locator("#order-inquiry form");
   await fillInquiry(page);
+  const sign = form.locator('[data-inquiry-type][value="sign"]');
+  const neon = form.locator('[data-inquiry-type][value="neon"]');
+  await neon.focus();
+  await neon.press("Space");
+  await sign.focus();
+  await sign.press("Space");
   const submit = form.locator('[type="submit"]');
   await submit.click();
   await expect(form.locator('[role="status"]')).toHaveText("TEST_FAILURE");
   await expect(form.locator('[role="status"]')).toBeFocused();
   await expect(form.locator('[name="name"]')).toHaveValue("Synthetic visitor");
+  await expect(sign).toBeChecked();
+  await expect(neon).toBeChecked();
   accepted = true;
   await submit.click();
   await expect(form.locator('[role="status"]')).toHaveText("TEST_SUCCESS");
   await expect(form.locator('[role="status"]')).toBeFocused();
   await expect(form.locator('[name="name"]')).toHaveValue("");
+  await expect(sign).not.toBeChecked();
+  await expect(neon).not.toBeChecked();
   await expect.poll(() => requests.length).toBe(2);
+  expect(requests[0].message).toBe(
+    "Вид рекламы: Вывеска, Неон\nSynthetic inquiry",
+  );
+  expect(requests[1].message).toBe(requests[0].message);
   expect(requests[0].requestId).toBe(requests[1].requestId);
 });
 
@@ -76,7 +90,7 @@ test("pending delivery blocks duplicate submission until release", async ({
     await page.goto("/");
     await fillInquiry(page);
     const form = page.locator("#order-inquiry form");
-    const fields = form.locator("fieldset");
+    const fields = form.locator("fieldset").first();
     const submit = form.locator('[type="submit"]');
     await page.clock.pauseAt(new Date("2026-10-20T01:00:00Z"));
     // Native activation avoids animation waits while the clock is paused.
@@ -175,6 +189,7 @@ test("successful delivery assigns a new ID to a new inquiry", async ({
   await expect(form.locator('[role="status"]')).toHaveText("TEST_SUCCESS");
   await expect(form.locator('[role="status"]')).toBeFocused();
   expect(requests).toHaveLength(2);
+  expect(requests[0].message).toBe("Synthetic inquiry");
   expect(requests[0].requestId).not.toBe(requests[1].requestId);
 });
 
