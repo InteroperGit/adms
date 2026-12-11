@@ -236,19 +236,48 @@ const labels = [
     white-space: nowrap;
   }
 
-  /* Stack fallback rows when the viewport cannot hold chart labels. */
-  @media (max-width: 42rem) {
+  /* Show one full-width orange bar followed by its stage label on mobile. */
+  @media (--viewport-mobile) {
     .content-chart {
       padding-inline: 0.75rem;
     }
 
     .content-chart__bar-row {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
     }
 
+    /* Let each value bar use the complete available chart width. */
     .content-chart__bar-track {
-      grid-column: 1 / -1;
+      grid-row: 1;
+      block-size: 1.25rem;
+      border-radius: 0.2rem;
+    }
+
+    /* Place the stage label directly below its bar. */
+    .content-chart__bar-label {
       grid-row: 2;
+    }
+
+    /* Keep the numeric value visible after the stage label. */
+    .content-chart__bar-number {
+      grid-row: 3;
+      justify-self: end;
+    }
+
+    /* Use the requested orange accent for mobile bars. */
+    .content-chart__bar-value {
+      background: #c2410c;
+    }
+
+    /* Replace the canvas with the labeled bar list on mobile. */
+    .content-chart__canvas {
+      display: none;
+    }
+
+    /* Keep the mobile bar list visible after desktop chart enhancement. */
+    .content-chart[data-chart-enhanced] .content-chart__bars {
+      display: grid;
     }
   }
 

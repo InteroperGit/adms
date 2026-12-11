@@ -75,9 +75,9 @@ export async function renderChart(element: HTMLElement): Promise<void> {
       ? undefined
       : {
           containLabel: true,
-          left: 12,
           right: 12,
           bottom: data.series.length > 1 ? 42 : 20,
+          left: 12,
         },
     xAxis: isPie
       ? undefined
@@ -120,7 +120,12 @@ export async function renderChart(element: HTMLElement): Promise<void> {
       chart.setOption({
         xAxis: {
           axisLabel: {
-            rotate: element.clientWidth < 520 ? 28 : 0,
+            rotate:
+              data.chartType === "bar" && element.clientWidth < 520
+                ? 0
+                : element.clientWidth < 520
+                  ? 28
+                  : 0,
           },
         },
       });
