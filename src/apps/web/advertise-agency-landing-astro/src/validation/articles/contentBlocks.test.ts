@@ -242,6 +242,30 @@ describe("content block boundaries", () => {
     ).toBe(true);
   });
 
+  it("validates mobile layouts and row indicators", () => {
+    const table = {
+      type: "table",
+      columns: [
+        { key: "name", label: "Name" },
+        { key: "value", label: "Value" },
+      ],
+      rows: [{ cells: ["Name", "Value"], indicators: [null, "yes"] }],
+    };
+
+    for (const mobileLayout of [undefined, "list", "table"]) {
+      expect(tableBlock.safeParse({ ...table, mobileLayout }).success).toBe(
+        true,
+      );
+    }
+    expect(
+      tableBlock.safeParse({ ...table, mobileLayout: "grid" }).success,
+    ).toBe(false);
+    for (const indicators of [[null], ["no", null], [null, "unknown"]]) {
+      const rows = [{ ...table.rows[0], indicators }];
+      expect(tableBlock.safeParse({ ...table, rows }).success).toBe(false);
+    }
+  });
+
   it("accepts safe data sources and rejects unsafe source URLs", () => {
     const source = { label: "Report", url: "https://example.com/report" };
     expect(

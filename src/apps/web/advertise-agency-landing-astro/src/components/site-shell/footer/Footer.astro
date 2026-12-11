@@ -53,7 +53,7 @@ const serviceLinks = services.items.map(({ name, href }) => ({
       <div class="footer-section footer-section--divided">
         <hr class="footer-separator" />
         <div class="footer-contacts min-w-0">
-          <h3 class="footer-contacts-title">{site.footer.contactsTitle}</h3>
+          <h2 class="footer-contacts-title">{site.footer.contactsTitle}</h2>
           {/* Keep shared contact markup on the footer surface. */}
           <ContactInfo
             phone={site.company.contacts.phone}
@@ -135,6 +135,17 @@ const serviceLinks = services.items.map(({ name, href }) => ({
     border: 0;
     border-top: 1px solid var(--footer-divider);
   }
+  /* Keep footer headings compact across themes. */
+  .footer-contacts-title,
+  .site-footer :global(.footer-summary > h2) {
+    font-family: var(--site-h3-font-family);
+    font-size: var(--site-h3-size);
+    font-weight: var(--site-h3-weight);
+    line-height: var(--site-h3-leading);
+    text-transform: var(--site-h3-transform);
+    color: var(--site-h3-color);
+  }
+
   /* Set contact row density and secondary text color on the footer surface. */
   .footer-contacts {
     --contact-row-min-height: 56px;

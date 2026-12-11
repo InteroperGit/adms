@@ -145,15 +145,34 @@ export const tableBlock = z
   .object({
     ...meta,
     type: z.literal("table"),
+    mobileLayout: z.enum(["list", "table"]).optional(),
     caption: text.optional(),
     source: dataSource.optional(),
     columns: z.array(column).min(1),
-    rows: z.array(z.object({ cells: z.array(text).min(1) }).strict()),
+    rows: z.array(
+      z
+        .object({
+          cells: z.array(text).min(1),
+          variant: z.literal("price").optional(),
+          indicators: z.array(z.enum(["yes", "no"]).nullable()).optional(),
+        })
+        .strict(),
+    ),
   })
   .strict()
   .superRefine((value, context) => {
     const width = value.columns.length;
     value.rows.forEach((row, index) => {
+      if (
+        row.indicators &&
+        (row.indicators.length !== width || row.indicators[0] !== null)
+      ) {
+        context.addIssue({
+          code: "custom",
+          path: ["rows", index, "indicators"],
+          message: "Indicators must match the columns and start with null",
+        });
+      }
       if (row.cells.length !== width) {
         context.addIssue({
           code: "custom",

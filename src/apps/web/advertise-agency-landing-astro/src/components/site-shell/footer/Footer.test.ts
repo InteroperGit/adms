@@ -59,7 +59,7 @@ it("renders the configured footer content", async () => {
     ),
   ).toEqual(services.items.map((service) => service.href));
   expect(
-    [...footer!.querySelectorAll("h3")].map((heading) => heading.textContent),
+    [...footer!.querySelectorAll("h2")].map((heading) => heading.textContent),
   ).toEqual(["Услуги", "Агентство", "Контакты"]);
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Агентство"] a')].map((link) =>

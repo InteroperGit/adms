@@ -55,3 +55,30 @@ it("keeps empty cells, numeric labels and escaped values", async () => {
   expect(body.querySelectorAll("td")).toHaveLength(4);
   expect(body.querySelectorAll("td")[2]).toHaveTextContent("");
 });
+
+it("renders row indicators, prices and one note per layout", async () => {
+  const body = await render(TableBlock, {
+    block: {
+      type: "table",
+      columns: [
+        { key: "name", label: "Name" },
+        { key: "value", label: "Value" },
+      ],
+      rows: [
+        { cells: ["Support", "Included"], indicators: [null, "yes"] },
+        { cells: ["Price", "100"], variant: "price" },
+      ],
+    },
+    footnote: { reference: "*", href: "#note" },
+  });
+
+  for (const layout of ["table", ".table-stack"]) {
+    expect(body.querySelector(`${layout} .indicator.yes`)).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(body.querySelector(`${layout} .price`)).toHaveTextContent("100");
+    expect(body.querySelectorAll(`${layout} a[href="#note"]`)).toHaveLength(1);
+  }
+  expect(body.querySelector('thead a[href="#note"]')).toBeNull();
+});

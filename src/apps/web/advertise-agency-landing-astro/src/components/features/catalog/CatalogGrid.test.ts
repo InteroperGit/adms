@@ -25,7 +25,9 @@ it("renders the provided card and catalog metadata", async () => {
   const grid = body.querySelector("#catalog-results");
   const item = grid?.querySelector("[data-catalog-item]");
 
-  expect(grid).toHaveAttribute("aria-label", "Catalog results");
+  const heading = grid?.querySelector("h2");
+  expect(heading).toHaveTextContent("Catalog results");
+  expect(grid).toHaveAttribute("aria-labelledby", heading?.id);
   expect(item).toHaveAttribute("data-category", "signs");
   expect(item).toHaveAttribute("data-search", expect.stringContaining("Signs"));
   expect(item?.querySelector("h3")).toHaveTextContent("Custom project card");

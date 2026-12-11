@@ -23,8 +23,14 @@ const { Item, items, page, pageSize, resultsId, resultsLabel } = Astro.props;
   id={resultsId}
   data-catalog-results
   tabindex="-1"
-  aria-label={resultsLabel}
+  aria-labelledby={`${resultsId}-heading`}
 >
+  <h2
+    id={`${resultsId}-heading`}
+    class="sr-only"
+  >
+    {resultsLabel}
+  </h2>
   {items.map((entry, index) => (
     <div
       data-catalog-item

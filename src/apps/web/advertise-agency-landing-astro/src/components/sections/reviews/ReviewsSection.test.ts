@@ -35,10 +35,10 @@ it("renders the configured provider and section heading", async () => {
   expect(Component).toBeDefined();
   expect(getByRole(body, "heading", { level: 2 })).toBeInTheDocument();
   expect(body.querySelector(".yandex-reviews")).toBeInTheDocument();
+  expect(body.querySelector(".yandex-reviews-frame")).toBeNull();
   expect(
-    body.querySelector(".yandex-reviews-frame, .yandex-reviews-placeholder"),
-  ).toBeInTheDocument();
-  expect(body.querySelector(".yandex-reviews-placeholder")).toBeInTheDocument();
+    body.querySelector(".yandex-reviews-placeholder-link img"),
+  ).toHaveAttribute("alt", reviewsSection.placeholder.alt);
   expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "target",
     "_blank",
@@ -56,7 +56,7 @@ it("uses the configured provider when enabled", async () => {
   expect(
     body.querySelector(".yandex-reviews-frame")?.getAttribute("src"),
   ).toMatch(/maps-reviews-widget\/\d+\?comments$/);
-  expect(body.querySelector(".yandex-reviews-placeholder")).toBeNull();
+  expect(body.querySelector(".yandex-reviews-placeholder-link")).toBeNull();
   expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "href",
     reviewsSection.action.href,

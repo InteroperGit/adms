@@ -51,10 +51,15 @@ export interface UnorderedListBlock extends ContentBlockMeta {
 
 export interface TableBlock extends ContentBlockMeta {
   type: "table";
+  mobileLayout?: "list" | "table";
   caption?: string;
   source?: ContentSource;
   columns: { key: string; label: string }[];
-  rows: { cells: string[] }[];
+  rows: {
+    cells: string[];
+    variant?: "price";
+    indicators?: ("yes" | "no" | null)[];
+  }[];
 }
 
 export interface ChartBlock extends ContentBlockMeta {
