@@ -35,6 +35,41 @@ async function fillContact(form: Locator) {
   await form.locator('[name="consent"]').check();
 }
 
+async function errorForField(form: Locator, fieldName: string) {
+  const field = form.locator(`[name="${fieldName}"]`);
+  const errorId = await field.getAttribute("aria-describedby");
+  expect(errorId).toBeTruthy();
+  return form.locator(`#${errorId}`);
+}
+
+test("service lettering guidance stacks before the form on tablet widths", async ({
+  page,
+}) => {
+  const form = await openForm(page);
+  const layout = page.locator(".inquiry-layout");
+  const sidebar = layout.locator(".inquiry-sidebar");
+  const formSlot = layout.locator(".inquiry-form-slot");
+  const viewports = [390, 835, 1023, 1024, 1440];
+
+  for (const width of viewports) {
+    await page.setViewportSize({ width, height: 900 });
+    const sidebarBox = await sidebar.boundingBox();
+    const formBox = await formSlot.boundingBox();
+
+    expect(sidebarBox).not.toBeNull();
+    expect(formBox).not.toBeNull();
+    expect(await form.isVisible()).toBe(true);
+
+    if (width < 1024) {
+      expect(sidebarBox!.y + sidebarBox!.height).toBeLessThanOrEqual(
+        formBox!.y,
+      );
+    } else {
+      expect(sidebarBox!.x + sidebarBox!.width).toBeLessThanOrEqual(formBox!.x);
+    }
+  }
+});
+
 test("phone contact needs only name, phone and consent", async ({ page }) => {
   const requests = await captureInquiry(page);
   const form = await openForm(page);
@@ -101,6 +136,7 @@ test("email contact requires a valid email before sending", async ({
 }) => {
   const requests = await captureInquiry(page);
   const form = await openForm(page);
+  const emailError = await errorForField(form, "email");
   await fillContact(form);
   await form.locator("summary").click();
   const email = form.locator('[name="email"]');
@@ -110,12 +146,12 @@ test("email contact requires a valid email before sending", async ({
 
   await expect(email).toBeFocused();
   await expect(email).toHaveAttribute("aria-invalid", "true");
-  await expect(form.locator("#led-letters-email-error")).toBeVisible();
+  await expect(emailError).toBeVisible();
   expect(requests).toHaveLength(0);
 
   await email.fill("visitor@example.test");
   await expect(email).toHaveAttribute("aria-invalid", "false");
-  await expect(form.locator("#led-letters-email-error")).toBeHidden();
+  await expect(emailError).toBeHidden();
   await form.locator('[type="submit"]').click();
   await expect(form.locator('[role="status"]')).toHaveText("TEST_SUCCESS");
   expect(requests).toHaveLength(1);
@@ -138,6 +174,8 @@ test("invalid phone and zero width are shown and can be corrected", async ({
 }) => {
   const requests = await captureInquiry(page);
   const form = await openForm(page);
+  const phoneError = await errorForField(form, "phone");
+  const widthError = await errorForField(form, "widthCm");
   await form.locator('[name="name"]').fill("Synthetic visitor");
   await form.locator('[name="phone"]').fill("not a phone");
   await form.locator("summary").click();
@@ -146,8 +184,6 @@ test("invalid phone and zero width are shown and can be corrected", async ({
   await form.locator('[name="consent"]').check();
   await form.locator('[type="submit"]').click();
 
-  const phoneError = form.locator("#led-letters-phone-error");
-  const widthError = form.locator("#led-letters-widthCm-error");
   await expect(phoneError).toBeVisible();
   await expect(widthError).toBeVisible();
   await expect(form.locator('[name="phone"]')).toBeFocused();

@@ -122,13 +122,13 @@ it("ties registered project and service forms to their owners", async () => {
   );
   expect(rejected.querySelector("[data-led-letters]")).toBeNull();
   expect(
-    rejected.querySelector('a[href="/#order-inquiry"]'),
+    rejected.querySelector("section#led-letters form[data-inquiry]"),
   ).toBeInTheDocument();
   expect(project.querySelector('[name="projectId"]')).toHaveValue("82");
   expect(project.querySelector("[data-led-letters]")).toBeInTheDocument();
 });
 
-it("uses a native general inquiry link for unregistered form IDs", async () => {
+it("renders the general inquiry form for unregistered form IDs", async () => {
   const body = await render(OrderFormBlock, {
     block: {
       type: "order-form",
@@ -148,7 +148,9 @@ it("uses a native general inquiry link for unregistered form IDs", async () => {
 
   expect(body.querySelector("section#general-request")).toBeInTheDocument();
   expect(body.querySelector("[data-led-letters]")).toBeNull();
-  expect(body.querySelector('a[href="/#order-inquiry"]')).toBeInTheDocument();
+  expect(
+    body.querySelector("section#general-request form[data-inquiry]"),
+  ).toBeInTheDocument();
 });
 
 it("keeps callback submission disabled with its privacy link", async () => {

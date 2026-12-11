@@ -39,13 +39,60 @@ it("links a table marker to its matching footnote and back", async () => {
   ).toHaveAttribute("href", "#dimensions");
 });
 
+it("assigns distinct anchors and field IDs to multiple article forms", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      {
+        type: "order-form",
+        formId: "led-letters",
+        context: "service",
+        category: "svetovye-bukvy",
+      },
+      {
+        type: "order-form",
+        formId: "led-letters",
+        context: "service",
+        category: "svetovye-bukvy",
+      },
+      {
+        type: "order-form",
+        formId: "general-inquiry",
+        context: "service",
+        category: "svetovye-bukvy",
+      },
+    ],
+    context: {
+      kind: "service",
+      serviceId: "svetovye-bukvy",
+      category: "svetovye-bukvy",
+      published: true,
+    },
+  });
+
+  const sections = Array.from(body.querySelectorAll(".inquiry-layout"));
+  const ids = Array.from(
+    body.querySelectorAll("[id]"),
+    (element) => element.id,
+  );
+
+  expect(sections.map((section) => section.id)).toEqual([
+    "order-form-1",
+    "order-form-2",
+    "order-form-3",
+  ]);
+  expect(body.querySelectorAll("form[data-led-letters]")).toHaveLength(2);
+  expect(body.querySelectorAll("form[data-inquiry]")).toHaveLength(1);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(body.querySelector("#led-letters")).toBeNull();
+});
+
 it("renders every block with semantic output and safe links", async () => {
   const body = await render(ContentBlocks, { blocks });
 
   expect(body.querySelector("h2.content-heading")).toHaveTextContent(
     "Fixture heading",
   );
-  expect(getAllByRole(body, "list")).toHaveLength(4);
+  expect(getAllByRole(body, "list")).toHaveLength(5);
   expect(body.querySelector(".content-chart__legend")).toHaveTextContent(
     "Reach",
   );

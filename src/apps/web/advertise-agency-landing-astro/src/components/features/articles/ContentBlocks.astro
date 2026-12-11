@@ -162,6 +162,7 @@ const wrapperId = (block: ContentBlock) =>
       {block.type === "order-form" && (
         <OrderFormBlock
           block={block}
+          index={index}
           context={
             block.status === "published" && context
               ? { ...context, published: true }
@@ -197,7 +198,6 @@ const wrapperId = (block: ContentBlock) =>
   .content-blocks {
     display: grid;
     gap: clamp(1.5rem, 3vw, 2.5rem);
-    max-width: var(--site-reading-width);
     overflow-wrap: anywhere;
   }
 

@@ -1,5 +1,5 @@
 ﻿---
-// Render a registered production form or the shared inquiry form fallback.
+// Render a registered production form or the default inquiry form.
 import type { OrderFormBlock as OrderForm } from "@/types/contentBlocks";
 import {
   getArticleFormRegistration,
@@ -8,26 +8,41 @@ import {
 import { orderInquiry } from "@/content/common/orderInquiry";
 import LedLettersForm from "@/components/forms/led-letters/LedLettersForm.astro";
 import OrderInquiryForm from "@/components/forms/order-inquiry/OrderInquiryForm.astro";
+import InquiryFormLayout from "@/components/forms/shared/InquiryFormLayout.astro";
+import { site } from "@/content/site";
 interface Props {
   block: OrderForm;
   context?: ArticleContext;
+  index?: number;
 }
-const { block, context } = Astro.props as Props;
+const { block, context, index = 0 } = Astro.props as Props;
 const registration = getArticleFormRegistration(block, context);
-const sectionId = block.id ?? `order-form-${block.formId}`;
+const isLedLetters = registration?.formId === "led-letters" && context;
+const sectionId = block.id ?? `order-form-${index + 1}`;
 const idPrefix = `article-${sectionId}`;
+const projectId = context?.kind === "project" ? context.projectId : undefined;
+const serviceId = context?.kind === "service" ? context.serviceId : undefined;
 ---
 
-{registration?.formId === "led-letters" && context ? (
-  <LedLettersForm
-    projectId={context.kind === "project" ? context.projectId : undefined}
-    serviceId={context.kind === "service" ? context.serviceId : undefined}
-    enabled={block.enabled}
-  />
-) : (
-  <OrderInquiryForm
-    content={orderInquiry}
-    enabled={block.enabled}
-    idPrefix={idPrefix}
-  />
-)}
+<InquiryFormLayout
+  id={sectionId}
+  content={orderInquiry}
+  phone={site.company.contacts.phone}
+  workHours={site.company.contacts.workHours}
+  headingLevel="h2"
+>
+  {isLedLetters ? (
+    <LedLettersForm
+      projectId={projectId}
+      serviceId={serviceId}
+      enabled={block.enabled}
+      idPrefix={idPrefix}
+    />
+  ) : (
+    <OrderInquiryForm
+      content={orderInquiry}
+      enabled={block.enabled}
+      idPrefix={idPrefix}
+    />
+  )}
+</InquiryFormLayout>

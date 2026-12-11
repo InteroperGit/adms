@@ -24,6 +24,8 @@ it("composes the inquiry section around its protected form", async () => {
     layout.firstElementChild?.querySelector('.inquiry-call a[href^="tel:"]'),
   ).toBeInTheDocument();
   expect(layout.firstElementChild?.nextElementSibling).toContainElement(form);
+  expect(layout).toHaveClass("inquiry-layout");
+  expect(layout.querySelector(".inquiry-guidance h3")).toBeInTheDocument();
   expect(form).toHaveAttribute("method", "post");
   expect(form.querySelector("fieldset")).toBeDisabled();
   expect(form.querySelector('[type="submit"]')).toBeDisabled();

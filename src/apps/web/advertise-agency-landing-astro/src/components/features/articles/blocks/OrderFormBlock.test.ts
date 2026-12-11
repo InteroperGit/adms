@@ -13,6 +13,11 @@ it("renders the general inquiry form for an unregistered form", async () => {
     },
   });
   expect(body.querySelector("form[data-inquiry]")).toBeInTheDocument();
+  expect(body.querySelector("#order-form-1")).toBeInTheDocument();
+  expect(body.querySelector(".inquiry-guidance")).toBeInTheDocument();
+  expect(
+    body.querySelector(".inquiry-call a[href^='tel:']"),
+  ).toBeInTheDocument();
 });
 
 it("renders the registered form for a published project", async () => {
@@ -31,8 +36,38 @@ it("renders the registered form for a published project", async () => {
     },
   });
   expect(body.querySelector("form[data-led-letters]")).toBeInTheDocument();
+  expect(body.querySelector("#order-form-1")).toBeInTheDocument();
+  expect(body.querySelector(".inquiry-layout")).toBeInTheDocument();
+  expect(
+    body.querySelector(".inquiry-layout > .inquiry-form-slot"),
+  ).toContainElement(body.querySelector("form[data-led-letters]")!);
   expect(body.querySelector(".inquiry-link")).toBeNull();
   expect(body.querySelector('input[name="projectId"]')).toHaveValue("42");
+});
+
+it("uses a custom block id without adding a legacy lettering anchor", async () => {
+  const body = await render(OrderFormBlock, {
+    block: {
+      id: "custom-request",
+      type: "order-form",
+      formId: "led-letters",
+      context: "service",
+      category: "svetovye-bukvy",
+    },
+    context: {
+      kind: "service",
+      serviceId: "svetovye-bukvy",
+      category: "svetovye-bukvy",
+      published: true,
+    },
+  });
+  expect(
+    body.querySelector("#custom-request.inquiry-layout"),
+  ).toBeInTheDocument();
+  expect(body.querySelector("#led-letters")).toBeNull();
+  expect(body.querySelector('input[name="serviceId"]')).toHaveValue(
+    "svetovye-bukvy",
+  );
 });
 
 it("uses the general inquiry form when the specialized form is not approved", async () => {

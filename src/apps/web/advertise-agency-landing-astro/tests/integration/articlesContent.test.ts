@@ -539,9 +539,7 @@ it.each(["project", "service"] as const)(
       kind === "project" ? "82" : category,
     );
     expect(form.querySelector("[data-led-letters]")).toBeInTheDocument();
-    expect(
-      article.querySelector('a[href="/#order-inquiry"]'),
-    ).toBeInTheDocument();
+    expect(form).toHaveClass("inquiry-layout");
   },
 );
 

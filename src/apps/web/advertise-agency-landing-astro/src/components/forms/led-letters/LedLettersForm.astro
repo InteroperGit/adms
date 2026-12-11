@@ -2,7 +2,6 @@
 // A single service request form with common contacts and lettering details.
 // Reuse the configured receipt-based delivery handler; no fake success state.
 import { orderInquiry } from "@/content/common/orderInquiry";
-import OrderFormContainer from "@/components/forms/OrderFormContainer.astro";
 import Link from "@/components/ui/Link.astro";
 import Button from "@/components/ui/Button.astro";
 import LedLettersChoice from "@/components/forms/led-letters/LedLettersChoice.astro";
@@ -17,10 +16,16 @@ interface Props {
   projectId?: number;
   serviceId?: string;
   enabled?: boolean;
+  idPrefix?: string;
 }
 
-const { projectId, serviceId, enabled = true } = Astro.props;
-const prefix = "led-letters";
+const {
+  projectId,
+  serviceId,
+  enabled = true,
+  idPrefix = "led-letters",
+} = Astro.props;
+const prefix = idPrefix;
 const { orderFormSubmission, feedback } = orderInquiry;
 const orderFormSubmissionEnabled = orderFormSubmission.enabled && enabled;
 const fields = [
@@ -186,168 +191,161 @@ const groups = [
 ---
 
 {/* Keep the lettering service explicit even on a different project page. */}
-<OrderFormContainer
-  id={prefix}
-  className="letter-order"
+<form
+  method="post"
+  data-led-letters
+  data-enabled={String(orderFormSubmissionEnabled)}
+  data-endpoint={orderFormSubmission.endpoint}
+  data-timeout={orderFormSubmission.timeoutMs}
+  data-feedback={JSON.stringify(feedback)}
+  aria-describedby={statusId}
 >
-  <Fragment slot="default">
-    <form
-      method="post"
-      data-led-letters
-      data-enabled={String(orderFormSubmissionEnabled)}
-      data-endpoint={orderFormSubmission.endpoint}
-      data-timeout={orderFormSubmission.timeoutMs}
-      data-feedback={JSON.stringify(feedback)}
-      aria-describedby={statusId}
-    >
-      {/* Service and case context are submitted with the customer's fields. */}
-      {serviceId !== undefined && (
-        <input
-          type="hidden"
-          name="serviceId"
-          value={serviceId}
-        />
-      )}
-      {projectId !== undefined && (
-        <input
-          type="hidden"
-          name="projectId"
-          value={projectId}
-        />
-      )}
-      <fieldset class="letter-fields">
-        <legend class="sr-only">Контакты и параметры световых букв</legend>
-        <div class="group-fields primary-fields">
-          {fields
-            .filter((field) => ["name", "phone"].includes(field.name))
-            .map((field) => (
-              <LedLettersField
-                prefix={prefix}
-                field={field}
-              />
-            ))}
+  {/* Service and case context are submitted with the customer's fields. */}
+  {serviceId !== undefined && (
+    <input
+      type="hidden"
+      name="serviceId"
+      value={serviceId}
+    />
+  )}
+  {projectId !== undefined && (
+    <input
+      type="hidden"
+      name="projectId"
+      value={projectId}
+    />
+  )}
+  <fieldset class="letter-fields">
+    <legend class="sr-only">Контакты и параметры световых букв</legend>
+    <div class="group-fields primary-fields">
+      {fields
+        .filter((field) => ["name", "phone"].includes(field.name))
+        .map((field) => (
           <LedLettersField
             prefix={prefix}
-            field={messageField}
-            fullWidth
-            message
+            field={field}
           />
-        </div>
-        <details class="optional-details">
-          <summary>Указать параметры вывески (необязательно)</summary>
-          <div class="details-groups">
-            {groups.map((group) => (
-              <LedLettersGroup title={group.title}>
-                {group.names.map((name) => {
-                  const fullWidth = [
-                    "signText",
-                    "lighting",
-                    "fileLink",
-                    "address",
-                    "facade",
-                    "company",
-                  ].includes(name);
-                  const choice = choices.find((field) => field.name === name);
-                  if (choice) {
-                    return (
-                      <LedLettersChoice
-                        prefix={prefix}
-                        field={choice}
-                        fullWidth={fullWidth}
-                      />
-                    );
-                  }
-                  const field = fields.find((field) => field.name === name);
-                  return (
-                    field && (
-                      <LedLettersField
-                        prefix={prefix}
-                        field={field}
-                        fullWidth={fullWidth}
-                        emailRequirement={name === "email"}
-                      />
-                    )
-                  );
-                })}
-              </LedLettersGroup>
-            ))}
-          </div>
-        </details>
-        {/* Consent stays explicit and is never checked automatically. */}
-        <div class="full-width consent-block">
-          <div class="consent-row">
-            <label
-              class="letter-consent"
-              for={`${prefix}-consent`}
-            >
-              <input
-                id={`${prefix}-consent`}
-                name="consent"
-                type="checkbox"
-                required
-                aria-describedby={`${prefix}-consent-error`}
-              />
-              <span>Согласен на обработку персональных данных *</span>
-            </label>
-            <p class="legal-links">
-              <Link href="/privacy-policy">Политика конфиденциальности</Link>
-              <Link href="/terms-of-use">Согласие на обработку</Link>
-            </p>
-          </div>
-          <p
-            id={`${prefix}-consent-error`}
-            class="field-error"
-            hidden
+        ))}
+      <LedLettersField
+        prefix={prefix}
+        field={messageField}
+        fullWidth
+        message
+      />
+    </div>
+    <details class="optional-details">
+      <summary>Указать параметры вывески (необязательно)</summary>
+      <div class="details-groups">
+        {groups.map((group) => (
+          <LedLettersGroup title={group.title}>
+            {group.names.map((name) => {
+              const fullWidth = [
+                "signText",
+                "lighting",
+                "fileLink",
+                "address",
+                "facade",
+                "company",
+              ].includes(name);
+              const choice = choices.find((field) => field.name === name);
+              if (choice) {
+                return (
+                  <LedLettersChoice
+                    prefix={prefix}
+                    field={choice}
+                    fullWidth={fullWidth}
+                  />
+                );
+              }
+              const field = fields.find((field) => field.name === name);
+              return (
+                field && (
+                  <LedLettersField
+                    prefix={prefix}
+                    field={field}
+                    fullWidth={fullWidth}
+                    emailRequirement={name === "email"}
+                  />
+                )
+              );
+            })}
+          </LedLettersGroup>
+        ))}
+      </div>
+    </details>
+    {/* Consent stays explicit and is never checked automatically. */}
+    <div class="full-width consent-block">
+      <div class="consent-row">
+        <label
+          class="letter-consent"
+          for={`${prefix}-consent`}
+        >
+          <input
+            id={`${prefix}-consent`}
+            name="consent"
+            type="checkbox"
+            required
+            aria-describedby={`${prefix}-consent-error`}
           />
-        </div>
-      </fieldset>
-      {/* Explain third-party processing before loading the challenge. */}
-      {smartCaptchaSiteKey && (
-        <div
-          class="letter-captcha"
-          data-smartcaptcha
-          data-sitekey={smartCaptchaSiteKey}
-          role="group"
-          aria-label="Проверка защиты формы"
-          tabindex="-1"
-        >
-          <p class="group-hint">
-            Проверка формы использует Яндекс SmartCaptcha, который обрабатывает
-            технические данные взаимодействия.
-          </p>
-        </div>
-      )}
-      {/* Initialization enables delivery only when a real endpoint is set. */}
-      <div class="submit-block">
-        <Button
-          type="submit"
-          variant="cta"
-          disabled
-        >
-          Отправить заявку
-        </Button>
-        <p
-          id={statusId}
-          class="form-status"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {orderFormSubmissionEnabled ? "" : feedback.unavailable}
+          <span>Согласен на обработку персональных данных *</span>
+        </label>
+        <p class="legal-links">
+          <Link href="/privacy-policy">Политика конфиденциальности</Link>
+          <Link href="/terms-of-use">Согласие на обработку</Link>
         </p>
       </div>
-      <Link
-        class="letter-contact-link"
-        href="/#contacts"
-      >
-        Связаться с агентством
-      </Link>
-      <noscript>
-        Для отправки включите JavaScript или свяжитесь с агентством.
-      </noscript>
-    </form>
-  </Fragment>
-</OrderFormContainer>
+      <p
+        id={`${prefix}-consent-error`}
+        class="field-error"
+        hidden
+      />
+    </div>
+  </fieldset>
+  {/* Explain third-party processing before loading the challenge. */}
+  {smartCaptchaSiteKey && (
+    <div
+      class="letter-captcha"
+      data-smartcaptcha
+      data-sitekey={smartCaptchaSiteKey}
+      role="group"
+      aria-label="Проверка защиты формы"
+      tabindex="-1"
+    >
+      <p class="group-hint">
+        Проверка формы использует Яндекс SmartCaptcha, который обрабатывает
+        технические данные взаимодействия.
+      </p>
+    </div>
+  )}
+  {/* Initialization enables delivery only when a real endpoint is set. */}
+  <div class="submit-block">
+    <Button
+      type="submit"
+      variant="cta"
+      disabled
+    >
+      Отправить заявку
+    </Button>
+    <p
+      id={statusId}
+      class="form-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      {orderFormSubmissionEnabled ? "" : feedback.unavailable}
+    </p>
+  </div>
+  <Link
+    class="letter-contact-link"
+    href="/#contacts"
+  >
+    Связаться с агентством
+  </Link>
+  <noscript>
+    Для отправки включите JavaScript или свяжитесь с агентством.
+  </noscript>
+</form>
 
 <script>
   import { initializeInquiry } from "@/components/forms/shared/orderInquiry";
@@ -369,14 +367,6 @@ const groups = [
 </script>
 
 <style>
-  /* Separate the request from finished-work photos using the case rhythm. */
-  .letter-order {
-    margin-top: clamp(2rem, 5vw, 4rem);
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-base-300);
-    scroll-margin-top: 6rem;
-  }
-
   /* Reserve stable space for the challenge and its data-use notice. */
   .letter-captcha {
     min-height: 100px;

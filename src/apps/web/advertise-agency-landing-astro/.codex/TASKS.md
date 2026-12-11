@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -13,6 +13,9 @@ verification.
 
 ## Recent completed work
 
+- [404. Разместить форму световых букв в двух колонках](../docs/codex/tasks/fixed/2026/12/12/404-led-letters-form-layout.md).
+  Перенесена в `fixed` по указанию пользователя без тестов; прежний полный
+  браузерный прогон имел 11 ошибок.
 - [407. Вынести таблицу в UI и использовать её для данных диаграммы](../docs/codex/tasks/fixed/2026/12/11/407-extract-table-ui.md).
   Перенесено по указанию пользователя без повторного прогона тестов. В handoff
   записан сбой coverage и незавершённые финальные проверки.
