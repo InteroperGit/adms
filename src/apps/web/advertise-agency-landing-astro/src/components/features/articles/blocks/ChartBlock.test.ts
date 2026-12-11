@@ -39,7 +39,7 @@ it("renders an optional source as a native link", async () => {
   );
 });
 
-it("renders series columns and em dashes for missing points", async () => {
+it("renders periods as rows and series as columns with missing values", async () => {
   const body = await render(ChartBlock, {
     block: {
       type: "chart",
@@ -57,11 +57,17 @@ it("renders series columns and em dashes for missing points", async () => {
   expect(body.querySelector("figcaption")).toHaveTextContent("Orders");
   expect(body.querySelectorAll(".content-chart__legend li")).toHaveLength(2);
   expect(table?.querySelectorAll("thead th")).toHaveLength(3);
+  expect(table?.querySelectorAll("tbody tr")).toHaveLength(2);
+  expect(table?.querySelector("thead th")).toHaveTextContent("Период");
   expect(table).toHaveTextContent("Online");
   expect(table).toHaveTextContent("Offline");
   expect(table).toHaveTextContent("3 units");
   expect(table).toHaveTextContent("5 units");
   expect(table).toHaveTextContent("—");
+  expect(table?.querySelector("tbody tr:first-child")).toHaveTextContent("Jan");
+  expect(table?.querySelector("tbody tr:first-child")).not.toHaveTextContent(
+    "— units",
+  );
 });
 
 it("keeps the fallback structure usable when the series is empty", async () => {

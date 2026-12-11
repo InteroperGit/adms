@@ -2,6 +2,7 @@
 // Render a responsive chart with a semantic, expandable data fallback.
 import type { ChartBlock as ChartBlockType } from "@/types/contentBlocks";
 import ArticleSource from "@/components/features/articles/common/ArticleSource.astro";
+import DataTable from "@/components/ui/DataTable.astro";
 
 interface Props {
   block: ChartBlockType;
@@ -19,6 +20,21 @@ const labels = [
     block.series.flatMap((series) => series.points.map((point) => point.label)),
   ),
 ];
+const dataColumns = [
+  { label: "Период" },
+  ...block.series.map(({ name }) => ({ label: name, numeric: true })),
+];
+const dataRows = labels.map((label) => ({
+  cells: [
+    label,
+    ...block.series.map((series) => {
+      const value = series.points.find((point) => point.label === label)?.value;
+      return value === undefined
+        ? "—"
+        : `${value}${block.unit ? ` ${block.unit}` : ""}`;
+    }),
+  ],
+}));
 ---
 
 <figure
@@ -75,30 +91,11 @@ const labels = [
   <details class="content-chart__data">
     <summary>Показать данные диаграммы</summary>
     <div class="content-chart__data-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Серия</th>
-            {labels.map((label) => (
-              <th scope="col">{label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {block.series.map((series) => (
-            <tr>
-              <th scope="row">{series.name}</th>
-              {labels.map((label) => (
-                <td>
-                  {series.points.find((point) => point.label === label)
-                    ?.value ?? "—"}
-                  {block.unit && " " + block.unit}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable
+        columns={dataColumns}
+        rows={dataRows}
+        mobileLayout="table"
+      />
     </div>
   </details>
   {block.source && <ArticleSource source={block.source} />}
@@ -216,24 +213,15 @@ const labels = [
 
   /* Let wide fallback tables scroll inside the chart surface. */
   .content-chart__data-scroll {
+    margin-block-start: 0.5rem;
     max-inline-size: 100%;
     overflow-x: auto;
   }
 
-  /* Give the expanded fallback table the same readable numeric rhythm. */
-  .content-chart__data table {
-    width: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Keep fallback labels and values distinct for keyboard and print users. */
-  .content-chart__data th,
-  .content-chart__data td {
-    padding: 0.45rem 0.6rem;
-    border-bottom: 1px solid var(--content-block-border);
-    text-align: start;
-    white-space: nowrap;
+  /* Mark the control and prevent accidental text selection when activating it. */
+  .content-chart__data summary {
+    cursor: pointer;
+    user-select: none;
   }
 
   /* Show one full-width orange bar followed by its stage label on mobile. */
@@ -291,6 +279,14 @@ const labels = [
 
 <script>
   // Enhance visible charts only; the semantic fallback remains complete.
+  document
+    .querySelectorAll(".content-chart__data summary")
+    .forEach((summary) => {
+      summary.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+      });
+    });
+
   const elements = document.querySelectorAll<HTMLElement>("[data-chart]");
   const enhance = async (element: HTMLElement) => {
     try {

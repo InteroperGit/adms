@@ -7,6 +7,9 @@ import {
 import { CanvasRenderer } from "echarts/renderers";
 import * as echarts from "echarts/core";
 
+const AXIS_LABEL_ROTATION_BREAKPOINT_PX = 520;
+const NARROW_AXIS_LABEL_ROTATION_DEGREES = 28;
+
 interface ChartPoint {
   label: string;
   value: number;
@@ -87,7 +90,10 @@ export async function renderChart(element: HTMLElement): Promise<void> {
           axisLabel: {
             interval: 0,
             hideOverlap: true,
-            rotate: element.clientWidth < 520 ? 28 : 0,
+            rotate:
+              element.clientWidth < AXIS_LABEL_ROTATION_BREAKPOINT_PX
+                ? NARROW_AXIS_LABEL_ROTATION_DEGREES
+                : 0,
           },
         },
     yAxis: isPie ? undefined : { type: "value", name: data.unit },
@@ -121,11 +127,9 @@ export async function renderChart(element: HTMLElement): Promise<void> {
         xAxis: {
           axisLabel: {
             rotate:
-              data.chartType === "bar" && element.clientWidth < 520
-                ? 0
-                : element.clientWidth < 520
-                  ? 28
-                  : 0,
+              element.clientWidth < AXIS_LABEL_ROTATION_BREAKPOINT_PX
+                ? NARROW_AXIS_LABEL_ROTATION_DEGREES
+                : 0,
           },
         },
       });
