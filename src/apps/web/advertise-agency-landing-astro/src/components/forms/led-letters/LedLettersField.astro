@@ -1,0 +1,75 @@
+---
+// Render one labelled lettering inquiry control with its inline error.
+interface Props {
+  prefix: string;
+  field: {
+    name: string;
+    label: string;
+    type: "text" | "tel" | "email" | "number" | "date" | "url";
+    required: boolean;
+    autocomplete: string;
+    limit?: number;
+  };
+  fullWidth?: boolean;
+  emailRequirement?: boolean;
+  message?: boolean;
+}
+
+const {
+  prefix,
+  field,
+  fullWidth = false,
+  emailRequirement = false,
+  message = false,
+} = Astro.props;
+const required = field.required;
+const id = `${prefix}-${field.name}`;
+---
+
+<div class:list={["letter-field", fullWidth && "full-width"]}>
+  <label for={id}>
+    {field.label}
+    {required && (
+      <span
+        class="required-marker"
+        aria-hidden="true"
+      >
+        *
+      </span>
+    )}
+    {emailRequirement && (
+      <span
+        data-requirement="email"
+        aria-hidden="true"
+      >
+        (необязательно)
+      </span>
+    )}
+  </label>
+  {message ? (
+    <textarea
+      id={id}
+      name={field.name}
+      rows="3"
+      maxlength={field.limit}
+      aria-describedby={`${id}-error`}
+    />
+  ) : (
+    <input
+      id={id}
+      name={field.name}
+      type={field.type}
+      required={required}
+      autocomplete={field.autocomplete}
+      maxlength={field.limit}
+      min={field.type === "number" ? 1 : undefined}
+      step={field.type === "number" ? "any" : undefined}
+      aria-describedby={`${id}-error`}
+    />
+  )}
+  <p
+    id={`${id}-error`}
+    class="field-error"
+    hidden
+  />
+</div>

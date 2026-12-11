@@ -136,9 +136,16 @@ export function initializeInquiry(form: HTMLFormElement): void {
     const valid = controls.map(showError).every(Boolean);
     if (!valid) {
       status.textContent = feedback.invalid;
-      controls
-        .find((control) => control.getAttribute("aria-invalid") === "true")
-        ?.focus();
+      const invalidControls = controls.filter(
+        (control) => control.getAttribute("aria-invalid") === "true",
+      );
+      for (const control of invalidControls) {
+        const details = control.closest("details");
+        if (details) {
+          details.open = true;
+        }
+      }
+      invalidControls[0]?.focus();
       return;
     }
 

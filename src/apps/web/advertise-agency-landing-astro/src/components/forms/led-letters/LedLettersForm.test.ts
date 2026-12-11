@@ -1,7 +1,7 @@
 // @vitest-environment node
 // The lettering form exposes required contact fields and its service payload.
 import { expect, it } from "vitest";
-import { getAllByRole } from "@testing-library/dom";
+import { getByRole } from "@testing-library/dom";
 import LedLettersForm from "@/components/forms/led-letters/LedLettersForm.astro";
 import { render } from "@tests/helpers/render";
 
@@ -33,14 +33,38 @@ it("uses the default service with accessible field groups", async () => {
   expect(form.querySelector('input[name="projectId"]')).toBeNull();
   expect(body.querySelector(".form-intro")).toBeNull();
   expect(body.querySelector(".letter-order > h2")).toBeNull();
-  expect(getAllByRole(form, "group")).toHaveLength(4);
+  const details = form.querySelector("details")!;
+  expect(details).not.toHaveAttribute("open");
+  expect(details.querySelector("summary")).toHaveTextContent(
+    "Указать параметры вывески",
+  );
+  const names = (root: ParentNode) =>
+    Array.from(
+      root.querySelectorAll<HTMLInputElement>("input, textarea, select"),
+      (field) => field.name,
+    );
+  expect(names(form).filter((name) => !names(details).includes(name))).toEqual([
+    "name",
+    "phone",
+    "message",
+    "consent",
+  ]);
+  expect(
+    getByRole(form, "textbox", { name: /Что нужно сделать/ }),
+  ).toHaveAttribute("rows", "3");
+  expect(Array.from(details.querySelectorAll("fieldset"), names)).toEqual([
+    ["signText", "widthCm", "letterHeightCm", "lighting", "fileLink"],
+    ["address", "facade", "installation", "power", "deadline", "budget"],
+    ["contactMethod", "email", "company"],
+  ]);
+  expect(details.querySelector('[name="contactMethod"]')).toHaveValue("phone");
   expect(form.querySelector('[aria-label="Проверка защиты формы"]')).toBeNull();
   expect(form.querySelector('input[name="name"]')).toBeRequired();
   expect(form.querySelector('input[name="phone"]')).toBeRequired();
   expect(form.querySelector('input[name="consent"]')).toBeRequired();
   expect(form.querySelector("[data-smartcaptcha]")).toBeNull();
   expect(form.querySelector('input[name="email"]')).not.toBeRequired();
-  expect(form.textContent).not.toContain("необязательно");
+  expect(form.textContent).toContain("необязательно");
   expect(form.querySelectorAll(".required-marker")).toHaveLength(2);
 });
 

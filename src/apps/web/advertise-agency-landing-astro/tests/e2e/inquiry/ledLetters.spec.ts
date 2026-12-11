@@ -38,6 +38,7 @@ async function fillContact(form: Locator) {
 test("phone contact needs only name, phone and consent", async ({ page }) => {
   const requests = await captureInquiry(page);
   const form = await openForm(page);
+  await expect(form.locator("details")).not.toHaveAttribute("open");
   await fillContact(form);
   await form.locator('[type="submit"]').click();
 
@@ -59,6 +60,7 @@ test("phone request resets after receipt", async ({ page }) => {
   const requests = await captureInquiry(page);
   const form = await openForm(page);
   await fillContact(form);
+  await form.locator("summary").click();
   await form.locator('[name="signText"]').fill("Синтетическая вывеска");
   await form.locator('[name="widthCm"]').fill("120");
   await form.locator('[name="lighting"]').selectOption("halo");
@@ -68,6 +70,7 @@ test("phone request resets after receipt", async ({ page }) => {
   await expect(contactMethod).toHaveValue("phone");
   await expect(email).toHaveJSProperty("required", false);
   await expect(form.locator('[name="projectId"]')).toHaveCount(0);
+  await form.locator("summary").click();
   await form.locator('[type="submit"]').click();
 
   await expect(form.locator('[role="status"]')).toHaveText("TEST_SUCCESS");
@@ -88,6 +91,7 @@ test("phone request resets after receipt", async ({ page }) => {
   await expect(form.locator('[name="widthCm"]')).toHaveValue("");
   await expect(form.locator('[name="lighting"]')).toHaveValue("advice");
   await expect(form.locator('[name="consent"]')).not.toBeChecked();
+  await expect(form.locator("details")).not.toHaveAttribute("open");
   await expect(contactMethod).toHaveValue("phone");
   await expect(email).toHaveJSProperty("required", false);
 });
@@ -98,6 +102,7 @@ test("email contact requires a valid email before sending", async ({
   const requests = await captureInquiry(page);
   const form = await openForm(page);
   await fillContact(form);
+  await form.locator("summary").click();
   const email = form.locator('[name="email"]');
   await form.locator('[name="contactMethod"]').selectOption("email");
   await expect(email).toHaveJSProperty("required", true);
@@ -135,7 +140,9 @@ test("invalid phone and zero width are shown and can be corrected", async ({
   const form = await openForm(page);
   await form.locator('[name="name"]').fill("Synthetic visitor");
   await form.locator('[name="phone"]').fill("not a phone");
+  await form.locator("summary").click();
   await form.locator('[name="widthCm"]').fill("0");
+  await form.locator("summary").click();
   await form.locator('[name="consent"]').check();
   await form.locator('[type="submit"]').click();
 
@@ -147,6 +154,9 @@ test("invalid phone and zero width are shown and can be corrected", async ({
   expect(requests).toHaveLength(0);
 
   await form.locator('[name="phone"]').fill("+79990000000");
+  await form.locator("summary").click();
+  await form.locator('[type="submit"]').click();
+  await expect(form.locator('[name="widthCm"]')).toBeFocused();
   await form.locator('[name="widthCm"]').fill("85");
   await expect(phoneError).toBeHidden();
   await expect(widthError).toBeHidden();
@@ -166,6 +176,7 @@ test("a rejected request keeps the entered lettering details", async ({
   const requests = await captureInquiry(page, 503);
   const form = await openForm(page);
   await fillContact(form);
+  await form.locator("summary").click();
   await form.locator('[name="contactMethod"]').selectOption("email");
   await form.locator('[name="email"]').fill("visitor@example.test");
   await form.locator('[name="signText"]').fill("Synthetic sign");

@@ -1,0 +1,33 @@
+---
+// Render one labelled select control with its inline error.
+interface Props {
+  prefix: string;
+  field: {
+    name: string;
+    label: string;
+    options: readonly (readonly [string, string])[];
+  };
+  fullWidth?: boolean;
+}
+
+const { prefix, field, fullWidth = false } = Astro.props;
+const id = `${prefix}-${field.name}`;
+---
+
+<div class:list={["letter-field", fullWidth && "full-width"]}>
+  <label for={id}>{field.label}</label>
+  <select
+    id={id}
+    name={field.name}
+    aria-describedby={`${id}-error`}
+  >
+    {field.options.map(([value, label]) => (
+      <option value={value}>{label}</option>
+    ))}
+  </select>
+  <p
+    id={`${id}-error`}
+    class="field-error"
+    hidden
+  />
+</div>

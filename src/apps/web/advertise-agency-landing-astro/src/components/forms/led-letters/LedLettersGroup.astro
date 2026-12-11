@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<fieldset class="letter-group">
+  <legend>{title}</legend>
+  <div class="group-fields">
+    <slot />
+  </div>
+</fieldset>
+
+<style>
+  /* Each native group uses a quiet divider rather than another card. */
+  .letter-group {
+    min-width: 0;
+    margin: 0;
+    padding: 1rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--site-control-border);
+  }
+
+  /* Prominent legends make the form's topics easy to recognize. */
+  .letter-group legend {
+    padding-inline-end: 1rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Pair short controls at the tablet breakpoint. */
+  .group-fields {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (--viewport-tablet-up) {
+    .group-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

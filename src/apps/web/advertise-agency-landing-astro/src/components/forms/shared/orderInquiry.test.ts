@@ -296,6 +296,31 @@ it("enhances controls and announces unavailable delivery with focus", () => {
   expect(fetch).not.toHaveBeenCalled();
 });
 
+it.each([true, false])(
+  "opens invalid optional fields before focusing the first error (invalid phone: %s)",
+  (invalidPhone) => {
+    const form = setup(true, false, (form) => {
+      const size = form.querySelector("#size")!;
+      const details = document.createElement("details");
+      size.before(details);
+      details.append(size, form.querySelector("#size-error")!);
+    });
+    const phone = form.querySelector<HTMLInputElement>("#phone")!;
+    const size = form.querySelector<HTMLInputElement>("#size")!;
+    const details = form.querySelector("details")!;
+    phone.value = invalidPhone ? "bad" : "+79990000000";
+    size.value = "0";
+    const first = invalidPhone ? phone : size;
+    first.addEventListener("focus", () => expect(details.open).toBe(true));
+
+    fireEvent.submit(form);
+
+    expect(details.open).toBe(true);
+    expect(size).toHaveAttribute("aria-invalid", "true");
+    expect(first).toHaveFocus();
+  },
+);
+
 it("marks all invalid fields and focuses the first one in DOM order", () => {
   const form = setup();
   const name = form.elements.namedItem("name") as HTMLInputElement;

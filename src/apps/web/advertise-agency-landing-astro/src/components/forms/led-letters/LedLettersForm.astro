@@ -5,6 +5,10 @@ import { orderInquiry } from "@/content/common/orderInquiry";
 import OrderFormContainer from "@/components/forms/OrderFormContainer.astro";
 import Link from "@/components/ui/Link.astro";
 import Button from "@/components/ui/Button.astro";
+import LedLettersChoice from "@/components/forms/led-letters/LedLettersChoice.astro";
+import LedLettersField from "@/components/forms/led-letters/LedLettersField.astro";
+
+import LedLettersGroup from "@/components/forms/led-letters/LedLettersGroup.astro";
 
 const smartCaptchaSiteKey =
   import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
@@ -154,30 +158,29 @@ const choices = [
       ["email", "По email"],
     ],
   },
-];
+] as const;
 const statusId = `${prefix}-status`;
-// Group by the customer's decisions while preserving field names/payloads.
+const messageField = {
+  name: "message",
+  label: "Что нужно сделать? (необязательно)",
+  type: "text",
+  required: false,
+  autocomplete: "off",
+  limit: 5000,
+} as const;
+// Keep the first interaction short while preserving the full inquiry payload.
 const groups = [
   {
-    title: "Контакты",
-    hint: "Кому и каким способом ответить на заявку.",
-    fields: ["name", "phone", "email", "company"],
-    choices: ["contactMethod"],
-    message: false,
+    title: "Вывеска",
+    names: ["signText", "widthCm", "letterHeightCm", "lighting", "fileLink"],
   },
   {
-    title: "Параметры вывески",
-    hint: "Укажите известные размеры или оставьте их для замера.",
-    fields: ["signText", "widthCm", "letterHeightCm", "fileLink"],
-    choices: ["lighting"],
-    message: false,
+    title: "Монтаж и сроки",
+    names: ["address", "facade", "installation", "power", "deadline", "budget"],
   },
   {
-    title: "Установка и пожелания",
-    hint: "Где разместить вывеску, когда она нужна и что важно учесть.",
-    fields: ["address", "facade", "deadline", "budget"],
-    choices: ["installation", "power"],
-    message: true,
+    title: "Дополнительные контакты",
+    names: ["contactMethod", "email", "company"],
   },
 ];
 ---
@@ -197,9 +200,6 @@ const groups = [
       data-feedback={JSON.stringify(feedback)}
       aria-describedby={statusId}
     >
-      <p class="required-note">
-        Поля со звёздочкой обязательны для заполнения.
-      </p>
       {/* Service and case context are submitted with the customer's fields. */}
       {serviceId !== undefined && (
         <input
@@ -217,88 +217,62 @@ const groups = [
       )}
       <fieldset class="letter-fields">
         <legend class="sr-only">Контакты и параметры световых букв</legend>
-        {/* Native group legends explain each step to all form users. */}
-        {groups.map((group) => (
-          <fieldset class="letter-group">
-            <legend>{group.title}</legend>
-            <p class="group-hint">{group.hint}</p>
-            <div class="group-fields">
-              {fields
-                .filter((field) => group.fields.includes(field.name))
-                .map((field) => (
-                  <div class="letter-field">
-                    <label for={`${prefix}-${field.name}`}>
-                      {field.label}
-                      {field.required && (
-                        <span
-                          class="required-marker"
-                          data-requirement={field.name}
-                          aria-hidden="true"
-                        >
-                          *
-                        </span>
-                      )}
-                    </label>
-                    <input
-                      id={`${prefix}-${field.name}`}
-                      name={field.name}
-                      type={field.type}
-                      required={field.required}
-                      autocomplete={field.autocomplete}
-                      maxlength={field.limit}
-                      min={field.type === "number" ? 1 : undefined}
-                      step={field.type === "number" ? "any" : undefined}
-                      aria-describedby={`${prefix}-${field.name}-error`}
-                    />
-                    <p
-                      id={`${prefix}-${field.name}-error`}
-                      class="field-error"
-                      hidden
-                    />
-                  </div>
-                ))}
-              {/* Advice options cover unknown specifications. */}
-              {choices
-                .filter((field) => group.choices.includes(field.name))
-                .map((field) => (
-                  <div class="letter-field">
-                    <label for={`${prefix}-${field.name}`}>{field.label}</label>
-                    <select
-                      id={`${prefix}-${field.name}`}
-                      name={field.name}
-                      aria-describedby={`${prefix}-${field.name}-error`}
-                    >
-                      {field.options.map(([value, label]) => (
-                        <option value={value}>{label}</option>
-                      ))}
-                    </select>
-                    <p
-                      id={`${prefix}-${field.name}-error`}
-                      class="field-error"
-                      hidden
-                    />
-                  </div>
-                ))}
-              {group.message && (
-                <div class="letter-field full-width">
-                  <label for={`${prefix}-message`}>Пожелания</label>
-                  <textarea
-                    id={`${prefix}-message`}
-                    name="message"
-                    rows="4"
-                    maxlength="5000"
-                    aria-describedby={`${prefix}-message-error`}
-                  />
-                  <p
-                    id={`${prefix}-message-error`}
-                    class="field-error"
-                    hidden
-                  />
-                </div>
-              )}
-            </div>
-          </fieldset>
-        ))}
+        <div class="group-fields primary-fields">
+          {fields
+            .filter((field) => ["name", "phone"].includes(field.name))
+            .map((field) => (
+              <LedLettersField
+                prefix={prefix}
+                field={field}
+              />
+            ))}
+          <LedLettersField
+            prefix={prefix}
+            field={messageField}
+            fullWidth
+            message
+          />
+        </div>
+        <details class="optional-details">
+          <summary>Указать параметры вывески (необязательно)</summary>
+          <div class="details-groups">
+            {groups.map((group) => (
+              <LedLettersGroup title={group.title}>
+                {group.names.map((name) => {
+                  const fullWidth = [
+                    "signText",
+                    "lighting",
+                    "fileLink",
+                    "address",
+                    "facade",
+                    "company",
+                  ].includes(name);
+                  const choice = choices.find((field) => field.name === name);
+                  if (choice) {
+                    return (
+                      <LedLettersChoice
+                        prefix={prefix}
+                        field={choice}
+                        fullWidth={fullWidth}
+                      />
+                    );
+                  }
+                  const field = fields.find((field) => field.name === name);
+                  return (
+                    field && (
+                      <LedLettersField
+                        prefix={prefix}
+                        field={field}
+                        fullWidth={fullWidth}
+                        emailRequirement={name === "email"}
+                      />
+                    )
+                  );
+                })}
+              </LedLettersGroup>
+            ))}
+          </div>
+        </details>
         {/* Consent stays explicit and is never checked automatically. */}
         <div class="full-width consent-block">
           <div class="consent-row">
@@ -350,7 +324,7 @@ const groups = [
           variant="cta"
           disabled
         >
-          Отправить заявку на световые буквы
+          Отправить заявку
         </Button>
         <p
           id={statusId}
@@ -384,6 +358,13 @@ const groups = [
     .forEach((form) => {
       // Shared initialization also maintains the email contact requirement.
       initializeInquiry(form);
+      form.addEventListener("reset", () => {
+        form
+          .querySelectorAll<HTMLDetailsElement>("details")
+          .forEach((details) => {
+            details.open = false;
+          });
+      });
     });
 </script>
 
@@ -396,14 +377,6 @@ const groups = [
     scroll-margin-top: 6rem;
   }
 
-  /* Match every other case section heading. */
-  h2 {
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-    line-height: 1.3;
-    font-weight: 700;
-  }
-
   /* Reserve stable space for the challenge and its data-use notice. */
   .letter-captcha {
     min-height: 100px;
@@ -413,77 +386,67 @@ const groups = [
   form {
     display: grid;
     min-width: 0;
-    gap: 1.5rem;
+    gap: 1rem;
     padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid var(--site-control-border);
     border-radius: var(--radius-field);
     background: var(--color-base-200);
   }
 
-  /* Keep the submit action and its delivery status centered together. */
+  /* Align submission and feedback with the start of the form. */
   .submit-block {
     display: grid;
-    justify-items: center;
+    justify-items: start;
     gap: 0.25rem;
   }
 
-  /* Keep unavailable feedback directly below the centered action. */
+  /* Keep feedback directly below the action. */
   .form-status {
     margin: 0;
     color: var(--color-primary);
     font-weight: 600;
-    text-align: center;
+    text-align: start;
   }
 
-  /* Keep the three field groups distinct from consent and submission. */
+  /* Keep the compact first step distinct from optional parameters. */
   .letter-fields {
     display: grid;
-    gap: 2rem;
+    gap: 1rem;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  /* Explain the required marker before visitors reach the fields. */
-  .required-note {
-    margin: 0;
-    color: var(--site-muted);
-    line-height: 1.5;
-  }
-
-  /* Each native group uses a quiet divider rather than another card. */
-  .letter-group {
-    min-width: 0;
-    margin: 0;
-    padding: 1rem 0 0;
-    border: 0;
+  /* Keep the optional detail controls on the same form surface. */
+  .optional-details {
     border-top: 1px solid var(--site-control-border);
   }
 
-  /* Prominent legends make the form's topics easy to recognize. */
-  .letter-group legend {
-    padding-inline-end: 1rem;
-    font-size: 1.125rem;
+  /* Keep the disclosure target usable for mouse, touch and keyboard users. */
+  .optional-details summary {
+    min-height: 44px;
+    padding-block: 0.75rem;
+    cursor: pointer;
     font-weight: 700;
     line-height: 1.4;
   }
 
-  /* One short instruction introduces each topic before its controls. */
-  .group-hint {
-    margin-bottom: 1rem;
-    color: var(--site-muted);
-    line-height: 1.5;
+  /* Separate optional groups with spacing instead of nested cards. */
+  .details-groups {
+    display: grid;
+    gap: 1rem;
+    padding-top: 0.5rem;
   }
 
   /* Mobile fields follow their group heading in a single reading column. */
-  .group-fields {
+  .primary-fields {
     display: grid;
-    gap: 1.25rem;
+    gap: 0.75rem;
   }
 
   /* Labels and associated errors stay close to each control. */
-  .letter-field {
+  form :global(.letter-field) {
     display: grid;
     gap: 0.5rem;
     min-width: 0;
@@ -491,20 +454,20 @@ const groups = [
   }
 
   /* Give input labels the site's factual emphasis. */
-  .letter-field label {
+  form :global(.letter-field label) {
     font-weight: 600;
   }
 
   /* Use the error color to make required markers easy to scan. */
-  .required-marker {
+  form :global(.required-marker) {
     margin-inline-start: 0.2em;
     color: var(--site-error);
   }
 
   /* Shared themed inputs retain a comfortable keyboard and touch target. */
-  .letter-field input,
-  .letter-field select,
-  .letter-field textarea {
+  form :global(.letter-field input),
+  form :global(.letter-field select),
+  form :global(.letter-field textarea) {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -517,12 +480,12 @@ const groups = [
   }
 
   /* Text can grow vertically without widening the page. */
-  textarea {
+  form :global(textarea) {
     resize: vertical;
   }
 
   /* Explicit errors complement color with readable text. */
-  .field-error {
+  form :global(.field-error) {
     color: var(--site-error);
     font-weight: 600;
   }
@@ -536,9 +499,9 @@ const groups = [
   }
 
   /* Use the theme focus ring for editable lettering fields. */
-  .letter-field input:focus-visible,
-  .letter-field select:focus-visible,
-  .letter-field textarea:focus-visible {
+  form :global(.letter-field input:focus-visible),
+  form :global(.letter-field select:focus-visible),
+  form :global(.letter-field textarea:focus-visible) {
     outline: var(--site-focus-ring);
   }
 
@@ -579,7 +542,7 @@ const groups = [
 
   /* A long action label stays legible at mobile widths. */
   .submit-block :global(button) {
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
     height: auto;
     min-height: 44px;
@@ -595,8 +558,8 @@ const groups = [
     opacity: 1;
   }
 
-  /* Pair short fields when the page has room for two readable columns. */
-  @media (min-width: 40rem) {
+  /* Use paired controls only when the tablet reading width is available. */
+  @media (--viewport-tablet-up) {
     /* Keep the agreement and its legal links on one readable line. */
     .consent-row {
       display: flex;
@@ -610,13 +573,17 @@ const groups = [
       margin-top: 0;
     }
 
-    /* Avoid fixed field widths and allow enlarged text to wrap. */
-    .group-fields {
+    /* Pair the short primary and optional controls at wider widths. */
+    .primary-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .submit-block :global(button) {
+      width: fit-content;
+    }
+
     /* Message and consent need the full reading area. */
-    .full-width {
+    form :global(.full-width) {
       grid-column: 1 / -1;
     }
   }
