@@ -8,9 +8,16 @@ interface Props {
   advertisingTypes: OrderInquiryContent["advertisingTypes"];
   message: OrderInquiryContent["fields"]["message"];
   files: OrderInquiryContent["files"];
+  idPrefix?: string;
 }
 
-const { title, advertisingTypes, message, files } = Astro.props;
+const {
+  title,
+  advertisingTypes,
+  message,
+  files,
+  idPrefix = "inquiry",
+} = Astro.props;
 ---
 
 <div class="inquiry-block">
@@ -18,10 +25,14 @@ const { title, advertisingTypes, message, files } = Astro.props;
     <span aria-hidden="true">1</span>
     {title}
   </h3>
-  <InquiryAdvertisingTypes advertisingTypes={advertisingTypes} />
+  <InquiryAdvertisingTypes
+    advertisingTypes={advertisingTypes}
+    idPrefix={idPrefix}
+  />
   <InquiryTextField
     name="message"
     field={message}
+    idPrefix={idPrefix}
   />
   <div class="inquiry-files">
     <strong>{files.label}</strong>

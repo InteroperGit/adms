@@ -68,7 +68,7 @@ it("renders every block with semantic output and safe links", async () => {
     getByRole(body, "link", { name: "https://example.test/guide" }),
   ).toHaveAttribute("href", "https://example.test/guide");
   expect(body.querySelector('a[href^="javascript:"]')).toBeNull();
-  expect(body.querySelector(".content-order-form h2")).toBeInTheDocument();
+  expect(body.querySelector("form[data-inquiry]")).toBeInTheDocument();
   expect(body).toHaveTextContent("Fixture transcript");
   expect(body).toHaveTextContent("Fixture gallery");
 });
@@ -125,11 +125,8 @@ it("uses general inquiry when article ownership is absent", async () => {
     },
   });
 
-  expect(body.querySelector(".inquiry-link")).toHaveAttribute(
-    "href",
-    "/#order-inquiry",
-  );
-  expect(queryByRole(body, "form")).toBeNull();
+  expect(body.querySelector("form[data-inquiry]")).toBeInTheDocument();
+  expect(body.querySelector("form[data-led-letters]")).toBeNull();
 });
 
 it("renders a nested table of contents with stable heading anchors", async () => {

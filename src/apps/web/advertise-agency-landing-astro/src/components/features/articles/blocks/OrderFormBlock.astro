@@ -1,14 +1,13 @@
----
-// Render an allowed production form or a native general-inquiry fallback.
+﻿---
+// Render a registered production form or the shared inquiry form fallback.
 import type { OrderFormBlock as OrderForm } from "@/types/contentBlocks";
 import {
   getArticleFormRegistration,
   type ArticleContext,
 } from "@/validation/forms/articleContext";
+import { orderInquiry } from "@/content/common/orderInquiry";
 import LedLettersForm from "@/components/forms/led-letters/LedLettersForm.astro";
-import OrderFormContainer from "@/components/forms/OrderFormContainer.astro";
-import Link from "@/components/ui/Link.astro";
-
+import OrderInquiryForm from "@/components/forms/order-inquiry/OrderInquiryForm.astro";
 interface Props {
   block: OrderForm;
   context?: ArticleContext;
@@ -16,37 +15,19 @@ interface Props {
 const { block, context } = Astro.props as Props;
 const registration = getArticleFormRegistration(block, context);
 const sectionId = block.id ?? `order-form-${block.formId}`;
+const idPrefix = `article-${sectionId}`;
 ---
 
-{/* Preserve local anchors and form payloads only for approved pages. */}
 {registration?.formId === "led-letters" && context ? (
-  <div id={sectionId === "led-letters" ? undefined : sectionId}>
-    <LedLettersForm
-      projectId={context.kind === "project" ? context.projectId : undefined}
-      serviceId={context.kind === "service" ? context.serviceId : undefined}
-      enabled={block.enabled}
-    />
-  </div>
+  <LedLettersForm
+    projectId={context.kind === "project" ? context.projectId : undefined}
+    serviceId={context.kind === "service" ? context.serviceId : undefined}
+    enabled={block.enabled}
+  />
 ) : (
-  <OrderFormContainer
-    id={sectionId}
-    title="Обсудить проект"
-    description="Расскажите о задаче, и мы поможем подготовить запрос."
-  >
-    <Link
-      class="inquiry-link"
-      href="/#order-inquiry"
-    >
-      Открыть форму запроса
-    </Link>
-  </OrderFormContainer>
+  <OrderInquiryForm
+    content={orderInquiry}
+    enabled={block.enabled}
+    idPrefix={idPrefix}
+  />
 )}
-
-<style>
-  /* Keep the general fallback visible and reachable without JavaScript. */
-  .inquiry-link {
-    display: inline-block;
-    min-height: 44px;
-    padding-block: 0.5rem;
-  }
-</style>

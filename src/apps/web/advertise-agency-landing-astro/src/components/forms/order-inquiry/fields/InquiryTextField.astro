@@ -7,10 +7,18 @@ interface Props {
   type?: "text" | "email" | "tel";
   autocomplete?: string;
   className?: string;
+  idPrefix?: string;
 }
 
-const { name, field, type, autocomplete, className } = Astro.props;
-const id = `inquiry-${name}`;
+const {
+  name,
+  field,
+  type,
+  autocomplete,
+  className,
+  idPrefix = "inquiry",
+} = Astro.props;
+const id = `${idPrefix}-${name}`;
 ---
 
 <div

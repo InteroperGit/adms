@@ -5,9 +5,10 @@ import InquiryTextField from "./InquiryTextField.astro";
 interface Props {
   title: string;
   fields: Pick<OrderInquiryContent["fields"], "name" | "email" | "phone">;
+  idPrefix?: string;
 }
 
-const { title, fields } = Astro.props;
+const { title, fields, idPrefix = "inquiry" } = Astro.props;
 const inputs = [
   { key: "name", type: "text", autocomplete: "name" },
   { key: "email", type: "email", autocomplete: "email" },
@@ -27,6 +28,7 @@ const inputs = [
         type={type}
         autocomplete={autocomplete}
         field={fields[key]}
+        idPrefix={idPrefix}
       />
     ))}
   </div>

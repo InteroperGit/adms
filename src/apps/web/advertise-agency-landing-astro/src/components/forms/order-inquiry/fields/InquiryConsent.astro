@@ -5,9 +5,11 @@ import Link from "@/components/ui/Link.astro";
 
 interface Props {
   content: OrderInquiryContent;
+  idPrefix?: string;
 }
 
-const { content } = Astro.props;
+const { content, idPrefix = "inquiry" } = Astro.props;
+const consentId = `${idPrefix}-consent`;
 const privacy = site.legal.find((item) => item.href === "/privacy-policy");
 const phrase = content.consent.label.match(/политикой конфиденциальности/iu);
 const [before, after] = phrase
@@ -17,15 +19,15 @@ const [before, after] = phrase
 
 <div class="inquiry-consent">
   <label
-    for="inquiry-consent"
+    for={consentId}
     class="inquiry-consent-label"
   >
     <input
-      id="inquiry-consent"
+      id={consentId}
       name="consent"
       type="checkbox"
       required
-      aria-describedby="inquiry-consent-error"
+      aria-describedby={`${consentId}-error`}
     />
     <span>
       {before}
@@ -49,7 +51,7 @@ const [before, after] = phrase
     </Link>
   )}
   <p
-    id="inquiry-consent-error"
+    id={`${consentId}-error`}
     class="inquiry-error"
     hidden
   ></p>

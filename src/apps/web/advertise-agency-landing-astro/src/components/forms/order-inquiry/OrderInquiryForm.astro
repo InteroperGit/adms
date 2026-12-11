@@ -8,9 +8,12 @@ import InquiryDetailsFields from "./fields/InquiryDetailsFields.astro";
 
 interface Props {
   content: OrderInquiryContent;
+  enabled?: boolean;
+  idPrefix?: string;
 }
 
-const { content } = Astro.props;
+const { content, enabled = true, idPrefix = "inquiry" } = Astro.props;
+const id = (name: string) => `${idPrefix}-${name}`;
 const smartCaptchaSiteKey =
   import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
 ---
@@ -20,15 +23,15 @@ const smartCaptchaSiteKey =
     class="inquiry-form"
     method="post"
     data-inquiry
-    data-enabled={String(content.orderFormSubmission.enabled)}
+    data-enabled={String(enabled && content.orderFormSubmission.enabled)}
     data-endpoint={content.orderFormSubmission.endpoint}
     data-timeout={content.orderFormSubmission.timeoutMs}
     data-feedback={JSON.stringify(content.feedback)}
     data-inquiry-types-label={content.advertisingTypes.label}
-    aria-describedby="inquiry-required inquiry-status"
+    aria-describedby={`${id("required")} ${id("status")}`}
   >
     <p
-      id="inquiry-required"
+      id={id("required")}
       class="inquiry-note inquiry-required"
     >
       {content.requiredNote}
@@ -42,13 +45,18 @@ const smartCaptchaSiteKey =
         advertisingTypes={content.advertisingTypes}
         message={content.fields.message}
         files={content.files}
+        idPrefix={idPrefix}
       />
       <InquiryContactFields
         title={content.contactTitle}
         fields={content.fields}
+        idPrefix={idPrefix}
       />
       <InquiryCaptcha siteKey={smartCaptchaSiteKey} />
-      <InquiryConsent content={content} />
+      <InquiryConsent
+        content={content}
+        idPrefix={idPrefix}
+      />
     </fieldset>
     <div class="inquiry-actions">
       <Button
@@ -56,25 +64,27 @@ const smartCaptchaSiteKey =
         type="submit"
         variant="cta"
         disabled
-        aria-describedby="inquiry-submit-hint inquiry-status"
+        aria-describedby={`${id("submit-hint")} ${id("status")}`}
       >
         {content.submitLabel}
       </Button>
       <p
-        id="inquiry-submit-hint"
+        id={id("submit-hint")}
         class="inquiry-note"
       >
         {content.submitHint}
       </p>
     </div>
     <p
-      id="inquiry-status"
+      id={id("status")}
       class="inquiry-status"
       role="status"
       aria-live="polite"
       aria-atomic="true"
     >
-      {content.orderFormSubmission.enabled ? "" : content.feedback.unavailable}
+      {enabled && content.orderFormSubmission.enabled
+        ? ""
+        : content.feedback.unavailable}
     </p>
     <noscript>
       <p class="inquiry-note">{content.feedback.noJavaScript}</p>

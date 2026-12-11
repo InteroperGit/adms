@@ -4,18 +4,19 @@ import InquiryAdvertisingTypeOption from "./InquiryAdvertisingTypeOption.astro";
 
 interface Props {
   advertisingTypes: OrderInquiryContent["advertisingTypes"];
+  idPrefix?: string;
 }
 
-const { advertisingTypes } = Astro.props;
+const { advertisingTypes, idPrefix = "inquiry" } = Astro.props;
 ---
 
 <fieldset
   class="inquiry-types"
-  aria-describedby="inquiry-types-hint"
+  aria-describedby={`${idPrefix}-types-hint`}
 >
   <legend>{advertisingTypes.label}</legend>
   <p
-    id="inquiry-types-hint"
+    id={`${idPrefix}-types-hint`}
     class="inquiry-note"
   >
     {advertisingTypes.hint}

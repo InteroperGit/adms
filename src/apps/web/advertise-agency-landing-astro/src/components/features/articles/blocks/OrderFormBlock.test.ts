@@ -1,10 +1,10 @@
 // @vitest-environment node
-// Unregistered forms fall back to the general inquiry destination.
+// Unregistered forms use the general inquiry form.
 import { expect, it } from "vitest";
 import OrderFormBlock from "@/components/features/articles/blocks/OrderFormBlock.astro";
 import { render } from "@tests/helpers/render";
 
-it("renders a safe inquiry fallback for an unregistered form", async () => {
+it("renders the general inquiry form for an unregistered form", async () => {
   const body = await render(OrderFormBlock, {
     block: {
       type: "order-form",
@@ -12,10 +12,7 @@ it("renders a safe inquiry fallback for an unregistered form", async () => {
       context: "service",
     },
   });
-  expect(body.querySelector(".inquiry-link")).toHaveAttribute(
-    "href",
-    "/#order-inquiry",
-  );
+  expect(body.querySelector("form[data-inquiry]")).toBeInTheDocument();
 });
 
 it("renders the registered form for a published project", async () => {
@@ -38,7 +35,7 @@ it("renders the registered form for a published project", async () => {
   expect(body.querySelector('input[name="projectId"]')).toHaveValue("42");
 });
 
-it("uses a fallback for demo blocks with a valid owner", async () => {
+it("uses the general inquiry form when the specialized form is not approved", async () => {
   const body = await render(OrderFormBlock, {
     block: {
       type: "order-form",
@@ -55,10 +52,7 @@ it("uses a fallback for demo blocks with a valid owner", async () => {
     },
   });
   expect(body.querySelector("form[data-led-letters]")).toBeNull();
-  expect(body.querySelector(".inquiry-link")).toHaveAttribute(
-    "href",
-    "/#order-inquiry",
-  );
+  expect(body.querySelector("form[data-inquiry]")).toBeInTheDocument();
 });
 
 it("keeps a published form disabled when its block disables submission", async () => {
