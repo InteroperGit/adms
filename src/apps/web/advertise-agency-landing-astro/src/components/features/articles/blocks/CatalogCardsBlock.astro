@@ -92,4 +92,14 @@ const solutionItems = ids.flatMap((id) => {
   .catalog-cards :global(.card-carousel-list) {
     padding: 0;
   }
+
+  /* Stretch each rendered card to the shared height of the carousel track. */
+  .catalog-cards :global(.card-carousel-track > li) {
+    display: flex;
+  }
+
+  /* Fill the stretched list item without changing each card's own layout. */
+  .catalog-cards :global(.card-carousel-track > li > *) {
+    height: 100%;
+  }
 </style>

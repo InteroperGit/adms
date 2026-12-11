@@ -48,3 +48,28 @@ test("article catalog reaches the last card on mobile", async ({
     )
     .toBeLessThanOrEqual(2);
 });
+
+test.describe("article catalog card heights", () => {
+  for (const viewport of [
+    { name: "mobile", width: 390, height: 844 },
+    { name: "desktop", width: 1280, height: 900 },
+  ]) {
+    test(`keeps cards equal in height on ${viewport.name}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/projects/1/");
+
+      const cards = page.locator("#e2e-catalog-cards article.catalog-card");
+      await expect(cards).toHaveCount(2);
+
+      const heights = await cards.evaluateAll((elements) =>
+        elements.map((element) => element.getBoundingClientRect().height),
+      );
+      const maximum = Math.max(...heights);
+      const minimum = Math.min(...heights);
+
+      expect(maximum - minimum).toBeLessThanOrEqual(1);
+    });
+  }
+});
