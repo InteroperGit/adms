@@ -41,7 +41,9 @@ it("renders the registered form for a published project", async () => {
   expect(
     body.querySelector(".inquiry-layout > .inquiry-form-slot"),
   ).toContainElement(body.querySelector("form[data-led-letters]")!);
-  expect(body.querySelector(".inquiry-link")).toBeNull();
+  expect(
+    body.querySelector("form[data-led-letters] a[href='/privacy-policy']"),
+  ).toBeInTheDocument();
   expect(body.querySelector('input[name="projectId"]')).toHaveValue("42");
 });
 

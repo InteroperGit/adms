@@ -1,4 +1,4 @@
-﻿---
+---
 // Render a registered production form or the default inquiry form.
 import type { OrderFormBlock as OrderForm } from "@/types/contentBlocks";
 import {
@@ -8,7 +8,7 @@ import {
 import { orderInquiry } from "@/content/common/orderInquiry";
 import LedLettersForm from "@/components/forms/led-letters/LedLettersForm.astro";
 import OrderInquiryForm from "@/components/forms/order-inquiry/OrderInquiryForm.astro";
-import InquiryFormLayout from "@/components/forms/shared/InquiryFormLayout.astro";
+import OrderLayout from "@/components/forms/order-layout/OrderLayout.astro";
 import { site } from "@/content/site";
 interface Props {
   block: OrderForm;
@@ -24,7 +24,7 @@ const projectId = context?.kind === "project" ? context.projectId : undefined;
 const serviceId = context?.kind === "service" ? context.serviceId : undefined;
 ---
 
-<InquiryFormLayout
+<OrderLayout
   id={sectionId}
   content={orderInquiry}
   phone={site.company.contacts.phone}
@@ -45,4 +45,4 @@ const serviceId = context?.kind === "service" ? context.serviceId : undefined;
       idPrefix={idPrefix}
     />
   )}
-</InquiryFormLayout>
+</OrderLayout>

@@ -1,0 +1,90 @@
+---
+// Render the inquiry phone contact and work hours as an action card.
+interface Props {
+  callTitle: string;
+  phone: string;
+  workHours: string;
+}
+
+const { callTitle, phone, workHours } = Astro.props;
+const phoneHref = phone.replace(/[^+\d]/g, "");
+---
+
+<div class="inquiry-call">
+  <p>{callTitle}</p>
+  <a href={`tel:${phoneHref}`}>{phone}</a>
+  <p>{workHours}</p>
+</div>
+
+<style>
+  /* Make the phone card a clear and keyboard-friendly action. */
+  .inquiry-call {
+    display: grid;
+    justify-items: start;
+    gap: 0.375rem;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    background: var(--site-promo-dark);
+    color: var(--site-promo-dark-content);
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  /* Highlight the phone card while a user points to or enters it. */
+  .inquiry-call:hover,
+  .inquiry-call:focus-within {
+    background-color: color-mix(in srgb, var(--site-promo-dark) 94%, white);
+    box-shadow: 0 0 1.25rem
+      color-mix(in srgb, var(--site-promo-dark) 45%, transparent);
+  }
+
+  /* Remove card animation when the user requests reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .inquiry-call {
+      transition: none;
+    }
+  }
+
+  /* Give the phone link a touch-sized target and clear visual weight. */
+  .inquiry-call a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font: 700 1.875rem / 2.375rem var(--font-family-heading);
+  }
+
+  /* Keep keyboard focus visible against the promotional card. */
+  .inquiry-call a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Add a restrained highlight on hover and keyboard focus. */
+  .inquiry-call a:hover,
+  .inquiry-call a:focus-visible {
+    text-shadow: 0 0 16px currentColor;
+  }
+
+  /* Animate the link highlight only when motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    .inquiry-call a {
+      transition: text-shadow 180ms ease;
+    }
+  }
+
+  /* Keep the phone prominent beside the wider form. */
+  @media (--viewport-desktop) {
+    .inquiry-call {
+      padding: 1.625rem;
+    }
+
+    .inquiry-call a {
+      font-size: 2.25rem;
+      line-height: 2.75rem;
+    }
+  }
+</style>

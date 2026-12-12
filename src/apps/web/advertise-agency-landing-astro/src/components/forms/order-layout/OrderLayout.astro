@@ -1,6 +1,8 @@
 ---
 // Place shared inquiry guidance and a caller-provided form in one responsive layout.
 import type { OrderInquiryContent } from "@/types/orderInquiry";
+import OrderContactCard from "@/components/forms/order-layout/OrderContactCard.astro";
+import OrderGuidanceCard from "@/components/forms/order-layout/OrderGuidanceCard.astro";
 
 interface Props {
   content: OrderInquiryContent;
@@ -11,7 +13,6 @@ interface Props {
 }
 
 const { content, phone, workHours, headingLevel, id } = Astro.props;
-const phoneHref = phone.replace(/[^+\d]/g, "");
 ---
 
 <section
@@ -19,23 +20,15 @@ const phoneHref = phone.replace(/[^+\d]/g, "");
   id={id}
 >
   <div class="inquiry-sidebar">
-    <div class="inquiry-guidance">
-      {headingLevel === "h2" ? (
-        <h2>{content.guidance.title}</h2>
-      ) : (
-        <h3>{content.guidance.title}</h3>
-      )}
-      <ul>
-        {content.guidance.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    </div>
-    <div class="inquiry-call">
-      <p>{content.guidance.callTitle}</p>
-      <a href={`tel:${phoneHref}`}>{phone}</a>
-      <p>{workHours}</p>
-    </div>
+    <OrderGuidanceCard
+      content={content.guidance}
+      headingLevel={headingLevel}
+    />
+    <OrderContactCard
+      callTitle={content.guidance.callTitle}
+      phone={phone}
+      workHours={workHours}
+    />
   </div>
   <div class="inquiry-form-slot">
     <slot />

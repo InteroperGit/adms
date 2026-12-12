@@ -3,7 +3,7 @@
 import Section from "@/components/ui/Section.astro";
 import { orderInquiry as content } from "@/content/common/orderInquiry";
 import OrderInquiryForm from "@/components/forms/order-inquiry/OrderInquiryForm.astro";
-import InquiryFormLayout from "@/components/forms/shared/InquiryFormLayout.astro";
+import OrderLayout from "@/components/forms/order-layout/OrderLayout.astro";
 import { site } from "@/content/site";
 
 const { phone, workHours } = site.company.contacts;
@@ -14,12 +14,12 @@ const { phone, workHours } = site.company.contacts;
   title={content.title}
   subtitle={content.subtitle}
 >
-  <InquiryFormLayout
+  <OrderLayout
     content={content}
     phone={phone}
     workHours={workHours}
     headingLevel="h3"
   >
     <OrderInquiryForm content={content} />
-  </InquiryFormLayout>
+  </OrderLayout>
 </Section>

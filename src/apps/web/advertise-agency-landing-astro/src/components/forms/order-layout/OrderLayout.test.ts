@@ -1,14 +1,14 @@
 // @vitest-environment node
 // The shared inquiry layout keeps guidance, contacts and the form together.
 import { expect, it } from "vitest";
-import InquiryFormLayout from "@/components/forms/shared/InquiryFormLayout.astro";
+import OrderLayout from "@/components/forms/order-layout/OrderLayout.astro";
 import { orderInquiry } from "@/content/common/orderInquiry";
 import { site } from "@/content/site";
 import { render } from "@tests/helpers/render";
 
 it("renders guidance, phone contacts and the caller form slot", async () => {
   const body = await render(
-    InquiryFormLayout,
+    OrderLayout,
     {
       content: orderInquiry,
       phone: site.company.contacts.phone,
@@ -37,7 +37,7 @@ it("renders guidance, phone contacts and the caller form slot", async () => {
 });
 
 it("supports the homepage heading level", async () => {
-  const body = await render(InquiryFormLayout, {
+  const body = await render(OrderLayout, {
     content: orderInquiry,
     phone: site.company.contacts.phone,
     workHours: site.company.contacts.workHours,

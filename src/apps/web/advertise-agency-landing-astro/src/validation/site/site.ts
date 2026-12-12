@@ -30,10 +30,7 @@ export const linkSchema = z
   .strict();
 
 const footerSocialLinkSchema = linkSchema.extend({
-  href: z
-    .string()
-    .url()
-    .regex(/^https:\/\//i),
+  href: z.url({ protocol: /^https$/ }),
 });
 
 export const siteSettingsSchema = z
