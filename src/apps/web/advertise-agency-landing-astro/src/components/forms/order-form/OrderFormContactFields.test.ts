@@ -1,13 +1,11 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import Component from "./InquiryContactFields.astro";
-import { orderInquiry } from "@/content/common/orderInquiry";
+import Component from "./OrderFormContactFields.astro";
 import { render } from "@tests/helpers/render";
 
 it("renders contact controls in order with their input attributes", async () => {
-  const { contactTitle: title, fields } = orderInquiry;
-  const body = await render(Component, { title, fields });
-  expect(body.querySelector("h3")).toHaveAccessibleName(title);
+  const body = await render(Component, {});
+  expect(body.querySelector("h3")).toHaveTextContent("Как с вами связаться");
   expect(body.querySelector("h3 span")).toHaveTextContent("1");
 
   const inputs = [...body.querySelectorAll("input")];

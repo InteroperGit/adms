@@ -1,7 +1,6 @@
 {
   "title": "TEST_TITLE",
   "subtitle": "TEST_SUBTITLE",
-  "requiredNote": "TEST_REQUIREDNOTE",
   "privacyLabel": "TEST_PRIVACYLABEL",
   "submitLabel": "TEST_SUBMITLABEL",
   "consent": {
@@ -9,27 +8,6 @@
     "label": "TEST_LABEL"
   },
   "fields": {
-    "name": {
-      "label": "TEST_LABEL",
-      "hint": "TEST_HINT",
-      "required": true,
-      "maxLength": 100,
-      "placeholder": "Например, Анна"
-    },
-    "email": {
-      "label": "TEST_LABEL",
-      "hint": "TEST_HINT",
-      "required": true,
-      "maxLength": 100,
-      "placeholder": "name@company.ru"
-    },
-    "phone": {
-      "label": "TEST_LABEL",
-      "hint": "TEST_HINT",
-      "required": false,
-      "maxLength": 40,
-      "placeholder": "+7 (___) ___-__-__"
-    },
     "message": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
@@ -63,7 +41,6 @@
     ],
     "callTitle": "Удобнее по телефону?"
   },
-  "detailsTitle": "Что вам нужно",
   "advertisingTypes": {
     "label": "Вид рекламы",
     "hint": "можно выбрать несколько",
@@ -106,10 +83,35 @@
       }
     ]
   },
-  "files": {
-    "label": "Файлы",
-    "hint": "Загрузка файлов пока недоступна"
-  },
-  "contactTitle": "Как с вами связаться",
-  "submitHint": "Мы свяжемся с вами по указанному email"
+  "orderForm": {
+    "fields": {
+      "name": {
+        "label": "TEST_LABEL",
+        "hint": "TEST_HINT",
+        "required": true,
+        "maxLength": 100,
+        "placeholder": "Например, Анна",
+        "type": "text",
+        "autocomplete": "name"
+      },
+      "email": {
+        "label": "TEST_LABEL",
+        "hint": "TEST_HINT",
+        "required": true,
+        "maxLength": 100,
+        "placeholder": "name@company.ru",
+        "type": "email",
+        "autocomplete": "email"
+      },
+      "phone": {
+        "label": "TEST_LABEL",
+        "hint": "TEST_HINT",
+        "required": false,
+        "maxLength": 40,
+        "placeholder": "+7 (___) ___-__-__",
+        "type": "tel",
+        "autocomplete": "tel"
+      }
+    }
+  }
 }

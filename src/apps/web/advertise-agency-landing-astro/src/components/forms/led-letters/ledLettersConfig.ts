@@ -1,30 +1,6 @@
 // Static field, choice and group configuration for the lettering inquiry.
 export const fields = [
   {
-    name: "name",
-    label: "Ваше имя",
-    type: "text",
-    required: true,
-    autocomplete: "name",
-    limit: 120,
-  },
-  {
-    name: "phone",
-    label: "Телефон",
-    type: "tel",
-    required: true,
-    autocomplete: "tel",
-    limit: 40,
-  },
-  {
-    name: "email",
-    label: "Email",
-    type: "email",
-    required: false,
-    autocomplete: "email",
-    limit: 254,
-  },
-  {
     name: "company",
     label: "Компания",
     type: "text",
@@ -148,6 +124,6 @@ export const groups = [
   },
   {
     title: "Дополнительные контакты",
-    names: ["contactMethod", "email", "company"],
+    names: ["contactMethod", "company"],
   },
 ];

@@ -1,6 +1,5 @@
 ---
 import type { OrderInquiryContent } from "@/types/orderInquiry";
-import InquiryContactFields from "./fields/InquiryContactFields.astro";
 import InquiryDetailsFields from "./fields/InquiryDetailsFields.astro";
 import OrderForm from "@/components/forms/order-form/OrderForm.astro";
 
@@ -25,29 +24,13 @@ const id = (name: string) => `${idPrefix}-${name}`;
     describedBy={`${id("required")} ${id("status")}`}
     idPrefix={idPrefix}
   >
-    <p
-      id={id("required")}
-      class="inquiry-note inquiry-required"
-    >
-      {content.requiredNote}
-    </p>
-    <fieldset
-      class="inquiry-fields"
-      disabled
-    >
-      <InquiryContactFields
-        title={content.contactTitle}
-        fields={content.fields}
-        idPrefix={idPrefix}
-      />
+    <div class="inquiry-fields">
       <InquiryDetailsFields
-        title={content.detailsTitle}
         advertisingTypes={content.advertisingTypes}
         message={content.fields.message}
-        files={content.files}
         idPrefix={idPrefix}
       />
-    </fieldset>
+    </div>
   </OrderForm>
 </div>
 
@@ -74,9 +57,10 @@ const id = (name: string) => `${idPrefix}-${name}`;
     gap: 1.5rem;
   }
 
+  /* Separate each section heading from its field content. */
   .inquiry-fields :global(.inquiry-block) {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.75rem;
   }
 
   .inquiry-fields :global(.inquiry-block-heading) {
@@ -90,37 +74,15 @@ const id = (name: string) => `${idPrefix}-${name}`;
     text-transform: uppercase;
   }
 
-  .inquiry-fields :global(.inquiry-block-heading > span) {
-    --inquiry-number-size: calc(var(--inquiry-heading-line-height) - 0.25rem);
-
-    display: grid;
-    place-items: center;
-    flex: 0 0 var(--inquiry-number-size);
-    height: var(--inquiry-number-size);
-    border-radius: 50%;
-    background: var(--site-promo-light);
-    color: var(--color-primary);
-    font: 700 1rem / 1.25rem var(--font-family-body);
-  }
-
-  :global(:root[data-theme="dark"])
-    .inquiry-fields
-    :global(.inquiry-block-heading > span) {
-    background: color-mix(
-      in srgb,
-      var(--site-promo-light) 75%,
-      var(--color-primary)
-    );
-    color: var(--color-base-content);
-  }
-
+  /* Give wider layouts more room between headings and their fields. */
   @media (--viewport-desktop) {
     .inquiry-fields {
       gap: 2rem;
     }
 
+    /* Maintain clear heading and field separation on wide screens. */
     .inquiry-fields :global(.inquiry-block) {
-      row-gap: 1.5rem;
+      row-gap: 1.75rem;
     }
 
     .inquiry-fields :global(.inquiry-block-heading) {

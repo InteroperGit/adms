@@ -1,0 +1,54 @@
+---
+import { orderForm } from "./orderFormFields";
+import InquiryTextField from "@/components/forms/order-inquiry/fields/InquiryTextField.astro";
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = "inquiry" } = Astro.props;
+const { fields } = orderForm;
+const title = "Как с вами связаться";
+const inputs = (["name", "email", "phone"] as const).map((key) => ({
+  key,
+  field: fields[key],
+}));
+---
+
+<div class="inquiry-block">
+  <h3 class="order-form-heading">
+    <span aria-hidden="true">1</span>
+    {title}
+  </h3>
+  <div class="inquiry-contacts">
+    {inputs.map(({ key, field }) => (
+      <InquiryTextField
+        name={key}
+        type={field.type}
+        autocomplete={field.autocomplete}
+        field={field}
+        idPrefix={idPrefix}
+      />
+    ))}
+  </div>
+</div>
+
+<style>
+  /* Keep contact fields spaced from their section heading. */
+  .inquiry-block {
+    display: grid;
+    gap: var(--order-form-heading-section-gap);
+  }
+
+  .inquiry-contacts {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (--viewport-desktop) {
+    .inquiry-contacts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.5rem;
+    }
+  }
+</style>

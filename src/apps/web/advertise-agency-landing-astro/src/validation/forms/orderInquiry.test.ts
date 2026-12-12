@@ -12,6 +12,25 @@ it("enforces the inquiry root contract", () => {
   expectContentContract(orderInquirySchema, source);
 });
 
+it("keeps shared contact fields under orderForm", () => {
+  const parsed = orderInquirySchema.parse(source);
+
+  expect(Object.keys(parsed.fields)).toEqual(["message"]);
+  expect(Object.keys(parsed.orderForm.fields)).toEqual([
+    "name",
+    "email",
+    "phone",
+  ]);
+  expect(parsed.orderForm.fields).toMatchObject({
+    name: { type: "text", autocomplete: "name", required: true },
+    email: { type: "email", autocomplete: "email", required: true },
+    phone: { type: "tel", autocomplete: "tel", required: false },
+  });
+  expect(parsed).not.toHaveProperty("detailsTitle");
+  expect(parsed).not.toHaveProperty("contactTitle");
+  expect(parsed).not.toHaveProperty("submitHint");
+});
+
 it("accepts disabled delivery and approved local or HTTPS endpoints", () => {
   expect(orderInquirySchema.parse(source)).toEqual(source);
   for (const endpoint of ["/api/inquiry", "https://example.test/inquiry"]) {
@@ -75,10 +94,21 @@ it.each([
   (name, maximum, required) => {
     const withField = (change: object) => ({
       ...source,
-      fields: {
-        ...source.fields,
-        [name]: { ...source.fields[name], ...change },
-      },
+      ...(name === "message"
+        ? {
+            fields: {
+              ...source.fields,
+              [name]: { ...source.fields[name], ...change },
+            },
+          }
+        : {
+            orderForm: {
+              fields: {
+                ...source.orderForm.fields,
+                [name]: { ...source.orderForm.fields[name], ...change },
+              },
+            },
+          }),
     });
     expect(
       orderInquirySchema.safeParse(

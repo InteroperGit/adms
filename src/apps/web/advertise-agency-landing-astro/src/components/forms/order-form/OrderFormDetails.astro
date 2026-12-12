@@ -1,0 +1,54 @@
+---
+// Wrap service specific fields in the shared optional details disclosure.
+---
+
+<details class="order-form-details">
+  <summary>Указать дополнительные параметры (необязательно)</summary>
+  <div class="order-form-section">
+    <h3 class="order-form-heading">
+      <span aria-hidden="true">2</span>
+      Параметры
+    </h3>
+    <slot />
+  </div>
+</details>
+
+<style>
+  /* Separate the optional parameter section from shared contact fields. */
+  .order-form-details {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--site-control-border);
+  }
+
+  /* Keep the native disclosure easy to activate and keyboard visible. */
+  .order-form-details summary {
+    min-height: 44px;
+    padding: 0.75rem;
+    cursor: pointer;
+    color: var(--color-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .order-form-details summary:focus-visible {
+    outline: var(--site-focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Match the section title used by the contact fields. */
+  .order-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font: 700 1.375rem / 1.75rem var(--font-family-heading);
+    text-transform: uppercase;
+  }
+
+  /* Match the contact section's heading and fields spacing. */
+  .order-form-section {
+    display: grid;
+    gap: var(--order-form-heading-section-gap);
+    margin-top: 1.75rem;
+  }
+</style>

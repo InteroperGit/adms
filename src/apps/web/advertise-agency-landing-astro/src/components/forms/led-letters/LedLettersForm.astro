@@ -2,9 +2,7 @@
 // A single service request form with common contacts and lettering details.
 // Reuse the configured receipt-based delivery handler; no fake success state.
 import { orderInquiry } from "@/content/common/orderInquiry";
-import { fields } from "@/components/forms/led-letters/ledLettersConfig";
 import LedLettersDetails from "@/components/forms/led-letters/LedLettersDetails.astro";
-import LedLettersField from "@/components/forms/led-letters/LedLettersField.astro";
 import OrderForm from "@/components/forms/order-form/OrderForm.astro";
 
 interface Props {
@@ -24,15 +22,6 @@ const prefix = idPrefix;
 const { orderFormSubmission, feedback } = orderInquiry;
 const orderFormSubmissionEnabled = orderFormSubmission.enabled && enabled;
 const statusId = `${prefix}-status`;
-const messageField = {
-  name: "message",
-  label: "Что нужно сделать? (необязательно)",
-  type: "text",
-  required: false,
-  autocomplete: "off",
-  limit: 5000,
-} as const;
-// Keep the first interaction short while preserving the full inquiry payload.
 ---
 
 <OrderForm
@@ -42,7 +31,7 @@ const messageField = {
   timeout={orderFormSubmission.timeoutMs}
   feedback={feedback}
   statusId={statusId}
-  describedBy={statusId}
+  describedBy={`${prefix}-required ${statusId}`}
   idPrefix={prefix}
 >
   {/* Service and case context are submitted with the customer's fields. */}
@@ -60,26 +49,9 @@ const messageField = {
       value={projectId}
     />
   )}
-  <fieldset class="letter-fields">
-    <legend class="sr-only">Контакты и параметры световых букв</legend>
-    <div class="group-fields primary-fields">
-      {fields
-        .filter((field) => ["name", "phone"].includes(field.name))
-        .map((field) => (
-          <LedLettersField
-            prefix={prefix}
-            field={field}
-          />
-        ))}
-      <LedLettersField
-        prefix={prefix}
-        field={messageField}
-        fullWidth
-        message
-      />
-    </div>
+  <div class="letter-fields">
     <LedLettersDetails prefix={prefix} />
-  </fieldset>
+  </div>
 </OrderForm>
 
 <style>
@@ -91,33 +63,6 @@ const messageField = {
     margin: 0;
     padding: 0;
     border: 0;
-  }
-
-  /* Keep the optional detail controls on the same form surface. */
-  .optional-details {
-    border-top: 1px solid var(--site-control-border);
-  }
-
-  /* Keep the disclosure target usable for mouse, touch and keyboard users. */
-  .optional-details summary {
-    min-height: 44px;
-    padding-block: 0.75rem;
-    cursor: pointer;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  /* Separate optional groups with spacing instead of nested cards. */
-  .details-groups {
-    display: grid;
-    gap: 1rem;
-    padding-top: 0.5rem;
-  }
-
-  /* Mobile fields follow their group heading in a single reading column. */
-  .primary-fields {
-    display: grid;
-    gap: 0.75rem;
   }
 
   /* Labels and associated errors stay close to each control. */
@@ -154,6 +99,12 @@ const messageField = {
     font: inherit;
   }
 
+  /* Keep single-line controls aligned across each parameter row. */
+  .letter-fields :global(.letter-field input),
+  .letter-fields :global(.letter-field select) {
+    height: 3.25rem;
+  }
+
   /* Text can grow vertically without widening the page. */
   .letter-fields :global(textarea) {
     resize: vertical;
@@ -178,15 +129,5 @@ const messageField = {
   .letter-fields :global(.letter-field select:focus-visible),
   .letter-fields :global(.letter-field textarea:focus-visible) {
     outline: var(--site-focus-ring);
-  }
-
-  /* Use paired controls only when the tablet reading width is available. */
-  @media (--viewport-tablet-up) {
-    /* Pair the short primary and optional controls at wider widths. */
-    .primary-fields {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Message and consent need the full reading area. */
   }
 </style>

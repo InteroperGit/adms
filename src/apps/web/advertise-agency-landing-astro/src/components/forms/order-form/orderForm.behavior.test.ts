@@ -15,14 +15,15 @@ function setup(
       <fieldset disabled>
         <input id="name" name="name" required maxlength="5" value="Test">
         <span id="name-error" hidden></span>
-        <input id="email" name="email" type="email" value="a@example.test">
+        <input id="email" name="email" type="email" required value="a@example.test">
         <span id="email-error" hidden></span>
         ${
           lettering
             ? `<select name="contactMethod">
           <option value="phone">Phone</option>
           <option value="email">Email</option>
-        </select><span data-requirement="email"></span>`
+        </select><span data-requirement="email"></span>
+        <span data-requirement="phone"></span>`
             : ""
         }
         <input id="phone" name="phone" type="tel">
@@ -157,10 +158,6 @@ it.each([
   (name, value, message) => {
     const form = setup();
     const input = form.elements.namedItem(name) as HTMLInputElement;
-    // Email becomes required when the caller selects email contact.
-    if (name === "email") {
-      input.required = true;
-    }
     if (name === "consent") {
       input.checked = false;
     } else {
@@ -256,29 +253,23 @@ it("does not load a challenge or send when delivery is unavailable", () => {
   expect(form.querySelector('[role="status"]')).toHaveFocus();
 });
 
-it(
-  "updates conditional email validatio" + "n and its label through reset",
-  async () => {
-    const form = setup(true, true);
-    const method = form.elements.namedItem(
-      "contactMethod",
-    ) as HTMLSelectElement;
-    const email = form.elements.namedItem("email") as HTMLInputElement;
-    const label = form.querySelector('[data-requirement="email"]')!;
-    expect(email.required).toBe(false);
-    method.value = "email";
-    fireEvent.change(method);
-    expect(email.required).toBe(true);
-    expect(label.textContent).toBe(" *");
-    email.value = "";
-    fireEvent.submit(form);
-    expect(email).toHaveAttribute("aria-invalid", "true");
-    form.reset();
-    await Promise.resolve();
-    expect(email.required).toBe(false);
-    expect(label.textContent).toBe(" (необязательно)");
-  },
-);
+it("keeps shared contact requirements when the preferred channel changes", () => {
+  const form = setup(true, true);
+  const method = form.elements.namedItem("contactMethod") as HTMLSelectElement;
+  const phone = form.elements.namedItem("phone") as HTMLInputElement;
+  const email = form.elements.namedItem("email") as HTMLInputElement;
+
+  expect(email.required).toBe(true);
+  expect(phone.required).toBe(false);
+  method.value = "email";
+  fireEvent.change(method);
+  expect(email.required).toBe(true);
+  expect(phone.required).toBe(false);
+  method.value = "phone";
+  fireEvent.change(method);
+  expect(email.required).toBe(true);
+  expect(phone.required).toBe(false);
+});
 
 it("prevents duplicate sends and resets after confirmed receipt", async () => {
   const form = setup();
@@ -410,26 +401,18 @@ it("marks all invalid fields and focuses the first one in DOM order", () => {
   );
 });
 
-it(
-  "handles validation without inline e" + "rror or conditional label elements",
-  () => {
-    const form = setup(true, true, (form) => {
-      form.querySelector("#name-error")!.remove();
-      form.querySelector('[data-requirement="email"]')!.remove();
-    });
-    const name = form.elements.namedItem("name") as HTMLInputElement;
-    name.value = "";
-    fireEvent.submit(form);
-    expect(name).toHaveAttribute("aria-invalid", "true");
-    expect(name).toHaveFocus();
-    const method = form.elements.namedItem(
-      "contactMethod",
-    ) as HTMLSelectElement;
-    method.value = "email";
-    fireEvent.change(method);
-    expect(form.elements.namedItem("email")).toBeRequired();
-  },
-);
+it("handles validation without inline errors or requirement markers", () => {
+  const form = setup(true, true, (form) => {
+    form.querySelector("#name-error")!.remove();
+    form.querySelector('[data-requirement="email"]')!.remove();
+  });
+  const name = form.elements.namedItem("name") as HTMLInputElement;
+  name.value = "";
+  fireEvent.submit(form);
+  expect(name).toHaveAttribute("aria-invalid", "true");
+  expect(name).toHaveFocus();
+  expect(form.elements.namedItem("email")).toBeRequired();
+});
 
 it("submits exact FormData with context and safe fetch options", async () => {
   const form = setup(true, true, (form) => {
@@ -445,6 +428,8 @@ it("submits exact FormData with context and safe fetch options", async () => {
   vi.stubGlobal("fetch", fetch);
   (form.elements.namedItem("message") as HTMLTextAreaElement).value =
     "Keep my draft";
+  (form.elements.namedItem("phone") as HTMLInputElement).value =
+    "+7 900 123 45 67";
   const event = new Event("submit", { cancelable: true });
   form.dispatchEvent(event);
   expect(event.defaultPrevented).toBe(true);
@@ -455,7 +440,7 @@ it("submits exact FormData with context and safe fetch options", async () => {
       name: "Test",
       email: "a@example.test",
       contactMethod: "phone",
-      phone: "",
+      phone: "+7 900 123 45 67",
       size: "",
       message: "Keep my draft",
       fileLink: "",

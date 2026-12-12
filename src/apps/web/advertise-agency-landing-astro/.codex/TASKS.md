@@ -1,33 +1,21 @@
 # Codex Task Handoff
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
 
 ## Active tasks
 
-Нет активных задач.
+- [412. Централизовать контакты и параметры в OrderForm](../docs/codex/tasks/todo/412-centralize-order-form-contacts.md).
+  Todo. Централизовать общие поля и disclosure параметров в OrderForm.
 
 ## Deferred tasks
 
-- [411. Поменять порядок секций в InquiryForm](../docs/codex/tasks/backlog/411-order-inquiry-sections-order.md).
-  Backlog. Сначала показывать контактные поля, затем детали заявки; обновить
-  нумерацию и компонентные тесты.
-- [409. Объединить обработчик форм и SmartCaptcha в OrderForm](../docs/codex/tasks/backlog/409-unify-order-form-handler-and-captcha.md).
-  Backlog. Перенести общий обработчик и CAPTCHA в `forms/order-form/`.
-- [408. Требовать email или телефон в форме заявки](../docs/codex/tasks/backlog/408-inquiry-contact-method.md).
-  Backlog. Нужно согласовать групповую клиентскую и серверную проверку
-  контактных полей.
+- [408. Inquiry contact method](../docs/codex/tasks/backlog/408-inquiry-contact-method.md).
+  Backlog. См. карточку задачи.
 
 ## Recent completed work
-
-- [404. Разместить форму световых букв в двух колонках](../docs/codex/tasks/fixed/2026/12/12/404-led-letters-form-layout.md).
-  Перенесена в `fixed` по указанию пользователя без тестов; прежний полный
-  браузерный прогон имел 11 ошибок.
-- [407. Вынести таблицу в UI и использовать её для данных диаграммы](../docs/codex/tasks/fixed/2026/12/11/407-extract-table-ui.md).
-  Перенесено по указанию пользователя без повторного прогона тестов. В handoff
-  записан сбой coverage и незавершённые финальные проверки.
 
 ## Task index
 

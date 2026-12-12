@@ -8,12 +8,12 @@ it("groups both subsections and protected controls in the disabled fieldset", as
   const body = await render(Component, { content: orderInquiry });
   const form = body.querySelector("form[data-inquiry]")!;
   const fieldset = form.querySelector("fieldset")!;
-  const headings = fieldset.querySelectorAll(":scope > .inquiry-block > h3");
+  const headings = form.querySelectorAll(".order-form-heading");
 
   expect(fieldset).toBeDisabled();
   expect(headings).toHaveLength(2);
-  expect(headings[0]).toHaveTextContent(orderInquiry.contactTitle);
-  expect(headings[1]).toHaveTextContent(orderInquiry.detailsTitle);
+  expect(headings[0]).toHaveTextContent("Как с вами связаться");
+  expect(headings[1]).toHaveTextContent("Параметры");
   expect(headings[0].querySelector("span")).toHaveTextContent("1");
   expect(headings[1].querySelector("span")).toHaveTextContent("2");
   expect(fieldset.querySelectorAll("[name]")).toHaveLength(4);

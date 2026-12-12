@@ -31,31 +31,6 @@ export function initializeOrderForm(form: HTMLFormElement): void {
   initializedForms.add(form);
   const signalController = new AbortController();
   const { signal } = signalController;
-  // Lettering forms require email only for the selected contact channel.
-  // Keep this beside validation so every caller gets the same constraints.
-  const method = form.elements.namedItem("contactMethod");
-  const email = form.elements.namedItem("email");
-  const hasConditionalEmail =
-    method instanceof HTMLSelectElement && email instanceof HTMLInputElement;
-  if (hasConditionalEmail) {
-    const updateContact = () => {
-      email.required = method.value === "email";
-      const requirement = form.querySelector('[data-requirement="email"]');
-      const hasRequirement = Boolean(requirement);
-      if (hasRequirement) {
-        const requirementElement = requirement as HTMLElement;
-        requirementElement.textContent = email.required
-          ? " *"
-          : " (необязательно)";
-      }
-    };
-    method.addEventListener("change", updateContact, { signal });
-    // Native reset restores values after dispatching its reset event.
-    form.addEventListener("reset", () => queueMicrotask(updateContact), {
-      signal,
-    });
-    updateContact();
-  }
   // Status receives focus after async outcomes so keyboard users hear them.
   statusElement.tabIndex = -1;
 

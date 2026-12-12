@@ -25,6 +25,13 @@ it("renders caller attributes, slot, and shared submission controls", async () =
   expect(form).toHaveAttribute("method", "post");
   expect(form).toHaveAttribute("data-endpoint", "/inquiries");
   expect(form).toHaveAttribute("data-timeout", "1200");
+  expect(form).toHaveTextContent(
+    "Поля, отмеченные *, обязательны для заполнения.",
+  );
+  expect(form.querySelector("#test-required span")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
   expect(
     form.querySelector("fieldset input[name=context]"),
   ).toBeInTheDocument();

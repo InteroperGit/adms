@@ -29,7 +29,13 @@ const id = `${idPrefix}-${name}`;
   ]}
 >
   <label for={id}>
-    {field.label} {field.required && <span aria-hidden="true">*</span>}
+    {field.label}
+    <span
+      aria-hidden="true"
+      data-requirement={name}
+    >
+      {field.required ? " *" : ""}
+    </span>
   </label>
   {name === "message" ? (
     <textarea

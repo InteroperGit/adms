@@ -37,7 +37,9 @@ it("exports authored copy, field settings and disabled delivery", () => {
   expect(orderInquiry.orderFormSubmission).toEqual(
     integrations.orderFormSubmission,
   );
-  expect(orderInquiry.fields.phone).toEqual(fixture.fields.phone);
+  expect(orderInquiry.orderForm.fields.phone).toEqual(
+    fixture.orderForm.fields.phone,
+  );
   expect(orderInquiry.consent).toEqual(fixture.consent);
 });
 

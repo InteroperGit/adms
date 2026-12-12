@@ -11,17 +11,10 @@ interface Props {
     limit?: number;
   };
   fullWidth?: boolean;
-  emailRequirement?: boolean;
   message?: boolean;
 }
 
-const {
-  prefix,
-  field,
-  fullWidth = false,
-  emailRequirement = false,
-  message = false,
-} = Astro.props;
+const { prefix, field, fullWidth = false, message = false } = Astro.props;
 const required = field.required;
 const id = `${prefix}-${field.name}`;
 ---
@@ -35,14 +28,6 @@ const id = `${prefix}-${field.name}`;
         aria-hidden="true"
       >
         *
-      </span>
-    )}
-    {emailRequirement && (
-      <span
-        data-requirement="email"
-        aria-hidden="true"
-      >
-        (необязательно)
       </span>
     )}
   </label>

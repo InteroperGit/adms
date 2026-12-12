@@ -6,20 +6,23 @@ export interface InquiryField {
   placeholder: string;
 }
 
+export interface OrderFormContactField<
+  Type extends "text" | "email" | "tel",
+  Autocomplete extends "name" | "email" | "tel",
+> extends InquiryField {
+  type: Type;
+  autocomplete: Autocomplete;
+}
+
 export interface OrderInquiryContent {
   title: string;
   subtitle: string;
   guidance: { title: string; items: string[]; callTitle: string };
-  detailsTitle: string;
   advertisingTypes: {
     label: string;
     hint: string;
     options: { id: string; label: string }[];
   };
-  files: { label: string; hint: string };
-  contactTitle: string;
-  submitHint: string;
-  requiredNote: string;
   privacyLabel: string;
   submitLabel: string;
   consent: { approved: boolean; label: string };
@@ -29,10 +32,14 @@ export interface OrderInquiryContent {
     timeoutMs: number;
   };
   fields: {
-    name: InquiryField & { required: true };
-    email: InquiryField & { required: true };
-    phone: InquiryField & { required: false };
     message: InquiryField & { required: true };
+  };
+  orderForm: {
+    fields: {
+      name: OrderFormContactField<"text", "name"> & { required: true };
+      email: OrderFormContactField<"email", "email"> & { required: true };
+      phone: OrderFormContactField<"tel", "tel"> & { required: false };
+    };
   };
   feedback: {
     unavailable: string;

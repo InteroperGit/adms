@@ -41,7 +41,6 @@ export const orderInquirySchema = z
     guidance: z
       .object({ title: text, items: z.array(text).min(1), callTitle: text })
       .strict(),
-    detailsTitle: text,
     advertisingTypes: z
       .object({
         label: text,
@@ -49,10 +48,6 @@ export const orderInquirySchema = z
         options: z.array(z.object({ id: text, label: text }).strict()).min(1),
       })
       .strict(),
-    files: z.object({ label: text, hint: text }).strict(),
-    contactTitle: text,
-    submitHint: text,
-    requiredNote: text,
     privacyLabel: text,
     submitLabel: text,
     consent: z
@@ -70,22 +65,36 @@ export const orderInquirySchema = z
       .strict(),
     fields: z
       .object({
-        name: field.extend({
-          required: z.literal(true),
-          maxLength: z.number().int().min(1).max(120),
-        }),
-        email: field.extend({
-          required: z.literal(true),
-          maxLength: z.number().int().min(1).max(254),
-        }),
-        phone: field.extend({
-          required: z.literal(false),
-          maxLength: z.number().int().min(1).max(40),
-        }),
         message: field.extend({
           required: z.literal(true),
           maxLength: z.number().int().min(1).max(5000),
         }),
+      })
+      .strict(),
+    orderForm: z
+      .object({
+        fields: z
+          .object({
+            name: field.extend({
+              type: z.literal("text"),
+              autocomplete: z.literal("name"),
+              required: z.literal(true),
+              maxLength: z.number().int().min(1).max(120),
+            }),
+            email: field.extend({
+              type: z.literal("email"),
+              autocomplete: z.literal("email"),
+              required: z.literal(true),
+              maxLength: z.number().int().min(1).max(254),
+            }),
+            phone: field.extend({
+              type: z.literal("tel"),
+              autocomplete: z.literal("tel"),
+              required: z.literal(false),
+              maxLength: z.number().int().min(1).max(40),
+            }),
+          })
+          .strict(),
       })
       .strict(),
     feedback: z
