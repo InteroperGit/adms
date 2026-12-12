@@ -42,10 +42,10 @@ const Icon = icons[block.variant];
 <style>
   /* Distinguish editorial notes while retaining theme text contrast. */
   .callout {
-    border-inline-start: 3px solid var(--callout-color);
+    border-inline-start: 3px solid var(--callout-border-color);
     background: color-mix(
       in srgb,
-      var(--callout-color) 10%,
+      var(--callout-border-color) 10%,
       var(--color-base-100)
     );
     padding: 1rem 1.5rem;
@@ -54,23 +54,42 @@ const Icon = icons[block.variant];
 
   /* Assign a distinct theme-aware accent to each editorial purpose. */
   .callout--important {
-    --callout-color: var(--color-primary);
-    background: var(--site-promo-light);
+    --callout-border-color: var(--color-primary);
+    background: color-mix(
+      in srgb,
+      var(--callout-border-color) 10%,
+      var(--color-base-100)
+    );
   }
 
   /* Use the information palette for practical advice. */
   .callout--tip {
-    --callout-color: var(--color-info);
+    --callout-border-color: var(--color-info);
+    background: color-mix(
+      in srgb,
+      var(--callout-border-color) 10%,
+      var(--color-base-100)
+    );
   }
 
   /* Use the warning palette for cautions. */
   .callout--warning {
-    --callout-color: var(--color-warning);
+    --callout-border-color: var(--color-warning);
+    background: color-mix(
+      in srgb,
+      var(--callout-border-color) 10%,
+      var(--color-base-100)
+    );
   }
 
   /* Use the success palette for the concluding thought. */
   .callout--takeaway {
-    --callout-color: var(--color-success);
+    --callout-border-color: var(--color-success);
+    background: color-mix(
+      in srgb,
+      var(--callout-border-color) 10%,
+      var(--color-base-100)
+    );
   }
 
   /* Align each decorative icon with its readable text label. */

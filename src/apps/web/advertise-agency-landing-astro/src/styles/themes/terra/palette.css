@@ -27,6 +27,9 @@
   --site-brand: #b33a08;
   --site-primary: #b33a08;
   --site-primary-content: #ffffff;
+  --site-info: #087e8b;
+  --site-warning: #9a6700;
+  --site-success: #287a3d;
   --site-secondary: #526170;
   --site-secondary-content: #ffffff;
   --site-display-accent: var(--terra-display-accent);

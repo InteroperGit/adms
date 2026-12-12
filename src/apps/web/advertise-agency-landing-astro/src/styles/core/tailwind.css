@@ -8,6 +8,9 @@
 @theme static inline {
   --color-primary: var(--site-primary);
   --color-primary-content: var(--site-primary-content);
+  --color-info: var(--site-info);
+  --color-warning: var(--site-warning);
+  --color-success: var(--site-success);
   --color-secondary: var(--site-secondary);
   --color-secondary-content: var(--site-secondary-content);
   --color-accent: var(--site-accent);
