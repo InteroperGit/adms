@@ -1,20 +1,12 @@
----
-import type { OrderInquiryContent } from "@/types/orderInquiry";
-import { site } from "@/content/site";
+﻿---
 import Link from "@/components/ui/Link.astro";
 
 interface Props {
-  content: OrderInquiryContent;
   idPrefix?: string;
 }
 
-const { content, idPrefix = "inquiry" } = Astro.props;
+const { idPrefix = "inquiry" } = Astro.props;
 const consentId = `${idPrefix}-consent`;
-const privacy = site.legal.find((item) => item.href === "/privacy-policy");
-const phrase = content.consent.label.match(/политикой конфиденциальности/iu);
-const [before, after] = phrase
-  ? content.consent.label.split(phrase[0])
-  : [content.consent.label, ""];
 ---
 
 <div class="inquiry-consent">
@@ -30,26 +22,23 @@ const [before, after] = phrase
       aria-describedby={`${consentId}-error`}
     />
     <span>
-      {before}
-      {phrase && (
-        <Link
-          class="inquiry-link"
-          href={privacy?.href ?? "/privacy-policy"}
-        >
-          {phrase[0]}
-        </Link>
-      )}
-      {after} <span aria-hidden="true">*</span>
+      Я соглашаюсь с{" "}
+      <Link
+        class="inquiry-link"
+        href="/privacy-policy"
+      >
+        политикой конфиденциальности
+      </Link>{" "}
+      и{" "}
+      <Link
+        class="inquiry-link"
+        href="/terms-of-use"
+      >
+        обработкой персональных данных
+      </Link>{" "}
+      <span aria-hidden="true">*</span>
     </span>
   </label>
-  {!phrase && (
-    <Link
-      class="inquiry-link"
-      href={privacy?.href ?? "/privacy-policy"}
-    >
-      {content.privacyLabel}
-    </Link>
-  )}
   <p
     id={`${consentId}-error`}
     class="inquiry-error"
@@ -58,11 +47,10 @@ const [before, after] = phrase
 </div>
 
 <style>
-  /* Separate the required agreement from field entry and submission. */
+  /* Keep space between the shared separator and required agreement. */
   .inquiry-consent {
     grid-column: 1 / -1;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--color-base-300);
   }
 
   /* Keep the checkbox and wrapping agreement text in one generous target. */

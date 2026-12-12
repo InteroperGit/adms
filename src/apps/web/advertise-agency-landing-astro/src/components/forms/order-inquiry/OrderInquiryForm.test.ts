@@ -13,9 +13,9 @@ it("groups both subsections and protected controls in the disabled fieldset", as
   expect(headings).toHaveLength(2);
   expect(headings[0]).toHaveTextContent(orderInquiry.detailsTitle);
   expect(headings[1]).toHaveTextContent(orderInquiry.contactTitle);
-  expect(fieldset.querySelectorAll("[name]")).toHaveLength(5);
+  expect(fieldset.querySelectorAll("[name]")).toHaveLength(4);
   expect(fieldset.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
-  expect(fieldset.querySelector('[name="consent"]')).toBeRequired();
+  expect(body.querySelector('[name="consent"]')).toBeRequired();
 });
 
 it("keeps delivery disabled and provides live and no-JS feedback", async () => {

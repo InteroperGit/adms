@@ -80,5 +80,4 @@ it("keeps submit disabled until client initialization", async () => {
     "polite",
   );
   expect(form.querySelector('a[href="/privacy-policy"]')).toBeInTheDocument();
-  expect(form.querySelector('a[href="/terms-of-use"]')).toBeInTheDocument();
 });

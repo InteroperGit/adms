@@ -2,12 +2,10 @@
 // A single service request form with common contacts and lettering details.
 // Reuse the configured receipt-based delivery handler; no fake success state.
 import { orderInquiry } from "@/content/common/orderInquiry";
-import Button from "@/components/ui/Button.astro";
-import LedLettersConsent from "@/components/forms/led-letters/LedLettersConsent.astro";
 import { fields } from "@/components/forms/led-letters/ledLettersConfig";
 import LedLettersDetails from "@/components/forms/led-letters/LedLettersDetails.astro";
 import LedLettersField from "@/components/forms/led-letters/LedLettersField.astro";
-import InquirySubmissionStatus from "@/components/forms/shared/InquirySubmissionStatus.astro";
+import OrderForm from "@/components/forms/order-form/OrderForm.astro";
 
 const smartCaptchaSiteKey =
   import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
@@ -40,15 +38,15 @@ const messageField = {
 // Keep the first interaction short while preserving the full inquiry payload.
 ---
 
-{/* Keep the lettering service explicit even on a different project page. */}
-<form
-  method="post"
-  data-led-letters
-  data-enabled={String(orderFormSubmissionEnabled)}
-  data-endpoint={orderFormSubmission.endpoint}
-  data-timeout={orderFormSubmission.timeoutMs}
-  data-feedback={JSON.stringify(feedback)}
-  aria-describedby={statusId}
+<OrderForm
+  selector="data-led-letters"
+  enabled={orderFormSubmissionEnabled}
+  endpoint={orderFormSubmission.endpoint}
+  timeout={orderFormSubmission.timeoutMs}
+  feedback={feedback}
+  statusId={statusId}
+  describedBy={statusId}
+  idPrefix={prefix}
 >
   {/* Service and case context are submitted with the customer's fields. */}
   {serviceId !== undefined && (
@@ -84,9 +82,6 @@ const messageField = {
       />
     </div>
     <LedLettersDetails prefix={prefix} />
-
-    {/* Consent stays explicit and is never checked automatically. */}
-    <LedLettersConsent prefix={prefix} />
   </fieldset>
   {/* Explain third-party processing before loading the challenge. */}
   {smartCaptchaSiteKey && (
@@ -104,25 +99,7 @@ const messageField = {
       </p>
     </div>
   )}
-  {/* Initialization enables delivery only when a real endpoint is set. */}
-  <div class="submit-block">
-    <Button
-      type="submit"
-      variant="cta"
-      disabled
-    >
-      Отправить заявку
-    </Button>
-    <InquirySubmissionStatus
-      id={statusId}
-      message={feedback.unavailable}
-      available={orderFormSubmissionEnabled}
-    />
-  </div>
-  <noscript>
-    Для отправки включите JavaScript или свяжитесь с агентством.
-  </noscript>
-</form>
+</OrderForm>
 
 <script>
   import { initializeInquiry } from "@/components/forms/shared/orderInquiry";
@@ -147,24 +124,6 @@ const messageField = {
   /* Reserve stable space for the challenge and its data-use notice. */
   .letter-captcha {
     min-height: 100px;
-  }
-
-  /* A themed panel clearly identifies the writable request area. */
-  form {
-    display: grid;
-    min-width: 0;
-    gap: 1rem;
-    padding: clamp(1rem, 3vw, 2rem);
-    border: 1px solid var(--site-control-border);
-    border-radius: var(--radius-field);
-    background: var(--site-card-surface);
-  }
-
-  /* Align submission and feedback with the start of the form. */
-  .submit-block {
-    display: grid;
-    justify-items: start;
-    gap: 1rem;
   }
 
   /* Keep the compact first step distinct from optional parameters. */
@@ -205,7 +164,7 @@ const messageField = {
   }
 
   /* Labels and associated errors stay close to each control. */
-  form :global(.letter-field) {
+  .letter-fields :global(.letter-field) {
     display: grid;
     gap: 0.5rem;
     min-width: 0;
@@ -213,20 +172,20 @@ const messageField = {
   }
 
   /* Give input labels the site's factual emphasis. */
-  form :global(.letter-field label) {
+  .letter-fields :global(.letter-field label) {
     font-weight: 600;
   }
 
   /* Use the error color to make required markers easy to scan. */
-  form :global(.required-marker) {
+  .letter-fields :global(.required-marker) {
     margin-inline-start: 0.2em;
     color: var(--site-error);
   }
 
   /* Shared themed inputs retain a comfortable keyboard and touch target. */
-  form :global(.letter-field input),
-  form :global(.letter-field select),
-  form :global(.letter-field textarea) {
+  .letter-fields :global(.letter-field input),
+  .letter-fields :global(.letter-field select),
+  .letter-fields :global(.letter-field textarea) {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -239,111 +198,38 @@ const messageField = {
   }
 
   /* Text can grow vertically without widening the page. */
-  form :global(textarea) {
+  .letter-fields :global(textarea) {
     resize: vertical;
   }
 
   /* Explicit errors complement color with readable text. */
-  form :global(.field-error) {
+  .letter-fields :global(.field-error) {
     color: var(--site-error);
     font-weight: 600;
   }
 
   /* Keyboard focus remains visible on all form controls. */
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
+  .letter-fields input:focus-visible,
+  .letter-fields select:focus-visible,
+  .letter-fields textarea:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
   }
 
   /* Use the theme focus ring for editable lettering fields. */
-  form :global(.letter-field input:focus-visible),
-  form :global(.letter-field select:focus-visible),
-  form :global(.letter-field textarea:focus-visible) {
+  .letter-fields :global(.letter-field input:focus-visible),
+  .letter-fields :global(.letter-field select:focus-visible),
+  .letter-fields :global(.letter-field textarea:focus-visible) {
     outline: var(--site-focus-ring);
-  }
-
-  /* Consent wraps alongside a stable checkbox target. */
-  .letter-consent {
-    display: flex;
-    align-items: start;
-    gap: 0.75rem;
-    line-height: 1.5;
-  }
-
-  /* Keep consent links beside the agreement on wider screens. */
-  .consent-row {
-    display: grid;
-    gap: 0.25rem;
-  }
-
-  /* Preserve the checkbox size when its label wraps. */
-  .letter-consent input {
-    flex-shrink: 0;
-    width: 1.5rem;
-    height: 1.5rem;
-    accent-color: var(--color-primary);
-  }
-
-  /* Legal links wrap rather than stretching narrow screens. */
-  .legal-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 0.25rem;
-  }
-
-  /* Distinguish legal destinations without relying on their color. */
-  .legal-links :global(a) {
-    font-weight: 600;
-  }
-
-  /* A long action label stays legible at mobile widths. */
-  .submit-block :global(button) {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    min-height: 44px;
-    padding-block: 0.75rem;
-    white-space: normal;
-  }
-
-  /* Unavailable sending stays readable without suggesting an active action. */
-  .submit-block :global(button:disabled) {
-    background: var(--color-base-200);
-    color: var(--site-muted);
-    border-color: var(--site-control-border);
-    opacity: 1;
   }
 
   /* Use paired controls only when the tablet reading width is available. */
   @media (--viewport-tablet-up) {
-    /* Keep the agreement and its legal links on one readable line. */
-    .consent-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-    }
-
-    /* Remove the mobile-only separation when the row has room. */
-    .legal-links {
-      margin-top: 0;
-    }
-
     /* Pair the short primary and optional controls at wider widths. */
     .primary-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .submit-block :global(button) {
-      width: fit-content;
-    }
-
     /* Message and consent need the full reading area. */
-    form :global(.full-width) {
-      grid-column: 1 / -1;
-    }
   }
 </style>
