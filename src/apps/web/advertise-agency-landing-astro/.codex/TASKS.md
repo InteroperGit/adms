@@ -11,6 +11,10 @@ verification.
 
 ## Deferred tasks
 
+- [408. Требовать email или телефон в форме заявки](../docs/codex/tasks/backlog/408-inquiry-contact-method.md).
+  Backlog. Нужно согласовать групповую клиентскую и серверную проверку
+  контактных полей.
+
 ## Recent completed work
 
 - [404. Разместить форму световых букв в двух колонках](../docs/codex/tasks/fixed/2026/12/12/404-led-letters-form-layout.md).

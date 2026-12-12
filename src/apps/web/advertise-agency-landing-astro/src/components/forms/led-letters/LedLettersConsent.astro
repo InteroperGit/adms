@@ -1,0 +1,36 @@
+---
+// Render the required personal-data agreement for the lettering form.
+import Link from "@/components/ui/Link.astro";
+
+interface Props {
+  prefix: string;
+}
+const { prefix } = Astro.props;
+---
+
+<div class="full-width consent-block">
+  <div class="consent-row">
+    <label
+      class="letter-consent"
+      for={`${prefix}-consent`}
+    >
+      <input
+        id={`${prefix}-consent`}
+        name="consent"
+        type="checkbox"
+        required
+        aria-describedby={`${prefix}-consent-error`}
+      />
+      <span>Согласен на обработку персональных данных *</span>
+    </label>
+    <p class="legal-links">
+      <Link href="/privacy-policy">Политика конфиденциальности</Link>
+      <Link href="/terms-of-use">Согласие на обработку</Link>
+    </p>
+  </div>
+  <p
+    id={`${prefix}-consent-error`}
+    class="field-error"
+    hidden
+  />
+</div>

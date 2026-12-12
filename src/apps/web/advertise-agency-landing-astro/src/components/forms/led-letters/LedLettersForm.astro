@@ -2,12 +2,12 @@
 // A single service request form with common contacts and lettering details.
 // Reuse the configured receipt-based delivery handler; no fake success state.
 import { orderInquiry } from "@/content/common/orderInquiry";
-import Link from "@/components/ui/Link.astro";
 import Button from "@/components/ui/Button.astro";
-import LedLettersChoice from "@/components/forms/led-letters/LedLettersChoice.astro";
+import LedLettersConsent from "@/components/forms/led-letters/LedLettersConsent.astro";
+import { fields } from "@/components/forms/led-letters/ledLettersConfig";
+import LedLettersDetails from "@/components/forms/led-letters/LedLettersDetails.astro";
 import LedLettersField from "@/components/forms/led-letters/LedLettersField.astro";
-
-import LedLettersGroup from "@/components/forms/led-letters/LedLettersGroup.astro";
+import InquirySubmissionStatus from "@/components/forms/shared/InquirySubmissionStatus.astro";
 
 const smartCaptchaSiteKey =
   import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
@@ -28,142 +28,6 @@ const {
 const prefix = idPrefix;
 const { orderFormSubmission, feedback } = orderInquiry;
 const orderFormSubmissionEnabled = orderFormSubmission.enabled && enabled;
-const fields = [
-  {
-    name: "name",
-    label: "Ваше имя",
-    type: "text",
-    required: true,
-    autocomplete: "name",
-    limit: 120,
-  },
-  {
-    name: "phone",
-    label: "Телефон",
-    type: "tel",
-    required: true,
-    autocomplete: "tel",
-    limit: 40,
-  },
-  {
-    name: "email",
-    label: "Email",
-    type: "email",
-    required: false,
-    autocomplete: "email",
-    limit: 254,
-  },
-  {
-    name: "company",
-    label: "Компания",
-    type: "text",
-    required: false,
-    autocomplete: "organization",
-    limit: 120,
-  },
-  {
-    name: "signText",
-    label: "Текст вывески",
-    type: "text",
-    required: false,
-    autocomplete: "off",
-    limit: 300,
-  },
-  {
-    name: "widthCm",
-    label: "Общая ширина, см",
-    type: "number",
-    required: false,
-    autocomplete: "off",
-    limit: undefined,
-  },
-  {
-    name: "letterHeightCm",
-    label: "Высота букв, см",
-    type: "number",
-    required: false,
-    autocomplete: "off",
-    limit: undefined,
-  },
-  {
-    name: "address",
-    label: "Адрес установки",
-    type: "text",
-    required: false,
-    autocomplete: "street-address",
-    limit: 300,
-  },
-  {
-    name: "facade",
-    label: "Материал и цвет фасада",
-    type: "text",
-    required: false,
-    autocomplete: "off",
-    limit: 300,
-  },
-  {
-    name: "deadline",
-    label: "Желаемый срок",
-    type: "date",
-    required: false,
-    autocomplete: "off",
-    limit: undefined,
-  },
-  {
-    name: "budget",
-    label: "Ориентир по бюджету, ₽",
-    type: "number",
-    required: false,
-    autocomplete: "off",
-    limit: undefined,
-  },
-  {
-    name: "fileLink",
-    label: "Ссылка на логотип или фото фасада",
-    type: "url",
-    required: false,
-    autocomplete: "url",
-    limit: 2000,
-  },
-] as const;
-const choices = [
-  {
-    name: "lighting",
-    label: "Подсветка",
-    options: [
-      ["advice", "Нужна помощь с выбором"],
-      ["front", "Лицевая подсветка"],
-      ["halo", "Контражур"],
-      ["combined", "Комбинированная"],
-    ],
-  },
-  {
-    name: "installation",
-    label: "Нужен ли монтаж?",
-    options: [
-      ["advice", "Нужно обсудить"],
-      ["yes", "Да"],
-      ["no", "Нет"],
-    ],
-  },
-  {
-    name: "power",
-    label: "Питание рядом с вывеской",
-    options: [
-      ["unknown", "Нужно проверить на замере"],
-      ["available", "Есть"],
-      ["needed", "Нужно подвести"],
-    ],
-  },
-  {
-    name: "contactMethod",
-    label: "Как с вами связаться?",
-    options: [
-      ["phone", "По телефону"],
-      ["email", "По email"],
-    ],
-  },
-] as const;
 const statusId = `${prefix}-status`;
 const messageField = {
   name: "message",
@@ -174,20 +38,6 @@ const messageField = {
   limit: 5000,
 } as const;
 // Keep the first interaction short while preserving the full inquiry payload.
-const groups = [
-  {
-    title: "Вывеска",
-    names: ["signText", "widthCm", "letterHeightCm", "lighting", "fileLink"],
-  },
-  {
-    title: "Монтаж и сроки",
-    names: ["address", "facade", "installation", "power", "deadline", "budget"],
-  },
-  {
-    title: "Дополнительные контакты",
-    names: ["contactMethod", "email", "company"],
-  },
-];
 ---
 
 {/* Keep the lettering service explicit even on a different project page. */}
@@ -233,73 +83,10 @@ const groups = [
         message
       />
     </div>
-    <details class="optional-details">
-      <summary>Указать параметры вывески (необязательно)</summary>
-      <div class="details-groups">
-        {groups.map((group) => (
-          <LedLettersGroup title={group.title}>
-            {group.names.map((name) => {
-              const fullWidth = [
-                "signText",
-                "lighting",
-                "fileLink",
-                "address",
-                "facade",
-                "company",
-              ].includes(name);
-              const choice = choices.find((field) => field.name === name);
-              if (choice) {
-                return (
-                  <LedLettersChoice
-                    prefix={prefix}
-                    field={choice}
-                    fullWidth={fullWidth}
-                  />
-                );
-              }
-              const field = fields.find((field) => field.name === name);
-              return (
-                field && (
-                  <LedLettersField
-                    prefix={prefix}
-                    field={field}
-                    fullWidth={fullWidth}
-                    emailRequirement={name === "email"}
-                  />
-                )
-              );
-            })}
-          </LedLettersGroup>
-        ))}
-      </div>
-    </details>
+    <LedLettersDetails prefix={prefix} />
+
     {/* Consent stays explicit and is never checked automatically. */}
-    <div class="full-width consent-block">
-      <div class="consent-row">
-        <label
-          class="letter-consent"
-          for={`${prefix}-consent`}
-        >
-          <input
-            id={`${prefix}-consent`}
-            name="consent"
-            type="checkbox"
-            required
-            aria-describedby={`${prefix}-consent-error`}
-          />
-          <span>Согласен на обработку персональных данных *</span>
-        </label>
-        <p class="legal-links">
-          <Link href="/privacy-policy">Политика конфиденциальности</Link>
-          <Link href="/terms-of-use">Согласие на обработку</Link>
-        </p>
-      </div>
-      <p
-        id={`${prefix}-consent-error`}
-        class="field-error"
-        hidden
-      />
-    </div>
+    <LedLettersConsent prefix={prefix} />
   </fieldset>
   {/* Explain third-party processing before loading the challenge. */}
   {smartCaptchaSiteKey && (
@@ -326,22 +113,12 @@ const groups = [
     >
       Отправить заявку
     </Button>
-    <p
+    <InquirySubmissionStatus
       id={statusId}
-      class="form-status"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      {orderFormSubmissionEnabled ? "" : feedback.unavailable}
-    </p>
+      message={feedback.unavailable}
+      available={orderFormSubmissionEnabled}
+    />
   </div>
-  <Link
-    class="letter-contact-link"
-    href="/#contacts"
-  >
-    Связаться с агентством
-  </Link>
   <noscript>
     Для отправки включите JavaScript или свяжитесь с агентством.
   </noscript>
@@ -380,22 +157,14 @@ const groups = [
     padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid var(--site-control-border);
     border-radius: var(--radius-field);
-    background: var(--color-base-200);
+    background: var(--site-card-surface);
   }
 
   /* Align submission and feedback with the start of the form. */
   .submit-block {
     display: grid;
     justify-items: start;
-    gap: 0.25rem;
-  }
-
-  /* Keep feedback directly below the action. */
-  .form-status {
-    margin: 0;
-    color: var(--color-primary);
-    font-weight: 600;
-    text-align: start;
+    gap: 1rem;
   }
 
   /* Keep the compact first step distinct from optional parameters. */

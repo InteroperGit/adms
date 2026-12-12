@@ -1,0 +1,148 @@
+---
+// Render optional lettering parameters behind an accessible disclosure.
+import LedLettersChoice from "@/components/forms/led-letters/LedLettersChoice.astro";
+import LedLettersField from "@/components/forms/led-letters/LedLettersField.astro";
+import LedLettersGroup from "@/components/forms/led-letters/LedLettersGroup.astro";
+import {
+  choices,
+  fields,
+  groups,
+} from "@/components/forms/led-letters/ledLettersConfig";
+
+interface Props {
+  prefix: string;
+}
+
+const { prefix } = Astro.props;
+---
+
+<details class="optional-details">
+  <summary>
+    &#x423;&#x43A;&#x430;&#x437;&#x430;&#x442;&#x44C;
+    &#x43F;&#x430;&#x440;&#x430;&#x43C;&#x435;&#x442;&#x440;&#x44B;
+    &#x432;&#x44B;&#x432;&#x435;&#x441;&#x43A;&#x438;
+    (&#x43D;&#x435;&#x43E;&#x431;&#x44F;&#x437;&#x430;&#x442;&#x435;&#x43B;&#x44C;&#x43D;&#x43E;)
+  </summary>
+  <div class="details-groups">
+    {groups.map((group) => (
+      <LedLettersGroup title={group.title}>
+        {group.names.map((name) => {
+          const choice = choices.find((item) => item.name === name);
+          if (choice) {
+            return (
+              <LedLettersChoice
+                prefix={prefix}
+                field={choice}
+                fullWidth={name === "lighting"}
+              />
+            );
+          }
+          const field = fields.find((item) => item.name === name);
+          return (
+            field && (
+              <LedLettersField
+                prefix={prefix}
+                field={field}
+                fullWidth={[
+                  "signText",
+                  "lighting",
+                  "fileLink",
+                  "address",
+                  "facade",
+                  "company",
+                ].includes(name)}
+                emailRequirement={name === "email"}
+              />
+            )
+          );
+        })}
+      </LedLettersGroup>
+    ))}
+  </div>
+</details>
+
+<style>
+  /* Make the optional information read as a distinct interactive block. */
+  .optional-details summary {
+    position: relative;
+    display: block;
+    min-height: 44px;
+    padding: 0.875rem 3rem 0.875rem 1rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-field);
+    background: color-mix(
+      in srgb,
+      var(--site-promo-light) 70%,
+      var(--color-base-100)
+    );
+    color: var(--color-primary);
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.4;
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .optional-details summary:hover {
+    background: color-mix(
+      in srgb,
+      var(--site-promo-light) 88%,
+      var(--color-base-100)
+    );
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+
+  .optional-details summary:focus-visible {
+    outline: var(--site-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .optional-details summary::marker {
+    content: "";
+  }
+
+  /* Keep the disclosure direction visible when the native marker is reset. */
+  .optional-details summary::after {
+    position: absolute;
+    inset-inline-end: 1rem;
+    top: 50%;
+    color: var(--color-primary);
+    content: "↓";
+    font-size: 1.25rem;
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+
+  .optional-details[open] summary::after {
+    content: "↑";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .optional-details summary {
+      transition: none;
+    }
+  }
+
+  :global(:root[data-theme="dark"]) .optional-details summary {
+    background: color-mix(
+      in srgb,
+      var(--site-promo-light) 55%,
+      var(--color-base-200)
+    );
+  }
+
+  :global(:root[data-theme="dark"]) .optional-details summary:hover {
+    background: color-mix(
+      in srgb,
+      var(--site-promo-light) 72%,
+      var(--color-base-200)
+    );
+  }
+
+  /* Keep the first optional field comfortably below the disclosure label. */
+  .details-groups {
+    padding-top: 1.25rem;
+  }
+</style>

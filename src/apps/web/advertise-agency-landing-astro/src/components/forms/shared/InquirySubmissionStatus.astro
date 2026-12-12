@@ -1,0 +1,40 @@
+---
+interface Props {
+  id: string;
+  message: string;
+  available: boolean;
+}
+
+const { id, message, available } = Astro.props;
+---
+
+<p
+  id={id}
+  class="inquiry-status"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+>
+  {available ? "" : message}
+</p>
+
+<style>
+  /* Disabled sending remains legible and visibly unavailable. */
+  .inquiry-status {
+    min-height: 1.6em;
+    padding: 1rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-field);
+    background: var(--color-base-100);
+    color: var(--site-muted);
+  }
+
+  /* Empty live feedback reserves no visible panel. */
+  .inquiry-status:empty {
+    position: absolute;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+</style>

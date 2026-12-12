@@ -108,7 +108,6 @@ test.describe("without JavaScript", () => {
     await expect(details.locator('[name="signText"]')).toBeHidden();
     await details.locator("summary").click();
     await expect(details.locator('[name="signText"]')).toBeVisible();
-    await expect(letteringForm.locator('a[href="/#contacts"]')).toBeVisible();
     expect(inquiryRequests).toHaveLength(0);
   });
 

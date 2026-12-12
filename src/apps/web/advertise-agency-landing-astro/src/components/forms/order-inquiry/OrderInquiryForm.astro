@@ -5,6 +5,7 @@ import InquiryCaptcha from "./fields/InquiryCaptcha.astro";
 import InquiryConsent from "./fields/InquiryConsent.astro";
 import InquiryContactFields from "./fields/InquiryContactFields.astro";
 import InquiryDetailsFields from "./fields/InquiryDetailsFields.astro";
+import InquirySubmissionStatus from "@/components/forms/shared/InquirySubmissionStatus.astro";
 
 interface Props {
   content: OrderInquiryContent;
@@ -75,17 +76,11 @@ const smartCaptchaSiteKey =
         {content.submitHint}
       </p>
     </div>
-    <p
+    <InquirySubmissionStatus
       id={id("status")}
-      class="inquiry-status"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      {enabled && content.orderFormSubmission.enabled
-        ? ""
-        : content.feedback.unavailable}
-    </p>
+      message={content.feedback.unavailable}
+      available={enabled && content.orderFormSubmission.enabled}
+    />
     <noscript>
       <p class="inquiry-note">{content.feedback.noJavaScript}</p>
     </noscript>
@@ -206,25 +201,6 @@ const smartCaptchaSiteKey =
     border-color: var(--site-control-border);
     opacity: 1;
     box-shadow: none;
-  }
-
-  /* Delivery feedback remains a distinct part of the form footer. */
-  .inquiry-status {
-    min-height: 1.6em;
-    padding: 1rem;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-field);
-    background: var(--color-base-100);
-    color: var(--site-muted);
-  }
-
-  /* Empty live feedback reserves no visible panel. */
-  .inquiry-status:empty {
-    position: absolute;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
   }
 
   /* Keep more room for fields on mobile. */
