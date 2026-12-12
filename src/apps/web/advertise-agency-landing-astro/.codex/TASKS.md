@@ -11,6 +11,9 @@ verification.
 
 ## Deferred tasks
 
+- [411. Поменять порядок секций в InquiryForm](../docs/codex/tasks/backlog/411-order-inquiry-sections-order.md).
+  Backlog. Сначала показывать контактные поля, затем детали заявки; обновить
+  нумерацию и компонентные тесты.
 - [409. Объединить обработчик форм и SmartCaptcha в OrderForm](../docs/codex/tasks/backlog/409-unify-order-form-handler-and-captcha.md).
   Backlog. Перенести общий обработчик и CAPTCHA в `forms/order-form/`.
 - [408. Требовать email или телефон в форме заявки](../docs/codex/tasks/backlog/408-inquiry-contact-method.md).

@@ -12,8 +12,10 @@ it("groups both subsections and protected controls in the disabled fieldset", as
 
   expect(fieldset).toBeDisabled();
   expect(headings).toHaveLength(2);
-  expect(headings[0]).toHaveTextContent(orderInquiry.detailsTitle);
-  expect(headings[1]).toHaveTextContent(orderInquiry.contactTitle);
+  expect(headings[0]).toHaveTextContent(orderInquiry.contactTitle);
+  expect(headings[1]).toHaveTextContent(orderInquiry.detailsTitle);
+  expect(headings[0].querySelector("span")).toHaveTextContent("1");
+  expect(headings[1].querySelector("span")).toHaveTextContent("2");
   expect(fieldset.querySelectorAll("[name]")).toHaveLength(4);
   expect(fieldset.querySelector("[data-smartcaptcha]")).toBeNull();
   expect(form.querySelector("[data-smartcaptcha]")).toBeInTheDocument();

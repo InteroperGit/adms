@@ -35,16 +35,16 @@ const id = (name: string) => `${idPrefix}-${name}`;
       class="inquiry-fields"
       disabled
     >
+      <InquiryContactFields
+        title={content.contactTitle}
+        fields={content.fields}
+        idPrefix={idPrefix}
+      />
       <InquiryDetailsFields
         title={content.detailsTitle}
         advertisingTypes={content.advertisingTypes}
         message={content.fields.message}
         files={content.files}
-        idPrefix={idPrefix}
-      />
-      <InquiryContactFields
-        title={content.contactTitle}
-        fields={content.fields}
         idPrefix={idPrefix}
       />
     </fieldset>

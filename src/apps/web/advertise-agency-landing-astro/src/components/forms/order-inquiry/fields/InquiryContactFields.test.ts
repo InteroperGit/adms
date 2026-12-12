@@ -8,6 +8,7 @@ it("renders contact controls in order with their input attributes", async () => 
   const { contactTitle: title, fields } = orderInquiry;
   const body = await render(Component, { title, fields });
   expect(body.querySelector("h3")).toHaveAccessibleName(title);
+  expect(body.querySelector("h3 span")).toHaveTextContent("1");
 
   const inputs = [...body.querySelectorAll("input")];
   expect(
