@@ -29,6 +29,8 @@ it("renders caller attributes, slot, and shared submission controls", async () =
     form.querySelector("fieldset input[name=context]"),
   ).toBeInTheDocument();
   expect(form.querySelectorAll("hr")).toHaveLength(1);
+  expect(form.querySelectorAll("[data-smartcaptcha]")).toHaveLength(1);
+  expect(form.querySelectorAll("[data-smartcaptcha]")).toHaveLength(1);
   expect(form.querySelector("input[name=consent]")).not.toBeChecked();
   expect(form.querySelector("a[href='/privacy-policy']")).toBeInTheDocument();
   expect(form.querySelector("a[href='/terms-of-use']")).toBeInTheDocument();

@@ -58,11 +58,14 @@ it("uses the default service with accessible field groups", async () => {
     ["contactMethod", "email", "company"],
   ]);
   expect(details.querySelector('[name="contactMethod"]')).toHaveValue("phone");
-  expect(form.querySelector('[aria-label="Проверка защиты формы"]')).toBeNull();
+  expect(
+    form.querySelector('[aria-label="Проверка защиты формы"]'),
+  ).toHaveAttribute("hidden");
   expect(form.querySelector('input[name="name"]')).toBeRequired();
   expect(form.querySelector('input[name="phone"]')).toBeRequired();
   expect(form.querySelector('input[name="consent"]')).toBeRequired();
-  expect(form.querySelector("[data-smartcaptcha]")).toBeNull();
+  expect(form.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
+  expect(form.querySelector("[data-smartcaptcha]")).toHaveAttribute("hidden");
   expect(form.querySelector('input[name="email"]')).not.toBeRequired();
   expect(form.textContent).toContain("необязательно");
   expect(form.querySelectorAll(".required-marker")).toHaveLength(2);

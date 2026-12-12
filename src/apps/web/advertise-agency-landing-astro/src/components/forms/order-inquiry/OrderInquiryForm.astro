@@ -1,6 +1,5 @@
 ---
 import type { OrderInquiryContent } from "@/types/orderInquiry";
-import InquiryCaptcha from "./fields/InquiryCaptcha.astro";
 import InquiryContactFields from "./fields/InquiryContactFields.astro";
 import InquiryDetailsFields from "./fields/InquiryDetailsFields.astro";
 import OrderForm from "@/components/forms/order-form/OrderForm.astro";
@@ -13,8 +12,6 @@ interface Props {
 
 const { content, enabled = true, idPrefix = "inquiry" } = Astro.props;
 const id = (name: string) => `${idPrefix}-${name}`;
-const smartCaptchaSiteKey =
-  import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
 ---
 
 <div class="inquiry">
@@ -50,19 +47,9 @@ const smartCaptchaSiteKey =
         fields={content.fields}
         idPrefix={idPrefix}
       />
-      <InquiryCaptcha siteKey={smartCaptchaSiteKey} />
     </fieldset>
   </OrderForm>
 </div>
-
-<script>
-  import { initializeInquiry } from "@/components/forms/shared/orderInquiry";
-
-  // Install the protected submit handler before controls become available.
-  document
-    .querySelectorAll<HTMLFormElement>("[data-inquiry]")
-    .forEach(initializeInquiry);
-</script>
 
 <style>
   /* Bound the writing area so long labels cannot stretch the page. */

@@ -1,0 +1,380 @@
+import type { OrderInquiryContent } from "@/types/orderInquiry";
+import {
+  initializeSmartCaptcha,
+  type SmartCaptchaControls,
+} from "./smartCaptcha";
+
+type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+const CONTROL_SELECTOR = 'input:not([type="hidden"]), textarea, select';
+const PHONE_ALLOWED_PATTERN = /^\+?[\d\s().-]+$/;
+const PHONE_DIGITS_PATTERN = /^\d{7,15}$/;
+
+const initializedForms = new WeakSet<HTMLFormElement>();
+
+export function initializeOrderForm(form: HTMLFormElement): void {
+  const alreadyInitialized = initializedForms.has(form);
+  if (alreadyInitialized) {
+    return;
+  }
+  const fields = form.querySelector<HTMLFieldSetElement>("fieldset");
+  const button = form.querySelector<HTMLButtonElement>('[type="submit"]');
+  const status = form.querySelector<HTMLElement>('[role="status"]');
+  const hasRequiredMarkup = Boolean(fields && button && status);
+  const isRequiredMarkupMissing = !hasRequiredMarkup;
+  if (isRequiredMarkupMissing) {
+    return;
+  }
+  const formFields = fields as HTMLFieldSetElement;
+  const submitButton = button as HTMLButtonElement;
+  const statusElement = status as HTMLElement;
+  initializedForms.add(form);
+  const signalController = new AbortController();
+  const { signal } = signalController;
+  // Lettering forms require email only for the selected contact channel.
+  // Keep this beside validation so every caller gets the same constraints.
+  const method = form.elements.namedItem("contactMethod");
+  const email = form.elements.namedItem("email");
+  const hasConditionalEmail =
+    method instanceof HTMLSelectElement && email instanceof HTMLInputElement;
+  if (hasConditionalEmail) {
+    const updateContact = () => {
+      email.required = method.value === "email";
+      const requirement = form.querySelector('[data-requirement="email"]');
+      const hasRequirement = Boolean(requirement);
+      if (hasRequirement) {
+        const requirementElement = requirement as HTMLElement;
+        requirementElement.textContent = email.required
+          ? " *"
+          : " (необязательно)";
+      }
+    };
+    method.addEventListener("change", updateContact, { signal });
+    // Native reset restores values after dispatching its reset event.
+    form.addEventListener("reset", () => queueMicrotask(updateContact), {
+      signal,
+    });
+    updateContact();
+  }
+  // Status receives focus after async outcomes so keyboard users hear them.
+  statusElement.tabIndex = -1;
+
+  const feedback: OrderInquiryContent["feedback"] = JSON.parse(
+    form.dataset.feedback ?? "{}",
+  );
+  const enabled = form.dataset.enabled === "true";
+  const captchaContainer = form.querySelector<HTMLElement>(
+    "[data-smartcaptcha]",
+  );
+  const captchaSiteKey = captchaContainer?.dataset.sitekey?.trim() ?? "";
+  const captchaRequired = captchaContainer !== null;
+  const controls = [...formFields.querySelectorAll<Control>(CONTROL_SELECTOR)];
+  const typeLabel = form.dataset.inquiryTypesLabel;
+  const types = [
+    ...form.querySelectorAll<HTMLInputElement>("[data-inquiry-type]"),
+  ];
+  const description = form.elements.namedItem("message");
+
+  function inquiryMessage(control: Control): string {
+    const hasInquiryContext = control === description && Boolean(typeLabel);
+    const isInquiryContextMissing = !hasInquiryContext;
+    if (isInquiryContextMissing) {
+      return control.value;
+    }
+    const labels = types
+      .filter((option) => option.checked)
+      .map((option) => option.dataset.inquiryType);
+    return labels.length
+      ? `${typeLabel}: ${labels.join(", ")}\n${control.value}`
+      : control.value;
+  }
+  let sending = false;
+  let previousPayload = "";
+  let requestId = "";
+  let captcha: SmartCaptchaControls | undefined;
+
+  form.addEventListener(
+    "reset",
+    () => {
+      form
+        .querySelectorAll<HTMLDetailsElement>("details")
+        .forEach((details) => {
+          details.open = false;
+        });
+    },
+    { signal },
+  );
+
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      signalController.abort();
+      captcha?.destroy();
+    },
+    { once: true, signal },
+  );
+
+  function focusStatus() {
+    statusElement.focus({ preventScroll: true });
+  }
+
+  function showError(control: Control): boolean {
+    const error = form.querySelector<HTMLElement>(`#${control.id}-error`);
+    const isCheckbox =
+      control instanceof HTMLInputElement && control.type === "checkbox";
+    const isMissingRequired = control.required && !control.value.trim();
+    const isMissingCheckbox =
+      isCheckbox && control.required && !control.checked;
+    const isTooLong =
+      "maxLength" in control &&
+      control.maxLength > 0 &&
+      inquiryMessage(control).length > control.maxLength;
+    const hasTypeMismatch = control.validity.typeMismatch;
+    const isInvalidNativeValue = !control.validity.valid;
+    const hasInvalidPhoneFormat = isInvalidPhoneFormat(control);
+    const hasInvalidPhoneLength = isInvalidPhoneLength(control);
+    const isMissingRequiredValue = !isCheckbox && isMissingRequired;
+    let message = "";
+    if (isMissingCheckbox) {
+      message = feedback.required;
+    } else if (isMissingRequiredValue) {
+      message = feedback.required;
+    } else if (isTooLong) {
+      message = feedback.tooLong;
+    } else if (hasTypeMismatch) {
+      message =
+        control instanceof HTMLInputElement && control.type === "email"
+          ? feedback.email
+          : control.validationMessage;
+    } else if (hasInvalidPhoneFormat) {
+      message = "Укажите корректный номер телефона.";
+    } else if (hasInvalidPhoneLength) {
+      message = "Укажите номер телефона: от 7 до 15 цифр.";
+    } else if (isInvalidNativeValue) {
+      // Numeric ranges, steps and other native constraints remain enforced.
+      message = control.validationMessage;
+    }
+    control.setAttribute("aria-invalid", String(Boolean(message)));
+    const hasErrorElement = Boolean(error);
+    if (hasErrorElement) {
+      const errorElement = error as HTMLElement;
+      errorElement.textContent = message;
+      errorElement.hidden = !message;
+    }
+    return !message;
+  }
+
+  function isInvalidPhoneFormat(control: Control): boolean {
+    return (
+      control instanceof HTMLInputElement &&
+      control.type === "tel" &&
+      Boolean(control.value.trim()) &&
+      !PHONE_ALLOWED_PATTERN.test(control.value.trim())
+    );
+  }
+
+  function isInvalidPhoneLength(control: Control): boolean {
+    return (
+      control instanceof HTMLInputElement &&
+      control.type === "tel" &&
+      Boolean(control.value.trim()) &&
+      !PHONE_DIGITS_PATTERN.test(control.value.replace(/\D/g, ""))
+    );
+  }
+
+  // Cancel native submission even when delivery is unavailable.
+  form.addEventListener(
+    "submit",
+    async (event) => {
+      event.preventDefault();
+      const isDuplicateSubmission = sending;
+      if (isDuplicateSubmission) {
+        return;
+      }
+      const isDeliveryUnavailable = !enabled;
+      if (isDeliveryUnavailable) {
+        statusElement.textContent = feedback.unavailable;
+        focusStatus();
+        return;
+      }
+      const invalidControls = controls.filter((control) => !showError(control));
+      const hasInvalidControls = invalidControls.length > 0;
+      if (hasInvalidControls) {
+        statusElement.textContent = feedback.invalid;
+        for (const control of invalidControls) {
+          const details = control.closest("details");
+          const hasDetails = Boolean(details);
+          if (hasDetails) {
+            const detailsElement = details as HTMLDetailsElement;
+            detailsElement.open = true;
+          }
+        }
+        invalidControls[0]?.focus();
+        return;
+      }
+
+      const captchaField = form.querySelector<HTMLInputElement>(
+        'input[name="captchaToken"]',
+      );
+      const isCaptchaMissing = captchaRequired && !captchaField?.value;
+      if (isCaptchaMissing) {
+        statusElement.textContent = feedback.captchaRequired;
+        captchaContainer?.focus({ preventScroll: true });
+        return;
+      }
+
+      const payload = Object.fromEntries(new FormData(form));
+      const hasInquiryDescription =
+        Boolean(typeLabel) && description instanceof HTMLTextAreaElement;
+      if (hasInquiryDescription) {
+        payload.message = inquiryMessage(description);
+      }
+      // New CAPTCHA tokens leave the retry-stable inquiry identity unchanged.
+      const identityPayload = { ...payload };
+      delete identityPayload.captchaToken;
+      const serialized = JSON.stringify(identityPayload);
+      const controller = new AbortController();
+      const timeout = window.setTimeout(
+        () => controller.abort(),
+        Number(form.dataset.timeout),
+      );
+      sending = true;
+      formFields.disabled = true;
+      submitButton.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      statusElement.textContent = feedback.sending;
+      try {
+        const isNewPayload = serialized !== previousPayload;
+        if (isNewPayload) {
+          requestId = crypto.randomUUID();
+          previousPayload = serialized;
+        }
+        const response = await fetch(form.dataset.endpoint ?? "", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, requestId }),
+          signal: controller.signal,
+          credentials: "omit",
+          redirect: "error",
+        });
+        const isRejectedResponse = !response.ok;
+        if (isRejectedResponse) {
+          throw new Error("Delivery rejected");
+        }
+        const result: unknown = await response.json();
+        const isInvalidAcceptance =
+          !result ||
+          typeof result !== "object" ||
+          !("accepted" in result) ||
+          result.accepted !== true ||
+          !("receiptId" in result) ||
+          typeof result.receiptId !== "string" ||
+          !result.receiptId.trim();
+        if (isInvalidAcceptance) {
+          throw new Error("Acceptance not confirmed");
+        }
+        form.reset();
+        previousPayload = "";
+        requestId = "";
+        statusElement.textContent = feedback.success;
+        focusStatus();
+      } catch {
+        statusElement.textContent = feedback.failure;
+        focusStatus();
+      } finally {
+        captcha?.reset();
+        window.clearTimeout(timeout);
+        sending = false;
+        formFields.disabled = false;
+        submitButton.disabled = false;
+        form.removeAttribute("aria-busy");
+      }
+    },
+    { signal },
+  );
+
+  controls.forEach((control) =>
+    control.addEventListener(
+      "input",
+      () => {
+        const shouldValidateDescription =
+          types.includes(control as HTMLInputElement) &&
+          description instanceof HTMLTextAreaElement &&
+          description.getAttribute("aria-invalid") === "true";
+        if (shouldValidateDescription) {
+          showError(description);
+        }
+        const shouldValidateControl =
+          control.getAttribute("aria-invalid") === "true";
+        if (shouldValidateControl) {
+          showError(control);
+        }
+      },
+      { signal },
+    ),
+  );
+  const shouldInitializeCaptcha = captchaRequired && enabled;
+  if (shouldInitializeCaptcha) {
+    submitButton.disabled = true;
+    const hasCaptchaConfiguration = Boolean(captchaSiteKey && captchaContainer);
+    const isCaptchaConfigurationMissing = !hasCaptchaConfiguration;
+    if (isCaptchaConfigurationMissing) {
+      statusElement.textContent = enabled
+        ? feedback.captchaUnavailable
+        : feedback.unavailable;
+    } else {
+      statusElement.textContent = feedback.captchaLoading;
+      captchaContainer.addEventListener(
+        "captcha-token",
+        () => {
+          const shouldClearCaptchaStatus =
+            statusElement.textContent === feedback.captchaExpired ||
+            statusElement.textContent === feedback.captchaUnavailable;
+          if (shouldClearCaptchaStatus) {
+            statusElement.textContent = "";
+          }
+        },
+        { signal },
+      );
+      void initializeSmartCaptcha(
+        captchaContainer,
+        captchaSiteKey,
+        () => {
+          statusElement.textContent = feedback.captchaExpired;
+        },
+        () => {
+          statusElement.textContent = feedback.captchaUnavailable;
+        },
+      )
+        .then((controls) => {
+          const wasAborted = signal.aborted;
+          if (wasAborted) {
+            controls.destroy();
+            return;
+          }
+          captcha = controls;
+          submitButton.disabled = !enabled;
+          statusElement.textContent = enabled ? "" : feedback.unavailable;
+        })
+        .catch(() => {
+          statusElement.textContent = feedback.captchaUnavailable;
+        });
+    }
+  }
+  // Enhance only after the protective submit handler is registered.
+  form.noValidate = true;
+  formFields.disabled = false;
+  const shouldDisableUnavailableForm = !enabled;
+  if (shouldDisableUnavailableForm) {
+    submitButton.disabled = true;
+  }
+  const hasCaptchaKey = Boolean(captchaRequired && captchaSiteKey);
+  const isCaptchaKeyUnavailable = !hasCaptchaKey;
+  if (isCaptchaKeyUnavailable) {
+    submitButton.disabled = true;
+    const shouldShowCaptchaUnavailable = enabled;
+    if (shouldShowCaptchaUnavailable) {
+      statusElement.textContent = feedback.captchaUnavailable;
+    }
+  }
+}

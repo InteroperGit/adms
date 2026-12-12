@@ -2,7 +2,7 @@ import orderInquiryFixture from "@site-data/contracts/orderInquiry.json";
 // Observable form behavior uses synthetic HTML and an intercepted endpoint.
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, waitFor } from "@testing-library/dom";
-import { initializeInquiry } from "@/components/forms/shared/orderInquiry";
+import { initializeOrderForm } from "@/components/forms/order-form/orderForm";
 
 function setup(
   enabled = true,
@@ -42,7 +42,7 @@ function setup(
   const form = document.querySelector("form")!;
   form.dataset.feedback = JSON.stringify(orderInquiryFixture.feedback);
   configure?.(form);
-  initializeInquiry(form);
+  initializeOrderForm(form);
   return form;
 }
 
@@ -96,6 +96,49 @@ it("requires a valid widget token and reuses retry identity", async () => {
   expect(first.requestId).toBe(requestId);
   expect(second.requestId).toBe(requestId);
   expect(api.reset).toHaveBeenCalledTimes(2);
+});
+
+it("keeps submission unavailable when the CAPTCHA site key is missing", () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const form = setup(true, false, (form) => {
+    const captcha = document.createElement("div");
+    captcha.dataset.smartcaptcha = "";
+    form.append(captcha);
+  });
+
+  expect(form.querySelector("button")).toBeDisabled();
+  expect(form.querySelector('[role="status"]')).toHaveTextContent(
+    orderInquiryFixture.feedback.captchaUnavailable,
+  );
+  fireEvent.submit(form);
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it("keeps submission unavailable when the CAPTCHA API fails to load", async () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const form = setup(true, false, (form) => {
+    const captcha = document.createElement("div");
+    captcha.dataset.smartcaptcha = "";
+    captcha.dataset.sitekey = "public-test-key";
+    form.append(captcha);
+  });
+  const script = document.querySelector<HTMLScriptElement>(
+    'script[src*="smartcaptcha.cloud.yandex.ru/captcha.js"]',
+  );
+  expect(script).not.toBeNull();
+  script!.onerror?.(new Event("error"));
+  script?.remove();
+
+  await waitFor(() => {
+    expect(form.querySelector("button")).toBeDisabled();
+    expect(form.querySelector('[role="status"]')).toHaveTextContent(
+      orderInquiryFixture.feedback.captchaUnavailable,
+    );
+  });
+  fireEvent.submit(form);
+  expect(fetch).not.toHaveBeenCalled();
 });
 
 it.each([
@@ -155,13 +198,44 @@ it.each([
 );
 
 it("disables unavailable delivery and tolerates incomplete markup", () => {
-  expect(() => initializeInquiry(document.createElement("form"))).not.toThrow();
+  expect(() =>
+    initializeOrderForm(document.createElement("form")),
+  ).not.toThrow();
   const form = setup(false);
   fireEvent.submit(form);
   expect(form.querySelector("button")).toBeDisabled();
   expect(form.querySelector('[role="status"]')).toHaveTextContent(
     orderInquiryFixture.feedback.unavailable,
   );
+});
+
+it("does not add duplicate submit handlers when initialized twice", async () => {
+  const api = {
+    render: vi.fn(() => "widget-unique"),
+    reset: vi.fn(),
+    subscribe: vi.fn(() => vi.fn()),
+  };
+  window.smartCaptcha = api;
+  const form = setup(true, false, (form) => {
+    const captcha = document.createElement("div");
+    captcha.dataset.smartcaptcha = "";
+    captcha.dataset.sitekey = "public-test-key";
+    form.append(captcha);
+  });
+  initializeOrderForm(form);
+  await waitFor(() => expect(form.querySelector("button")).toBeEnabled());
+
+  const fetch = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ accepted: true, receiptId: "synthetic-receipt" }),
+  });
+  vi.stubGlobal("fetch", fetch);
+  const token = document.querySelector<HTMLInputElement>(
+    'input[name="captchaToken"]',
+  )!;
+  token.value = "synthetic-token";
+  fireEvent.submit(form);
+  await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
 });
 
 it("does not load a challenge or send when delivery is unavailable", () => {

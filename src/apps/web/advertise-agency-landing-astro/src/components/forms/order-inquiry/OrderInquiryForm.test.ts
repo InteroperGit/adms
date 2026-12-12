@@ -6,7 +6,8 @@ import { render } from "@tests/helpers/render";
 
 it("groups both subsections and protected controls in the disabled fieldset", async () => {
   const body = await render(Component, { content: orderInquiry });
-  const fieldset = body.querySelector("form > fieldset")!;
+  const form = body.querySelector("form[data-inquiry]")!;
+  const fieldset = form.querySelector("fieldset")!;
   const headings = fieldset.querySelectorAll(":scope > .inquiry-block > h3");
 
   expect(fieldset).toBeDisabled();
@@ -14,7 +15,8 @@ it("groups both subsections and protected controls in the disabled fieldset", as
   expect(headings[0]).toHaveTextContent(orderInquiry.detailsTitle);
   expect(headings[1]).toHaveTextContent(orderInquiry.contactTitle);
   expect(fieldset.querySelectorAll("[name]")).toHaveLength(4);
-  expect(fieldset.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
+  expect(fieldset.querySelector("[data-smartcaptcha]")).toBeNull();
+  expect(form.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
   expect(body.querySelector('[name="consent"]')).toBeRequired();
 });
 

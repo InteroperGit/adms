@@ -7,9 +7,6 @@ import LedLettersDetails from "@/components/forms/led-letters/LedLettersDetails.
 import LedLettersField from "@/components/forms/led-letters/LedLettersField.astro";
 import OrderForm from "@/components/forms/order-form/OrderForm.astro";
 
-const smartCaptchaSiteKey =
-  import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
-
 interface Props {
   projectId?: number;
   serviceId?: string;
@@ -83,49 +80,9 @@ const messageField = {
     </div>
     <LedLettersDetails prefix={prefix} />
   </fieldset>
-  {/* Explain third-party processing before loading the challenge. */}
-  {smartCaptchaSiteKey && (
-    <div
-      class="letter-captcha"
-      data-smartcaptcha
-      data-sitekey={smartCaptchaSiteKey}
-      role="group"
-      aria-label="Проверка защиты формы"
-      tabindex="-1"
-    >
-      <p class="group-hint">
-        Проверка формы использует Яндекс SmartCaptcha, который обрабатывает
-        технические данные взаимодействия.
-      </p>
-    </div>
-  )}
 </OrderForm>
 
-<script>
-  import { initializeInquiry } from "@/components/forms/shared/orderInquiry";
-
-  // Install validation before enabling configured submission.
-  document
-    .querySelectorAll<HTMLFormElement>("[data-led-letters]")
-    .forEach((form) => {
-      // Shared initialization also maintains the email contact requirement.
-      initializeInquiry(form);
-      form.addEventListener("reset", () => {
-        form
-          .querySelectorAll<HTMLDetailsElement>("details")
-          .forEach((details) => {
-            details.open = false;
-          });
-      });
-    });
-</script>
-
 <style>
-  /* Reserve stable space for the challenge and its data-use notice. */
-  .letter-captcha {
-    min-height: 100px;
-  }
-
   /* Keep the compact first step distinct from optional parameters. */
   .letter-fields {
     display: grid;

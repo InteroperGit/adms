@@ -11,6 +11,8 @@ verification.
 
 ## Deferred tasks
 
+- [409. Объединить обработчик форм и SmartCaptcha в OrderForm](../docs/codex/tasks/backlog/409-unify-order-form-handler-and-captcha.md).
+  Backlog. Перенести общий обработчик и CAPTCHA в `forms/order-form/`.
 - [408. Требовать email или телефон в форме заявки](../docs/codex/tasks/backlog/408-inquiry-contact-method.md).
   Backlog. Нужно согласовать групповую клиентскую и серверную проверку
   контактных полей.

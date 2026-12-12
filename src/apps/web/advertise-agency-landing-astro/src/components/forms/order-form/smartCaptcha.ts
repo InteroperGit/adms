@@ -1,4 +1,4 @@
-// Load Yandex SmartCaptcha once and bind a token to one inquiry form.
+// Load Yandex SmartCaptcha once and bind a token to one order form.
 
 interface SmartCaptchaApi {
   render(
@@ -26,6 +26,7 @@ declare global {
 export interface SmartCaptchaControls {
   getToken(): string;
   reset(): void;
+  destroy(): void;
 }
 
 let apiPromise: Promise<SmartCaptchaApi> | undefined;
@@ -106,18 +107,24 @@ export async function initializeSmartCaptcha(
       },
     });
 
-    api.subscribe(widgetId, "token-expired", () => {
-      token.value = "";
-      onTokenExpired();
-    });
-    api.subscribe(widgetId, "network-error", onFailure);
-    api.subscribe(widgetId, "javascript-error", onFailure);
+    const unsubscribe = [
+      api.subscribe(widgetId, "token-expired", () => {
+        token.value = "";
+        onTokenExpired();
+      }),
+      api.subscribe(widgetId, "network-error", onFailure),
+      api.subscribe(widgetId, "javascript-error", onFailure),
+    ];
 
     return {
       getToken: () => token.value,
       reset: () => {
         token.value = "";
         api.reset(widgetId);
+      },
+      destroy: () => {
+        unsubscribe.forEach((removeListener) => removeListener());
+        token.remove();
       },
     };
   }

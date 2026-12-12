@@ -3,6 +3,7 @@
 import Button from "@/components/ui/Button.astro";
 import OrderSubmissionStatus from "./OrderSubmissionStatus.astro";
 import OrderConsent from "./OrderConsent.astro";
+import OrderSmartCaptcha from "./OrderSmartCaptcha.astro";
 
 interface Props {
   selector: "data-inquiry" | "data-led-letters";
@@ -27,6 +28,8 @@ const {
   submitLabel = "Отправить",
   idPrefix,
 } = Astro.props;
+const captchaSiteKey =
+  import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
 const selectorAttribute = { [selector]: true };
 ---
 
@@ -37,10 +40,12 @@ const selectorAttribute = { [selector]: true };
   data-enabled={String(enabled)}
   data-endpoint={endpoint}
   data-timeout={timeout}
+  data-captcha-sitekey={captchaSiteKey}
   data-feedback={JSON.stringify(feedback)}
   aria-describedby={describedBy}
 >
   <slot />
+  <OrderSmartCaptcha siteKey={captchaSiteKey} />
   <hr class="order-form-separator" />
   <OrderConsent idPrefix={idPrefix} />
   <div class="order-form-actions">
@@ -62,6 +67,19 @@ const selectorAttribute = { [selector]: true };
     <p class="order-form-note">{feedback.noJavaScript}</p>
   </noscript>
 </form>
+
+<script>
+  import { initializeOrderForm } from "./orderForm";
+
+  const initializeForms = () => {
+    document
+      .querySelectorAll<HTMLFormElement>("[data-inquiry], [data-led-letters]")
+      .forEach(initializeOrderForm);
+  };
+
+  initializeForms();
+  document.addEventListener("astro:page-load", initializeForms);
+</script>
 
 <style>
   /* Keep every order form inside a bounded, themed surface. */
