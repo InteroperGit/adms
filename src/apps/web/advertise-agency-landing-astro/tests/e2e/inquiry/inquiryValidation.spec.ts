@@ -16,23 +16,20 @@ async function setupInquiry(page: Page): Promise<Array<unknown>> {
   return requests;
 }
 
-test("empty inquiry focuses the description without sending", async ({
+test("empty inquiry focuses the first required field without sending", async ({
   page,
 }) => {
   const requests = await setupInquiry(page);
   await page.goto("/");
   const form = page.locator("#order-inquiry form");
-  const message = form.locator('[name="message"]');
-  const error = form.locator("#inquiry-message-error");
+  const name = form.locator('[name="name"]');
+  const error = form.locator("#inquiry-name-error");
 
   await form.locator('[type="submit"]').click();
   await expect(form.locator('[role="status"]')).toHaveText("TEST_INVALID");
-  await expect(message).toBeFocused();
-  await expect(message).toHaveAttribute("aria-invalid", "true");
-  await expect(message).toHaveAttribute(
-    "aria-describedby",
-    /inquiry-message-error/,
-  );
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(name).toHaveAttribute("aria-describedby", /inquiry-name-error/);
   await expect(error).toBeVisible();
   await expect(error).toHaveText("TEST_REQUIRED");
   expect(requests).toHaveLength(0);
@@ -79,12 +76,92 @@ test("invalid email blocks a partially completed inquiry", async ({ page }) => {
   expect(requests).toHaveLength(0);
 });
 
+test("empty contacts show one group error and keep the request local", async ({
+  page,
+}) => {
+  const requests = await setupInquiry(page);
+  await page.goto("/");
+  const form = page.locator("#order-inquiry form");
+  const email = form.locator('[name="email"]');
+  const phone = form.locator('[name="phone"]');
+
+  await form.locator("details summary").click();
+  await form.locator('[name="name"]').fill("Synthetic visitor");
+  await form.locator('[name="message"]').fill("Synthetic inquiry");
+  await form.locator('[name="consent"]').check();
+  await form.locator('[type="submit"]').click();
+
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(phone).toHaveAttribute("aria-invalid", "true");
+  await expect(form.locator("#inquiry-contacts-error")).toBeVisible();
+  await expect(form.locator("#inquiry-contacts-error")).toHaveText(
+    "Укажите email или телефон",
+  );
+  expect(requests).toHaveLength(0);
+});
+
+test("submits an inquiry with phone and no email", async ({ page }) => {
+  const requests = await setupInquiry(page);
+  await page.goto("/");
+  await fillInquiry(page, { email: "", phone: "+7 999 123-45-67" });
+  await page.locator("#order-inquiry form [type=submit]").click();
+
+  await expect(page.locator("#order-inquiry [role=status]")).toHaveText(
+    "TEST_SUCCESS",
+  );
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toMatchObject({
+    email: "",
+    phone: "+7 999 123-45-67",
+  });
+});
+
+test("lays out contacts in a row on tablet and stacks them on mobile", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const form = page.locator("#order-inquiry form");
+  const name = form.locator('[name="name"]');
+  const email = form.locator('[name="email"]');
+  const phone = form.locator('[name="phone"]');
+  const hint = form.locator(".inquiry-contact-hint");
+  const box = async (field: typeof name) => (await field.boundingBox())!;
+
+  for (const width of [900, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [nameBox, hintBox, emailBox, phoneBox] = await Promise.all([
+      box(name),
+      box(hint),
+      box(email),
+      box(phone),
+    ]);
+    expect(hintBox.y).toBeGreaterThan(nameBox.y + nameBox.height);
+    expect(emailBox.y).toBe(phoneBox.y);
+    expect(
+      Math.abs(nameBox.x + nameBox.width - (phoneBox.x + phoneBox.width)),
+    ).toBeLessThan(3);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const [nameBox, hintBox, emailBox, phoneBox] = await Promise.all([
+    box(name),
+    box(hint),
+    box(email),
+    box(phone),
+  ]);
+  expect(hintBox.y).toBeGreaterThan(nameBox.y + nameBox.height);
+  expect(emailBox.y).toBeGreaterThan(hintBox.y + hintBox.height);
+  expect(phoneBox.y).toBeGreaterThan(emailBox.y + emailBox.height);
+});
+
 test("missing consent blocks otherwise valid inquiry fields", async ({
   page,
 }) => {
   const requests = await setupInquiry(page);
   await page.goto("/");
   const form = page.locator("#order-inquiry form");
+  await form.locator("details summary").click();
   await form.locator('[name="name"]').fill("Synthetic visitor");
   await form.locator('[name="email"]').fill("visitor@example.test");
   await form.locator('[name="message"]').fill("Synthetic inquiry");
@@ -106,6 +183,7 @@ test("corrected email clears its error before one successful request", async ({
   const requests = await setupInquiry(page);
   await page.goto("/");
   const form = page.locator("#order-inquiry form");
+  await form.locator("details summary").click();
   await form.locator('[name="name"]').fill("Synthetic visitor");
   const email = form.locator('[name="email"]');
   await email.fill("wrong");

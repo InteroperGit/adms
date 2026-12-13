@@ -23,7 +23,7 @@ it("keeps shared contact fields under orderForm", () => {
   ]);
   expect(parsed.orderForm.fields).toMatchObject({
     name: { type: "text", autocomplete: "name", required: true },
-    email: { type: "email", autocomplete: "email", required: true },
+    email: { type: "email", autocomplete: "email", required: false },
     phone: { type: "tel", autocomplete: "tel", required: false },
   });
   expect(parsed).not.toHaveProperty("detailsTitle");
@@ -86,9 +86,9 @@ it("requires endpoint and consent independently when enabling delivery", () => {
 
 it.each([
   ["name", 120, true],
-  ["email", 254, true],
+  ["email", 254, false],
   ["phone", 40, false],
-  ["message", 5000, true],
+  ["message", 5000, false],
 ] as const)(
   "checks %s field limits and required policy",
   (name, maximum, required) => {

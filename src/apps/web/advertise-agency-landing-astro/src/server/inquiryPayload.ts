@@ -112,12 +112,14 @@ export function validateInquiryPayload(
     }
     fields[field] = value.trim();
   }
-  const required =
-    kind === "homepage" ? ["name", "email", "message"] : ["name", "phone"];
+  const required = ["name"];
   for (const field of required) {
     if (!fields[field]) {
       errors.add(field);
     }
+  }
+  if (!fields.email && !fields.phone) {
+    errors.add("contact");
   }
   if (fields.consent !== "on") {
     errors.add("consent");
@@ -152,9 +154,6 @@ export function validateInquiryPayload(
       if (!values.includes(fields[field] ?? "")) {
         errors.add(field);
       }
-    }
-    if (fields.contactMethod === "email" && !fields.email) {
-      errors.add("email");
     }
     for (const field of ["widthCm", "letterHeightCm", "budget"]) {
       const value = fields[field];

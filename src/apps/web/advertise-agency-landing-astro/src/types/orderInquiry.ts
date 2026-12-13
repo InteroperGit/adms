@@ -32,12 +32,12 @@ export interface OrderInquiryContent {
     timeoutMs: number;
   };
   fields: {
-    message: InquiryField & { required: true };
+    message: InquiryField & { required: false };
   };
   orderForm: {
     fields: {
       name: OrderFormContactField<"text", "name"> & { required: true };
-      email: OrderFormContactField<"email", "email"> & { required: true };
+      email: OrderFormContactField<"email", "email"> & { required: false };
       phone: OrderFormContactField<"tel", "tel"> & { required: false };
     };
   };

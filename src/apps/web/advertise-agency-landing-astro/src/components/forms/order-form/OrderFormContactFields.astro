@@ -9,19 +9,46 @@ interface Props {
 const { idPrefix = "inquiry" } = Astro.props;
 const { fields } = orderForm;
 const title = "Как с вами связаться";
+const headingId = `${idPrefix}-contacts-heading`;
+const contactHintId = `${idPrefix}-contacts-hint`;
+const contactErrorId = `${idPrefix}-contacts-error`;
 const inputs = (["name", "email", "phone"] as const).map((key) => ({
   key,
-  field: fields[key],
+  field: key === "name" ? fields[key] : { ...fields[key], required: false },
 }));
 ---
 
 <div class="inquiry-block">
-  <h3 class="order-form-heading">
+  <h3
+    id={headingId}
+    class="order-form-heading"
+  >
     <span aria-hidden="true">1</span>
     {title}
   </h3>
-  <div class="inquiry-contacts">
-    {inputs.map(({ key, field }) => (
+  <div
+    class="inquiry-contacts"
+    role="group"
+    aria-labelledby={headingId}
+    aria-describedby={`${contactHintId} ${contactErrorId}`}
+    data-contact-group="required"
+    data-contact-error-id={contactErrorId}
+  >
+    <InquiryTextField
+      name="name"
+      type={inputs[0].field.type}
+      autocomplete={inputs[0].field.autocomplete}
+      field={inputs[0].field}
+      idPrefix={idPrefix}
+      className="inquiry-name"
+    />
+    <p
+      id={contactHintId}
+      class="inquiry-contact-hint"
+    >
+      Укажите email или телефон — достаточно одного
+    </p>
+    {inputs.slice(1).map(({ key, field }) => (
       <InquiryTextField
         name={key}
         type={field.type}
@@ -30,6 +57,14 @@ const inputs = (["name", "email", "phone"] as const).map((key) => ({
         idPrefix={idPrefix}
       />
     ))}
+    <p
+      id={contactErrorId}
+      class="inquiry-error"
+      data-contact-error
+      hidden
+    >
+      Укажите email или телефон
+    </p>
   </div>
 </div>
 
@@ -45,7 +80,33 @@ const inputs = (["name", "email", "phone"] as const).map((key) => ({
     gap: 1.25rem;
   }
 
-  @media (--viewport-desktop) {
+  /* Highlight the shared requirement immediately above the contact row. */
+  .inquiry-contact-hint {
+    padding: 0.75rem 1rem;
+    border-inline-start: 0.25rem solid var(--color-primary);
+    border-radius: 0.25rem;
+    background: var(--site-card-surface);
+    color: var(--site-text);
+    font-weight: 700;
+    line-height: 1.5rem;
+  }
+
+  /* Keep the shared group error below both contact controls. */
+  .inquiry-contacts [data-contact-error] {
+    grid-column: 1 / -1;
+  }
+
+  @media (--viewport-tablet-up) {
+    /* Keep the name above the two alternative contact methods. */
+    .inquiry-contacts > :global(.inquiry-name) {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .inquiry-contact-hint {
+      grid-column: 1 / -1;
+    }
+
     .inquiry-contacts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       row-gap: 1.5rem;

@@ -12,10 +12,12 @@ verification.
 
 ## Deferred tasks
 
-- [408. Inquiry contact method](../docs/codex/tasks/backlog/408-inquiry-contact-method.md).
-  Backlog. См. карточку задачи.
 
 ## Recent completed work
+
+- [408. Требовать email или телефон в заявке](../docs/codex/tasks/fixed/2026/12/13/408-inquiry-contact-method.md).
+  Fixed по прямому указанию пользователя без дополнительного запуска тестов.
+  В карточке сохранены известные результаты проверок и незакрытые пункты.
 
 ## Task index
 

@@ -13,7 +13,7 @@ it("associates textarea label, hint and error IDs", async () => {
   expect(
     body.querySelector('label[for="inquiry-message"]'),
   ).toBeInTheDocument();
-  expect(body.querySelector("textarea#inquiry-message")).toBeRequired();
+  expect(body.querySelector("textarea#inquiry-message")).not.toBeRequired();
   expect(body.querySelector("#inquiry-message-hint")).toHaveTextContent(
     orderInquiry.fields.message.hint,
   );

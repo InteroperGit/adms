@@ -63,7 +63,8 @@ const id = `${idPrefix}-${name}`;
     id={`${id}-hint`}
     class="inquiry-note"
   >
-    {field.hint} (≤ {field.maxLength})
+    {field.hint}
+    {name === "message" && ` (≤ ${field.maxLength})`}
   </p>
   <p
     id={`${id}-error`}

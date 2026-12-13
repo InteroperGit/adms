@@ -1,10 +1,10 @@
 // @vitest-environment node
-// The lettering form exposes required contact fields and its service payload.
+// The lettering form exposes shared contact fields and its service payload.
 import { expect, it } from "vitest";
 import LedLettersForm from "@/components/forms/led-letters/LedLettersForm.astro";
 import { render } from "@tests/helpers/render";
 
-it("renders the lettering form with required contact controls", async () => {
+it("renders the lettering form with shared contact controls", async () => {
   const body = await render(LedLettersForm, { projectId: 42 });
   expect(body.querySelector("form[data-led-letters]")).toBeInTheDocument();
   expect(body.querySelector('input[name="name"]')).toBeRequired();
@@ -60,7 +60,7 @@ it("uses the default service with accessible field groups", async () => {
   expect(form.querySelector('input[name="consent"]')).toBeRequired();
   expect(form.querySelector("[data-smartcaptcha]")).toBeInTheDocument();
   expect(form.querySelector("[data-smartcaptcha]")).toHaveAttribute("hidden");
-  expect(form.querySelector('input[name="email"]')).toBeRequired();
+  expect(form.querySelector('input[name="email"]')).not.toBeRequired();
   expect(form.querySelectorAll("[data-requirement]")).toHaveLength(3);
 });
 

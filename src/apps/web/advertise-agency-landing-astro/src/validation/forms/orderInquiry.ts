@@ -66,7 +66,7 @@ export const orderInquirySchema = z
     fields: z
       .object({
         message: field.extend({
-          required: z.literal(true),
+          required: z.literal(false),
           maxLength: z.number().int().min(1).max(5000),
         }),
       })
@@ -84,7 +84,7 @@ export const orderInquirySchema = z
             email: field.extend({
               type: z.literal("email"),
               autocomplete: z.literal("email"),
-              required: z.literal(true),
+              required: z.literal(false),
               maxLength: z.number().int().min(1).max(254),
             }),
             phone: field.extend({

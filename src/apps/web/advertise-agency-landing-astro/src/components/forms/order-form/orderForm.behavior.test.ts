@@ -10,12 +10,14 @@ function setup(
   configure?: (form: HTMLFormElement) => void,
 ) {
   document.body.innerHTML = `
-    <form data-enabled="${enabled}" data-endpoint="/fixture"
+    <form ${lettering ? "data-led-letters" : "data-inquiry"}
+      data-enabled="${enabled}" data-endpoint="/fixture"
       data-timeout="1000">
       <fieldset disabled>
         <input id="name" name="name" required maxlength="5" value="Test">
         <span id="name-error" hidden></span>
-        <input id="email" name="email" type="email" required value="a@example.test">
+        <div data-contact-group="required">
+        <input id="email" name="email" type="email" value="a@example.test">
         <span id="email-error" hidden></span>
         ${
           lettering
@@ -28,6 +30,7 @@ function setup(
         }
         <input id="phone" name="phone" type="tel">
         <span id="phone-error" hidden></span>
+        <p id="contacts-error" data-contact-error hidden>Укажите email или телефон</p></div>
         <input id="size" name="size" type="number" min="1">
         <span id="size-error" hidden></span>
         <textarea id="message" name="message" maxlength="20"></textarea>
@@ -146,7 +149,6 @@ it.each([
   ["name", "", "required"],
   ["name", "Too long", "tooLong"],
   ["email", "invalid", "email"],
-  ["email", "", "required"],
   ["phone", "letters", null],
   ["phone", "123", null],
   ["size", "0", null],
@@ -259,15 +261,15 @@ it("keeps shared contact requirements when the preferred channel changes", () =>
   const phone = form.elements.namedItem("phone") as HTMLInputElement;
   const email = form.elements.namedItem("email") as HTMLInputElement;
 
-  expect(email.required).toBe(true);
+  expect(email.required).toBe(false);
   expect(phone.required).toBe(false);
   method.value = "email";
   fireEvent.change(method);
-  expect(email.required).toBe(true);
+  expect(email.required).toBe(false);
   expect(phone.required).toBe(false);
   method.value = "phone";
   fireEvent.change(method);
-  expect(email.required).toBe(true);
+  expect(email.required).toBe(false);
   expect(phone.required).toBe(false);
 });
 
@@ -411,7 +413,44 @@ it("handles validation without inline errors or requirement markers", () => {
   fireEvent.submit(form);
   expect(name).toHaveAttribute("aria-invalid", "true");
   expect(name).toHaveFocus();
-  expect(form.elements.namedItem("email")).toBeRequired();
+  expect(form.elements.namedItem("email")).not.toBeRequired();
+});
+
+it("shows one group error when both contact methods are empty", () => {
+  const form = setup();
+  const email = form.elements.namedItem("email") as HTMLInputElement;
+  const phone = form.elements.namedItem("phone") as HTMLInputElement;
+  email.value = "";
+  phone.value = "";
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+
+  fireEvent.submit(form);
+
+  expect(email).toHaveFocus();
+  expect(email).toHaveAttribute("aria-invalid", "true");
+  expect(phone).toHaveAttribute("aria-invalid", "true");
+  expect(email).toHaveAttribute("aria-describedby", "contacts-error");
+  expect(form.querySelector("#contacts-error")).toBeVisible();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["email", "visitor@example.test"],
+  ["phone", "+7 999 123-45-67"],
+])("accepts an inquiry with only %s", async (name, value) => {
+  const form = setup();
+  (form.elements.namedItem("email") as HTMLInputElement).value = "";
+  (form.elements.namedItem("phone") as HTMLInputElement).value = "";
+  (form.elements.namedItem(name) as HTMLInputElement).value = value;
+  const fetch = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ accepted: true, receiptId: "synthetic-receipt" }),
+  });
+  vi.stubGlobal("fetch", fetch);
+
+  fireEvent.submit(form);
+  await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
 });
 
 it("submits exact FormData with context and safe fetch options", async () => {

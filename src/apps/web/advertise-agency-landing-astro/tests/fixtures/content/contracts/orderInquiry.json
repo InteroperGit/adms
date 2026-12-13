@@ -16,7 +16,7 @@
     "message": {
       "label": "TEST_LABEL",
       "hint": "TEST_HINT",
-      "required": true,
+      "required": false,
       "maxLength": 1,
       "placeholder": "Например: световые буквы «Кофейня» на фасад, общая ширина около 2,4 м, нужно к середине июня"
     }
@@ -97,7 +97,7 @@
       "email": {
         "label": "TEST_LABEL",
         "hint": "TEST_HINT",
-        "required": true,
+        "required": false,
         "maxLength": 1,
         "placeholder": "name@company.ru",
         "type": "email",

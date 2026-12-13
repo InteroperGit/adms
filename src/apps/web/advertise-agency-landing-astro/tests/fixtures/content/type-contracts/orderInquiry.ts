@@ -38,7 +38,7 @@ export const value = {
         label: "TEST_LABEL",
         placeholder: "TEST_PLACEHOLDER",
         hint: "TEST_HINT",
-        required: true,
+        required: false,
         maxLength: 1,
       },
       phone: {
@@ -57,7 +57,7 @@ export const value = {
       label: "TEST_LABEL",
       placeholder: "TEST_PLACEHOLDER",
       hint: "TEST_HINT",
-      required: true,
+      required: false,
       maxLength: 1,
     },
   },

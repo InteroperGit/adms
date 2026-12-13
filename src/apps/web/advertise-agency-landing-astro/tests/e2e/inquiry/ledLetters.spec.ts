@@ -37,7 +37,10 @@ async function fillContact(form: Locator) {
 
 async function errorForField(form: Locator, fieldName: string) {
   const field = form.locator(`[name="${fieldName}"]`);
-  const errorId = await field.getAttribute("aria-describedby");
+  const descriptionIds = (await field.getAttribute("aria-describedby"))
+    ?.split(/\s+/)
+    .filter(Boolean);
+  const errorId = descriptionIds?.find((id) => id.endsWith("-error"));
   expect(errorId).toBeTruthy();
   return form.locator(`#${errorId}`);
 }
@@ -131,21 +134,27 @@ test("phone request resets after receipt", async ({ page }) => {
   await expect(email).toHaveJSProperty("required", false);
 });
 
-test("email contact requires a valid email before sending", async ({
+test("email is optional with phone and validates when filled", async ({
   page,
 }) => {
   const requests = await captureInquiry(page);
   const form = await openForm(page);
   const emailError = await errorForField(form, "email");
-  await fillContact(form);
+  await form.locator('[name="name"]').fill("Synthetic visitor");
   await form.locator("summary").click();
   const email = form.locator('[name="email"]');
   await form.locator('[name="contactMethod"]').selectOption("email");
-  await expect(email).toHaveJSProperty("required", true);
+  await expect(email).toHaveJSProperty("required", false);
+  await form.locator('[name="phone"]').fill("");
   await form.locator('[type="submit"]').click();
 
   await expect(email).toBeFocused();
   await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(form.locator("[data-contact-error]")).toBeVisible();
+  expect(requests).toHaveLength(0);
+
+  await email.fill("invalid");
+  await form.locator('[type="submit"]').click();
   await expect(emailError).toBeVisible();
   expect(requests).toHaveLength(0);
 
@@ -159,6 +168,7 @@ test("email contact requires a valid email before sending", async ({
     serviceId: "svetovye-bukvy",
     contactMethod: "email",
     email: "visitor@example.test",
+    phone: "",
   });
   expect(requests[0]).not.toHaveProperty("projectId");
   await expect(form.locator('[name="contactMethod"]')).toHaveValue("phone");
@@ -233,7 +243,7 @@ test("a rejected request keeps the entered lettering details", async ({
   );
   await expect(form.locator('[name="email"]')).toHaveJSProperty(
     "required",
-    true,
+    false,
   );
   await expect(form.locator('[name="consent"]')).toBeChecked();
   await expect(form.locator('[type="submit"]')).toBeEnabled();

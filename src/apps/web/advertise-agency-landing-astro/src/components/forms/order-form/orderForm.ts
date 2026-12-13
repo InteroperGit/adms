@@ -44,6 +44,27 @@ export function initializeOrderForm(form: HTMLFormElement): void {
   const captchaSiteKey = captchaContainer?.dataset.sitekey?.trim() ?? "";
   const captchaRequired = captchaContainer !== null;
   const controls = [...formFields.querySelectorAll<Control>(CONTROL_SELECTOR)];
+  const contactGroup = form.querySelector<HTMLElement>("[data-contact-group]");
+  const contactError = contactGroup?.querySelector<HTMLElement>(
+    "[data-contact-error]",
+  );
+  const contacts = ["email", "phone"].map((name) =>
+    form.elements.namedItem(name),
+  );
+  const contactControls = contacts.filter(
+    (control): control is HTMLInputElement =>
+      control instanceof HTMLInputElement,
+  );
+  const contactErrorId = contactError?.id;
+  for (const control of contactControls) {
+    const descriptions = control.getAttribute("aria-describedby") ?? "";
+    if (contactErrorId && !descriptions.split(/\s+/).includes(contactErrorId)) {
+      control.setAttribute(
+        "aria-describedby",
+        `${descriptions} ${contactErrorId}`.trim(),
+      );
+    }
+  }
   const typeLabel = form.dataset.inquiryTypesLabel;
   const types = [
     ...form.querySelectorAll<HTMLInputElement>("[data-inquiry-type]"),
@@ -157,6 +178,18 @@ export function initializeOrderForm(form: HTMLFormElement): void {
     );
   }
 
+  function validateContactGroup(): boolean {
+    if (!contactGroup || !contactError) {
+      return true;
+    }
+    const hasContact = contactControls.some((control) => control.value.trim());
+    contactError.hidden = hasContact;
+    for (const control of contactControls) {
+      control.setAttribute("aria-invalid", String(!hasContact));
+    }
+    return hasContact;
+  }
+
   // Cancel native submission even when delivery is unavailable.
   form.addEventListener(
     "submit",
@@ -185,6 +218,13 @@ export function initializeOrderForm(form: HTMLFormElement): void {
           }
         }
         invalidControls[0]?.focus();
+        return;
+      }
+
+      const hasContact = validateContactGroup();
+      if (!hasContact) {
+        statusElement.textContent = feedback.invalid;
+        contactControls[0]?.focus();
         return;
       }
 
@@ -272,6 +312,12 @@ export function initializeOrderForm(form: HTMLFormElement): void {
     control.addEventListener(
       "input",
       () => {
+        const wasControlInvalid =
+          control.getAttribute("aria-invalid") === "true";
+        let isContactGroupValid = true;
+        if (contactError && !contactError.hidden) {
+          isContactGroupValid = validateContactGroup();
+        }
         const shouldValidateDescription =
           types.includes(control as HTMLInputElement) &&
           description instanceof HTMLTextAreaElement &&
@@ -280,7 +326,9 @@ export function initializeOrderForm(form: HTMLFormElement): void {
           showError(description);
         }
         const shouldValidateControl =
-          control.getAttribute("aria-invalid") === "true";
+          isContactGroupValid &&
+          (wasControlInvalid ||
+            control.getAttribute("aria-invalid") === "true");
         if (shouldValidateControl) {
           showError(control);
         }

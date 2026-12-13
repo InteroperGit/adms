@@ -90,13 +90,12 @@ it.each([undefined, null, [], false, true, "", "payload", 0, 1, () => {}])(
 );
 
 it.each([
-  ["homepage", homepage, ["name", "email", "message"]],
+  ["homepage", homepage, ["name"]],
   [
     "lettering",
     lettering,
     [
       "name",
-      "phone",
       "serviceId",
       "lighting",
       "installation",
@@ -122,9 +121,24 @@ it.each(["consent", "requestId"])("requires homepage %s", (field) => {
   rejects(input, field);
 });
 
+it.each([
+  ["homepage", homepage],
+  ["lettering", lettering],
+] as const)("requires at least one %s contact method", (_kind, source) => {
+  for (const fields of [
+    { ...source, email: "", phone: "" },
+    { ...source, email: " ", phone: " \t\n " },
+  ]) {
+    rejects(fields, "contact");
+  }
+});
+
 it.each(Object.keys(serviceLimits))("rejects non-string %s", (field) => {
   for (const value of [null, undefined, 1, true, [], {}]) {
-    rejects({ ...lettering, [field]: value }, field);
+    rejects(
+      { ...lettering, email: "visitor@example.test", [field]: value },
+      field,
+    );
   }
 });
 
@@ -141,7 +155,6 @@ it("selects the stricter schema for malformed own context", () => {
     expect(result.valid).toBe(false);
     if (!result.valid) {
       expect(result.errors).toContain(field);
-      expect(result.errors).toContain("phone");
       expect(result.errors).toContain("lighting");
     }
   }
@@ -313,6 +326,46 @@ it.each(["1234567", "1".repeat(15), "+7 (999) 123-45-67"])(
   },
 );
 
+it("accepts a homepage inquiry with phone and no email", () => {
+  const fields = { ...homepage, email: "", phone: "+7 999 123-45-67" };
+  expect(validate(fields, options)).toEqual({
+    valid: true,
+    kind: "homepage",
+    fields,
+  });
+});
+
+it("accepts a homepage inquiry without a description", () => {
+  const fields = { ...homepage, message: "" };
+  expect(validate(fields, options)).toEqual({
+    valid: true,
+    kind: "homepage",
+    fields,
+  });
+});
+
+it("accepts a homepage inquiry with both contact methods", () => {
+  const fields = {
+    ...homepage,
+    email: "visitor@example.test",
+    phone: "+7 999 123-45-67",
+  };
+  expect(validate(fields, options)).toEqual({
+    valid: true,
+    kind: "homepage",
+    fields,
+  });
+});
+
+it("accepts a lettering inquiry with email and no phone", () => {
+  const fields = { ...lettering, email: "visitor@example.test", phone: "" };
+  expect(validate(fields, options)).toEqual({
+    valid: true,
+    kind: "lettering",
+    fields,
+  });
+});
+
 it("enforces the service and project allow-lists", () => {
   rejects({ ...lettering, serviceId: "other" }, "serviceId");
   rejects({ ...lettering, projectId: "unpublished" }, "projectId");
@@ -346,9 +399,18 @@ it.each([
   },
 );
 
-it("requires email when it is the selected contact method", () => {
-  rejects({ ...lettering, contactMethod: "email" }, "email");
-  rejects({ ...lettering, contactMethod: "email", email: " " }, "email");
+it("keeps the selected lettering contact channel as context", () => {
+  const fields = {
+    ...lettering,
+    contactMethod: "email",
+    email: "",
+    phone: "+7 999 123-45-67",
+  };
+  expect(validate(fields, options)).toEqual({
+    valid: true,
+    kind: "lettering",
+    fields,
+  });
 });
 
 it.each(["widthCm", "letterHeightCm", "budget"])(
@@ -453,7 +515,7 @@ it("collects distinct field errors without a network request", () => {
     ),
   ).toEqual({
     valid: false,
-    errors: ["name", "email", "consent", "requestId"],
+    errors: ["name", "contact", "consent", "requestId"],
   });
   expect(validate(homepage, options)).toEqual({
     valid: true,
