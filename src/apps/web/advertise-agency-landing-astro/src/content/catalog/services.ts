@@ -13,6 +13,7 @@ import {
   getVisibleServices,
   isServicePublished,
 } from "@/validation/policies/servicePublication";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 // prettier-ignore
 import {
   assertPublicationPolicy,
@@ -82,3 +83,28 @@ export const publishedServices = services.items.filter((item) =>
 );
 
 export const visibleServices = getVisibleServices(services, siteMode);
+
+export function toServiceCatalogItems(
+  sourceItems: readonly (typeof services.items)[number][] = services.items,
+): ServiceCatalogItem[] {
+  return sourceItems.map((service) => {
+    const presentation = services.presentation[service.id];
+    const href = service.href;
+
+    return {
+      id: service.id,
+      title: service.name,
+      description: service.description,
+      href,
+      width: presentation.width,
+      height: presentation.height,
+      variant: presentation.variant,
+      titleSize: presentation.titleSize,
+      cardStyle: presentation.cardStyle,
+      layout: presentation.layout,
+      actionStyle: presentation.actionStyle,
+      image: presentation.image,
+      action: presentation.action,
+    };
+  });
+}

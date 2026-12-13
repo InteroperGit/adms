@@ -1,10 +1,7 @@
 import type { CatalogFocalPoint, CatalogImage } from "./catalogImage";
 import type { ContentBlock } from "@/types/contentBlocks";
-import type {
-  CardTitleSize,
-  ServicePromoCardOptions,
-} from "@/types/features/services/servicePromoCard";
 import type { Action } from "@/types/common/action";
+import type { ServiceCatalogCardConfig } from "@/types/features/services/serviceCatalog";
 
 export type ServiceFocalPoint = CatalogFocalPoint;
 export type ServiceImage = CatalogImage;
@@ -32,16 +29,7 @@ export interface ServicesContent {
   heading: string;
   introduction: string;
   action: Action;
-  cardActionLabel: string;
   copyApproved: boolean;
-  presentation: Record<string, ServicePresentation>;
+  presentation: Record<string, ServiceCatalogCardConfig>;
   items: Service[];
-}
-
-export interface ServicePresentation extends ServicePromoCardOptions {
-  width: 1 | 2 | 3 | 4;
-  height: 1 | 2;
-  titleSize?: CardTitleSize;
-  action?: "filled";
-  image?: string;
 }

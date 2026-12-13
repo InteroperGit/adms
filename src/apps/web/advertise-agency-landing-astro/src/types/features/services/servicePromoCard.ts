@@ -4,13 +4,14 @@ export type CardHeadingLevel = 2 | 3 | 4;
 export type CardVariant = "dark" | "light" | "accent" | "neutral";
 export type CardStyle = "text" | "link";
 export type CardLayout = "content-bottom" | "action-bottom" | "action-right";
-export type CardActionStyle = "filled" | "text";
+export type CardActionStyle = "filled" | "ghost";
 
 export interface ServicePromoCardOptions {
   variant?: CardVariant;
   cardStyle?: CardStyle;
   layout?: CardLayout;
   actionStyle?: CardActionStyle;
+  actionLabel?: string;
 }
 
 export interface ServicePromoCardProps extends ServicePromoCardOptions {

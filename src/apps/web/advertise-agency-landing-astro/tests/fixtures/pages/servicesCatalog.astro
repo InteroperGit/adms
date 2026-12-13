@@ -2,24 +2,26 @@
 // Provide synthetic cards for isolated responsive catalog checks.
 import Layout from "@/layouts/Layout.astro";
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
-import page from "@site-data/site/content/pages/services.json";
-import { servicesPageSchema } from "@/validation/site/services";
-import type { ServicesPageCard } from "@/types/site/services";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 const CARD_COUNT = 8;
-const cards = servicesPageSchema.parse(page).cards;
 const items = Array.from(
   { length: CARD_COUNT },
-  (_, index): ServicesPageCard & { href: string } => ({
-    ...cards[index % cards.length],
-    name: `Synthetic service ${index + 1}`,
+  (_, index): ServiceCatalogItem => ({
+    id: `synthetic-${index + 1}`,
+    title: `Synthetic service ${index + 1}`,
     description:
       index === 1
         ? "Long synthetic description. ".repeat(8)
         : "Synthetic description",
-    wide: index === CARD_COUNT - 1,
+    width: index === CARD_COUNT - 1 ? 12 : 5,
+    height: 1,
     layout: index === CARD_COUNT - 1 ? "action-right" : "action-bottom",
-    actionStyle: index === CARD_COUNT - 1 ? "filled" : "text",
+    actionStyle: index === CARD_COUNT - 1 ? "filled" : "ghost",
+    action: {
+      label: "Details",
+      href: "/services/svetovye-bukvy/",
+    },
     href: "/services/svetovye-bukvy/",
   }),
 );
@@ -32,8 +34,10 @@ const items = Array.from(
   <div class="site-container">
     <ServicesCatalog
       items={items}
-      actionLabel="Details"
       empty="Empty"
+      columns={12}
+      rowHeight={18}
+      headingLevel={2}
     />
   </div>
 </Layout>

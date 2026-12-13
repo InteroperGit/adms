@@ -3,7 +3,6 @@
   "subtitle": "TEST_CATALOG_SUBTITLE",
   "introduction": "TEST_CATALOG_INTRODUCTION",
   "empty": "TEST_CATALOG_EMPTY",
-  "actionLabel": "TEST_CATALOG_ACTION",
   "copyApproved": false,
   "cards": [
     {
@@ -12,11 +11,17 @@
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "dark",
       "titleSize": "large",
-      "wide": false,
       "copyApproved": false,
       "cardStyle": "text",
       "layout": "action-bottom",
-      "actionStyle": "text"
+      "actionStyle": "ghost",
+      "width": 7,
+      "height": 1,
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/vyveski/"
+      },
+      "image": "/icons/services/vyveski.svg"
     },
     {
       "id": "svetovye-bukvy",
@@ -24,11 +29,17 @@
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "light",
       "titleSize": "small",
-      "wide": false,
       "copyApproved": false,
       "cardStyle": "text",
       "layout": "action-bottom",
-      "actionStyle": "text"
+      "actionStyle": "ghost",
+      "width": 5,
+      "height": 1,
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/svetovye-bukvy/"
+      },
+      "image": "/icons/services/svetovye-bukvy.svg"
     },
     {
       "id": "neon",
@@ -36,11 +47,17 @@
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "neutral",
       "titleSize": "small",
-      "wide": false,
       "copyApproved": false,
       "cardStyle": "text",
       "layout": "action-bottom",
-      "actionStyle": "text"
+      "actionStyle": "ghost",
+      "width": 5,
+      "height": 1,
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/neon/"
+      },
+      "image": "/icons/services/neon.svg"
     },
     {
       "id": "obyomnye-konstruktsii",
@@ -48,11 +65,17 @@
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "accent",
       "titleSize": "small",
-      "wide": false,
       "copyApproved": false,
       "cardStyle": "text",
       "layout": "action-bottom",
-      "actionStyle": "text"
+      "actionStyle": "ghost",
+      "width": 4,
+      "height": 1,
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/obyomnye-konstruktsii/"
+      },
+      "image": "/icons/services/obyomnye-konstruktsii.svg"
     },
     {
       "id": "montazh",
@@ -60,11 +83,17 @@
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "dark",
       "titleSize": "small",
-      "wide": true,
       "copyApproved": false,
       "cardStyle": "text",
       "layout": "action-right",
-      "actionStyle": "filled"
+      "actionStyle": "filled",
+      "width": 12,
+      "height": 1,
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/montazh/"
+      },
+      "image": "/icons/services/montazh.svg"
     }
   ]
 }

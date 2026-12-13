@@ -1,37 +1,40 @@
 ---
 // Render visible services in catalog order without reserving hidden slots.
 import ServicePromoCard from "@/components/features/services/cards/ServicePromoCard.astro";
-import type { ServicesPageCard } from "@/types/site/services";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 interface Props {
-  items: (ServicesPageCard & { href?: string })[];
-  actionLabel: string;
+  items: ServiceCatalogItem[];
   empty: string;
+  columns: number;
+  rowHeight: number;
+  headingLevel: 2 | 3 | 4;
 }
 
-const { items, actionLabel, empty } = Astro.props;
+const { items, empty, columns, rowHeight, headingLevel } = Astro.props;
 ---
 
 {items.length ? (
-  <div class="catalog-grid">
+  <div
+    class="catalog-grid"
+    style={`--catalog-columns: ${columns}; --catalog-row-height: ${rowHeight}rem;`}
+  >
     {items.map((service) => (
       <div
-        class:list={["catalog-item", { "catalog-item--wide": service.wide }]}
+        class="catalog-item"
+        style={`--catalog-width: ${service.width}; --catalog-height: ${service.height};`}
       >
         <ServicePromoCard
-          title={service.name}
-          headingLevel={2}
-          titleSize={service.titleSize}
+          title={service.title}
+          headingLevel={headingLevel}
+          titleSize={service.titleSize ?? "small"}
           description={service.description}
           variant={service.variant}
           cardStyle={service.cardStyle}
           layout={service.layout}
           actionStyle={service.actionStyle}
-          action={
-            service.href
-              ? { label: actionLabel, href: service.href }
-              : undefined
-          }
+          image={service.image}
+          action={service.action}
         />
       </div>
     ))}
@@ -46,6 +49,8 @@ const { items, actionLabel, empty } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+    --catalog-columns: 1;
+    --catalog-row-height: auto;
   }
 
   /* Permit long titles and links to wrap within each track. */
@@ -67,25 +72,15 @@ const { items, actionLabel, empty } = Astro.props;
   /* Pack visible cards into the asymmetric desktop rows. */
   @media (--viewport-desktop) {
     .catalog-grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr));
+      grid-auto-rows: var(--catalog-row-height);
+      overflow: hidden;
     }
 
     .catalog-item {
-      grid-column: span 4;
-    }
-
-    .catalog-item:nth-child(7n + 1),
-    .catalog-item:nth-child(7n + 4) {
-      grid-column: span 7;
-    }
-
-    .catalog-item:nth-child(7n + 2),
-    .catalog-item:nth-child(7n + 3) {
-      grid-column: span 5;
-    }
-
-    .catalog-item.catalog-item--wide {
-      grid-column: 1 / -1;
+      min-height: 0;
+      grid-column: span var(--catalog-width);
+      grid-row: span var(--catalog-height);
     }
   }
 </style>

@@ -15,8 +15,12 @@ verification.
 
 ## Deferred tasks
 
-- [414. Унифицировать сетку карточек услуг](../docs/codex/tasks/backlog/414-unify-services-card-grid.md).
-  Backlog. Объединить сетку страницы услуг и секции главной в
+- [415. Удалить ссылки со всей карточки услуги](../docs/codex/tasks/backlog/415-remove-service-card-links.md).
+  Backlog. Удалить `href` карточки и связанный `cardStyle: "link"`, сохранив
+  явные действия и маршруты каталога.
+
+- [414. Унифицировать сетку карточек услуг](../docs/codex/tasks/todo/414-unify-services-card-grid.md).
+  Todo. Объединить сетку страницы услуг и секции главной в
   `ServicesCatalog`.
 
 
@@ -32,3 +36,6 @@ verification.
 - [Deferred tasks](../docs/codex/tasks/backlog/)
 - [Completed tasks](../docs/codex/tasks/fixed/) use `YYYY/MM/DD/`.
 - [Project rules](../AGENTS.md) and [workflow](../docs/codex/rules/workflow.md)
+
+- [416. Отделить контракт контента страницы услуг от view-модели](../docs/codex/tasks/backlog/416-separate-services-page-content-contract.md).
+  Backlog. Оставить `ServiceCatalogItem` единой view-моделью и выделить контентный контракт типом `ServicesPageCardContent`.

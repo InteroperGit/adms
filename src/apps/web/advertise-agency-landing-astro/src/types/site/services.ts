@@ -8,8 +8,11 @@ export interface ServicesPageCard extends ServicePromoCardOptions {
   id: string;
   name: string;
   description: string;
+  image?: string;
   titleSize: CardTitleSize;
-  wide: boolean;
+  width: number;
+  height: number;
+  action?: { label: string; href: string };
   copyApproved: boolean;
 }
 
@@ -18,7 +21,6 @@ export interface ServicesPageContent {
   subtitle: string;
   introduction: string;
   empty: string;
-  actionLabel: string;
   copyApproved: boolean;
   cards: ServicesPageCard[];
 }

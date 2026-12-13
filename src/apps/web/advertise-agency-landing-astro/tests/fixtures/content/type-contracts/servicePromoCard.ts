@@ -3,7 +3,7 @@ import type {
   ServicePromoCardProps,
 } from "@/types/features/services/servicePromoCard";
 import type { ServicesPageCard } from "@/types/site/services";
-import type { ServicePresentation } from "@/types/catalog/services";
+import type { ServiceCatalogCardConfig } from "@/types/features/services/serviceCatalog";
 
 export const minimal = {
   title: "Title",
@@ -28,14 +28,19 @@ export const invalidSectionHeading = {
 export const presentation = {
   width: 1,
   height: 1,
-  ...section,
-} satisfies ServicePresentation;
+  variant: section.variant,
+  cardStyle: section.cardStyle,
+  layout: section.layout,
+  actionStyle: section.actionStyle,
+  action: { label: "Details", href: "/services/sample/" },
+} satisfies ServiceCatalogCardConfig;
 export const page = {
   id: "sample",
   name: "Name",
   description: "Description",
   titleSize: "small",
-  wide: false,
+  width: 1,
+  height: 1,
   copyApproved: false,
   layout: "action-bottom",
 } satisfies ServicesPageCard;

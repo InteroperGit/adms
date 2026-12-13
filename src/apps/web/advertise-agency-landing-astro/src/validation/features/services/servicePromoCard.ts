@@ -16,7 +16,7 @@ export const cardLayoutSchema = z.enum([
   "action-bottom",
   "action-right",
 ]);
-export const cardActionStyleSchema = z.enum(["filled", "text"]);
+export const cardActionStyleSchema = z.enum(["filled", "ghost"]);
 
 export type CardVariantContract = AssertContract<
   SameContract<z.output<typeof cardVariantSchema>, CardVariant>

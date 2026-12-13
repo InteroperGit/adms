@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import { text, uniqueValues } from "@/validation/core/shared";
+import { mediaSource, text, uniqueValues } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import type { ServicesPageContent } from "@/types/site/services";
 import {
@@ -16,7 +16,6 @@ export const servicesPageSchema = z
     subtitle: text,
     introduction: text,
     empty: text,
-    actionLabel: text,
     copyApproved: z.boolean(),
     cards: z
       .array(
@@ -25,12 +24,15 @@ export const servicesPageSchema = z
             id: text,
             name: text,
             description: text,
+            image: mediaSource.optional(),
             variant: cardVariantSchema.optional(),
             titleSize: cardTitleSizeSchema,
             cardStyle: cardStyleSchema.optional(),
             layout: cardLayoutSchema.optional(),
             actionStyle: cardActionStyleSchema.optional(),
-            wide: z.boolean(),
+            width: z.number().int().min(1).max(12),
+            height: z.number().int().positive(),
+            action: z.object({ href: text, label: text }).strict().optional(),
             copyApproved: z.boolean(),
           })
           .strict(),

@@ -3,7 +3,6 @@
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
   "copyApproved": false,
-  "cardActionLabel": "TEST_CARDACTIONLABEL",
   "action": {
     "href": "/services",
     "label": "TEST_ACTIONLABEL"

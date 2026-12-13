@@ -130,25 +130,19 @@ function createCatalogSchema<
       heading: text,
       introduction: text,
       action: z.object({ href: text, label: text }).strict(),
-      cardActionLabel: text,
       copyApproved: z.boolean(),
       presentation: z.record(
         z.string(),
         z
           .object({
-            width: z.union([
-              z.literal(1),
-              z.literal(2),
-              z.literal(3),
-              z.literal(4),
-            ]),
-            height: z.union([z.literal(1), z.literal(2)]),
+            width: z.number().int().min(1).max(4),
+            height: z.number().int().positive(),
             variant: cardVariantSchema.optional(),
             titleSize: cardTitleSizeSchema.optional(),
             cardStyle: cardStyleSchema.optional(),
             layout: cardLayoutSchema.optional(),
             actionStyle: cardActionStyleSchema.optional(),
-            action: z.literal("filled").optional(),
+            action: z.object({ href: text, label: text }).strict().optional(),
             image: mediaSource.optional(),
           })
           .strict(),

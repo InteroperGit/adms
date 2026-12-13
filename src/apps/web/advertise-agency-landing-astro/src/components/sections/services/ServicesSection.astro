@@ -1,8 +1,8 @@
 ---
 // Render the responsive, content-driven service promotion grid.
-import ServicesCardGrid from "@/components/sections/services/ServicesCardGrid.astro";
+import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
 import Section from "@/components/ui/Section.astro";
-import { services } from "@/content/catalog/services";
+import { services, toServiceCatalogItems } from "@/content/catalog/services";
 import type { Service } from "@/types/catalog/services";
 
 export interface Props {
@@ -10,6 +10,10 @@ export interface Props {
 }
 
 const { items = services.items } = Astro.props;
+const catalogItems = toServiceCatalogItems(items);
+const CATALOG_COLUMNS = 4;
+const CATALOG_ROW_HEIGHT_REM = 9;
+const CATALOG_HEADING_LEVEL = 2;
 ---
 
 {items.length > 0 && (
@@ -22,10 +26,12 @@ const { items = services.items } = Astro.props;
     class="services"
     action={services.action}
   >
-    <ServicesCardGrid
-      items={items}
-      presentation={services.presentation}
-      actionLabel={services.cardActionLabel}
+    <ServicesCatalog
+      items={catalogItems}
+      headingLevel={CATALOG_HEADING_LEVEL}
+      columns={CATALOG_COLUMNS}
+      rowHeight={CATALOG_ROW_HEIGHT_REM}
+      empty=""
     />
   </Section>
 )}

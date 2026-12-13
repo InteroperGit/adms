@@ -3,10 +3,16 @@
 import Layout from "@/layouts/Layout.astro";
 import Section from "@/components/ui/Section.astro";
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
-import { servicesPage, visiblePageCards } from "@/content/common/services";
+import {
+  servicesPage,
+  visiblePageCatalogItems,
+} from "@/content/common/services";
 import { siteMode } from "@/content/siteMode";
 
 const demo = siteMode === "development";
+const CATALOG_COLUMNS = 12;
+const CATALOG_ROW_HEIGHT_REM = 9;
+const CATALOG_HEADING_LEVEL = 2;
 ---
 
 <Layout
@@ -30,9 +36,11 @@ const demo = siteMode === "development";
       <p class="catalog-description">{servicesPage.introduction}</p>
     </header>
     <ServicesCatalog
-      items={visiblePageCards}
-      actionLabel={servicesPage.actionLabel}
+      items={visiblePageCatalogItems}
       empty={servicesPage.empty}
+      columns={CATALOG_COLUMNS}
+      rowHeight={CATALOG_ROW_HEIGHT_REM}
+      headingLevel={CATALOG_HEADING_LEVEL}
     />
   </Section>
 </Layout>

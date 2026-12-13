@@ -5,7 +5,6 @@ export const value = {
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
   action: { href: "/test", label: "TEST_ACTIONLABEL" },
-  cardActionLabel: "TEST_CARD_ACTION_LABEL",
   copyApproved: false,
   presentation: {
     sample: { width: 1, height: 1, variant: "neutral" },

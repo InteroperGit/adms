@@ -36,6 +36,9 @@ it("keeps page approval separate from catalog visibility", async () => {
   expect(production.visiblePageCards.map((card) => card.id)).toEqual([
     fixture.cards[0].id,
   ]);
+  expect(production.visiblePageCatalogItems[0].image).toBe(
+    fixture.cards[0].image,
+  );
   vi.resetModules();
   const withheld = await load("production", false);
   expect(withheld.visiblePageCards).toEqual([]);

@@ -3,7 +3,6 @@
   "subtitle": "TEST_CATALOG_SUBTITLE",
   "introduction": "TEST_CATALOG_INTRODUCTION",
   "empty": "TEST_CATALOG_EMPTY",
-  "actionLabel": "TEST_CATALOG_ACTION",
   "copyApproved": false,
   "cards": [
     {
@@ -12,11 +11,17 @@
       "description": "TEST_DESCRIPTION",
       "variant": "neutral",
       "titleSize": "small",
-      "wide": false,
       "copyApproved": false,
       "cardStyle": "text",
       "layout": "action-bottom",
-      "actionStyle": "text"
+      "actionStyle": "ghost",
+      "width": 7,
+      "height": 1,
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/TEST_ID/"
+      },
+      "image": "/icons/services/test.svg"
     }
   ]
 }
