@@ -18,6 +18,7 @@ import { site } from "@/content/site";
 import { privacyPolicy, termsOfUse } from "@/content/common/legal";
 import { render, renderDocument } from "@tests/helpers/render";
 import legalFixture from "@site-data/legal/legalDocument.json";
+import servicesPageFixture from "@site-data/site/content/pages/services.json";
 import {
   expectPage as expectDocumentContract,
   expectMetadata,
@@ -527,8 +528,11 @@ it("renders the services index route", async () => {
   });
   expectPage(document);
   expect(
-    getByRole(document.body, "heading", { name: services.heading }),
+    getByRole(document.body, "heading", { name: servicesPageFixture.heading }),
   ).toBeInTheDocument();
+  expect(document.querySelector(".catalog-intro")).not.toHaveTextContent(
+    "TEST_DEMONOTICE",
+  );
 });
 
 it("keeps every Astro page in the route coverage inventory", () => {

@@ -42,7 +42,7 @@
   },
   "cardActionLabel": "TEST_CARDACTIONLABEL",
   "action": {
-    "href": "/services",
+    "href": "/services/",
     "label": "TEST_ACTIONLABEL"
   }
 }

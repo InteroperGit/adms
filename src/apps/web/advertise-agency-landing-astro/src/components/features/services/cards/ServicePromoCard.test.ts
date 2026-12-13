@@ -48,7 +48,35 @@ it("omits optional artwork and actions", async () => {
   });
   expect(body.querySelector("img, a, ul")).toBeNull();
   expect(getByRole(body, "heading")).toHaveClass("title--medium");
+  expect(body.querySelector(".content")).toHaveClass("content--content-bottom");
 });
+
+it("applies the default card options", async () => {
+  const body = await render(ServicePromoCard, {
+    title: "Service",
+    description: "Description",
+    href: "/service/",
+    action: { label: "Details", href: "/service/" },
+  });
+  expect(body.querySelector("article")).toHaveClass("card--dark");
+  expect(body.querySelector("h3")).toHaveTextContent("Service");
+  expect(body.querySelector(".card-link")).toHaveAttribute("href", "/service/");
+  expect(body.querySelector(".content")).toHaveClass("content--content-bottom");
+  expect(body.querySelector(".action")).not.toHaveClass("action--filled");
+});
+
+it.each([2, 4] as const)(
+  "renders heading level %i independently of title size",
+  async (headingLevel) => {
+    const body = await render(ServicePromoCard, {
+      title: "Service",
+      description: "Description",
+      headingLevel,
+      titleSize: "large",
+    });
+    expect(body.querySelector(`h${headingLevel}`)).toHaveClass("title--large");
+  },
+);
 
 it.each(["small", "medium", "large"] as const)(
   "renders the %s title size",

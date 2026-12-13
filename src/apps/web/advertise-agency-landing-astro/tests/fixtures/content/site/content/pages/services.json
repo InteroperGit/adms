@@ -1,0 +1,70 @@
+{
+  "heading": "TEST_CATALOG_HEADING",
+  "subtitle": "TEST_CATALOG_SUBTITLE",
+  "introduction": "TEST_CATALOG_INTRODUCTION",
+  "empty": "TEST_CATALOG_EMPTY",
+  "actionLabel": "TEST_CATALOG_ACTION",
+  "copyApproved": false,
+  "cards": [
+    {
+      "id": "vyveski",
+      "name": "TEST_PAGE_VYVESKI",
+      "description": "TEST_PAGE_DESCRIPTION",
+      "variant": "dark",
+      "titleSize": "large",
+      "wide": false,
+      "copyApproved": false,
+      "cardStyle": "text",
+      "layout": "action-bottom",
+      "actionStyle": "text"
+    },
+    {
+      "id": "svetovye-bukvy",
+      "name": "TEST_PAGE_SVETOVYE",
+      "description": "TEST_PAGE_DESCRIPTION",
+      "variant": "light",
+      "titleSize": "small",
+      "wide": false,
+      "copyApproved": false,
+      "cardStyle": "text",
+      "layout": "action-bottom",
+      "actionStyle": "text"
+    },
+    {
+      "id": "neon",
+      "name": "TEST_PAGE_NEON",
+      "description": "TEST_PAGE_DESCRIPTION",
+      "variant": "neutral",
+      "titleSize": "small",
+      "wide": false,
+      "copyApproved": false,
+      "cardStyle": "text",
+      "layout": "action-bottom",
+      "actionStyle": "text"
+    },
+    {
+      "id": "obyomnye-konstruktsii",
+      "name": "TEST_PAGE_KONSTRUKTSII",
+      "description": "TEST_PAGE_DESCRIPTION",
+      "variant": "accent",
+      "titleSize": "small",
+      "wide": false,
+      "copyApproved": false,
+      "cardStyle": "text",
+      "layout": "action-bottom",
+      "actionStyle": "text"
+    },
+    {
+      "id": "montazh",
+      "name": "TEST_PAGE_MONTAZH",
+      "description": "TEST_PAGE_DESCRIPTION",
+      "variant": "dark",
+      "titleSize": "small",
+      "wide": true,
+      "copyApproved": false,
+      "cardStyle": "text",
+      "layout": "action-right",
+      "actionStyle": "filled"
+    }
+  ]
+}

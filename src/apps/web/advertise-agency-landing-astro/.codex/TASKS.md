@@ -7,10 +7,17 @@ verification.
 
 ## Active tasks
 
+- [413. Страница «Услуги»](../docs/codex/tasks/todo/413-services-page.md).
+  Todo. ТЗ на каталог `/services/` по макету с общими карточками.
+
 - [412. Централизовать контакты и параметры в OrderForm](../docs/codex/tasks/todo/412-centralize-order-form-contacts.md).
   Todo. Централизовать общие поля и disclosure параметров в OrderForm.
 
 ## Deferred tasks
+
+- [414. Унифицировать сетку карточек услуг](../docs/codex/tasks/backlog/414-unify-services-card-grid.md).
+  Backlog. Объединить сетку страницы услуг и секции главной в
+  `ServicesCatalog`.
 
 
 ## Recent completed work

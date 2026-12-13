@@ -3,7 +3,7 @@ import ServicePromoCard from "@/components/features/services/cards/ServicePromoC
 import type {
   CardGridColumns,
   ServicePromoCardContent,
-} from "@/types/sections/servicePromoCard";
+} from "@/types/features/services/servicePromoCard";
 
 interface Props {
   cards: ServicePromoCardContent[];
@@ -27,6 +27,8 @@ const { cards, columns } = Astro.props;
           headingLevel={2}
           titleSize={card.titleSize}
           cardStyle={card.cardStyle}
+          layout={card.layout}
+          actionStyle={card.actionStyle}
           href={card.href?.trim() || undefined}
           description={card.description}
           variant={card.variant}

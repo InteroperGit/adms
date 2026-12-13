@@ -27,3 +27,26 @@ it("passes content and dimensions to the grid and card", async () => {
     "/#order-inquiry",
   );
 });
+
+it("passes optional card settings and preserves the section heading default", async () => {
+  const body = await render(Component, {
+    columns: 2,
+    cards: [
+      { title: "Default", description: "Copy" },
+      {
+        title: "Configured",
+        description: "Copy",
+        layout: "action-right",
+        actionStyle: "filled",
+        href: "/details/",
+        actionLabel: "Details",
+      },
+    ],
+  });
+  expect(
+    [...body.querySelectorAll("h2")].map((heading) => heading.textContent),
+  ).toEqual(["Default", "Configured"]);
+  expect(
+    body.querySelector(".content--action-right .action--filled"),
+  ).toHaveTextContent("Details");
+});

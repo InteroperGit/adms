@@ -17,6 +17,13 @@ import {
 } from "@/validation/catalog/serviceImage";
 import { getPublicationIssues } from "@/validation/policies/blockPublication";
 import { isServicePublished } from "@/validation/policies/servicePublication";
+import {
+  cardActionStyleSchema,
+  cardLayoutSchema,
+  cardStyleSchema,
+  cardTitleSizeSchema,
+  cardVariantSchema,
+} from "@/validation/features/services/servicePromoCard";
 
 const service = z
   .object({
@@ -136,9 +143,11 @@ function createCatalogSchema<
               z.literal(4),
             ]),
             height: z.union([z.literal(1), z.literal(2)]),
-            variant: z.enum(["dark", "light", "accent", "neutral"]),
-            titleSize: z.enum(["small", "medium", "large"]).optional(),
-            cardStyle: z.enum(["text", "link"]).optional(),
+            variant: cardVariantSchema.optional(),
+            titleSize: cardTitleSizeSchema.optional(),
+            cardStyle: cardStyleSchema.optional(),
+            layout: cardLayoutSchema.optional(),
+            actionStyle: cardActionStyleSchema.optional(),
             action: z.literal("filled").optional(),
             image: mediaSource.optional(),
           })

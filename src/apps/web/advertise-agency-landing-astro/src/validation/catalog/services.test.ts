@@ -27,6 +27,35 @@ it("enforces the service root contract", () => {
   expect(schema.safeParse({ ...source, demoMode: true }).success).toBe(false);
 });
 
+it("validates optional section card presentation settings", () => {
+  const base = { ...source.presentation.sample };
+  delete (base as { variant?: string }).variant;
+  const withPresentation = (change: object) => ({
+    ...source,
+    presentation: { sample: { ...base, ...change } },
+  });
+  expect(schema.safeParse(withPresentation({})).success).toBe(true);
+  expect(
+    schema.safeParse(
+      withPresentation({
+        variant: "light",
+        cardStyle: "text",
+        layout: "action-right",
+        actionStyle: "filled",
+      }),
+    ).success,
+  ).toBe(true);
+  for (const change of [
+    { variant: "invalid" },
+    { headingLevel: 3 },
+    { cardStyle: "invalid" },
+    { layout: "invalid" },
+    { actionStyle: "invalid" },
+  ]) {
+    expect(schema.safeParse(withPresentation(change)).success).toBe(false);
+  }
+});
+
 it("parses resolved and source catalogs with MDX or JSON articles", () => {
   expect(schema.parse(source)).toEqual(source);
   expect(servicesSchema.safeParse(withItem({ href: undefined })).success).toBe(

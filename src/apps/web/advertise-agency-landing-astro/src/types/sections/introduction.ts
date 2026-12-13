@@ -2,7 +2,7 @@ import type { Action } from "@/types/common/action";
 import type {
   CardGridColumns,
   ServicePromoCardContent,
-} from "./servicePromoCard";
+} from "@/types/features/services/servicePromoCard";
 
 export interface IntroductionContent {
   heading: string;

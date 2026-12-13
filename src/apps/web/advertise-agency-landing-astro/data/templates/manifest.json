@@ -170,6 +170,11 @@
       "path": "site/content/pages/notFound.json",
       "kind": "json",
       "output": "site/content/pages/notFound.json"
+    },
+    {
+      "path": "site/content/pages/services.json",
+      "kind": "json",
+      "output": "site/content/pages/services.json"
     }
   ],
   "placeholders": {

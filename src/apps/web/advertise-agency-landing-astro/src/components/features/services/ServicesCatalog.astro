@@ -1,0 +1,91 @@
+---
+// Render visible services in catalog order without reserving hidden slots.
+import ServicePromoCard from "@/components/features/services/cards/ServicePromoCard.astro";
+import type { ServicesPageCard } from "@/types/site/services";
+
+interface Props {
+  items: (ServicesPageCard & { href?: string })[];
+  actionLabel: string;
+  empty: string;
+}
+
+const { items, actionLabel, empty } = Astro.props;
+---
+
+{items.length ? (
+  <div class="catalog-grid">
+    {items.map((service) => (
+      <div
+        class:list={["catalog-item", { "catalog-item--wide": service.wide }]}
+      >
+        <ServicePromoCard
+          title={service.name}
+          headingLevel={2}
+          titleSize={service.titleSize}
+          description={service.description}
+          variant={service.variant}
+          cardStyle={service.cardStyle}
+          layout={service.layout}
+          actionStyle={service.actionStyle}
+          action={
+            service.href
+              ? { label: actionLabel, href: service.href }
+              : undefined
+          }
+        />
+      </div>
+    ))}
+  </div>
+) : (
+  <p>{empty}</p>
+)}
+
+<style>
+  /* Cards follow the reading order on narrow screens. */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  /* Permit long titles and links to wrap within each track. */
+  .catalog-item {
+    min-width: 0;
+  }
+
+  /* Give the final card the full tablet row. */
+  @media (--viewport-tablet) {
+    .catalog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-item:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Pack visible cards into the asymmetric desktop rows. */
+  @media (--viewport-desktop) {
+    .catalog-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .catalog-item {
+      grid-column: span 4;
+    }
+
+    .catalog-item:nth-child(7n + 1),
+    .catalog-item:nth-child(7n + 4) {
+      grid-column: span 7;
+    }
+
+    .catalog-item:nth-child(7n + 2),
+    .catalog-item:nth-child(7n + 3) {
+      grid-column: span 5;
+    }
+
+    .catalog-item.catalog-item--wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -8,6 +8,7 @@
     "site/data/faq.json",
     "site/content/sections/introduction.json",
     "site/content/pages/notFound.json",
+    "site/content/pages/services.json",
     "site/content/pages/legal/privacyPolicy.json",
     "site/content/pages/legal/termsOfUse.json",
     "site/content/sections/offers.json",
@@ -38,7 +39,7 @@ const mdxPaths = new Set([
   "articles/projects/1.mdx",
   "articles/services/starter-service.mdx",
 ]);
-const EXPECTED_JSON_COUNT = 32;
+const EXPECTED_JSON_COUNT = 33;
 const EXPECTED_MDX_COUNT = 2;
 const MANIFEST_SCHEMA_VERSION = "1.0.0";
 const JSON_FILENAME_PATTERN = /^[a-z][A-Za-z0-9]*\.json$/;

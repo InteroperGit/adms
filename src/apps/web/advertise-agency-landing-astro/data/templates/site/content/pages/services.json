@@ -1,0 +1,22 @@
+{
+  "heading": "TEST_CATALOG_HEADING",
+  "subtitle": "TEST_CATALOG_SUBTITLE",
+  "introduction": "TEST_CATALOG_INTRODUCTION",
+  "empty": "TEST_CATALOG_EMPTY",
+  "actionLabel": "TEST_CATALOG_ACTION",
+  "copyApproved": false,
+  "cards": [
+    {
+      "id": "TEST_ID",
+      "name": "TEST_NAME",
+      "description": "TEST_DESCRIPTION",
+      "variant": "neutral",
+      "titleSize": "small",
+      "wide": false,
+      "copyApproved": false,
+      "cardStyle": "text",
+      "layout": "action-bottom",
+      "actionStyle": "text"
+    }
+  ]
+}

@@ -20,6 +20,10 @@ export default mergeConfig(config, {
             pattern: "/__e2e/review/",
             entrypoint: resolve("tests/fixtures/pages/review.astro"),
           });
+          injectRoute({
+            pattern: "/__e2e/services-catalog/",
+            entrypoint: resolve("tests/fixtures/pages/servicesCatalog.astro"),
+          });
           // Discover each theme's private fixture without naming themes here.
           for (const theme of readdirSync("tests/fixtures/themes", {
             withFileTypes: true,

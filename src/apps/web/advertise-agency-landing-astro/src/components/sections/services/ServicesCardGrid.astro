@@ -32,11 +32,13 @@ const { items, presentation, actionLabel } = Astro.props;
             title={service.name}
             titleSize={layout.titleSize ?? "small"}
             cardStyle={layout.cardStyle}
+            headingLevel={3}
+            layout={layout.layout}
             description={service.description}
             href={service.href}
             variant={layout.variant}
             image={layout.image}
-            actionStyle={layout.action}
+            actionStyle={layout.actionStyle ?? layout.action}
             action={
               service.href
                 ? { label: actionLabel, href: service.href }

@@ -58,6 +58,28 @@ it("renders the content matrix and keeps the filled action on the wide card", as
   expect(body.querySelectorAll(".card--dark")).toHaveLength(3);
 });
 
+it("uses optional presentation settings in the section", async () => {
+  const body = await render(ServicesCardGrid, {
+    items: [items[0]],
+    presentation: {
+      vyveski: {
+        width: 2,
+        height: 1,
+        cardStyle: "text",
+        layout: "action-right",
+        actionStyle: "filled",
+      },
+    },
+    actionLabel: "Details",
+  });
+  expect(body.querySelector("article")).toHaveClass("card--dark");
+  expect(body.querySelector("h3")).toHaveTextContent("Service 0");
+  expect(body.querySelector(".card-link")).toBeNull();
+  expect(
+    body.querySelector(".content--action-right .action--filled"),
+  ).toHaveTextContent("Details");
+});
+
 it("preserves source order for the narrow one-column layout", async () => {
   const body = await render(ServicesCardGrid, {
     items,

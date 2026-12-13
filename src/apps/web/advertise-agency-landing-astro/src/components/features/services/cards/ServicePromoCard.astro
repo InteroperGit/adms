@@ -1,23 +1,10 @@
 ---
 // Render independent service actions on a theme-aware promotional surface.
 // Destinations and decorative image URLs are supplied by validated content.
-import type { CardTitleSize } from "@/types/sections/servicePromoCard";
+import type { ServicePromoCardProps } from "@/types/features/services/servicePromoCard";
 import Card from "@/components/ui/Card.astro";
 
-export interface Props {
-  title: string;
-  headingLevel?: 2 | 3 | 4;
-  titleSize?: CardTitleSize;
-  href?: string;
-  cardStyle?: "text" | "link";
-  description: string;
-  variant: "dark" | "light" | "accent" | "neutral";
-  image?: string;
-  tags?: { label: string; href?: string }[];
-  action?: { label: string; href: string };
-  actionStyle?: "filled" | "text";
-  glow?: boolean;
-}
+export type Props = ServicePromoCardProps;
 
 const {
   title,
@@ -25,8 +12,9 @@ const {
   titleSize = "medium",
   href,
   cardStyle = "link",
+  layout = "content-bottom",
   description,
-  variant,
+  variant = "dark",
   image,
   tags = [],
   action,
@@ -58,7 +46,7 @@ const {
       loading="eager"
     />
   )}
-  <div class="content">
+  <div class:list={["content", `content--${layout}`]}>
     {headingLevel === 2 ? (
       <h2 class:list={["title", `title--${titleSize}`]}>{title}</h2>
     ) : headingLevel === 4 ? (
@@ -86,9 +74,11 @@ const {
       </ul>
     )}
     {action && (
+      /* Explicit tab order keeps the action keyboard reachable in WebKit. */
       <a
         class:list={["action", { "action--filled": actionStyle === "filled" }]}
         href={action.href}
+        tabindex="0"
       >
         {action.label}
       </a>
@@ -254,6 +244,52 @@ const {
     transition:
       background-color 100ms ease,
       box-shadow 100ms ease;
+  }
+
+  /* Fill the card so actions align across cards of different heights. */
+  .content--action-bottom,
+  .content--action-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+  }
+
+  /* Keep the text separate from the bottom-aligned action. */
+  .content--action-bottom .description,
+  .content--action-right .description {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Push actions to the bottom when cards share a row. */
+  .content--action-bottom .action,
+  .content--action-right .action {
+    margin-top: auto;
+  }
+
+  /* Move the right-aligned action beside the text on desktop. */
+  @media (--viewport-desktop) {
+    .content--action-right {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr auto;
+      gap: 0 2rem;
+    }
+
+    /* Keep optional tags with the title and description. */
+    .content--action-right .title,
+    .content--action-right .description,
+    .content--action-right .tags {
+      grid-column: 1;
+    }
+
+    /* Align the action with the top of the text column. */
+    .content--action-right .action {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: start;
+      margin-top: 0;
+    }
   }
 
   /* Give each action its own hover and keyboard feedback. */

@@ -1,44 +1,64 @@
-﻿---
-// List validated service links at the public services route.
+---
+// Compose the service catalog from validated content and publication policy.
 import Layout from "@/layouts/Layout.astro";
 import Section from "@/components/ui/Section.astro";
-import { services, visibleServices } from "@/content/catalog/services";
+import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
+import { servicesPage, visiblePageCards } from "@/content/common/services";
+import { siteMode } from "@/content/siteMode";
+
+const demo = siteMode === "development";
 ---
 
-<Layout title={services.heading}>
+<Layout
+  title={servicesPage.heading}
+  noindex={demo || !servicesPage.copyApproved}
+>
   <Section
     id="services-index"
     aria-labelledby="services-index-heading"
   >
-    <header>
-      <h1 id="services-index-heading">{services.heading}</h1>
-      <p>{services.introduction}</p>
+    <header class="catalog-intro">
+      <h1
+        id="services-index-heading"
+        class="text-section-title"
+      >
+        {servicesPage.heading}
+      </h1>
+      <p class="catalog-subtitle text-subtitle-large">
+        {servicesPage.subtitle}
+      </p>
+      <p class="catalog-description">{servicesPage.introduction}</p>
     </header>
-    <ul class="service-links">
-      {visibleServices.map(
-        (service) =>
-          service.href && (
-            <li>
-              <a href={service.href}>{service.name}</a>
-            </li>
-          ),
-      )}
-    </ul>
+    <ServicesCatalog
+      items={visiblePageCards}
+      actionLabel={servicesPage.actionLabel}
+      empty={servicesPage.empty}
+    />
   </Section>
 </Layout>
+
 <style>
-  .service-links {
-    display: grid;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  /* Separate the page introduction from the catalog. */
+  .catalog-intro {
+    max-width: 65ch;
+    margin-bottom: 3rem;
+    overflow-wrap: anywhere;
   }
-  .service-links a {
-    display: block;
-    min-height: 2.75rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
+
+  /* Emphasize the page heading with the active theme. */
+  .catalog-intro h1 {
+    margin: 0;
+    color: var(--site-section-heading-color);
+  }
+
+  /* Keep the subtitle and supporting copy distinct. */
+  .catalog-subtitle {
+    margin: 0;
+    color: var(--site-muted);
+  }
+
+  /* Limit the measure of the introduction. */
+  .catalog-description {
+    margin: 1.5rem 0 0;
   }
 </style>

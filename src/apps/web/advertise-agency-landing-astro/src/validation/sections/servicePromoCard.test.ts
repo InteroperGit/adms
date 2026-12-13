@@ -21,12 +21,32 @@ it("accepts a valid service promo card and optional content", () => {
   ).toMatchObject({ href: "/services/example/", width: 2 });
 });
 
+it("accepts omitted settings and explicit presentation settings", () => {
+  expect(
+    servicePromoCardSchema.safeParse({
+      title: card.title,
+      description: card.description,
+    }).success,
+  ).toBe(true);
+  expect(
+    servicePromoCardSchema.safeParse({
+      ...card,
+      cardStyle: "text",
+      layout: "action-right",
+      actionStyle: "filled",
+    }).success,
+  ).toBe(true);
+});
+
 it.each([
   { title: " " },
   { variant: "unknown" },
   { href: "javascript:alert(1)" },
   { image: "//external.test/image.png" },
-  { headingLevel: 1 },
+  { headingLevel: 2 },
+  { cardStyle: "invalid" },
+  { layout: "invalid" },
+  { actionStyle: "invalid" },
   { extra: true },
 ])("rejects invalid service promo card data %j", (change) => {
   expect(servicePromoCardSchema.safeParse({ ...card, ...change }).success).toBe(

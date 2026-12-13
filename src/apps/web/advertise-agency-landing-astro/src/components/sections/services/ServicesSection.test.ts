@@ -23,7 +23,7 @@ it("renders the visible service collection in source order", async () => {
   });
   expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "href",
-    "/services",
+    "/services/",
   );
   expect(body.querySelectorAll(".card .action")[0]).toHaveAttribute(
     "href",
