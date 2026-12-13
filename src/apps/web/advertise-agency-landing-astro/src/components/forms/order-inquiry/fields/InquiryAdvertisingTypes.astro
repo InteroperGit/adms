@@ -14,13 +14,15 @@ const { advertisingTypes, idPrefix = "inquiry" } = Astro.props;
   class="inquiry-types"
   aria-describedby={`${idPrefix}-types-hint`}
 >
-  <legend>{advertisingTypes.label}</legend>
-  <p
-    id={`${idPrefix}-types-hint`}
-    class="inquiry-note"
-  >
-    {advertisingTypes.hint}
-  </p>
+  <legend>
+    {advertisingTypes.label}
+    <span
+      id={`${idPrefix}-types-hint`}
+      class="inquiry-types-hint"
+    >
+      {advertisingTypes.hint}
+    </span>
+  </legend>
   <div class="inquiry-options">
     {advertisingTypes.options.map(({ id, label }) => (
       <InquiryAdvertisingTypeOption
@@ -45,10 +47,19 @@ const { advertisingTypes, idPrefix = "inquiry" } = Astro.props;
     font-weight: 700;
   }
 
-  .inquiry-note {
+  .inquiry-types-hint {
     color: var(--site-muted);
     font-size: 0.875rem;
     line-height: 1.25rem;
+    font-weight: 400;
+  }
+
+  .inquiry-types-hint::before {
+    content: "(";
+  }
+
+  .inquiry-types-hint::after {
+    content: ")";
   }
 
   .inquiry-options {

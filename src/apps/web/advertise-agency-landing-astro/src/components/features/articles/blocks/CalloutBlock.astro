@@ -92,6 +92,15 @@ const Icon = icons[block.variant];
     );
   }
 
+  /* Increase every callout background's visibility in the dark theme. */
+  :global(:root[data-theme="dark"]) .callout {
+    background: color-mix(
+      in srgb,
+      var(--callout-border-color) 22%,
+      var(--color-base-100)
+    );
+  }
+
   /* Align each decorative icon with its readable text label. */
   .callout-label {
     display: flex;

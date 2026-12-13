@@ -48,7 +48,12 @@ const solutionItems = ids.flatMap((id) => {
 });
 ---
 
-<div class="catalog-cards">
+<div
+  class:list={[
+    "catalog-cards",
+    { "catalog-cards--project": block.catalog === "project" },
+  ]}
+>
   {block.catalog === "project" && projectItems.length > 0 && (
     <CardCarousel
       Item={ProjectCard}
@@ -101,5 +106,12 @@ const solutionItems = ids.flatMap((id) => {
   /* Fill the stretched list item without changing each card's own layout. */
   .catalog-cards :global(.card-carousel-track > li > *) {
     height: 100%;
+  }
+
+  /* Give project cards more reading room on tablet and desktop layouts. */
+  @media (--viewport-tablet-up) {
+    .catalog-cards--project :global(.card-carousel-track > li) {
+      flex-basis: 22.1rem;
+    }
   }
 </style>
