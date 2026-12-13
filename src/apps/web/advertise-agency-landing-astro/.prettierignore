@@ -10,6 +10,5 @@ dist/
 output/
 coverage/
 .playwright-cli/
-data/content*/
 pnpm-lock.yaml
 src/env.d.ts

@@ -56,12 +56,15 @@ unrelated files or claiming the whole gate passed.
 
 ## Tools and review
 
-Prettier owns formatting (`pnpm format` writes, `format:check` checks); ESLint
-owns correctness (`lint:fix` applies safe fixes). `pnpm check` uses installed
-Astro diagnostics and the hard changed-source column check. No interactive
-dependency installation should be needed. Upgrade tooling together with its
-Node/TypeScript compatibility and CI configuration; package engine requirements
-remain authoritative even if a CI runner uses an older version.
+Prettier owns formatting (`pnpm format` writes, `format:check` checks).
+`pnpm format:content` and `pnpm format:content:check` handle supported runtime
+content separately, using `.prettierignore` without `.gitignore`; the project
+commands use both. ESLint owns correctness (`lint:fix` applies safe fixes).
+`pnpm check` uses installed Astro diagnostics and the hard changed-source column
+check. No interactive dependency installation should be needed. Upgrade tooling
+together with its Node/TypeScript compatibility and CI configuration; package
+engine requirements remain authoritative even if a CI runner uses an older
+version.
 
 Before handing off, inspect the complete diff and changed-file list. Check
 callers, types, configuration, links, generated output and fixture boundaries as

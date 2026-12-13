@@ -30,8 +30,9 @@ or changing deployment behavior.
 
 After finishing code edits and before running tests, run `pnpm format` once.
 Repeat it if later code edits require another test run. It checks changed text
-files for encoding problems before formatting. To check specific files,
-including ignored runtime content, run `pnpm verify:encoding -- path/to/file`.
+files and runtime content for encoding problems before formatting. Format
+runtime content separately with `pnpm format:content`. To check specific files,
+run `pnpm verify:encoding -- path/to/file`.
 
 While implementing, run only focused checks for the affected behavior. Run the
 applicable final gates in `verification.md` once after implementation and

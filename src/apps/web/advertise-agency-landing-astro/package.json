@@ -18,6 +18,8 @@
     "dev": "node scripts/build-tools/devMode.mjs",
     "format": "pnpm verify:encoding && prettier . --write",
     "format:check": "prettier . --check",
+    "format:content": "pnpm verify:encoding && prettier \"data/content/**/*\" --write --ignore-path=.prettierignore --ignore-unknown --no-error-on-unmatched-pattern",
+    "format:content:check": "prettier \"data/content/**/*\" --check --ignore-path=.prettierignore --ignore-unknown --no-error-on-unmatched-pattern",
     "generate:content": "node scripts/content/generateContentCatalog.mjs",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix --max-warnings 0",
