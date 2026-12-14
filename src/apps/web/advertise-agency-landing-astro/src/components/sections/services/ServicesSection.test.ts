@@ -33,6 +33,16 @@ it("renders the selected services in card order", async () => {
     "href",
     "/services/vyveski/",
   );
+  const selectedCards = services.cards.filter((card) =>
+    ["vyveski", "neon"].includes(card.id),
+  );
+  const renderedCards = [...body.querySelectorAll(".card")];
+  selectedCards.forEach((card, index) => {
+    expect(renderedCards[index]).toHaveTextContent(card.title);
+    expect(renderedCards[index]).toHaveTextContent(card.description);
+  });
+  expect(body).not.toHaveTextContent("First service");
+  expect(body).not.toHaveTextContent("Second service");
 });
 
 it("omits the section when the supplied collection is empty", async () => {

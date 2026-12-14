@@ -45,6 +45,10 @@ it("validates optional section card presentation settings", () => {
     ).success,
   ).toBe(true);
   for (const change of [
+    { title: undefined },
+    { title: "  " },
+    { description: undefined },
+    { description: "  " },
     { variant: "invalid" },
     { headingLevel: 3 },
     { layout: "invalid" },

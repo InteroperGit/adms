@@ -18,9 +18,6 @@ verification.
 
 ## Deferred tasks
 
-- [417. Брать содержимое карточек услуг из cards](../docs/codex/tasks/backlog/417-service-card-content.md).
-  Backlog. Перенести тексты карточек секции в `cards` и сохранить данные страницы.
-
 - [415. Удалить ссылки со всей карточки услуги](../docs/codex/tasks/backlog/415-remove-service-card-links.md).
   Backlog. Удалить `href` карточки и связанный `cardStyle: "link"`, сохранив
   явные действия и маршруты каталога.
@@ -31,6 +28,9 @@ verification.
 
 
 ## Recent completed work
+
+- [417. Брать содержимое карточек услуг из cards](../docs/codex/tasks/fixed/2026/12/14/417-service-card-content.md).
+  Fixed. Service section cards use their own content.
 
 - [408. Требовать email или телефон в заявке](../docs/codex/tasks/fixed/2026/12/13/408-inquiry-contact-method.md).
   Fixed по прямому указанию пользователя без дополнительного запуска тестов.

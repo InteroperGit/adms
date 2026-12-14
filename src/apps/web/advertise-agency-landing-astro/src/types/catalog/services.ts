@@ -1,7 +1,7 @@
 import type { CatalogFocalPoint, CatalogImage } from "./catalogImage";
 import type { ContentBlock } from "@/types/contentBlocks";
 import type { Action } from "@/types/common/action";
-import type { ServiceCatalogCardConfig } from "@/types/features/services/serviceCatalog";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 export type ServiceFocalPoint = CatalogFocalPoint;
 export type ServiceImage = CatalogImage;
@@ -30,6 +30,6 @@ export interface ServicesContent {
   introduction: string;
   action: Action;
   copyApproved: boolean;
-  cards: (ServiceCatalogCardConfig & { id: string })[];
+  cards: ServiceCatalogItem[];
   items: Service[];
 }

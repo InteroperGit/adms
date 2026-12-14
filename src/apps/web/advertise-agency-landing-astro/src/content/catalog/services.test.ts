@@ -68,7 +68,24 @@ it("orders selected services by section cards", async () => {
       .filter((card) => selected.some((item) => item.id === card.id))
       .map((card) => card.id),
   );
-  expect(cards[0].title).toBe(parsed.services.items[0].name);
+  expect(cards).toEqual(
+    fixture.cards.filter((card) =>
+      selected.some((item) => item.id === card.id),
+    ),
+  );
+});
+
+it("uses section card text even when service text changes", async () => {
+  const data = {
+    ...fixture,
+    items: fixture.items.map((item) => ({
+      ...item,
+      name: "Changed service name",
+      description: "Changed service description",
+    })),
+  };
+  const parsed = await load(data).result;
+  expect(parsed.toServiceCatalogItems()).toEqual(fixture.cards);
 });
 
 it("normalizes JSON and gates unapproved cards", async () => {

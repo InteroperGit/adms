@@ -11,6 +11,8 @@ afterEach(() => {
 async function load(mode: "production" | "development", approved: boolean) {
   const records = fixture.cards.map(({ id }) => ({
     id,
+    name: "Changed service name",
+    description: "Changed service description",
     href: `/services/${id}/`,
   }));
   vi.doMock("@site-data/site/content/pages/services.json", () => ({
@@ -38,6 +40,12 @@ it("keeps page approval separate from catalog visibility", async () => {
   ]);
   expect(production.visiblePageCatalogItems[0].image).toBe(
     fixture.cards[0].image,
+  );
+  expect(production.visiblePageCatalogItems[0].title).toBe(
+    fixture.cards[0].name,
+  );
+  expect(production.visiblePageCatalogItems[0].description).toBe(
+    fixture.cards[0].description,
   );
   vi.resetModules();
   const withheld = await load("production", false);

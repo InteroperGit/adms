@@ -6,7 +6,16 @@ export const value = {
   introduction: "TEST_INTRODUCTION",
   action: { href: "/test", label: "TEST_ACTIONLABEL" },
   copyApproved: false,
-  cards: [{ id: "sample", width: 1, height: 1, variant: "neutral" }],
+  cards: [
+    {
+      id: "sample",
+      title: "TEST_CARD_TITLE",
+      description: "TEST_CARD_DESCRIPTION",
+      width: 1,
+      height: 1,
+      variant: "neutral",
+    },
+  ],
   items: [
     {
       id: "sample",

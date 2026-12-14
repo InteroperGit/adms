@@ -56,7 +56,9 @@
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/sample/"
-      }
+      },
+      "title": "TEST_CARD_TITLE_1",
+      "description": "TEST_CARD_DESCRIPTION_1"
     }
   ]
 }

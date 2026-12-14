@@ -135,6 +135,8 @@ function createCatalogSchema<
           z
             .object({
               id: text,
+              title: text,
+              description: text,
               width: z.number().int().min(1).max(4),
               height: z.number().int().positive(),
               variant: cardVariantSchema.optional(),

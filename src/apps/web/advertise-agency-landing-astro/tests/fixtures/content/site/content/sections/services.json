@@ -17,7 +17,9 @@
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/montazh/"
-      }
+      },
+      "title": "TEST_CARD_TITLE_1",
+      "description": "TEST_CARD_DESCRIPTION_1"
     },
     {
       "id": "neon",
@@ -28,7 +30,9 @@
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/neon/"
-      }
+      },
+      "title": "TEST_CARD_TITLE_2",
+      "description": "TEST_CARD_DESCRIPTION_2"
     },
     {
       "id": "obyomnye-konstruktsii",
@@ -39,7 +43,9 @@
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/obyomnye-konstruktsii/"
-      }
+      },
+      "title": "TEST_CARD_TITLE_3",
+      "description": "TEST_CARD_DESCRIPTION_3"
     },
     {
       "id": "svetovye-bukvy",
@@ -50,7 +56,9 @@
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/svetovye-bukvy/"
-      }
+      },
+      "title": "TEST_CARD_TITLE_4",
+      "description": "TEST_CARD_DESCRIPTION_4"
     },
     {
       "id": "vyveski",
@@ -61,7 +69,9 @@
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/vyveski/"
-      }
+      },
+      "title": "TEST_CARD_TITLE_5",
+      "description": "TEST_CARD_DESCRIPTION_5"
     }
   ]
 }

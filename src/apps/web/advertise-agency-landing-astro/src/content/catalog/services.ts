@@ -87,26 +87,6 @@ export const visibleServices = getVisibleServices(services, siteMode);
 export function toServiceCatalogItems(
   sourceItems: readonly (typeof services.items)[number][] = services.items,
 ): ServiceCatalogItem[] {
-  const byId = new Map(sourceItems.map((service) => [service.id, service]));
-  return services.cards.flatMap((card) => {
-    const service = byId.get(card.id);
-    if (!service) {
-      return [];
-    }
-    return [
-      {
-        id: service.id,
-        title: service.name,
-        description: service.description,
-        width: card.width,
-        height: card.height,
-        variant: card.variant,
-        titleSize: card.titleSize,
-        layout: card.layout,
-        actionStyle: card.actionStyle,
-        image: card.image,
-        action: card.action,
-      },
-    ];
-  });
+  const selectedIds = new Set(sourceItems.map((service) => service.id));
+  return services.cards.filter((card) => selectedIds.has(card.id));
 }
