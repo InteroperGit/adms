@@ -6,7 +6,7 @@ import type {
 // Editorial copy and presentation belong to the services page.
 export interface ServicesPageCard extends ServicePromoCardOptions {
   id: string;
-  name: string;
+  title: string;
   description: string;
   image?: string;
   titleSize: CardTitleSize;

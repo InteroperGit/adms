@@ -35,7 +35,7 @@ export const visiblePageCatalogItems: ServiceCatalogItem[] =
   visiblePageCards.map((card) => {
     return {
       id: card.id,
-      title: card.name,
+      title: card.title,
       description: card.description,
       width: card.width,
       height: card.height,

@@ -7,7 +7,7 @@
   "cards": [
     {
       "id": "TEST_ID",
-      "name": "TEST_NAME",
+      "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "variant": "neutral",
       "titleSize": "small",

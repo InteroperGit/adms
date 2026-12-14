@@ -7,6 +7,16 @@ it("validates page copy and rejects duplicates and unrecognized fields", () => {
   for (const value of [
     { ...fixture, heading: " " },
     { ...fixture, cards: [fixture.cards[0], fixture.cards[0]] },
+    {
+      ...fixture,
+      cards: [
+        {
+          ...fixture.cards[0],
+          name: fixture.cards[0].title,
+          title: undefined,
+        },
+      ],
+    },
     { ...fixture, cards: [{ ...fixture.cards[0], extra: true }] },
   ]) {
     expect(servicesPageSchema.safeParse(value).success).toBe(false);

@@ -42,7 +42,7 @@ it("keeps page approval separate from catalog visibility", async () => {
     fixture.cards[0].image,
   );
   expect(production.visiblePageCatalogItems[0].title).toBe(
-    fixture.cards[0].name,
+    fixture.cards[0].title,
   );
   expect(production.visiblePageCatalogItems[0].description).toBe(
     fixture.cards[0].description,

@@ -34,7 +34,7 @@ export const presentation = {
 } satisfies ServiceCatalogCardConfig;
 export const page = {
   id: "sample",
-  name: "Name",
+  title: "Title",
   description: "Description",
   titleSize: "small",
   width: 1,

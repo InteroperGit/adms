@@ -21,7 +21,7 @@ export const servicesPageSchema = z
         z
           .object({
             id: text,
-            name: text,
+            title: text,
             description: text,
             image: mediaSource.optional(),
             variant: cardVariantSchema.optional(),

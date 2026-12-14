@@ -7,7 +7,7 @@
   "cards": [
     {
       "id": "vyveski",
-      "name": "TEST_PAGE_VYVESKI",
+      "title": "TEST_PAGE_VYVESKI",
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "dark",
       "titleSize": "large",
@@ -24,7 +24,7 @@
     },
     {
       "id": "svetovye-bukvy",
-      "name": "TEST_PAGE_SVETOVYE",
+      "title": "TEST_PAGE_SVETOVYE",
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "light",
       "titleSize": "small",
@@ -41,7 +41,7 @@
     },
     {
       "id": "neon",
-      "name": "TEST_PAGE_NEON",
+      "title": "TEST_PAGE_NEON",
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "neutral",
       "titleSize": "small",
@@ -58,7 +58,7 @@
     },
     {
       "id": "obyomnye-konstruktsii",
-      "name": "TEST_PAGE_KONSTRUKTSII",
+      "title": "TEST_PAGE_KONSTRUKTSII",
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "accent",
       "titleSize": "small",
@@ -75,7 +75,7 @@
     },
     {
       "id": "montazh",
-      "name": "TEST_PAGE_MONTAZH",
+      "title": "TEST_PAGE_MONTAZH",
       "description": "TEST_PAGE_DESCRIPTION",
       "variant": "dark",
       "titleSize": "small",
