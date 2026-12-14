@@ -1,5 +1,4 @@
 export * from "./about";
-export * from "./aboutMedia";
 export * from "./introduction";
 export * from "./faq";
 export * from "./offers";

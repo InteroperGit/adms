@@ -1,12 +1,13 @@
 import dataCopy from "@site-data/site/content/sections/orderInquiry.json";
-import integrations from "@site-data/site/settings/integrations.json";
+import { integrations } from "@/content/settings/integrations";
+import { orderInquirySchema } from "@/validation/forms/orderInquiry";
+import { parseContent } from "@/validation/core/parseContent";
+import { siteMode } from "@/content/settings/siteMode";
+
 const data = {
   ...dataCopy,
   orderFormSubmission: integrations.orderFormSubmission,
 };
-import { orderInquirySchema } from "@/validation/forms/orderInquiry";
-import { parseContent } from "@/validation/core/parseContent";
-import { siteMode } from "@/content/settings/siteMode";
 
 const validatedInquiry = parseContent(
   orderInquirySchema,

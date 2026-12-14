@@ -157,7 +157,9 @@ it("renders approved project content and catalog navigation", async () => {
     "Approved article topic",
     "Approved article copy",
   ]);
-  expect(article.querySelector('a[href="/projects/"]')).toBeInTheDocument();
+  expect(
+    article.querySelector("[data-project-catalog-return]"),
+  ).toHaveAttribute("href", "/projects/");
   expect(article.querySelector('a[href="/#contacts"]')).toBeNull();
 });
 

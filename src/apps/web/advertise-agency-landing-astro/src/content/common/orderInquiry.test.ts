@@ -71,3 +71,14 @@ it("rejects a malformed delivery endpoint at the export boundary", async () => {
     "Invalid content in data/content/data/site/content/sections/orderInquiry.json",
   );
 });
+
+it("rejects malformed integration settings at their source", async () => {
+  vi.resetModules();
+  vi.doMock("@site-data/site/settings/integrations.json", () => ({
+    default: { ...integrations, yandexMap: null },
+  }));
+
+  await expect(import("@/content/common/orderInquiry")).rejects.toThrow(
+    "Invalid content in data/content/data/site/settings/integrations.json",
+  );
+});

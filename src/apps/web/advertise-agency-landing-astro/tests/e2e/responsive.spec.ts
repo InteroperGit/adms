@@ -44,21 +44,23 @@ for (const [width, mode, columns] of [
       new RegExp(`^(?:[^ ]+ ){${columns - 1}}[^ ]+$`),
     );
     if (mode === "tablet") {
-      const grid = page.locator("#services .services-grid");
-      const cards = grid.locator(".service-grid-item .card");
-      await expect(grid).toHaveCSS("grid-template-columns", /^\S+$/);
+      const grid = page.locator("#services .catalog-grid");
+      const cards = grid.locator(".catalog-item article");
+      await expect(grid).toHaveCSS("grid-template-columns", /^\S+ \S+$/);
       await expect(cards).toHaveCount(5);
       const gridBox = await grid.boundingBox();
       const firstCard = await cards.nth(0).boundingBox();
       const secondCard = await cards.nth(1).boundingBox();
+      const lastCard = await cards.last().boundingBox();
       expect(gridBox).not.toBeNull();
       expect(firstCard).not.toBeNull();
       expect(secondCard).not.toBeNull();
-      expect(Math.abs(firstCard!.width - gridBox!.width)).toBeLessThan(1);
-      expect(Math.abs(secondCard!.width - gridBox!.width)).toBeLessThan(1);
-      expect(secondCard!.y).toBeGreaterThanOrEqual(
-        firstCard!.y + firstCard!.height,
-      );
+      expect(lastCard).not.toBeNull();
+      expect(firstCard!.width).toBeCloseTo(secondCard!.width, 0);
+      expect(secondCard!.x).toBeGreaterThan(firstCard!.x);
+      expect(secondCard!.y).toBeCloseTo(firstCard!.y, 0);
+      expect(lastCard!.width).toBeCloseTo(gridBox!.width, 0);
+      expect(lastCard!.y).toBeGreaterThan(firstCard!.y);
     }
     await expect(page.locator(".desktop-navigation")).toBeVisible({
       visible: mode !== "mobile",

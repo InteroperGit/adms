@@ -141,6 +141,7 @@ test("email is optional with phone and validates when filled", async ({
   const form = await openForm(page);
   const emailError = await errorForField(form, "email");
   await form.locator('[name="name"]').fill("Synthetic visitor");
+  await form.locator('[name="consent"]').check();
   await form.locator("summary").click();
   const email = form.locator('[name="email"]');
   await form.locator('[name="contactMethod"]').selectOption("email");

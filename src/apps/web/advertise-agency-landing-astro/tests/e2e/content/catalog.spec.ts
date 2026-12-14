@@ -196,7 +196,7 @@ test("project article return restores filters and the catalog anchor", async ({
   await page.locator("[data-catalog-item]:visible [data-project-link]").click();
   await expect(page).toHaveURL(/\/projects\/2\//);
 
-  await page.locator(".project-actions [data-project-catalog-return]").click();
+  await page.locator("[data-project-catalog-return]").click();
   await expect
     .poll(() => {
       const url = new URL(page.url());

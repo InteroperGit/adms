@@ -11,6 +11,10 @@ it("groups both subsections and protected controls in the disabled fieldset", as
   const headings = form.querySelectorAll(".order-form-heading");
 
   expect(fieldset).toBeDisabled();
+  expect(form).toHaveAttribute(
+    "data-inquiry-types-label",
+    orderInquiry.advertisingTypes.label,
+  );
   expect(headings).toHaveLength(2);
   expect(headings[0]).toHaveTextContent("Как с вами связаться");
   expect(headings[1]).toHaveTextContent("Параметры");

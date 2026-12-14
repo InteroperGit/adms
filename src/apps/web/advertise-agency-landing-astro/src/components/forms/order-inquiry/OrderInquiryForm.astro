@@ -23,6 +23,7 @@ const id = (name: string) => `${idPrefix}-${name}`;
     statusId={id("status")}
     describedBy={`${id("required")} ${id("status")}`}
     idPrefix={idPrefix}
+    inquiryTypesLabel={content.advertisingTypes.label}
   >
     <div class="inquiry-fields">
       <InquiryDetailsFields

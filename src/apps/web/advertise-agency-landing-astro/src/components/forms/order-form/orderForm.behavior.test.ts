@@ -37,9 +37,9 @@ function setup(
         <span id="message-error" hidden></span>
         <input id="fileLink" name="fileLink" type="url">
         <span id="fileLink-error" hidden></span>
-        <input id="consent" name="consent" type="checkbox" required checked>
-        <span id="consent-error" hidden></span>
       </fieldset>
+      <input id="consent" name="consent" type="checkbox" required checked>
+      <span id="consent-error" hidden></span>
       <button type="submit">Send</button>
       <p role="status"></p>
     </form>`;
@@ -195,6 +195,31 @@ it.each([
     expect(error.hidden).toBe(true);
   },
 );
+
+it("counts selected advertising types in the submitted message limit", () => {
+  const form = setup(true, false, (form) => {
+    form.dataset.inquiryTypesLabel = "Type";
+    const option = document.createElement("input");
+    option.type = "checkbox";
+    option.dataset.inquiryType = "Sign";
+    option.checked = true;
+    form.querySelector("fieldset")!.append(option);
+  });
+  const message = form.elements.namedItem("message") as HTMLTextAreaElement;
+  const option = form.querySelector<HTMLInputElement>("[data-inquiry-type]")!;
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  message.value = "x".repeat(20);
+
+  fireEvent.submit(form);
+
+  expect(message).toHaveFocus();
+  expect(message).toHaveAttribute("aria-invalid", "true");
+  expect(fetch).not.toHaveBeenCalled();
+  option.checked = false;
+  fireEvent.input(option);
+  expect(message).toHaveAttribute("aria-invalid", "false");
+});
 
 it("disables unavailable delivery and tolerates incomplete markup", () => {
   expect(() =>
@@ -422,6 +447,7 @@ it("shows one group error when both contact methods are empty", () => {
   const phone = form.elements.namedItem("phone") as HTMLInputElement;
   email.value = "";
   phone.value = "";
+  (form.elements.namedItem("consent") as HTMLInputElement).checked = false;
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);
 
@@ -432,6 +458,10 @@ it("shows one group error when both contact methods are empty", () => {
   expect(phone).toHaveAttribute("aria-invalid", "true");
   expect(email).toHaveAttribute("aria-describedby", "contacts-error");
   expect(form.querySelector("#contacts-error")).toBeVisible();
+  expect(form.elements.namedItem("consent")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
   expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -483,8 +513,8 @@ it("submits exact FormData with context and safe fetch options", async () => {
       size: "",
       message: "Keep my draft",
       fileLink: "",
-      consent: "on",
       serviceId: "svetovye-bukvy",
+      consent: "on",
       requestId,
     }),
     signal: expect.any(AbortSignal),

@@ -9,7 +9,17 @@ afterEach(() => {
   vi.doUnmock("@/content/settings/siteMode");
   vi.doUnmock("@site-data/site/settings/navigation.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
+  vi.doUnmock("@site-data/site/settings/site.json");
   vi.resetModules();
+});
+
+it("reports the site settings source when validation fails", async () => {
+  vi.doMock("@site-data/site/settings/site.json", () => ({
+    default: { ...fixture, title: null },
+  }));
+  await expect(import("@/content/site")).rejects.toThrow(
+    "Invalid content in data/content/data/site/settings/site.json",
+  );
 });
 
 it.each([false, true])(

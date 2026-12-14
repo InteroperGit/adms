@@ -43,7 +43,8 @@ export function initializeOrderForm(form: HTMLFormElement): void {
   );
   const captchaSiteKey = captchaContainer?.dataset.sitekey?.trim() ?? "";
   const captchaRequired = captchaContainer !== null;
-  const controls = [...formFields.querySelectorAll<Control>(CONTROL_SELECTOR)];
+  // Consent sits outside the disabled fieldset but still requires validation.
+  const controls = [...form.querySelectorAll<Control>(CONTROL_SELECTOR)];
   const contactGroup = form.querySelector<HTMLElement>("[data-contact-group]");
   const contactError = contactGroup?.querySelector<HTMLElement>(
     "[data-contact-error]",
@@ -206,6 +207,19 @@ export function initializeOrderForm(form: HTMLFormElement): void {
         return;
       }
       const invalidControls = controls.filter((control) => !showError(control));
+      if (
+        contactControls.length &&
+        contactControls.every((control) => !control.value.trim()) &&
+        !validateContactGroup()
+      ) {
+        const firstContact = contactControls[0];
+        if (firstContact && !invalidControls.includes(firstContact)) {
+          invalidControls.push(firstContact);
+          invalidControls.sort(
+            (a, b) => controls.indexOf(a) - controls.indexOf(b),
+          );
+        }
+      }
       const hasInvalidControls = invalidControls.length > 0;
       if (hasInvalidControls) {
         statusElement.textContent = feedback.invalid;

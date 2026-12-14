@@ -3,7 +3,7 @@ import { expect, test } from "@tests/e2e/fixtures";
 
 const chartRuntimePattern = /\/chartRuntime[^/]*\.js(?:\?.*)?$/;
 
-test("chart canvas survives resize and its data table opens", async ({
+test("chart switches between canvas and mobile bars on resize", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -26,6 +26,12 @@ test("chart canvas survives resize and its data table opens", async ({
   await expect.poll(canvasWidth).toBeGreaterThan(0);
 
   await page.setViewportSize({ width: 375, height: 800 });
+  await expect(canvas).toBeHidden();
+  await expect(chart.locator(".content-chart__bars")).toBeVisible();
+  await expect(chart.locator(".content-chart__bars")).toContainText("Alpha");
+  await expect(chart.locator(".content-chart__bars")).toContainText("Beta");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
   await expect(canvas).toBeVisible();
   await expect.poll(canvasWidth).toBeGreaterThan(0);
 

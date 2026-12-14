@@ -17,6 +17,7 @@ interface Props {
   describedBy: string;
   submitLabel?: string;
   idPrefix: string;
+  inquiryTypesLabel?: string;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   describedBy,
   submitLabel = "Отправить",
   idPrefix,
+  inquiryTypesLabel,
 } = Astro.props;
 const captchaSiteKey =
   import.meta.env.PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY ?? "";
@@ -44,6 +46,7 @@ const selectorAttribute = { [selector]: true };
   data-timeout={timeout}
   data-captcha-sitekey={captchaSiteKey}
   data-feedback={JSON.stringify(feedback)}
+  data-inquiry-types-label={inquiryTypesLabel}
   aria-describedby={describedBy}
 >
   <p

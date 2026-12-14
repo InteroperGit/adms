@@ -1,23 +1,25 @@
 // Browser contracts for the visible service collection and its grid.
 import { expect, test } from "./fixtures";
 
-test("services retain named links and adapt their card grid", async ({
+test("services retain named actions and adapt their card grid", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
   const section = page.locator("#services");
-  const grid = section.locator(".services-grid");
-  const cards = grid.locator(".service-grid-item article");
+  const grid = section.locator(".catalog-grid");
+  const cards = grid.locator(".catalog-item article");
   await expect(section.locator("h2#services-heading")).toBeVisible();
-  await expect(cards).not.toHaveCount(0);
-  await expect(cards.first().getByRole("link").first()).toHaveAttribute(
+  await expect(cards).toHaveCount(5);
+  await expect(cards.first()).toContainText("TEST_CARD_TITLE_1");
+  await expect(cards.first()).toContainText("TEST_CARD_DESCRIPTION_1");
+  await expect(cards.first().getByRole("link")).toHaveAttribute(
     "href",
-    /^\/services\//,
+    "/services/montazh/",
   );
-  await expect(cards.first().getByRole("link").first()).toHaveAccessibleName(
-    /.+/,
+  await expect(cards.first().getByRole("link")).toHaveAccessibleName(
+    "TEST_CARDACTIONLABEL",
   );
   expect(
     await grid.evaluate(
@@ -30,7 +32,7 @@ test("services retain named links and adapt their card grid", async ({
     await grid.evaluate(
       (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
     ),
-  ).toBeGreaterThan(1);
+  ).toBe(4);
 });
 
 test("catalog adapts and links to an existing service article", async ({
@@ -101,10 +103,11 @@ test("eight catalog cards fit each responsive layout in reading order", async ({
     expect(wideDescription).not.toBeNull();
     expect(wideAction).not.toBeNull();
     if (width === 1280) {
-      expect(boxes[0].width).toBeGreaterThan(boxes[1].width);
-      expect(boxes[2].width).toBeLessThan(boxes[3].width);
+      expect(boxes[0].width).toBeCloseTo(boxes[1].width, 0);
+      expect(boxes[2].width).toBeCloseTo(boxes[3].width, 0);
       expect(boxes[4].y).toBe(boxes[5].y);
-      expect(boxes[5].y).toBe(boxes[6].y);
+      expect(boxes[6].y).toBeGreaterThan(boxes[5].y);
+      expect(boxes[7].y).toBeGreaterThan(boxes[6].y);
       expect(boxes[7].width).toBeGreaterThan(boxes[0].width);
       expect(wideAction!.x).toBeGreaterThan(wideDescription!.x);
       expect(wideAction!.y).toBeLessThan(

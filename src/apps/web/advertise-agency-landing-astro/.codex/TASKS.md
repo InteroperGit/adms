@@ -29,6 +29,9 @@ verification.
 
 ## Recent completed work
 
+- [418. Устранить ошибки браузерных проверок](../docs/codex/tasks/fixed/2026/12/14/418-resolve-browser-test-failures.md).
+  Fixed. Исправлены девять сценариев; полный `pnpm verify` прошёл.
+
 - [417. Брать содержимое карточек услуг из cards](../docs/codex/tasks/fixed/2026/12/14/417-service-card-content.md).
   Fixed. Service section cards use their own content.
 

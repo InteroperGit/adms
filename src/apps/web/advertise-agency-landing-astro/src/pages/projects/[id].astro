@@ -35,6 +35,7 @@ const published = isProjectPublished(project);
         {
           label: projectSection.title,
           href: projectsHref,
+          attributes: { "data-project-catalog-return": true },
         },
       ]}
       current={project.title}
@@ -52,6 +53,25 @@ const published = isProjectPublished(project);
     />
   </article>
 </Layout>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>(
+    "[data-project-catalog-return]",
+  );
+  try {
+    const stored = sessionStorage.getItem("project-catalog-return");
+    const target = stored ? new URL(stored, location.origin) : null;
+    if (
+      link &&
+      target?.origin === location.origin &&
+      /^\/projects\/(?:page\/[1-9]\d*\/)?$/.test(target.pathname)
+    ) {
+      link.href = target.href;
+    }
+  } catch {
+    // Retain the static catalog link if storage or the saved URL is invalid.
+  }
+</script>
 
 <style>
   /* Align the case with shared gutters and wrap long approved copy. */
