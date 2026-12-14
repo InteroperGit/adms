@@ -1,7 +1,7 @@
 import data from "@site-data/site/content/sections/introduction.json";
 import { introductionSchema } from "@/validation/sections/introduction";
 import { parseContent } from "@/validation/core/parseContent";
-import { services, visibleServices } from "@/content/catalog/services";
+import { services, visibleServices } from "@/content/features/catalog/services";
 
 export const introduction = parseContent(
   introductionSchema,

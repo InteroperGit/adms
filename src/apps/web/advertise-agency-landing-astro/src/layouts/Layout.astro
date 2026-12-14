@@ -136,7 +136,7 @@ const canonicalURL = Astro.site
     {/* Shared legal/contact content follows every page. */}
     <Footer />
     <CookieBanner />
-    <ActionRail />
+    <ActionRail actionRail={site.actionRails} />
     <ChatAction />
     <MobileBottomNav />
   </body>

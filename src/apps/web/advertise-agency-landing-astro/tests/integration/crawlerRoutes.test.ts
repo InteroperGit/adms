@@ -14,14 +14,16 @@ const content = vi.hoisted(() => ({
   services: undefined as ServicesContent | undefined,
 }));
 
-vi.mock("@/content/catalog/projects", () => ({
+vi.mock("@/content/features/catalog/projects", () => ({
   get projects() {
     return content.projects;
   },
 }));
-vi.mock("@/content/catalog/services", async (importOriginal) => {
+vi.mock("@/content/features/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/content/catalog/services")>();
+    await importOriginal<
+      typeof import("@/content/features/catalog/services")
+    >();
   return {
     ...actual,
     get services() {
@@ -31,8 +33,8 @@ vi.mock("@/content/catalog/services", async (importOriginal) => {
 });
 
 const { services } = await vi.importActual<
-  typeof import("@/content/catalog/services")
->("@/content/catalog/services");
+  typeof import("@/content/features/catalog/services")
+>("@/content/features/catalog/services");
 
 // Only site is read by these endpoints. Keep the Astro context cast local.
 function request(handler: APIRoute, site?: URL) {

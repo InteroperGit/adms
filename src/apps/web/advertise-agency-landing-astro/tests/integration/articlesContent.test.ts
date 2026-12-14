@@ -23,7 +23,7 @@ import {
 import ServicePage, {
   getStaticPaths as getServiceStaticPaths,
 } from "@/pages/services/[id].astro";
-import { services } from "@/content/catalog/services";
+import { services } from "@/content/features/catalog/services";
 import { site } from "@/content/site";
 import { render, renderDocument } from "@tests/helpers/render";
 import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
@@ -40,9 +40,11 @@ const overrides = vi.hoisted(() => ({
   projects: undefined as Project[] | undefined,
 }));
 
-vi.mock("@/content/catalog/projects", async (importOriginal) => {
+vi.mock("@/content/features/catalog/projects", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/content/catalog/projects")>();
+    await importOriginal<
+      typeof import("@/content/features/catalog/projects")
+    >();
   return {
     ...actual,
     get projects() {
@@ -51,9 +53,11 @@ vi.mock("@/content/catalog/projects", async (importOriginal) => {
   };
 });
 
-vi.mock("@/content/catalog/services", async (importOriginal) => {
+vi.mock("@/content/features/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/content/catalog/services")>();
+    await importOriginal<
+      typeof import("@/content/features/catalog/services")
+    >();
   const { getVisibleServices } =
     await import("@/validation/policies/servicePublication");
   return {

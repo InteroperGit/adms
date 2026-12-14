@@ -1,9 +1,11 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
-vi.mock("@/content/catalog/services", async (importOriginal) => {
+vi.mock("@/content/features/catalog/services", async (importOriginal) => {
   const original =
-    await importOriginal<typeof import("@/content/catalog/services")>();
+    await importOriginal<
+      typeof import("@/content/features/catalog/services")
+    >();
   const noHref = {
     ...original.services.items[0],
     id: "no-href",

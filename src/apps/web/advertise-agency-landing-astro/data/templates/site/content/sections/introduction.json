@@ -8,13 +8,13 @@
   },
   "cards": [
     {
+      "id": "TEST_ID",
+      "width": 1,
+      "height": 2,
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "medium",
-      "variant": "dark",
-      "height": 2,
-      "id": "TEST_ID",
-      "width": 1
+      "variant": "dark"
     }
   ],
   "servicesAction": {

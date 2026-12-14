@@ -3,11 +3,17 @@
 // Email and phone destinations come from the validated site configuration.
 
 import { site } from "@/content/site";
-import { actionRail } from "@/content/features/actionRail";
+import type { ActionRailConfig } from "@/types/site/actionRail";
 import CallAction from "./CallAction.astro";
 import CollapseAction from "./CollapseAction.astro";
 import RestoreAction from "./RestoreAction.astro";
 import ScrollTopAction from "./ScrollTopAction.astro";
+
+interface Props {
+  actionRail: ActionRailConfig;
+}
+
+const { actionRail } = Astro.props;
 ---
 
 {/* Keep persistent actions in a named navigation landmark. */}

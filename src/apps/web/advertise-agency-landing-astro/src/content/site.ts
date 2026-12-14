@@ -11,7 +11,7 @@ import {
   siteConfigSchema,
   siteSettingsSchema,
 } from "@/validation/site/site";
-import { siteMode } from "./siteMode";
+import { siteMode } from "./settings/siteMode";
 
 const source = "data/content/data/site";
 const validatedSite = parseContent(

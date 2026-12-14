@@ -1,8 +1,8 @@
 import data from "@site-data/site/content/pages/services.json";
 import { parseContent } from "@/validation/core/parseContent";
 import { servicesPageSchema } from "@/validation/site/services";
-import { services, visibleServices } from "@/content/catalog/services";
-import { siteMode } from "@/content/siteMode";
+import { services, visibleServices } from "@/content/features/catalog/services";
+import { siteMode } from "@/content/settings/siteMode";
 import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 export const servicesPage = parseContent(

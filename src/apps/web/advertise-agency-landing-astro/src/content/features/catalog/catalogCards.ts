@@ -10,7 +10,7 @@ import { businessSolutions } from "./businessSolutions";
 import type { CatalogCardsBlock, ContentBlock } from "@/types/contentBlocks";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 import { isServiceArticlePublished } from "@/validation/policies/servicePublication";
-import { siteMode } from "@/content/siteMode";
+import { siteMode } from "@/content/settings/siteMode";
 
 export function resolveCatalogCard(
   block: CatalogCardsBlock,

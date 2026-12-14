@@ -12,7 +12,7 @@ const approval = vi.hoisted(() => ({
   mode: "production" as "development" | "production",
 }));
 
-vi.mock("@/content/siteMode", () => ({
+vi.mock("@/content/settings/siteMode", () => ({
   get siteMode() {
     return approval.mode;
   },

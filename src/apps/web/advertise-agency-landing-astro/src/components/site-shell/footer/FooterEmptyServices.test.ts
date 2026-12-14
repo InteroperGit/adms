@@ -3,7 +3,9 @@
 import { expect, it, vi } from "vitest";
 import { render } from "@tests/helpers/render";
 
-vi.mock("@/content/catalog/services", () => ({ services: { items: [] } }));
+vi.mock("@/content/features/catalog/services", () => ({
+  services: { items: [] },
+}));
 
 import Component from "@/components/site-shell/footer/Footer.astro";
 

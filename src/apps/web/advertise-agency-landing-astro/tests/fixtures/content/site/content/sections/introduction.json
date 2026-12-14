@@ -9,20 +9,23 @@
   },
   "cards": [
     {
+      "id": "svetovye-bukvy",
+      "width": 1,
+      "height": 2,
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "image": "/icons/services/letter-a.svg",
       "titleSize": "medium",
       "variant": "dark",
-      "height": 2,
       "action": {
         "label": "РџРѕРґСЂРѕР±РЅРµРµ",
         "href": "/services/svetovye-bukvy/"
-      },
-      "id": "svetovye-bukvy",
-      "width": 1
+      }
     },
     {
+      "id": "montazh",
+      "width": 1,
+      "height": 1,
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "image": "/icons/services/approved.svg",
@@ -31,12 +34,12 @@
       "action": {
         "label": "РџРѕРґСЂРѕР±РЅРµРµ",
         "href": "/services/soglasovanie-vyvesok/"
-      },
-      "id": "montazh",
-      "width": 1,
-      "height": 1
+      }
     },
     {
+      "id": "neon",
+      "width": 1,
+      "height": 1,
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "large",
@@ -44,10 +47,7 @@
       "action": {
         "label": "РџРѕРґСЂРѕР±РЅРµРµ",
         "href": "/services/poligrafiya-24-7/"
-      },
-      "id": "neon",
-      "width": 1,
-      "height": 1
+      }
     }
   ],
   "servicesAction": {

@@ -4,7 +4,7 @@ import fixture from "@site-data/site/data/projectCategories.json";
 import {
   getProjectCategory,
   projectCategories,
-} from "@/content/catalog/projectCategories";
+} from "@/content/features/catalog/projectCategories";
 
 afterEach(() => {
   vi.doUnmock("@site-data/site/data/projectCategories.json");
@@ -34,7 +34,9 @@ it.each(
   vi.doMock("@site-data/site/data/projectCategories.json", () => ({
     default: data,
   }));
-  await expect(import("@/content/catalog/projectCategories")).rejects.toThrow();
+  await expect(
+    import("@/content/features/catalog/projectCategories"),
+  ).rejects.toThrow();
 });
 
 it("reports duplicate slugs at the offending registry index", async () => {
@@ -43,7 +45,7 @@ it("reports duplicate slugs at the offending registry index", async () => {
     default: [fixture[0], fixture[0]],
   }));
   await expect(
-    import("@/content/catalog/projectCategories"),
+    import("@/content/features/catalog/projectCategories"),
   ).rejects.toMatchObject({
     issues: expect.arrayContaining([
       expect.objectContaining({

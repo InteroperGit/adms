@@ -1,6 +1,6 @@
 import data from "@site-data/site/content/sections/pricing.json";
 import examplesData from "@site-data/site/data/pricing.json";
-import { siteMode } from "@/content/siteMode";
+import { siteMode } from "@/content/settings/siteMode";
 import { projects } from "./projects";
 import {
   pricingSchema,

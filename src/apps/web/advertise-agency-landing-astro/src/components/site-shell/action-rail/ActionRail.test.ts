@@ -17,7 +17,7 @@ const source = readFileSync(
 const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 
 it("renders labeled phone, collapse, and return actions", async () => {
-  const body = await render(ActionRail);
+  const body = await render(ActionRail, { actionRail: site.actionRails });
   const rail = body.querySelector<HTMLElement>("#quick-actions");
 
   expect(rail).not.toBeNull();
@@ -45,7 +45,7 @@ it("keeps rail visible across collapse and focus", async () => {
   if (!script) {
     throw new Error("Action rail script was not found");
   }
-  const body = await render(ActionRail);
+  const body = await render(ActionRail, { actionRail: site.actionRails });
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
     runScripts: "outside-only",
@@ -150,7 +150,7 @@ it("shows the rail when a desktop header scrolls out of view", async () => {
   if (!script) {
     throw new Error("Action rail script was not found");
   }
-  const body = await render(ActionRail);
+  const body = await render(ActionRail, { actionRail: site.actionRails });
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
     runScripts: "outside-only",

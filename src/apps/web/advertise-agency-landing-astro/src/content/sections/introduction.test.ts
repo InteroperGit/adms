@@ -6,7 +6,7 @@ import {
   visibleIntroductionCards,
 } from "@/content/sections/introduction";
 
-vi.mock("@/content/catalog/services", () => ({
+vi.mock("@/content/features/catalog/services", () => ({
   services: {
     items: [{ id: "svetovye-bukvy" }, { id: "montazh" }, { id: "neon" }],
   },

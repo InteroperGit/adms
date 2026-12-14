@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import Component from "@/components/sections/services/ServicesSection.astro";
-import { services } from "@/content/catalog/services";
+import { services } from "@/content/features/catalog/services";
 import { render } from "@tests/helpers/render";
 
 it("renders the selected services in card order", async () => {

@@ -1,6 +1,6 @@
 import dataContent from "@site-data/site/content/sections/services.json";
 import dataMeta from "@site-data/site/data/services.json";
-import { siteMode } from "@/content/siteMode";
+import { siteMode } from "@/content/settings/siteMode";
 const data = { ...dataMeta, ...dataContent };
 import { getCollection, render } from "astro:content";
 import {

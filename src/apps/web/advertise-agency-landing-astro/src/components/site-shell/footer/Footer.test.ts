@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { site } from "@/content/site";
-import { services } from "@/content/catalog/services";
+import { services } from "@/content/features/catalog/services";
 import { render } from "@tests/helpers/render";
 import Component from "@/components/site-shell/footer/Footer.astro";
 

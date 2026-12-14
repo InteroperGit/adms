@@ -7,7 +7,7 @@ import { orderInquiry } from "@/content/common/orderInquiry";
 afterEach(() => {
   vi.doUnmock("@site-data/site/content/sections/orderInquiry.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
-  vi.doUnmock("@/content/siteMode");
+  vi.doUnmock("@/content/settings/siteMode");
   vi.resetModules();
 });
 
@@ -16,7 +16,7 @@ it.each(["development", "production"] as const)(
   async (mode) => {
     for (const enabled of [false, true]) {
       vi.resetModules();
-      vi.doMock("@/content/siteMode", () => ({ siteMode: mode }));
+      vi.doMock("@/content/settings/siteMode", () => ({ siteMode: mode }));
       vi.doMock("@site-data/site/settings/integrations.json", () => ({
         default: {
           ...integrations,

@@ -1,9 +1,9 @@
 // Generate the route map; service paths require article publication approval.
 // The sitemap is empty-safe and omitted from indexing until a site is set.
 import type { APIRoute } from "astro";
-import { projects } from "@/content/catalog/projects";
-import { services } from "@/content/catalog/services";
-import { siteMode } from "@/content/siteMode";
+import { projects } from "@/content/features/catalog/projects";
+import { services } from "@/content/features/catalog/services";
+import { siteMode } from "@/content/settings/siteMode";
 // prettier-ignore
 import {
   getPublishedServicePaths,

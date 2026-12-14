@@ -13,9 +13,9 @@ import LegalLayout from "@/layouts/LegalLayout.astro";
 import NotFound from "@/pages/404.astro";
 import Privacy from "@/pages/privacy-policy.astro";
 import Terms from "@/pages/terms-of-use.astro";
-import { services } from "@/content/catalog/services";
+import { services } from "@/content/features/catalog/services";
 import { site } from "@/content/site";
-import { privacyPolicy, termsOfUse } from "@/content/common/legal";
+import { privacyPolicy, termsOfUse } from "@/content/pages/legal";
 import { render, renderDocument } from "@tests/helpers/render";
 import legalFixture from "@site-data/legal/legalDocument.json";
 import servicesPageFixture from "@site-data/site/content/pages/services.json";
@@ -31,9 +31,11 @@ const overrides = vi.hoisted(() => ({
   hideOffers: false,
 }));
 
-vi.mock("@/content/catalog/services", async (importOriginal) => {
+vi.mock("@/content/features/catalog/services", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/content/catalog/services")>();
+    await importOriginal<
+      typeof import("@/content/features/catalog/services")
+    >();
   const { getVisibleServices } =
     await import("@/validation/policies/servicePublication");
   return {
@@ -50,9 +52,8 @@ vi.mock("@/content/catalog/services", async (importOriginal) => {
   };
 });
 
-vi.mock("@/content/common/legal", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("@/content/common/legal")>();
+vi.mock("@/content/pages/legal", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/content/pages/legal")>();
   return {
     get privacyPolicy() {
       return overrides.legal ?? actual.privacyPolicy;

@@ -3,13 +3,15 @@ import { afterEach, expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import Component from "@/components/sections/projects/ProjectsSection.astro";
 import { render } from "@tests/helpers/render";
-import { projectSection } from "@/content/catalog/projectCatalog";
+import { projectSection } from "@/content/sections/projects";
 
 const collection = vi.hoisted(() => ({ empty: false }));
 
-vi.mock("@/content/catalog/projects", async (importOriginal) => {
+vi.mock("@/content/features/catalog/projects", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/content/catalog/projects")>();
+    await importOriginal<
+      typeof import("@/content/features/catalog/projects")
+    >();
 
   return {
     get projects() {

@@ -2,7 +2,10 @@
 // Render the responsive, content-driven service promotion grid.
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
 import Section from "@/components/ui/Section.astro";
-import { services, toServiceCatalogItems } from "@/content/catalog/services";
+import {
+  services,
+  toServiceCatalogItems,
+} from "@/content/features/catalog/services";
 import type { Service } from "@/types/catalog/services";
 
 export interface Props {

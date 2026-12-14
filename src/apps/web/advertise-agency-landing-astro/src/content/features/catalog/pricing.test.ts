@@ -3,8 +3,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import fixture from "@site-data/site/data/pricing.json";
 
 afterEach(() => {
-  vi.doUnmock("@/content/siteMode");
-  vi.doUnmock("@/content/catalog/projects");
+  vi.doUnmock("@/content/settings/siteMode");
+  vi.doUnmock("@/content/features/catalog/projects");
   vi.doUnmock("@site-data/site/data/pricing.json");
   vi.doUnmock("@site-data/site/content/sections/pricing.json");
   vi.resetModules();
@@ -12,8 +12,8 @@ afterEach(() => {
 
 function load(status: string, linked = false, mode = "development") {
   vi.resetModules();
-  vi.doMock("@/content/siteMode", () => ({ siteMode: mode }));
-  vi.doMock("@/content/catalog/projects", () => ({
+  vi.doMock("@/content/settings/siteMode", () => ({ siteMode: mode }));
+  vi.doMock("@/content/features/catalog/projects", () => ({
     projects: [{ id: 1, status, content: [] }],
   }));
   const data = structuredClone(fixture);
@@ -30,7 +30,7 @@ function load(status: string, linked = false, mode = "development") {
   vi.doMock("@site-data/site/data/pricing.json", () => ({
     default: data,
   }));
-  return import("@/content/catalog/pricing");
+  return import("@/content/features/catalog/pricing");
 }
 
 it.each(["development", "production"])(
@@ -68,8 +68,10 @@ it.each([
   ["@site-data/site/data/pricing.json", [{}], "site/data/pricing.json"],
 ])("reports invalid content from %s", async (module, data, path) => {
   vi.resetModules();
-  vi.doMock("@/content/siteMode", () => ({ siteMode: "production" }));
-  vi.doMock("@/content/catalog/projects", () => ({ projects: [] }));
+  vi.doMock("@/content/settings/siteMode", () => ({ siteMode: "production" }));
+  vi.doMock("@/content/features/catalog/projects", () => ({ projects: [] }));
   vi.doMock(module, () => ({ default: data }));
-  await expect(import("@/content/catalog/pricing")).rejects.toThrow(path);
+  await expect(import("@/content/features/catalog/pricing")).rejects.toThrow(
+    path,
+  );
 });

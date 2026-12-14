@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import Component from "./PricingGuidance.astro";
 import { render } from "@tests/helpers/render";
 
-vi.mock("@/content/catalog/pricing", () => ({
+vi.mock("@/content/features/catalog/pricing", () => ({
   pricing: {
     costFactors: { heading: "Factors", items: ["Size"] },
     estimateGuidance: {

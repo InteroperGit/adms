@@ -6,7 +6,7 @@ const data = {
 };
 import { orderInquirySchema } from "@/validation/forms/orderInquiry";
 import { parseContent } from "@/validation/core/parseContent";
-import { siteMode } from "@/content/siteMode";
+import { siteMode } from "@/content/settings/siteMode";
 
 const validatedInquiry = parseContent(
   orderInquirySchema,

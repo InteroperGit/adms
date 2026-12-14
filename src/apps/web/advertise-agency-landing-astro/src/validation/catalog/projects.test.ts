@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import projectFixture from "@site-data/contracts/project.json";
 import { buildProject } from "@tests/helpers/fixtures";
 import { expectContentContract } from "@tests/helpers/contentContract";
-import { projectCategories } from "@/content/catalog/projectCategories";
+import { projectCategories } from "@/content/features/catalog/projectCategories";
 import {
   createProjectSchemas,
   projectArticleMetadataSchema,

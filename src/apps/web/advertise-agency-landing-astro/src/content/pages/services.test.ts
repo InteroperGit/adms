@@ -4,8 +4,8 @@ import fixture from "@site-data/site/content/pages/services.json";
 afterEach(() => {
   vi.resetModules();
   vi.doUnmock("@site-data/site/content/pages/services.json");
-  vi.doUnmock("@/content/catalog/services");
-  vi.doUnmock("@/content/siteMode");
+  vi.doUnmock("@/content/features/catalog/services");
+  vi.doUnmock("@/content/settings/siteMode");
 });
 
 async function load(mode: "production" | "development", approved: boolean) {
@@ -25,11 +25,11 @@ async function load(mode: "production" | "development", approved: boolean) {
       })),
     },
   }));
-  vi.doMock("@/content/catalog/services", () => ({
+  vi.doMock("@/content/features/catalog/services", () => ({
     services: { items: records },
     visibleServices: mode === "development" ? records : records.slice(0, 2),
   }));
-  vi.doMock("@/content/siteMode", () => ({ siteMode: mode }));
+  vi.doMock("@/content/settings/siteMode", () => ({ siteMode: mode }));
   return import("./services");
 }
 
@@ -56,11 +56,11 @@ it("keeps page approval separate from catalog visibility", async () => {
 });
 
 it("rejects a page card without a catalog record", async () => {
-  vi.doMock("@/content/catalog/services", () => ({
+  vi.doMock("@/content/features/catalog/services", () => ({
     services: { items: [] },
     visibleServices: [],
   }));
-  vi.doMock("@/content/siteMode", () => ({ siteMode: "development" }));
+  vi.doMock("@/content/settings/siteMode", () => ({ siteMode: "development" }));
   await expect(import("./services")).rejects.toThrow(
     "Unknown services page card",
   );

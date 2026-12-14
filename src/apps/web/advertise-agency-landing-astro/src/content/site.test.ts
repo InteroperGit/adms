@@ -5,8 +5,8 @@ import navigation from "@site-data/site/settings/navigation.json";
 import integrations from "@site-data/site/settings/integrations.json";
 
 afterEach(() => {
-  vi.doUnmock("@/content/catalog/services");
-  vi.doUnmock("@/content/siteMode");
+  vi.doUnmock("@/content/features/catalog/services");
+  vi.doUnmock("@/content/settings/siteMode");
   vi.doUnmock("@site-data/site/settings/navigation.json");
   vi.doUnmock("@site-data/site/settings/integrations.json");
   vi.resetModules();
@@ -16,7 +16,7 @@ it.each([false, true])(
   "retains service navigation for visibility %s",
   async (visible) => {
     vi.resetModules();
-    vi.doMock("@/content/catalog/services", () => ({
+    vi.doMock("@/content/features/catalog/services", () => ({
       visibleServices: visible ? [{ id: "sample" }] : [],
     }));
     const menu = [...navigation.menu, { label: "Услуги", href: "/#services" }];
@@ -35,8 +35,10 @@ it.each(["development", "production"] as const)(
   async (mode) => {
     for (const enabled of [false, true]) {
       vi.resetModules();
-      vi.doMock("@/content/siteMode", () => ({ siteMode: mode }));
-      vi.doMock("@/content/catalog/services", () => ({ visibleServices: [] }));
+      vi.doMock("@/content/settings/siteMode", () => ({ siteMode: mode }));
+      vi.doMock("@/content/features/catalog/services", () => ({
+        visibleServices: [],
+      }));
       vi.doMock("@site-data/site/settings/integrations.json", () => ({
         default: {
           ...integrations,

@@ -9,28 +9,28 @@
   },
   "cards": [
     {
+      "id": "one",
+      "width": 1,
+      "height": 2,
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
-      "variant": "dark",
-      "height": 2,
-      "id": "one",
-      "width": 1
+      "variant": "dark"
     },
     {
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "variant": "light",
       "id": "two",
       "width": 1,
-      "height": 1
-    },
-    {
+      "height": 1,
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
-      "variant": "accent",
+      "variant": "light"
+    },
+    {
       "id": "three",
       "width": 1,
-      "height": 1
+      "height": 1,
+      "title": "TEST_TITLE",
+      "description": "TEST_DESCRIPTION",
+      "variant": "accent"
     }
   ],
   "servicesAction": {
