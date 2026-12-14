@@ -88,11 +88,12 @@ const {
     padding: 1.5rem;
     overflow: hidden;
     overflow-wrap: anywhere;
-    border: 0;
+    border: 1px solid
+      color-mix(in srgb, var(--site-base-content) 35%, transparent);
     border-radius: var(--site-radius);
     background: var(--card-background);
     color: var(--card-foreground);
-    box-shadow: none;
+    box-shadow: var(--site-shadow-panel);
     transition:
       background-color 100ms ease,
       border-color 180ms ease,

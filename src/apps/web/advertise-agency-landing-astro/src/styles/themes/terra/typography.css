@@ -106,7 +106,7 @@
   --typography-tile-title-font-family: var(--font-family-heading);
   --typography-tile-title-text-transform: uppercase;
   --typography-tile-title-font-size: 3rem;
-  --typography-card-title-small: 2rem;
+  --typography-card-title-small: 1.9rem;
   --typography-card-title-medium: var(--typography-tile-title-font-size);
   --typography-card-title-large: 4rem;
   --typography-tile-title-font-weight: 700;

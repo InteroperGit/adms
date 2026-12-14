@@ -10,7 +10,7 @@ import {
   visibleIntroductionCards,
 } from "@/content/sections/introduction";
 
-const CATALOG_COLUMNS = 4;
+const CATALOG_COLUMNS = 2;
 const CATALOG_ROW_HEIGHT_REM = 9;
 const CATALOG_HEADING_LEVEL = 2;
 ---
@@ -45,13 +45,15 @@ const CATALOG_HEADING_LEVEL = 2;
       </div>
     </div>
     {visibleIntroductionCards.length > 0 && (
-      <ServicesCatalog
-        items={visibleIntroductionCards}
-        columns={CATALOG_COLUMNS}
-        rowHeight={CATALOG_ROW_HEIGHT_REM}
-        headingLevel={CATALOG_HEADING_LEVEL}
-        empty=""
-      />
+      <div class="introduction-cards">
+        <ServicesCatalog
+          items={visibleIntroductionCards}
+          columns={CATALOG_COLUMNS}
+          rowHeight={CATALOG_ROW_HEIGHT_REM}
+          headingLevel={CATALOG_HEADING_LEVEL}
+          empty=""
+        />
+      </div>
     )}
   </div>
 </Section>
@@ -67,6 +69,11 @@ const CATALOG_HEADING_LEVEL = 2;
   .introduction-copy {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+  /* Size the card grid relative to its available column. */
+  .introduction-cards {
+    min-width: 0;
+    container-type: inline-size;
   }
   /* Preserve emphasis and authored line breaks in the introduction. */
   h1 {
@@ -89,11 +96,27 @@ const CATALOG_HEADING_LEVEL = 2;
     gap: 0.75rem;
     margin-top: 2rem;
   }
+  /* Keep cards in reading order until the desktop composition fits. */
+  @media (--viewport-tablet) {
+    .introduction-cards :global(.catalog-grid) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .introduction-cards :global(.catalog-item:last-child) {
+      grid-column: auto;
+    }
+  }
+
   /* Place the cards alongside the introduction on desktop. */
   @media (--viewport-desktop) {
     /* Give the cards more room while keeping the copy flexible. */
     .introduction-layout {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+
+    /* Keep the original square proportions while allowing content to grow. */
+    .introduction-cards :global(.catalog-grid) {
+      grid-auto-rows: minmax(calc((100cqi - 1rem) / 2), auto);
     }
   }
 </style>

@@ -1,6 +1,77 @@
 // Browser contracts for the visible service collection and its grid.
 import { expect, test } from "./fixtures";
 
+test("introduction cards keep their composition and readable content", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cards = page.locator("#introduction .catalog-item");
+  // Production fixtures publish one card; clone it to exercise a full grid.
+  await expect(cards).toHaveCount(1);
+  await cards.first().evaluate((first) => {
+    for (let index = 0; index < 2; index++) {
+      const card = first.cloneNode(true) as HTMLElement;
+      card.style.setProperty("--catalog-height", "1");
+      first.parentElement!.append(card);
+    }
+  });
+  await expect(cards).toHaveCount(3);
+
+  for (const width of [390, 900, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const boxes = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const card = node.getBoundingClientRect();
+        const content = node.querySelector(".content")!.getBoundingClientRect();
+        return {
+          x: card.x,
+          y: card.y,
+          bottom: card.bottom,
+          contentBottom: content.bottom,
+        };
+      }),
+    );
+    for (const box of boxes) {
+      expect(box.contentBottom).toBeLessThanOrEqual(box.bottom + 1);
+    }
+    if (width >= 1024) {
+      expect(boxes[1].x).toBeGreaterThan(boxes[0].x);
+      expect(boxes[1].y).toBeCloseTo(boxes[0].y, 0);
+      expect(boxes[2].x).toBeCloseTo(boxes[1].x, 0);
+      expect(boxes[2].y).toBeGreaterThan(boxes[1].y);
+      expect(boxes[2].bottom).toBeCloseTo(boxes[0].bottom, 0);
+    } else {
+      expect(boxes[1].y).toBeGreaterThanOrEqual(boxes[0].bottom);
+      expect(boxes[2].y).toBeGreaterThanOrEqual(boxes[1].bottom);
+    }
+  }
+});
+
+test("hovered service cards remain visible above the grid", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+
+  const grid = page.locator("#services .catalog-grid");
+  const card = grid.locator("article").first();
+  await card.hover();
+  await expect
+    .poll(() =>
+      card.evaluate((element) => {
+        const grid = element.closest(".catalog-grid")!;
+        const bounds = element.getBoundingClientRect();
+        const top = grid.getBoundingClientRect().top;
+        const target = document.elementFromPoint(
+          bounds.left + bounds.width / 2,
+          bounds.top + 1,
+        );
+        return bounds.top < top && element.contains(target);
+      }),
+    )
+    .toBe(true);
+});
+
 test("services retain named actions and adapt their card grid", async ({
   page,
 }) => {

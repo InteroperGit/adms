@@ -1,10 +1,13 @@
 /* Terra semantic colors; Classic remains a separate theme package. */
 /* Light defaults also apply when JavaScript is unavailable. */
 :root {
+  /* Shared geometry and native controls. */
   --site-radius: 1rem;
   --site-button-radius: 0.5rem;
   color-scheme: light;
   --site-focus-ring: 2px solid #b33a08;
+
+  /* Terra palette and promotional surfaces. */
   --terra-cta: #b33a08;
   --terra-cta-hover: #8f2d05;
   --terra-error: #b3261e;
@@ -13,10 +16,14 @@
   --terra-display-accent: #e31e24;
   --terra-placeholder: #ece6e0;
   --terra-highlight: #fbefe8;
+  --terra-pagination-border: #cfc7c0;
+
+  /* Promotional surfaces use the Terra palette. */
   --site-promo-dark: var(--terra-tile);
   --site-promo-dark-content: var(--site-footer-text);
   --site-promo-light: var(--terra-highlight);
-  --terra-pagination-border: #cfc7c0;
+
+  /* Semantic aliases for actions, feedback, and supporting text. */
   --site-cta: var(--terra-cta);
   --site-cta-hover: var(--terra-cta-hover);
   --site-cta-content: #fff;
@@ -24,6 +31,8 @@
   --site-description: var(--terra-description);
   --site-pagination-border: var(--terra-pagination-border);
   --site-placeholder: var(--terra-placeholder);
+
+  /* Brand, semantic colors, and base surfaces. */
   --site-brand: #b33a08;
   --site-primary: #b33a08;
   --site-primary-content: #ffffff;
@@ -42,6 +51,8 @@
   --site-base-300: #e6e0da;
   --site-base-content: #23201e;
   --site-card-surface: #ffffff;
+
+  /* Navigation surfaces and interactive states. */
   --site-navigation-background: var(--color-primary);
   --site-navigation-content: #ffffff;
   --site-navigation-button: var(--color-primary);
@@ -52,9 +63,13 @@
   );
   --site-navigation-button-glow: 0 0 10px
     color-mix(in srgb, var(--color-primary) 55%, transparent);
+
+  /* Muted text, contact icons, and control boundaries. */
   --site-muted: #6f6862;
   --site-contact-icon-border: var(--color-primary);
   --site-control-border: #8a8179;
+
+  /* Messenger branding and interactive states. */
   --site-messenger-mark: #1688f5;
   --site-messenger-mark-content: #ffffff;
   --site-messenger-surface: #ffffff;
@@ -63,6 +78,8 @@
   --site-messenger-hover: #0c4a6e;
   --site-messenger-hover-content: #ffffff;
   --site-messenger-focus: #075985;
+
+  /* Elevation and footer surfaces. */
   --site-shadow-panel: 0 4px 16px rgb(24 34 45 / 8%);
   --site-shadow-elevated: 0 8px 28px rgb(24 34 45 / 12%);
   --site-footer-background: #2a1812;
@@ -70,6 +87,8 @@
   --site-footer-muted: #bdc8d4;
   --site-footer-link: #ffa04d;
   --site-footer-divider: #354555;
+
+  /* Floating action rail controls. */
   --site-action-collapse: #000;
   --site-action-collapse-content: #fff;
   --site-action-collapse-edge: #000;
@@ -80,6 +99,8 @@
   --site-action-call-content: #fff;
   --site-action-chat: #0f766e;
   --site-action-chat-content: #fff;
+
+  /* Cookie controls and theme picker. */
   --site-cookie-accepted: var(--color-success);
   --site-cookie-declined: var(--color-error);
   --site-cookie-site-background: var(--color-base-100);
@@ -90,6 +111,7 @@
 
 /* The theme script resolves stored and system preferences. */
 :root[data-theme="dark"] {
+  /* Native controls and Terra palette overrides. */
   color-scheme: dark;
   --site-focus-ring: 2px solid #ffb067;
   --terra-cta-hover: #cf4a14;
@@ -99,8 +121,10 @@
   --terra-display-accent: #ff4b4f;
   --terra-placeholder: #2a2623;
   --terra-highlight: #33231b;
-  --site-brand: #ff8a4c;
   --terra-pagination-border: #4a443f;
+
+  /* Brand and semantic color overrides. */
+  --site-brand: #ff8a4c;
   --site-primary: #ff8a4c;
   --site-primary-content: #171514;
   --site-secondary: #bdc8d4;
@@ -109,6 +133,8 @@
   --site-accent-content: #18222d;
   --site-neutral: #dce2e8;
   --site-neutral-content: #18222d;
+
+  /* Base surfaces, navigation, and controls. */
   --site-base-100: #292421;
   --site-base-200: #0f0d0c;
   --site-base-300: #38332f;
@@ -117,6 +143,8 @@
   --site-navigation-content: #000000;
   --site-muted: #a89f97;
   --site-control-border: #8a8179;
+
+  /* Messenger colors for dark surfaces. */
   --site-messenger-mark: #60a5fa;
   --site-messenger-surface: #202c38;
   --site-messenger-border: #93c5fd;
@@ -124,6 +152,8 @@
   --site-messenger-hover: #2563eb;
   --site-messenger-hover-content: #ffffff;
   --site-messenger-focus: #93c5fd;
+
+  /* Elevation and footer overrides. */
   --site-shadow-panel: 0 4px 16px rgb(0 0 0 / 18%);
   --site-shadow-elevated: 0 8px 28px rgb(0 0 0 / 24%);
   --site-footer-background: #2a1812;
@@ -137,6 +167,8 @@
   --site-action-call: #4ade80;
   --site-action-call-content: #18212b;
   --site-action-chat: #0d9488;
+
+  /* Cookie controls retain contrast in dark mode. */
   --site-cookie-accepted: color-mix(
     in srgb,
     var(--color-success) 40%,
