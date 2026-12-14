@@ -1,10 +1,10 @@
 import type {
   CardTitleSize,
-  ServicePromoCardOptions,
-} from "@/types/features/services/servicePromoCard";
+  ServiceCardOptions,
+} from "@/types/features/services/serviceCard";
 
 // Editorial copy and presentation belong to the services page.
-export interface ServicesPageCard extends ServicePromoCardOptions {
+export interface ServicesPageCard extends ServiceCardOptions {
   id: string;
   title: string;
   description: string;

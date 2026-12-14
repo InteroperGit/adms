@@ -22,7 +22,7 @@ import {
   cardLayoutSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
-} from "@/validation/features/services/servicePromoCard";
+} from "@/validation/features/services/serviceCard";
 
 const service = z
   .object({

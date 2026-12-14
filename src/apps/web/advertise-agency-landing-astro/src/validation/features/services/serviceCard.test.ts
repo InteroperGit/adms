@@ -4,7 +4,7 @@ import {
   cardLayoutSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
-} from "./servicePromoCard";
+} from "./serviceCard";
 
 it.each([
   [cardVariantSchema, ["dark", "light", "accent", "neutral"], "other"],
@@ -14,7 +14,7 @@ it.each([
     ["content-bottom", "action-bottom", "action-right"],
     "other",
   ],
-  [cardActionStyleSchema, ["filled", "text"], "other"],
+  [cardActionStyleSchema, ["filled", "ghost"], "other"],
 ])("validates shared card settings", (schema, valid, invalid) => {
   for (const value of valid) {
     expect(schema.safeParse(value).success).toBe(true);

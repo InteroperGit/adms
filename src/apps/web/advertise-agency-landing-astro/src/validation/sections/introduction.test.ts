@@ -5,6 +5,50 @@ import introductionFixture from "@site-data/contracts/introduction.json";
 import { expectContentContract } from "@tests/helpers/contentContract";
 import { introductionSchema } from "@/validation/sections/introduction";
 
+const card = {
+  title: "Service",
+  variant: "dark",
+  description: "Service description",
+};
+
+it("accepts minimal and configured introduction cards", () => {
+  for (const value of [
+    { title: card.title, description: card.description },
+    card,
+    {
+      ...card,
+      image: "/service.png",
+      width: 2,
+      height: 2,
+      layout: "action-right",
+      actionStyle: "filled",
+    },
+  ]) {
+    expect(
+      introductionSchema.parse({ ...introductionFixture, cards: [value] })
+        .cards,
+    ).toEqual([value]);
+  }
+});
+
+it.each([
+  { title: " " },
+  { variant: "unknown" },
+  { href: "javascript:alert(1)" },
+  { image: "//external.test/image.png" },
+  { headingLevel: 2 },
+  { layout: "invalid" },
+  { actionStyle: "invalid" },
+  { extra: true },
+])("rejects invalid introduction card data %j", (change) => {
+  expect(
+    introductionSchema.safeParse({
+      ...introductionFixture,
+      cards: [{ ...card, ...change }],
+    }).success,
+  ).toBe(false);
+});
+
 it("enforces the introduction root contract", () => {
   expectContentContract(introductionSchema, introductionFixture);
 });

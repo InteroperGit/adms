@@ -3,7 +3,7 @@ import type {
   CardLayout,
   CardTitleSize,
   CardVariant,
-} from "./servicePromoCard";
+} from "./serviceCard";
 
 export interface ServiceCatalogCardConfig {
   width: number;

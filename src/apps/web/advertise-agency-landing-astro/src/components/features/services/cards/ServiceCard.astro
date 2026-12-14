@@ -1,61 +1,317 @@
 ---
-import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
-// Adapt validated service metadata to the shared catalog card presentation.
-// Local service imagery must exist; approval and demo policy stay in content.
+// Render independent service actions on a theme-aware promotional surface.
+// Destinations and decorative image URLs are supplied by validated content.
+import type { ServiceCardProps } from "@/types/features/services/serviceCard";
+import Card from "@/components/ui/Card.astro";
 
-import type { ImageMetadata } from "astro";
-import CatalogCard from "@/components/features/catalog/CatalogCard.astro";
-import type { Service } from "@/types/catalog/services";
+export type Props = ServiceCardProps;
 
-// Caller supplies a validated service record from the content layer.
-export interface Props {
-  service: Service;
-}
-
-const SERVICE_WIDE_IMAGE_SIZE = "352px";
-const SERVICE_DESKTOP_IMAGE_SIZE = "30vw";
-const SERVICE_GRID_MIN_WIDTH = "42rem";
-const SERVICE_GRID_IMAGE_SIZE = "46vw";
-const SERVICE_MOBILE_IMAGE_SIZE = "94vw";
-
-const { service } = Astro.props;
-const imageSizes =
-  `${viewportQueries.desktopWide} ${SERVICE_WIDE_IMAGE_SIZE}, ` +
-  `${viewportQueries.desktop} ${SERVICE_DESKTOP_IMAGE_SIZE}, ` +
-  `(min-width: ${SERVICE_GRID_MIN_WIDTH}) ${SERVICE_GRID_IMAGE_SIZE}, ` +
-  SERVICE_MOBILE_IMAGE_SIZE;
-const image = service.image
-  ? {
-      type: "image" as const,
-      src: service.image.src,
-      alt: service.image.alt,
-      width: service.image.width,
-      height: service.image.height,
-      focalPoint: service.image.desktopFocalPoint,
-      mobileFocalPoint: service.image.mobileFocalPoint,
-    }
-  : undefined;
-const localImages = import.meta.glob<ImageMetadata>(
-  "/src/assets/**/*.{avif,jpeg,jpg,png,webp}",
-  { eager: true, import: "default" },
-);
-if (
-  service.image?.src.startsWith("/src/assets/") &&
-  !localImages[service.image.src]
-) {
-  throw new Error(
-    `Service image not found (${service.id}): ${service.image.src}`,
-  );
-}
+const {
+  title,
+  headingLevel = 3,
+  titleSize = "medium",
+  layout = "content-bottom",
+  description,
+  variant = "dark",
+  image,
+  tags = [],
+  action,
+  actionName,
+  actionStyle = "ghost",
+  glow = false,
+} = Astro.props;
 ---
 
-{/* Preserve service IDs and native routes while sharing card behavior. */}
-<CatalogCard
-  title={service.name}
-  titleId={`service-${service.id}`}
-  description={service.description}
-  href={service.href}
-  image={image}
-  imageSizes={imageSizes}
-  actionName={`Подробнее об услуге: ${service.name}`}
-/>
+{/* The surface is deliberately not itself a link. */}
+<Card
+  as="article"
+  class:list={["card", `card--${variant}`, { "card--glow": glow }]}
+>
+  {image && (
+    <img
+      class="decoration"
+      src={image}
+      alt=""
+      aria-hidden="true"
+      width="180"
+      height="180"
+      loading="eager"
+    />
+  )}
+  <div class:list={["content", `content--${layout}`]}>
+    {headingLevel === 2 ? (
+      <h2 class:list={["title", `title--${titleSize}`]}>{title}</h2>
+    ) : headingLevel === 4 ? (
+      <h4 class:list={["title", `title--${titleSize}`]}>{title}</h4>
+    ) : (
+      <h3 class:list={["title", `title--${titleSize}`]}>{title}</h3>
+    )}
+    <p class="description">{description}</p>
+    {tags.length > 0 && (
+      <ul class="tags">
+        {tags.map((tag) => (
+          <li>
+            {tag.href ? (
+              <a
+                class="tag"
+                href={tag.href}
+              >
+                {tag.label}
+              </a>
+            ) : (
+              <span class="tag">{tag.label}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+    {action && (
+      /* Explicit tab order keeps the action keyboard reachable in WebKit. */
+      <a
+        class:list={["action", { "action--filled": actionStyle === "filled" }]}
+        href={action.href}
+        aria-label={actionName}
+        tabindex="0"
+      >
+        {action.label}
+      </a>
+    )}
+  </div>
+</Card>
+
+<style>
+  /* Keep decorative artwork behind all readable content and controls. */
+  .card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding: 1.5rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-radius: var(--site-radius);
+    background: var(--card-background);
+    color: var(--card-foreground);
+    box-shadow: none;
+    transition:
+      background-color 100ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  /* Map the four surfaces to paired theme colors. */
+  .card--dark {
+    --card-background: var(--site-promo-dark);
+    --card-foreground: var(--site-promo-dark-content);
+  }
+
+  /* Use the theme's subdued highlight. */
+  .card--light {
+    --card-background: var(--site-promo-light);
+    --card-foreground: var(--site-base-content);
+  }
+
+  /* Pair the primary surface with its accessible foreground. */
+  .card--accent {
+    --card-background: var(--site-primary);
+    --card-foreground: var(--site-primary-content);
+  }
+
+  /* The card surface follows light and dark theme palettes. */
+  .card--neutral {
+    --card-background: var(--site-card-surface);
+    --card-foreground: var(--site-base-content);
+  }
+
+  /* Ignore pointer events on artwork so every control remains usable. */
+  .decoration {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 45%;
+    height: 48%;
+    object-fit: contain;
+    object-position: top right;
+    pointer-events: none;
+  }
+
+  /* Place content above decorative artwork. */
+  .content {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Use the active theme's display typography. */
+  .title {
+    margin: 0;
+    color: var(--card-foreground);
+    font-family: var(--typography-tile-title-font-family);
+    font-size: var(--card-title-size);
+    font-weight: var(--typography-tile-title-font-weight);
+    line-height: var(--typography-tile-title-line-height);
+    text-transform: var(--typography-tile-title-text-transform);
+    transition: text-shadow 180ms ease;
+  }
+
+  .title--small {
+    --card-title-size: var(--typography-card-title-small);
+  }
+
+  .title--medium {
+    --card-title-size: var(--typography-card-title-medium);
+  }
+
+  .title--large {
+    --card-title-size: var(--typography-card-title-large);
+  }
+
+  /* Preserve the neon treatment before interaction. */
+  .card--glow .title {
+    text-shadow: 0 0 12px currentColor;
+  }
+
+  /* Match the theme's card copy. */
+  .description {
+    margin: 0.4rem 0 0;
+    font: var(--typography-card-text-font-weight)
+      var(--typography-card-text-font-size) /
+      var(--typography-card-text-line-height)
+      var(--typography-card-text-font-family);
+  }
+
+  /* Wrap tags naturally on narrow screens. */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Keep text tags and links visually consistent. */
+  .tag,
+  .action {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .action--filled {
+    background: var(--site-cta);
+    color: var(--site-cta-content);
+    border-color: var(--site-cta);
+  }
+
+  /* Tags have a pill shape. */
+  .tag {
+    border-radius: 999px;
+  }
+
+  /* Keep the primary card action separate from the tags. */
+  .action {
+    margin-top: 1rem;
+    border-radius: var(--site-button-radius);
+    font-weight: 600;
+    transition:
+      background-color 100ms ease,
+      box-shadow 100ms ease;
+  }
+
+  /* Fill the card so actions align across cards of different heights. */
+  .content--action-bottom,
+  .content--action-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+  }
+
+  /* Keep the text separate from the bottom-aligned action. */
+  .content--action-bottom .description,
+  .content--action-right .description {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Push actions to the bottom when cards share a row. */
+  .content--action-bottom .action,
+  .content--action-right .action {
+    margin-top: auto;
+  }
+
+  /* Move the right-aligned action beside the text on desktop. */
+  @media (--viewport-desktop) {
+    .content--action-right {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr auto;
+      gap: 0 2rem;
+    }
+
+    /* Keep optional tags with the title and description. */
+    .content--action-right .title,
+    .content--action-right .description,
+    .content--action-right .tags {
+      grid-column: 1;
+    }
+
+    /* Align the action with the top of the text column. */
+    .content--action-right .action {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: start;
+      margin-top: 0;
+    }
+  }
+
+  /* Give each action its own hover and keyboard feedback. */
+  .action:hover,
+  .action:focus-visible {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: 0 0 1rem color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  /* Brighten the filled surface while retaining its foreground color. */
+  .action--filled:hover,
+  .action--filled:focus-visible {
+    background: color-mix(in srgb, var(--site-cta) 85%, white);
+  }
+
+  /* Match pointer and keyboard feedback while preserving contrast. */
+  .card.card:hover,
+  .card:focus-within {
+    background: color-mix(in srgb, var(--card-background) 94%, white);
+    box-shadow: 0 0 1.25rem
+      color-mix(in srgb, var(--card-background) 45%, transparent);
+  }
+
+  /* Reinforce the heading when any card action is active. */
+  .card:hover .title,
+  .card:focus-within .title {
+    text-shadow: 0 0 16px currentColor;
+  }
+
+  /* Make the focused action visible independently of the surface. */
+  .tag:focus-visible,
+  .action:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Honor the reduced-motion preference. */
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .title,
+    .action {
+      transition: none;
+    }
+  }
+</style>

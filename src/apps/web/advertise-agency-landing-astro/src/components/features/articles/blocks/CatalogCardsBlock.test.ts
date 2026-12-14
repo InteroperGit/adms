@@ -1,9 +1,22 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
+import { getByRole } from "@testing-library/dom";
 vi.mock("@/content/catalog/services", async (importOriginal) => {
   const original =
     await importOriginal<typeof import("@/content/catalog/services")>();
-  return { ...original, visibleServices: original.services.items };
+  const noHref = {
+    ...original.services.items[0],
+    id: "no-href",
+    href: undefined,
+  };
+  return {
+    ...original,
+    services: {
+      ...original.services,
+      items: [...original.services.items, noHref],
+    },
+    visibleServices: [...original.services.items, noHref],
+  };
 });
 import CatalogCardsBlock from "@/components/features/articles/blocks/CatalogCardsBlock.astro";
 import { render } from "@tests/helpers/render";
@@ -29,4 +42,31 @@ it.each([
     block: { type: "catalog-cards", catalog, recordIds: [recordId] },
   });
   expect(body).toHaveTextContent(text);
+});
+
+it("renders service details and an action for linked records", async () => {
+  const body = await render(CatalogCardsBlock, {
+    block: {
+      type: "catalog-cards",
+      catalog: "service",
+      recordIds: ["montazh"],
+    },
+  });
+  expect(body).toHaveTextContent("TEST_DESCRIPTION");
+  const link = getByRole(body, "link", {
+    name: "Подробнее об услуге: TEST_NAME",
+  });
+  expect(link).toHaveAttribute("href", "/services/montazh/");
+  expect(link).toHaveTextContent("Подробнее");
+});
+
+it("omits the action for a service without href", async () => {
+  const body = await render(CatalogCardsBlock, {
+    block: {
+      type: "catalog-cards",
+      catalog: "service",
+      recordIds: ["no-href"],
+    },
+  });
+  expect(body.querySelector(".action")).toBeNull();
 });

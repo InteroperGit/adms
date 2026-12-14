@@ -1,12 +1,12 @@
 ---
-import ServicePromoCard from "@/components/features/services/cards/ServicePromoCard.astro";
+import ServiceCard from "@/components/features/services/cards/ServiceCard.astro";
 import type {
   CardGridColumns,
-  ServicePromoCardContent,
-} from "@/types/features/services/servicePromoCard";
+  ServiceCardContent,
+} from "@/types/features/services/serviceCard";
 
 interface Props {
-  cards: ServicePromoCardContent[];
+  cards: ServiceCardContent[];
   columns: CardGridColumns;
 }
 const { cards, columns } = Astro.props;
@@ -22,7 +22,7 @@ const { cards, columns } = Astro.props;
         class="grid-card"
         style={`--card-width: ${card.width ?? 1}; --card-height: ${card.height ?? 1}`}
       >
-        <ServicePromoCard
+        <ServiceCard
           title={card.title}
           headingLevel={2}
           titleSize={card.titleSize}

@@ -1,18 +1,19 @@
 export type CardTitleSize = "small" | "medium" | "large";
 export type CardGridColumns = 2 | 3;
 export type CardHeadingLevel = 2 | 3 | 4;
-export type CardVariant = "dark" | "light" | "accent" | "neutral";
+export const CARD_VARIANTS = ["dark", "light", "accent", "neutral"] as const;
+export type CardVariant = (typeof CARD_VARIANTS)[number];
 export type CardLayout = "content-bottom" | "action-bottom" | "action-right";
 export type CardActionStyle = "filled" | "ghost";
 
-export interface ServicePromoCardOptions {
+export interface ServiceCardOptions {
   variant?: CardVariant;
   layout?: CardLayout;
   actionStyle?: CardActionStyle;
   actionLabel?: string;
 }
 
-export interface ServicePromoCardProps extends ServicePromoCardOptions {
+export interface ServiceCardProps extends ServiceCardOptions {
   headingLevel?: CardHeadingLevel;
   title: string;
   description: string;
@@ -20,10 +21,11 @@ export interface ServicePromoCardProps extends ServicePromoCardOptions {
   image?: string;
   tags?: { label: string; href?: string }[];
   action?: { label: string; href: string };
+  actionName?: string;
   glow?: boolean;
 }
 
-export interface ServicePromoCardContent extends ServicePromoCardOptions {
+export interface ServiceCardContent extends ServiceCardOptions {
   title: string;
   description: string;
   glow?: boolean;

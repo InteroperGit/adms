@@ -1,8 +1,8 @@
 import type { Action } from "@/types/common/action";
 import type {
   CardGridColumns,
-  ServicePromoCardContent,
-} from "@/types/features/services/servicePromoCard";
+  ServiceCardContent,
+} from "@/types/features/services/serviceCard";
 
 export interface IntroductionContent {
   heading: string;
@@ -12,5 +12,5 @@ export interface IntroductionContent {
   action: Action;
   servicesAction: Action;
   cardColumns: CardGridColumns;
-  cards: ServicePromoCardContent[];
+  cards: ServiceCardContent[];
 }

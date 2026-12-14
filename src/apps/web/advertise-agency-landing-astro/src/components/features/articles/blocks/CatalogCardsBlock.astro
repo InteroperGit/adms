@@ -6,6 +6,7 @@ import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import ServiceCard from "@/components/features/services/cards/ServiceCard.astro";
 import PricingExample from "@/components/sections/pricing/PricingExample.astro";
 import BusinessSolutionCard from "@/components/sections/business-solutions/BusinessSolutionCard.astro";
+import { CARD_VARIANTS } from "@/types/features/services/serviceCard";
 import {
   resolveCatalogCard,
   projects,
@@ -27,8 +28,23 @@ const projectItems = ids.flatMap((id) => {
   return project ? [{ project }] : [];
 });
 const serviceItems = ids.flatMap((id) => {
+  const serviceIndex = ids.indexOf(id);
   const service = visibleServices.find((item) => item.id === id);
-  return service ? [{ service }] : [];
+  return service
+    ? [
+        {
+          title: service.name,
+          description: service.description,
+          headingLevel: 3 as const,
+          titleSize: "small" as const,
+          variant: CARD_VARIANTS[serviceIndex % CARD_VARIANTS.length],
+          action: service.href
+            ? { label: "Подробнее", href: service.href }
+            : undefined,
+          actionName: `Подробнее об услуге: ${service.name}`,
+        },
+      ]
+    : [];
 });
 const pricingItems = ids.flatMap((id) => {
   const example = visiblePricingExamples.find((item) => item.id === id);

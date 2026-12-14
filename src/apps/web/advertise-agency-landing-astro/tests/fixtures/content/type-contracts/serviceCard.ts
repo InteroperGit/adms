@@ -1,29 +1,29 @@
 import type {
-  ServicePromoCardContent,
-  ServicePromoCardProps,
-} from "@/types/features/services/servicePromoCard";
+  ServiceCardContent,
+  ServiceCardProps,
+} from "@/types/features/services/serviceCard";
 import type { ServicesPageCard } from "@/types/site/services";
 import type { ServiceCatalogCardConfig } from "@/types/features/services/serviceCatalog";
 
 export const minimal = {
   title: "Title",
   description: "Description",
-} satisfies ServicePromoCardProps;
+} satisfies ServiceCardProps;
 export const componentHeading = {
   ...minimal,
   headingLevel: 4,
-} satisfies ServicePromoCardProps;
+} satisfies ServiceCardProps;
 export const section = {
   ...minimal,
   layout: "action-right",
   actionStyle: "filled",
   variant: "light",
-} satisfies ServicePromoCardContent;
+} satisfies ServiceCardContent;
 export const invalidSectionHeading = {
   ...minimal,
   // @ts-expect-error Heading level belongs to the component, not section content.
   headingLevel: 2,
-} satisfies ServicePromoCardContent;
+} satisfies ServiceCardContent;
 export const presentation = {
   width: 1,
   height: 1,
@@ -46,4 +46,4 @@ export const invalid = {
   ...minimal,
   // @ts-expect-error Unknown layouts are not supported.
   layout: "center",
-} satisfies ServicePromoCardProps;
+} satisfies ServiceCardProps;

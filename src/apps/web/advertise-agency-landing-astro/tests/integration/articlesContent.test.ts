@@ -127,7 +127,7 @@ function catalogProjects(count = 3): Project[] {
   );
 }
 
-it("renders approved project content and native actions", async () => {
+it("renders approved project content and catalog navigation", async () => {
   const project = catalogProjects(1)[0];
   const document = await renderDocument(ProjectDetail, {
     props: { project },
@@ -154,7 +154,7 @@ it("renders approved project content and native actions", async () => {
     "Approved article copy",
   ]);
   expect(article.querySelector('a[href="/projects/"]')).toBeInTheDocument();
-  expect(article.querySelector('a[href="/#contacts"]')).toBeInTheDocument();
+  expect(article.querySelector('a[href="/#contacts"]')).toBeNull();
 });
 
 it.each(["demo", "empty", "nested-demo"])(

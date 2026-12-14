@@ -4,7 +4,7 @@ import type {
   CardLayout,
   CardTitleSize,
   CardVariant,
-} from "@/types/features/services/servicePromoCard";
+} from "@/types/features/services/serviceCard";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 
 export const cardVariantSchema = z.enum(["dark", "light", "accent", "neutral"]);

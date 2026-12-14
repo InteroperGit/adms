@@ -7,7 +7,7 @@ import {
   cardLayoutSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
-} from "@/validation/features/services/servicePromoCard";
+} from "@/validation/features/services/serviceCard";
 
 export const servicesPageSchema = z
   .object({
