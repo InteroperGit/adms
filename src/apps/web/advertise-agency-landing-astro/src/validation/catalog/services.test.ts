@@ -28,16 +28,16 @@ it("enforces the service root contract", () => {
 });
 
 it("validates optional section card presentation settings", () => {
-  const base = { ...source.presentation.sample };
+  const base = { ...source.cards[0] };
   delete (base as { variant?: string }).variant;
-  const withPresentation = (change: object) => ({
+  const withCard = (change: object) => ({
     ...source,
-    presentation: { sample: { ...base, ...change } },
+    cards: [{ ...base, ...change }],
   });
-  expect(schema.safeParse(withPresentation({})).success).toBe(true);
+  expect(schema.safeParse(withCard({})).success).toBe(true);
   expect(
     schema.safeParse(
-      withPresentation({
+      withCard({
         variant: "light",
         layout: "action-right",
         actionStyle: "filled",
@@ -50,8 +50,16 @@ it("validates optional section card presentation settings", () => {
     { layout: "invalid" },
     { actionStyle: "invalid" },
   ]) {
-    expect(schema.safeParse(withPresentation(change)).success).toBe(false);
+    expect(schema.safeParse(withCard(change)).success).toBe(false);
   }
+});
+
+it("requires exactly one card for each catalog service", () => {
+  const card = source.cards[0];
+  for (const cards of [[], [card, card], [card, { ...card, id: "unknown" }]]) {
+    expect(schema.safeParse({ ...source, cards }).success).toBe(false);
+  }
+  expect(schema.safeParse({ ...source, presentation: {} }).success).toBe(false);
 });
 
 it("parses resolved and source catalogs with MDX or JSON articles", () => {

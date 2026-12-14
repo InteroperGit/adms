@@ -3,18 +3,24 @@
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
   "copyApproved": false,
-  "presentation": {
-    "vyveski": {
-      "width": 2,
-      "height": 1,
-      "variant": "dark",
-      "titleSize": "large",
+  "action": {
+    "href": "/services/",
+    "label": "TEST_ACTIONLABEL"
+  },
+  "cards": [
+    {
+      "id": "montazh",
+      "width": 1,
+      "height": 2,
+      "variant": "neutral",
+      "titleSize": "small",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/vyveski/"
+        "href": "/services/montazh/"
       }
     },
-    "neon": {
+    {
+      "id": "neon",
       "width": 1,
       "height": 1,
       "variant": "accent",
@@ -24,17 +30,8 @@
         "href": "/services/neon/"
       }
     },
-    "svetovye-bukvy": {
-      "width": 1,
-      "height": 1,
-      "variant": "light",
-      "titleSize": "small",
-      "action": {
-        "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/svetovye-bukvy/"
-      }
-    },
-    "obyomnye-konstruktsii": {
+    {
+      "id": "obyomnye-konstruktsii",
       "width": 1,
       "height": 2,
       "variant": "neutral",
@@ -44,19 +41,27 @@
         "href": "/services/obyomnye-konstruktsii/"
       }
     },
-    "montazh": {
+    {
+      "id": "svetovye-bukvy",
       "width": 1,
-      "height": 2,
-      "variant": "neutral",
+      "height": 1,
+      "variant": "light",
       "titleSize": "small",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/montazh/"
+        "href": "/services/svetovye-bukvy/"
+      }
+    },
+    {
+      "id": "vyveski",
+      "width": 2,
+      "height": 1,
+      "variant": "dark",
+      "titleSize": "large",
+      "action": {
+        "label": "TEST_CARDACTIONLABEL",
+        "href": "/services/vyveski/"
       }
     }
-  },
-  "action": {
-    "href": "/services/",
-    "label": "TEST_ACTIONLABEL"
-  }
+  ]
 }

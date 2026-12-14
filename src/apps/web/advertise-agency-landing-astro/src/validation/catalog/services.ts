@@ -130,21 +130,25 @@ function createCatalogSchema<
       introduction: text,
       action: z.object({ href: text, label: text }).strict(),
       copyApproved: z.boolean(),
-      presentation: z.record(
-        z.string(),
-        z
-          .object({
-            width: z.number().int().min(1).max(4),
-            height: z.number().int().positive(),
-            variant: cardVariantSchema.optional(),
-            titleSize: cardTitleSizeSchema.optional(),
-            layout: cardLayoutSchema.optional(),
-            actionStyle: cardActionStyleSchema.optional(),
-            action: z.object({ href: text, label: text }).strict().optional(),
-            image: mediaSource.optional(),
-          })
-          .strict(),
-      ),
+      cards: z
+        .array(
+          z
+            .object({
+              id: text,
+              width: z.number().int().min(1).max(4),
+              height: z.number().int().positive(),
+              variant: cardVariantSchema.optional(),
+              titleSize: cardTitleSizeSchema.optional(),
+              layout: cardLayoutSchema.optional(),
+              actionStyle: cardActionStyleSchema.optional(),
+              action: z.object({ href: text, label: text }).strict().optional(),
+              image: mediaSource.optional(),
+            })
+            .strict(),
+        )
+        .superRefine((cards, context) => {
+          uniqueValues(cards, (card) => card.id, context, "id");
+        }),
       items: z.array(itemSchema).superRefine((items, context) => {
         uniqueValues(items, (item) => item.id, context, "id");
         items.forEach((item, index) => {
@@ -160,12 +164,23 @@ function createCatalogSchema<
     })
     .strict()
     .superRefine((content, context) => {
+      const cardIds = new Set(content.cards.map((card) => card.id));
+      const itemIds = new Set(content.items.map((item) => item.id));
       content.items.forEach((item) => {
-        if (!content.presentation[item.id]) {
+        if (!cardIds.has(item.id)) {
           context.addIssue({
             code: "custom",
-            path: ["presentation", item.id],
-            message: "Every service requires presentation settings",
+            path: ["cards"],
+            message: `Missing card for service: ${item.id}`,
+          });
+        }
+      });
+      content.cards.forEach((card, index) => {
+        if (!itemIds.has(card.id)) {
+          context.addIssue({
+            code: "custom",
+            path: ["cards", index, "id"],
+            message: `Unknown service card: ${card.id}`,
           });
         }
       });

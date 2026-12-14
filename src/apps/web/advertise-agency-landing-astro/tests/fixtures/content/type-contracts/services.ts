@@ -6,9 +6,7 @@ export const value = {
   introduction: "TEST_INTRODUCTION",
   action: { href: "/test", label: "TEST_ACTIONLABEL" },
   copyApproved: false,
-  presentation: {
-    sample: { width: 1, height: 1, variant: "neutral" },
-  },
+  cards: [{ id: "sample", width: 1, height: 1, variant: "neutral" }],
   items: [
     {
       id: "sample",

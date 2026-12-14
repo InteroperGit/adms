@@ -4,7 +4,7 @@ import Component from "@/components/sections/services/ServicesSection.astro";
 import { services } from "@/content/catalog/services";
 import { render } from "@tests/helpers/render";
 
-it("renders the visible service collection in source order", async () => {
+it("renders the selected services in card order", async () => {
   const body = await render(Component, {
     items: [
       {
@@ -27,11 +27,11 @@ it("renders the visible service collection in source order", async () => {
   );
   expect(body.querySelectorAll(".card .action")[0]).toHaveAttribute(
     "href",
-    "/services/vyveski/",
+    "/services/neon/",
   );
   expect(body.querySelectorAll(".card .action")[1]).toHaveAttribute(
     "href",
-    "/services/neon/",
+    "/services/vyveski/",
   );
 });
 

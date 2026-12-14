@@ -54,9 +54,22 @@ function load(data: Record<string, unknown>, entries: unknown[] = []) {
 function mdxData(entry = fixture.items[0].id) {
   return {
     ...fixture,
+    cards: fixture.cards.filter((card) => card.id === fixture.items[0].id),
     items: [{ ...fixture.items[0], article: { format: "mdx", entry } }],
   };
 }
+
+it("orders selected services by section cards", async () => {
+  const parsed = await load(fixture).result;
+  const selected = [parsed.services.items[1], parsed.services.items[0]];
+  const cards = parsed.toServiceCatalogItems(selected);
+  expect(cards.map((card) => card.id)).toEqual(
+    fixture.cards
+      .filter((card) => selected.some((item) => item.id === card.id))
+      .map((card) => card.id),
+  );
+  expect(cards[0].title).toBe(parsed.services.items[0].name);
+});
 
 it("normalizes JSON and gates unapproved cards", async () => {
   const parsed = await load(fixture).result;

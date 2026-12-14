@@ -87,20 +87,26 @@ export const visibleServices = getVisibleServices(services, siteMode);
 export function toServiceCatalogItems(
   sourceItems: readonly (typeof services.items)[number][] = services.items,
 ): ServiceCatalogItem[] {
-  return sourceItems.map((service) => {
-    const presentation = services.presentation[service.id];
-    return {
-      id: service.id,
-      title: service.name,
-      description: service.description,
-      width: presentation.width,
-      height: presentation.height,
-      variant: presentation.variant,
-      titleSize: presentation.titleSize,
-      layout: presentation.layout,
-      actionStyle: presentation.actionStyle,
-      image: presentation.image,
-      action: presentation.action,
-    };
+  const byId = new Map(sourceItems.map((service) => [service.id, service]));
+  return services.cards.flatMap((card) => {
+    const service = byId.get(card.id);
+    if (!service) {
+      return [];
+    }
+    return [
+      {
+        id: service.id,
+        title: service.name,
+        description: service.description,
+        width: card.width,
+        height: card.height,
+        variant: card.variant,
+        titleSize: card.titleSize,
+        layout: card.layout,
+        actionStyle: card.actionStyle,
+        image: card.image,
+        action: card.action,
+      },
+    ];
   });
 }

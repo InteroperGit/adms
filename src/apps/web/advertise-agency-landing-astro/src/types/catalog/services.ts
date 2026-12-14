@@ -30,6 +30,6 @@ export interface ServicesContent {
   introduction: string;
   action: Action;
   copyApproved: boolean;
-  presentation: Record<string, ServiceCatalogCardConfig>;
+  cards: (ServiceCatalogCardConfig & { id: string })[];
   items: Service[];
 }

@@ -2,17 +2,6 @@
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
   "copyApproved": false,
-  "presentation": {
-    "sample": {
-      "width": 1,
-      "height": 1,
-      "variant": "neutral",
-      "action": {
-        "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/sample/"
-      }
-    }
-  },
   "items": [
     {
       "id": "sample",
@@ -57,5 +46,17 @@
   "action": {
     "href": "/services",
     "label": "TEST_ACTIONLABEL"
-  }
+  },
+  "cards": [
+    {
+      "id": "sample",
+      "width": 1,
+      "height": 1,
+      "variant": "neutral",
+      "action": {
+        "label": "TEST_CARDACTIONLABEL",
+        "href": "/services/sample/"
+      }
+    }
+  ]
 }

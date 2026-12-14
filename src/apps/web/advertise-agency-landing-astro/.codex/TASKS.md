@@ -7,6 +7,9 @@ verification.
 
 ## Active tasks
 
+- [416. Отделить контракт контента страницы услуг от view-модели](../docs/codex/tasks/todo/416-separate-services-page-content-contract.md).
+  Todo. Отделить `ServicesPageCardContent` от настроек компонента.
+
 - [413. Страница «Услуги»](../docs/codex/tasks/todo/413-services-page.md).
   Todo. ТЗ на каталог `/services/` по макету с общими карточками.
 
@@ -14,6 +17,9 @@ verification.
   Todo. Централизовать общие поля и disclosure параметров в OrderForm.
 
 ## Deferred tasks
+
+- [417. Брать содержимое карточек услуг из cards](../docs/codex/tasks/backlog/417-service-card-content.md).
+  Backlog. Перенести тексты карточек секции в `cards` и сохранить данные страницы.
 
 - [415. Удалить ссылки со всей карточки услуги](../docs/codex/tasks/backlog/415-remove-service-card-links.md).
   Backlog. Удалить `href` карточки и связанный `cardStyle: "link"`, сохранив
@@ -36,6 +42,3 @@ verification.
 - [Deferred tasks](../docs/codex/tasks/backlog/)
 - [Completed tasks](../docs/codex/tasks/fixed/) use `YYYY/MM/DD/`.
 - [Project rules](../AGENTS.md) and [workflow](../docs/codex/rules/workflow.md)
-
-- [416. Отделить контракт контента страницы услуг от view-модели](../docs/codex/tasks/backlog/416-separate-services-page-content-contract.md).
-  Backlog. Оставить `ServiceCatalogItem` единой view-моделью и выделить контентный контракт типом `ServicesPageCardContent`.

@@ -268,6 +268,7 @@ const service = {
 const serviceCatalog = {
   ...catalog,
   copyApproved: true,
+  cards: catalog.cards.filter((card) => card.id === service.id),
   items: [service],
 };
 services.createServicesSchema(paths).parse(serviceCatalog);

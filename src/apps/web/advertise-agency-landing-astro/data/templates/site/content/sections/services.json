@@ -6,5 +6,12 @@
   "action": {
     "href": "/services",
     "label": "TEST_ACTIONLABEL"
-  }
+  },
+  "cards": [
+    {
+      "id": "TEST_ID",
+      "width": 1,
+      "height": 1
+    }
+  ]
 }
