@@ -13,12 +13,13 @@
       "titleSize": "small",
       "copyApproved": false,
       "layout": "action-bottom",
-      "actionStyle": "ghost",
       "width": 7,
       "height": 1,
       "action": {
         "label": "TEST_CATALOG_ACTION",
-        "href": "/services/TEST_ID/"
+        "href": "/services/TEST_ID/",
+        "style": "ghost",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_TITLE"
       },
       "image": "/icons/services/test.svg"
     }

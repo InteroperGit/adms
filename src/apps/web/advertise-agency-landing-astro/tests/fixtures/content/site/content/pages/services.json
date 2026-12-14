@@ -13,12 +13,13 @@
       "titleSize": "large",
       "copyApproved": false,
       "layout": "action-bottom",
-      "actionStyle": "ghost",
       "width": 7,
       "height": 1,
       "action": {
         "label": "TEST_CATALOG_ACTION",
-        "href": "/services/vyveski/"
+        "href": "/services/vyveski/",
+        "style": "ghost",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_VYVESKI"
       },
       "image": "/icons/services/vyveski.svg"
     },
@@ -30,12 +31,13 @@
       "titleSize": "small",
       "copyApproved": false,
       "layout": "action-bottom",
-      "actionStyle": "ghost",
       "width": 5,
       "height": 1,
       "action": {
         "label": "TEST_CATALOG_ACTION",
-        "href": "/services/svetovye-bukvy/"
+        "href": "/services/svetovye-bukvy/",
+        "style": "ghost",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_SVETOVYE"
       },
       "image": "/icons/services/svetovye-bukvy.svg"
     },
@@ -47,12 +49,13 @@
       "titleSize": "small",
       "copyApproved": false,
       "layout": "action-bottom",
-      "actionStyle": "ghost",
       "width": 5,
       "height": 1,
       "action": {
         "label": "TEST_CATALOG_ACTION",
-        "href": "/services/neon/"
+        "href": "/services/neon/",
+        "style": "ghost",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_NEON"
       },
       "image": "/icons/services/neon.svg"
     },
@@ -64,12 +67,13 @@
       "titleSize": "small",
       "copyApproved": false,
       "layout": "action-bottom",
-      "actionStyle": "ghost",
       "width": 4,
       "height": 1,
       "action": {
         "label": "TEST_CATALOG_ACTION",
-        "href": "/services/obyomnye-konstruktsii/"
+        "href": "/services/obyomnye-konstruktsii/",
+        "style": "ghost",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_KONSTRUKTSII"
       },
       "image": "/icons/services/obyomnye-konstruktsii.svg"
     },
@@ -81,12 +85,13 @@
       "titleSize": "small",
       "copyApproved": false,
       "layout": "action-right",
-      "actionStyle": "filled",
       "width": 12,
       "height": 1,
       "action": {
         "label": "TEST_CATALOG_ACTION",
-        "href": "/services/montazh/"
+        "href": "/services/montazh/",
+        "style": "filled",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_MONTAZH"
       },
       "image": "/icons/services/montazh.svg"
     }

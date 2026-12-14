@@ -5,19 +5,27 @@ export type CardVariant = (typeof CARD_VARIANTS)[number];
 export type CardLayout = "content-bottom" | "action-bottom" | "action-right";
 export type CardActionStyle = "filled" | "ghost";
 
-export interface ServiceCardOptions {
-  variant?: CardVariant;
-  layout?: CardLayout;
-  actionStyle?: CardActionStyle;
+export interface CardAction {
+  label: string;
+  href: string;
+  ariaLabel?: string;
+  style?: CardActionStyle;
 }
 
-export interface ServiceCardProps extends ServiceCardOptions {
+export interface CardTag {
+  label: string;
+  href?: string;
+}
+
+export interface ServiceCardProps {
+  variant?: CardVariant;
+  layout?: CardLayout;
   headingLevel?: CardHeadingLevel;
   title: string;
   description: string;
   titleSize?: CardTitleSize;
   image?: string;
-  tags?: { label: string; href?: string }[];
-  action?: { label: string; href: string; ariaLabel?: string };
+  tags?: CardTag[];
+  action?: CardAction;
   glow?: boolean;
 }

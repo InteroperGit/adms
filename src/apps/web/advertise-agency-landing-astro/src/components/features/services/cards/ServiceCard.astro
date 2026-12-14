@@ -16,7 +16,6 @@ const {
   image,
   tags = [],
   action,
-  actionStyle = "ghost",
   glow = false,
 } = Astro.props;
 ---
@@ -67,7 +66,7 @@ const {
     {action && (
       /* Explicit tab order keeps the action keyboard reachable in WebKit. */
       <a
-        class:list={["action", { "action--filled": actionStyle === "filled" }]}
+        class:list={["action", { "action--filled": action.style === "filled" }]}
         href={action.href}
         aria-label={action.ariaLabel}
         tabindex="0"

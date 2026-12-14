@@ -18,8 +18,11 @@ const items = ids.map((id) => ({
   width: id === "upakovka-i-zapusk-biznesa" ? 12 : 5,
   height: 1,
   layout: id === "upakovka-i-zapusk-biznesa" ? "action-right" : "action-bottom",
-  actionStyle: id === "upakovka-i-zapusk-biznesa" ? "filled" : "ghost",
-  action: { label: "Details", href: `/services/${id}/` },
+  action: {
+    label: "Details",
+    href: `/services/${id}/`,
+    style: id === "upakovka-i-zapusk-biznesa" ? "filled" : "ghost",
+  },
 }));
 const props = {
   empty: "Empty",
@@ -65,7 +68,11 @@ it("uses the card settings supplied by the page", async () => {
         ...items[0],
         variant: "light",
         layout: "content-bottom",
-        actionStyle: "filled",
+        action: {
+          ...items[0].action,
+          style: "filled",
+          ariaLabel: "Details about this particular service",
+        },
       },
     ],
   });
@@ -78,6 +85,21 @@ it("uses the card settings supplied by the page", async () => {
     items[0].action.href,
   );
   expect(body.querySelector(".action")).toHaveClass("action--filled");
+  expect(body.querySelector(".action")).toHaveAttribute(
+    "aria-label",
+    "Details about this particular service",
+  );
+});
+
+it("defaults a missing title size to small and keeps an explicit size", async () => {
+  const { titleSize: _titleSize, ...withoutTitleSize } = items[0];
+  const body = await render(ServicesCatalog, {
+    ...props,
+    items: [withoutTitleSize, { ...items[1], titleSize: "large" }],
+  });
+  const headings = body.querySelectorAll("h2");
+  expect(headings[0]).toHaveClass("title--small");
+  expect(headings[1]).toHaveClass("title--large");
 });
 
 it("renders an empty message and allows services without a route", async () => {

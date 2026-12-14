@@ -16,7 +16,8 @@
       "titleSize": "small",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/montazh/"
+        "href": "/services/montazh/",
+        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_1"
       },
       "title": "TEST_CARD_TITLE_1",
       "description": "TEST_CARD_DESCRIPTION_1"
@@ -29,7 +30,8 @@
       "titleSize": "small",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/neon/"
+        "href": "/services/neon/",
+        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_2"
       },
       "title": "TEST_CARD_TITLE_2",
       "description": "TEST_CARD_DESCRIPTION_2"
@@ -42,7 +44,8 @@
       "titleSize": "small",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/obyomnye-konstruktsii/"
+        "href": "/services/obyomnye-konstruktsii/",
+        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_3"
       },
       "title": "TEST_CARD_TITLE_3",
       "description": "TEST_CARD_DESCRIPTION_3"
@@ -55,7 +58,8 @@
       "titleSize": "small",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/svetovye-bukvy/"
+        "href": "/services/svetovye-bukvy/",
+        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_4"
       },
       "title": "TEST_CARD_TITLE_4",
       "description": "TEST_CARD_DESCRIPTION_4"
@@ -68,7 +72,8 @@
       "titleSize": "large",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/vyveski/"
+        "href": "/services/vyveski/",
+        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_5"
       },
       "title": "TEST_CARD_TITLE_5",
       "description": "TEST_CARD_DESCRIPTION_5"

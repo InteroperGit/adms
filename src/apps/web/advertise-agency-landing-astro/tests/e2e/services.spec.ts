@@ -90,7 +90,7 @@ test("services retain named actions and adapt their card grid", async ({
     "/services/montazh/",
   );
   await expect(cards.first().getByRole("link")).toHaveAccessibleName(
-    "TEST_CARDACTIONLABEL",
+    "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_1",
   );
   expect(
     await grid.evaluate(
@@ -141,7 +141,9 @@ test("catalog adapts and links to an existing service article", async ({
   }
 
   const link = cards.first().getByRole("link");
-  await expect(link).toHaveAccessibleName("TEST_CATALOG_ACTION");
+  await expect(link).toHaveAccessibleName(
+    "TEST_CATALOG_ACTION об услуге: TEST_PAGE_SVETOVYE",
+  );
   await link.click();
   await expect(page).toHaveURL(/\/services\/svetovye-bukvy\/$/);
   await expect(

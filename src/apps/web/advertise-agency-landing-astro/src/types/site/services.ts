@@ -1,18 +1,7 @@
-import type {
-  CardTitleSize,
-  ServiceCardOptions,
-} from "@/types/features/services/serviceCard";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 // Editorial copy and presentation belong to the services page.
-export interface ServicesPageCard extends ServiceCardOptions {
-  id: string;
-  title: string;
-  description: string;
-  image?: string;
-  titleSize: CardTitleSize;
-  width: number;
-  height: number;
-  action?: { label: string; href: string };
+export interface ServicesPageCard extends ServiceCatalogItem {
   copyApproved: boolean;
 }
 

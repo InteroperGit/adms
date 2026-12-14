@@ -30,8 +30,7 @@ it("accepts minimal and configured introduction cards", () => {
       width: 2,
       height: 2,
       layout: "action-right",
-      actionStyle: "filled",
-      action: { label: "Details", href: "/services/" },
+      action: { label: "Details", href: "/services/", style: "filled" },
     },
   ]) {
     expect(
@@ -48,7 +47,7 @@ it.each([
   { image: "//external.test/image.png" },
   { headingLevel: 2 },
   { layout: "invalid" },
-  { actionStyle: "invalid" },
+  { actionStyle: "filled" },
   { actionLabel: "Details" },
   { extra: true },
 ])("rejects invalid introduction card data %j", (change) => {

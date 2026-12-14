@@ -1,6 +1,6 @@
 import type { ServiceCardProps } from "@/types/features/services/serviceCard";
 import type { ServicesPageCard } from "@/types/site/services";
-import type { ServiceCatalogCardConfig } from "@/types/features/services/serviceCatalog";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 export const minimal = {
   title: "Title",
@@ -13,22 +13,28 @@ export const componentHeading = {
 export const section = {
   ...minimal,
   layout: "action-right",
-  actionStyle: "filled",
+  action: {
+    label: "Details",
+    href: "/services/sample/",
+    ariaLabel: "Details about sample",
+    style: "filled",
+  },
   variant: "light",
 } satisfies ServiceCardProps;
 export const presentation = {
+  id: "sample",
+  title: "Title",
+  description: "Description",
   width: 1,
   height: 1,
   variant: section.variant,
   layout: section.layout,
-  actionStyle: section.actionStyle,
-  action: { label: "Details", href: "/services/sample/" },
-} satisfies ServiceCatalogCardConfig;
+  action: section.action,
+} satisfies ServiceCatalogItem;
 export const page = {
   id: "sample",
   title: "Title",
   description: "Description",
-  titleSize: "small",
   width: 1,
   height: 1,
   copyApproved: false,
@@ -39,3 +45,13 @@ export const invalid = {
   // @ts-expect-error Unknown layouts are not supported.
   layout: "center",
 } satisfies ServiceCardProps;
+export const legacy = {
+  ...minimal,
+  // @ts-expect-error Style belongs inside action.
+  actionStyle: "filled",
+} satisfies ServiceCardProps;
+export const invalidAction = {
+  ...presentation,
+  // @ts-expect-error Unknown action styles are not supported.
+  action: { label: "Details", href: "/", style: "other" },
+} satisfies ServiceCatalogItem;

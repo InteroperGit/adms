@@ -82,6 +82,20 @@ it("applies the default card options", async () => {
   expect(body.querySelector(".action")).not.toHaveClass("action--filled");
 });
 
+it.each(["ghost", "filled"] as const)(
+  "renders the %s action style",
+  async (style) => {
+    const body = await render(ServiceCard, {
+      title: "Service",
+      description: "Description",
+      action: { label: "Details", href: "/service/", style },
+    });
+    expect(
+      body.querySelector(".action")?.classList.contains("action--filled"),
+    ).toBe(style === "filled");
+  },
+);
+
 it.each([2, 4] as const)(
   "renders heading level %i independently of title size",
   async (headingLevel) => {

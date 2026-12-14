@@ -24,15 +24,16 @@ it("validates page copy and rejects duplicates and unrecognized fields", () => {
 });
 
 it("accepts optional card settings and rejects invalid settings", () => {
-  const { variant, layout, actionStyle, ...required } = fixture.cards[0];
+  const { variant, titleSize, layout, ...required } = fixture.cards[0];
   expect(
     servicesPageSchema.safeParse({ ...fixture, cards: [required] }).success,
   ).toBe(true);
   for (const change of [
     { variant: "invalid" },
+    { titleSize: "invalid" },
     { headingLevel: 2 },
     { layout: "invalid" },
-    { actionStyle: "invalid" },
+    { actionStyle: "filled" },
   ]) {
     expect(
       servicesPageSchema.safeParse({
@@ -44,7 +45,42 @@ it("accepts optional card settings and rejects invalid settings", () => {
   expect(
     servicesPageSchema.safeParse({
       ...fixture,
-      cards: [{ ...required, variant, layout, actionStyle }],
+      cards: [{ ...required, variant, titleSize, layout }],
     }).success,
   ).toBe(true);
+});
+
+it("validates nested page card actions and rejects the legacy field", () => {
+  const { action: _action, ...card } = fixture.cards[0];
+  const action = { label: "Details", href: "/service/" };
+  const withAction = (change: object) => ({
+    ...fixture,
+    cards: [{ ...card, action: { ...action, ...change } }],
+  });
+  for (const change of [
+    {},
+    { style: "filled" },
+    { style: "ghost", ariaLabel: "Details about Service" },
+  ]) {
+    expect(servicesPageSchema.parse(withAction(change))).toEqual(
+      withAction(change),
+    );
+  }
+  for (const change of [
+    { style: "other" },
+    { ariaLabel: "" },
+    { ariaLabel: "  " },
+    { ariaLabel: 42 },
+    { extra: true },
+  ]) {
+    expect(servicesPageSchema.safeParse(withAction(change)).success).toBe(
+      false,
+    );
+  }
+  expect(
+    servicesPageSchema.safeParse({
+      ...fixture,
+      cards: [{ ...card, action, actionStyle: "filled" }],
+    }).success,
+  ).toBe(false);
 });

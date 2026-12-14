@@ -1,23 +1,19 @@
 import type {
-  CardActionStyle,
+  CardAction,
   CardLayout,
   CardTitleSize,
   CardVariant,
 } from "./serviceCard";
 
-export interface ServiceCatalogCardConfig {
+export interface ServiceCatalogItem {
+  id: string;
+  title: string;
+  description: string;
   width: number;
   height: number;
   variant?: CardVariant;
   titleSize?: CardTitleSize;
   layout?: CardLayout;
-  actionStyle?: CardActionStyle;
-  action?: { label: string; href: string };
+  action?: CardAction;
   image?: string;
-}
-
-export interface ServiceCatalogItem extends ServiceCatalogCardConfig {
-  id: string;
-  title: string;
-  description: string;
 }

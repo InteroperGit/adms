@@ -28,6 +28,9 @@ verification.
 
 
 ## Recent completed work
+- [419. Перенести стиль ссылки карточки в action](../docs/codex/tasks/fixed/2026/12/15/419-service-card-action-style.md).
+  Fixed. Стиль и доступное имя ссылки заданы в action.
+
 
 - [418. Устранить ошибки браузерных проверок](../docs/codex/tasks/fixed/2026/12/14/418-resolve-browser-test-failures.md).
   Fixed. Исправлены девять сценариев; полный `pnpm verify` прошёл.

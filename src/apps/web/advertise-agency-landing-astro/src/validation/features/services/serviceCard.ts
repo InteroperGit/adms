@@ -17,6 +17,14 @@ export const cardLayoutSchema = z.enum([
   "action-right",
 ]);
 export const cardActionStyleSchema = z.enum(["filled", "ghost"]);
+export const serviceCardActionSchema = z
+  .object({
+    href: text,
+    label: text,
+    ariaLabel: text.optional(),
+    style: cardActionStyleSchema.optional(),
+  })
+  .strict();
 
 export const serviceCatalogCardSchema = z
   .object({
@@ -28,8 +36,7 @@ export const serviceCatalogCardSchema = z
     variant: cardVariantSchema.optional(),
     titleSize: cardTitleSizeSchema.optional(),
     layout: cardLayoutSchema.optional(),
-    actionStyle: cardActionStyleSchema.optional(),
-    action: z.object({ href: text, label: text }).strict().optional(),
+    action: serviceCardActionSchema.optional(),
     image: mediaSource.optional(),
   })
   .strict();

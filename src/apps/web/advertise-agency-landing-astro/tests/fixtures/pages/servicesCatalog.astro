@@ -17,10 +17,10 @@ const items = Array.from(
     width: index === CARD_COUNT - 1 ? 12 : 5,
     height: 1,
     layout: index === CARD_COUNT - 1 ? "action-right" : "action-bottom",
-    actionStyle: index === CARD_COUNT - 1 ? "filled" : "ghost",
     action: {
       label: "Details",
       href: "/services/svetovye-bukvy/",
+      style: index === CARD_COUNT - 1 ? "filled" : "ghost",
     },
   }),
 );

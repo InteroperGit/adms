@@ -42,7 +42,6 @@ export const visiblePageCatalogItems: ServiceCatalogItem[] =
       variant: card.variant,
       titleSize: card.titleSize,
       layout: card.layout,
-      actionStyle: card.actionStyle,
       image: card.image,
       action: card.action,
     };

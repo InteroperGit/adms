@@ -40,7 +40,7 @@ it("validates optional section card presentation settings", () => {
       withCard({
         variant: "light",
         layout: "action-right",
-        actionStyle: "filled",
+        action: { label: "Details", href: "/services/", style: "filled" },
       }),
     ).success,
   ).toBe(true);
@@ -52,7 +52,7 @@ it("validates optional section card presentation settings", () => {
     { variant: "invalid" },
     { headingLevel: 3 },
     { layout: "invalid" },
-    { actionStyle: "invalid" },
+    { actionStyle: "filled" },
   ]) {
     expect(schema.safeParse(withCard(change)).success).toBe(false);
   }

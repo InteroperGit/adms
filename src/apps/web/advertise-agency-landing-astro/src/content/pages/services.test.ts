@@ -8,7 +8,11 @@ afterEach(() => {
   vi.doUnmock("@/content/settings/siteMode");
 });
 
-async function load(mode: "production" | "development", approved: boolean) {
+async function load(
+  mode: "production" | "development",
+  approved: boolean,
+  omitTitleSize = false,
+) {
   const records = fixture.cards.map(({ id }) => ({
     id,
     name: "Changed service name",
@@ -19,10 +23,13 @@ async function load(mode: "production" | "development", approved: boolean) {
     default: {
       ...fixture,
       copyApproved: approved,
-      cards: fixture.cards.map((card, index) => ({
-        ...card,
-        copyApproved: approved && index === 0,
-      })),
+      cards: fixture.cards.map((card, index) => {
+        const { titleSize: _titleSize, ...withoutTitleSize } = card;
+        return {
+          ...(omitTitleSize ? withoutTitleSize : card),
+          copyApproved: approved && index === 0,
+        };
+      }),
     },
   }));
   vi.doMock("@/content/features/catalog/services", () => ({
@@ -47,12 +54,21 @@ it("keeps page approval separate from catalog visibility", async () => {
   expect(production.visiblePageCatalogItems[0].description).toBe(
     fixture.cards[0].description,
   );
+  expect(production.visiblePageCatalogItems[0].action).toEqual(
+    fixture.cards[0].action,
+  );
   vi.resetModules();
   const withheld = await load("production", false);
   expect(withheld.visiblePageCards).toEqual([]);
   vi.resetModules();
   const demo = await load("development", false);
   expect(demo.visiblePageCards).toHaveLength(fixture.cards.length);
+});
+
+it("loads page cards without a title size", async () => {
+  const page = await load("production", true, true);
+  expect(page.visiblePageCards[0]).not.toHaveProperty("titleSize");
+  expect(page.visiblePageCatalogItems[0].titleSize).toBeUndefined();
 });
 
 it("rejects a page card without a catalog record", async () => {
