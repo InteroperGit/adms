@@ -9,7 +9,10 @@ import {
   availableProjectCategories,
   projects,
 } from "@/content/features/catalog/projects";
-import { projectCatalogSettings } from "@/content/sections/projects";
+import {
+  projectCatalogSettings,
+  projectCatalogPage,
+} from "@/content/sections/projects";
 
 const basePath = "/projects/";
 const pageSize = projectCatalogSettings.pageSize;
@@ -45,16 +48,21 @@ const pageHref = (page: number) => {
 ---
 
 <Layout
-  title="Проекты"
-  description="Каталог проектов наружной рекламы и световых конструкций."
+  title={projectCatalogPage.title}
+  description={projectCatalogPage.description}
 >
   <div class="catalog-page">
     <div class="site-container">
-      <h1 class="catalog-title">Проекты</h1>
       <Breadcrumbs
-        items={[{ label: "Главная", href: "/" }]}
-        current="Проекты"
+        items={[{ label: projectCatalogPage.homeLabel, href: "/" }]}
+        current={projectCatalogPage.title}
       />
+      <header class="catalog-intro">
+        <h1 class="text-page-title">{projectCatalogPage.title}</h1>
+        <p class="catalog-subtitle text-subtitle-large">
+          {projectCatalogPage.subtitle}
+        </p>
+      </header>
       <Catalog
         Item={ProjectCard}
         basePath={basePath}
@@ -65,20 +73,7 @@ const pageHref = (page: number) => {
         currentPage={currentPage}
         id="project-catalog"
         items={items}
-        labels={{
-          allCategories: "Все проекты",
-          category: "Категория",
-          count: "Найдено проектов",
-          emptyMessage: "Здесь появятся наши реализованные проекты.",
-          emptyTitle: "Проекты пока не опубликованы",
-          pagination: "Навигация по проектам",
-          reset: "Сбросить фильтры",
-          results: "Результаты каталога",
-          search: "Поиск по проектам",
-          searchEmptyMessage: "Измените запрос или сбросьте фильтр категории.",
-          searchEmptyTitle: "Проекты не найдены",
-          searchPlaceholder: "Название или заказчик",
-        }}
+        labels={projectCatalogPage.labels}
         pageCount={pageCount}
         pageHref={pageHref}
         pageSize={pageSize}
@@ -100,8 +95,20 @@ const pageHref = (page: number) => {
     overflow-wrap: anywhere;
   }
 
-  /* Give each catalog route one clear document heading. */
-  .catalog-title {
-    margin: 0 0 1.5rem;
+  /* Match the service catalog's page heading and subtitle. */
+  .catalog-intro {
+    max-width: 65ch;
+    margin-bottom: 3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-intro h1 {
+    margin: 0;
+    color: var(--site-section-heading-color);
+  }
+
+  .catalog-subtitle {
+    margin: 0;
+    color: var(--site-muted);
   }
 </style>

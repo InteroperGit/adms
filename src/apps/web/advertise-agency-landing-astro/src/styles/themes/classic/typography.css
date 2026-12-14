@@ -96,6 +96,11 @@
   --typography-note-medium-font-size: 1rem;
   --typography-note-medium-font-weight: 500;
   --typography-note-medium-line-height: inherit;
+  --typography-page-title-font-family: var(--font-family-heading);
+  --typography-page-title-text-transform: inherit;
+  --typography-page-title-font-size: clamp(2.1rem, 3.36vw, 3rem);
+  --typography-page-title-font-weight: var(--site-section-title-weight);
+  --typography-page-title-line-height: var(--site-heading-leading);
   --typography-section-title-font-family: var(--font-family-heading);
   --typography-section-title-text-transform: inherit;
   --typography-section-title-font-size: var(--site-heading-size);

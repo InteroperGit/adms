@@ -24,6 +24,7 @@ const sizes = {
 };
 
 const roleStyles = {
+  "page-title": ["Oswald", "700", "uppercase", 0.95],
   "section-title": ["Oswald", "700", "uppercase", 0.95],
   "tile-title": ["Oswald", "700", "uppercase", 1.02],
   subtitle: ["Oswald", "600", "uppercase", 1.2],
@@ -80,6 +81,10 @@ for (const width of [390, 900, 1440]) {
           `${values[width < 835 ? 0 : 1]}px`,
         );
       }
+      const pageTitleSize = await page
+        .locator('[data-role="page-title"]')
+        .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+      expect(pageTitleSize).toBeCloseTo(width < 835 ? 62.4 : 100.8, 1);
       for (const [role, [family, weight, transform, leading]] of Object.entries(
         roleStyles,
       )) {

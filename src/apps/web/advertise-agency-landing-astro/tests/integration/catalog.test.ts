@@ -13,7 +13,10 @@ import {
 import ProjectPage, {
   getStaticPaths as getProjectPageStaticPaths,
 } from "@/pages/projects/page/[page].astro";
-import { projectCatalogSettings } from "@/content/sections/projects";
+import {
+  projectCatalogSettings,
+  projectCatalogPage,
+} from "@/content/sections/projects";
 import { projectCategories } from "@/content/features/catalog/projectCategories";
 // prettier-ignore
 import {
@@ -145,10 +148,35 @@ it.each(catalogRoutes)(
     expectPage(document);
     expectMetadata(
       document,
-      `${site.logoText} | Проекты`,
-      "Каталог проектов наружной рекламы и световых конструкций.",
+      `${site.logoText} | ${projectCatalogPage.title}`,
+      projectCatalogPage.description,
     );
     expectCanonical(document, path);
+    const heading = document.querySelector("main h1")!;
+    expect(heading).toHaveClass("text-page-title");
+    expect(heading).toHaveTextContent(projectCatalogPage.title);
+    const subtitle = document.querySelector("main .catalog-subtitle")!;
+    expect(subtitle).toHaveClass("text-subtitle-large");
+    expect(subtitle).toHaveTextContent(projectCatalogPage.subtitle);
+    expect(
+      heading.compareDocumentPosition(subtitle) &
+        document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBe(document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
+    const breadcrumbs = document.querySelector(
+      'nav[aria-label="Хлебные крошки"]',
+    )!;
+    expect(breadcrumbs.querySelector('a[href="/"]')).toHaveTextContent(
+      projectCatalogPage.homeLabel,
+    );
+    const breadcrumbCurrent = breadcrumbs.querySelector(
+      '[aria-current="page"]',
+    );
+    expect(breadcrumbCurrent).toHaveTextContent(projectCatalogPage.title);
+    expect(breadcrumbCurrent?.querySelector("a")).toBeNull();
+    expect(
+      breadcrumbs.compareDocumentPosition(document.querySelector("main h1")!) &
+        document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBe(document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
     // A numbered path wins over a conflicting legacy page query.
     const current = page;
     const cards = [...document.querySelectorAll("[data-catalog-item]")];
@@ -167,6 +195,13 @@ it.each(catalogRoutes)(
     expect(
       document.querySelector("[data-catalog-controls]"),
     ).toBeInTheDocument();
+    expect(
+      document.querySelector('label[for="project-catalog-search"]'),
+    ).toHaveTextContent(projectCatalogPage.labels.search);
+    expect(document.querySelector("#project-catalog-search")).toHaveAttribute(
+      "placeholder",
+      projectCatalogPage.labels.searchPlaceholder,
+    );
     expect(document.querySelector("[data-catalog-count]")).toHaveTextContent(
       "3",
     );
@@ -227,6 +262,12 @@ it.each(catalogRoutes)(
     expectPage(document);
     expect(document.querySelector("[data-catalog-item]")).toBeNull();
     expect(document.querySelector(".catalog-empty")).toBeInTheDocument();
+    expect(document.querySelector(".catalog-empty h2")).toHaveTextContent(
+      projectCatalogPage.labels.emptyTitle,
+    );
+    expect(document.querySelector(".catalog-empty p")).toHaveTextContent(
+      projectCatalogPage.labels.emptyMessage,
+    );
     expect(document.querySelector("[data-catalog-count]")).toHaveTextContent(
       "0",
     );

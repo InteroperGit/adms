@@ -1,5 +1,23 @@
 {
   "pageSize": 1,
+  "catalogTitle": "Проекты",
+  "catalogSubtitle": "TEST_PROJECT_CATALOG_SUBTITLE",
+  "catalogDescription": "Каталог проектов наружной рекламы и световых конструкций.",
+  "catalogHomeLabel": "Главная",
+  "catalogLabels": {
+    "allCategories": "Все проекты",
+    "category": "Категория",
+    "count": "Найдено проектов",
+    "emptyMessage": "Здесь появятся наши реализованные проекты.",
+    "emptyTitle": "Проекты пока не опубликованы",
+    "pagination": "Навигация по проектам",
+    "reset": "Сбросить фильтры",
+    "results": "Результаты каталога",
+    "search": "Поиск по проектам",
+    "searchEmptyMessage": "Измените запрос или сбросьте фильтр категории.",
+    "searchEmptyTitle": "Проекты не найдены",
+    "searchPlaceholder": "Название или заказчик"
+  },
   "title": "Наши проекты",
   "subtitle": "Реализованные проекты наружной рекламы",
   "action": {

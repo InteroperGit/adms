@@ -98,6 +98,11 @@
   --typography-note-medium-font-size: 0.875rem;
   --typography-note-medium-font-weight: 500;
   --typography-note-medium-line-height: 1.4;
+  --typography-page-title-font-family: var(--font-family-heading);
+  --typography-page-title-text-transform: uppercase;
+  --typography-page-title-font-size: 6.3rem;
+  --typography-page-title-font-weight: 700;
+  --typography-page-title-line-height: 0.95;
   --typography-section-title-font-family: var(--font-family-heading);
   --typography-section-title-text-transform: uppercase;
   --typography-section-title-font-size: 5.25rem;
@@ -145,6 +150,7 @@
     --typography-button-font-size: 1rem;
     --typography-note-font-size: 0.8125rem;
     --typography-note-medium-font-size: 0.8125rem;
+    --typography-page-title-font-size: 3.9rem;
     --typography-section-title-font-size: 3.25rem;
     --typography-tile-title-font-size: 2.125rem;
     --typography-card-title-small: 1.5rem;

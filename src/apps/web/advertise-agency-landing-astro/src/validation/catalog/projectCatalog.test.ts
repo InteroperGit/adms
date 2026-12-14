@@ -1,10 +1,14 @@
 import projectCatalogFixture from "@site-data/contracts/projectCatalog.json";
+import projectsFixture from "@site-data/site/content/sections/projects.json";
 // @vitest-environment node
 // Pagination settings must remain positive integral counts.
 import { expect, it } from "vitest";
 
 import { expectContentContract } from "@tests/helpers/contentContract";
-import { projectCatalogSchema } from "@/validation/catalog/projectCatalog";
+import {
+  projectCatalogPageSchema,
+  projectCatalogSchema,
+} from "@/validation/catalog/projectCatalog";
 
 it("enforces the project-catalog root contract", () => {
   expectContentContract(projectCatalogSchema, projectCatalogFixture);
@@ -28,4 +32,28 @@ it("rejects missing settings and unknown keys", () => {
   expect(
     projectCatalogSchema.safeParse({ pageSize: 1, extra: true }).success,
   ).toBe(false);
+});
+
+it("requires nonblank catalog page copy and all control labels", () => {
+  const page = {
+    title: projectsFixture.catalogTitle,
+    subtitle: projectsFixture.catalogSubtitle,
+    description: projectsFixture.catalogDescription,
+    homeLabel: projectsFixture.catalogHomeLabel,
+    labels: projectsFixture.catalogLabels,
+  };
+  expect(projectCatalogPageSchema.safeParse(page).success).toBe(true);
+  expect(
+    projectCatalogPageSchema.safeParse({ ...page, title: " " }).success,
+  ).toBe(false);
+  expect(
+    projectCatalogPageSchema.safeParse({
+      ...page,
+      labels: { ...page.labels, search: "" },
+    }).success,
+  ).toBe(false);
+  const { reset: _reset, ...labels } = page.labels;
+  expect(projectCatalogPageSchema.safeParse({ ...page, labels }).success).toBe(
+    false,
+  );
 });

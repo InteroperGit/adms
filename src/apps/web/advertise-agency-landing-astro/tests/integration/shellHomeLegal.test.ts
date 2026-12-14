@@ -531,6 +531,20 @@ it("renders the services index route", async () => {
   expect(
     getByRole(document.body, "heading", { name: servicesPageFixture.heading }),
   ).toBeInTheDocument();
+  const breadcrumbs = getByRole(document.body, "navigation", {
+    name: "Хлебные крошки",
+  });
+  expect(getByRole(breadcrumbs, "link", { name: "Главная" })).toHaveAttribute(
+    "href",
+    "/",
+  );
+  const current = breadcrumbs.querySelector('[aria-current="page"]');
+  expect(current).toHaveTextContent(servicesPageFixture.heading);
+  expect(current?.querySelector("a")).toBeNull();
+  expect(
+    breadcrumbs.compareDocumentPosition(document.querySelector("main h1")!) &
+      document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBe(document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
   expect(document.querySelector(".catalog-intro")).not.toHaveTextContent(
     "TEST_DEMONOTICE",
   );

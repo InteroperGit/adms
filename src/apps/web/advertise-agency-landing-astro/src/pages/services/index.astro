@@ -1,6 +1,7 @@
 ---
 // Compose the service catalog from validated content and publication policy.
 import Layout from "@/layouts/Layout.astro";
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
 import Section from "@/components/ui/Section.astro";
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
 import {
@@ -23,10 +24,14 @@ const CATALOG_HEADING_LEVEL = 2;
     id="services-index"
     aria-labelledby="services-index-heading"
   >
+    <Breadcrumbs
+      items={[{ label: "Главная", href: "/" }]}
+      current={servicesPage.heading}
+    />
     <header class="catalog-intro">
       <h1
         id="services-index-heading"
-        class="text-section-title"
+        class="text-page-title"
       >
         {servicesPage.heading}
       </h1>

@@ -1,6 +1,9 @@
 import data from "@site-data/site/content/sections/projects.json";
 import { parseContent } from "@/validation/core/parseContent";
-import { projectCatalogSchema } from "@/validation/catalog/projectCatalog";
+import {
+  projectCatalogPageSchema,
+  projectCatalogSchema,
+} from "@/validation/catalog/projectCatalog";
 import { text } from "@/validation/core/shared";
 import { z } from "astro/zod";
 
@@ -8,6 +11,19 @@ import { z } from "astro/zod";
 export const projectCatalogSettings = parseContent(
   projectCatalogSchema,
   { pageSize: data.pageSize },
+  "data/content/data/site/content/sections/projects.json",
+);
+
+/** Editorial copy shared across the project catalog page. */
+export const projectCatalogPage = parseContent(
+  projectCatalogPageSchema,
+  {
+    title: data.catalogTitle,
+    subtitle: data.catalogSubtitle,
+    description: data.catalogDescription,
+    homeLabel: data.catalogHomeLabel,
+    labels: data.catalogLabels,
+  },
   "data/content/data/site/content/sections/projects.json",
 );
 

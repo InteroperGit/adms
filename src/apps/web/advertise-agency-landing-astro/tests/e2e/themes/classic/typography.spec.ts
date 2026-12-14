@@ -2,6 +2,7 @@ import { expect, test } from "@tests/e2e/fixtures";
 import { expectNoTypographyUtilityConflicts } from "@tests/e2e/support/themeTypography";
 
 const roles = [
+  "page-title",
   "section-title",
   "tile-title",
   "subtitle",
@@ -29,6 +30,7 @@ test("Classic exposes shared roles with its own styles", async ({ page }) => {
     await expect(element).toHaveCSS("font-family", /Segoe UI/);
   }
   const weights: Record<string, string> = {
+    "page-title": "700",
     "section-title": "700",
     "tile-title": "700",
     emphasis: "700",
@@ -46,17 +48,23 @@ test("Classic exposes shared roles with its own styles", async ({ page }) => {
         parseFloat(getComputedStyle(el).fontSize),
       );
       const expected =
-        role === "section-title" || role === "tile-title"
-          ? Math.max(28, Math.min(width * 0.028, 40))
-          : role === "subtitle" || role === "subtitle-large"
-            ? 18
-            : role === "button"
-              ? 14
-              : 16;
+        role === "page-title"
+          ? Math.max(28, Math.min(width * 0.028, 40)) * 1.2
+          : role === "section-title" || role === "tile-title"
+            ? Math.max(28, Math.min(width * 0.028, 40))
+            : role === "subtitle" || role === "subtitle-large"
+              ? 18
+              : role === "button"
+                ? 14
+                : 16;
       expect(size).toBeCloseTo(expected, 1);
     }
   }
   await expect(page.locator('[data-role="section-title"]')).toHaveCSS(
+    "text-transform",
+    "none",
+  );
+  await expect(page.locator('[data-role="page-title"]')).toHaveCSS(
     "text-transform",
     "none",
   );

@@ -1,5 +1,23 @@
 {
   "pageSize": 1,
+  "catalogTitle": "Название каталога проектов",
+  "catalogSubtitle": "Подзаголовок каталога проектов",
+  "catalogDescription": "Описание каталога проектов",
+  "catalogHomeLabel": "Главная",
+  "catalogLabels": {
+    "allCategories": "Все проекты",
+    "category": "Категория",
+    "count": "Найдено проектов",
+    "emptyMessage": "Здесь появятся наши реализованные проекты.",
+    "emptyTitle": "Проекты пока не опубликованы",
+    "pagination": "Навигация по проектам",
+    "reset": "Сбросить фильтры",
+    "results": "Результаты каталога",
+    "search": "Поиск по проектам",
+    "searchEmptyMessage": "Измените запрос или сбросьте фильтр категории.",
+    "searchEmptyTitle": "Проекты не найдены",
+    "searchPlaceholder": "Название или заказчик"
+  },
   "title": "Наши проекты",
   "subtitle": "Реализованные проекты н??ужной рекламы",
   "action": {

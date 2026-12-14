@@ -120,6 +120,7 @@ test("catalog adapts and links to an existing service article", async ({
   const main = page.locator("main");
   const cards = main.locator(".catalog-item");
   await expect(main.locator("h1")).toHaveCount(1);
+  await expect(main.locator("h1")).toHaveClass(/\btext-page-title\b/);
   await expect(main).toContainText("TEST_CATALOG_SUBTITLE");
   await expect(main).toContainText("TEST_CATALOG_INTRODUCTION");
   await expect(cards).toHaveCount(1);
@@ -146,6 +147,31 @@ test("catalog adapts and links to an existing service article", async ({
   await expect(
     page.getByRole("link", { name: "Обсудить проект" }),
   ).toBeVisible();
+});
+
+test("page title remains readable with long text and enlarged type", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/services/");
+  const title = page.locator("#services-index-heading");
+  const subtitle = page.locator(".catalog-subtitle");
+  await title.evaluate((element) => {
+    element.textContent = "VeryLongUnbrokenPageTitleForResponsiveTesting";
+  });
+  await page.locator("html").evaluate((element) => {
+    element.style.fontSize = "200%";
+  });
+  await expect(title).toBeVisible();
+  const bounds = await title.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    bottom: element.getBoundingClientRect().bottom,
+  }));
+  const subtitleBox = await subtitle.boundingBox();
+  expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.clientWidth + 1);
+  expect(subtitleBox).not.toBeNull();
+  expect(subtitleBox!.y).toBeGreaterThanOrEqual(bounds.bottom - 1);
 });
 
 test("eight catalog cards fit each responsive layout in reading order", async ({
