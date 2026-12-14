@@ -77,7 +77,7 @@ services.items.forEach((service) =>
   ),
 );
 
-/** Public cards require confirmed claims, copy and genuine approved media. */
+/** Public cards require confirmed claims and approved copy. */
 export const publishedServices = services.items.filter((item) =>
   isServicePublished(services, item),
 );

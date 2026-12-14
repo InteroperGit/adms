@@ -76,6 +76,9 @@ mean unrestricted publication. Explicitly published content requires provenance
 even on an unapproved owner. Media rights are independent of copy approval, and
 gallery approval does not approve each image.
 
+The service catalog's `image.approved` is not a service publication gate; its
+image may still appear in service cards. Article media follows its own policy.
+
 Draft content stays out of public output. Approved owners containing drafts must
 fail validation rather than quietly publish an incomplete approved article.
 Visible demonstrations require disclosure and must retain existing indexing,

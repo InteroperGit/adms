@@ -4,12 +4,7 @@ import { getVisibleBlocks, hasDemoBlocks } from "./blockPublication";
 
 /** Share the agency publication decision across cards and article metadata. */
 export function isServicePublished(content: ServicesContent, service: Service) {
-  return (
-    content.copyApproved &&
-    service.confirmed &&
-    service.copyApproved &&
-    Boolean(service.image?.approved)
-  );
+  return content.copyApproved && service.confirmed && service.copyApproved;
 }
 
 /** A published category alone does not authorize indexing its draft article. */

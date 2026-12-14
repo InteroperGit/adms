@@ -26,7 +26,7 @@ if (!service) {
   throw new Error(`Unknown service: ${Astro.props.serviceId}`);
 }
 const { article } = service;
-// Index only when category, copy, image and article approvals all permit it.
+// Index only when service and article publication rules permit it.
 const demo = !isServiceArticlePublished(services, service, siteMode);
 // A withheld catalog has no homepage anchor, so return to the homepage.
 const catalogHref = visibleServices.length ? "/#services" : "/";

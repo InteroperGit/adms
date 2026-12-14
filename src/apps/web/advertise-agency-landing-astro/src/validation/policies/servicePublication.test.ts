@@ -17,13 +17,12 @@ function approvedContent() {
   const service = content.items[0];
   service.confirmed = true;
   service.copyApproved = true;
-  service.image!.approved = true;
   service.article.approved = true;
   return content;
 }
 
 it("requires every card approval and permits explicit preview", () => {
-  for (const gate of ["section", "confirmed", "copy", "image", "missing"]) {
+  for (const gate of ["section", "confirmed", "copy"]) {
     const content = approvedContent();
     const service = content.items[0];
     if (gate === "section") {
@@ -35,16 +34,26 @@ it("requires every card approval and permits explicit preview", () => {
     if (gate === "copy") {
       service.copyApproved = false;
     }
-    if (gate === "image") {
-      service.image!.approved = false;
-    }
-    if (gate === "missing") {
-      service.image = null;
-    }
     expect(isServicePublished(content, service)).toBe(false);
     expect(getVisibleServices(content, "production")).toEqual([]);
     expect(getPublishedServicePaths(content, "production")).toEqual([]);
     expect(getVisibleServices(content, "development")).toBe(content.items);
+  }
+});
+
+it("publishes services and articles independently of the catalog image", () => {
+  const content = approvedContent();
+  const service = content.items[0];
+  for (const image of [{ ...service.image!, approved: false }, null]) {
+    service.image = image;
+    expect(isServicePublished(content, service)).toBe(true);
+    expect(getVisibleServices(content, "production")).toEqual([service]);
+    expect(isServiceArticlePublished(content, service, "production")).toBe(
+      true,
+    );
+    expect(getPublishedServicePaths(content, "production")).toEqual([
+      service.href,
+    ]);
   }
 });
 

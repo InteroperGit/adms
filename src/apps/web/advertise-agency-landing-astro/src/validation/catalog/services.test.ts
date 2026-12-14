@@ -142,7 +142,7 @@ it("requires approved blocks for approved service articles", () => {
         ...item,
         confirmed: true,
         copyApproved: true,
-        image: { ...item.image, approved: true },
+        image: { ...item.image, approved: false },
         article: { ...item.article, approved: true },
       },
     ],
