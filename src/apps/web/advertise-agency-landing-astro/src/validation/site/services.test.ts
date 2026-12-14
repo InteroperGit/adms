@@ -14,15 +14,13 @@ it("validates page copy and rejects duplicates and unrecognized fields", () => {
 });
 
 it("accepts optional card settings and rejects invalid settings", () => {
-  const { variant, cardStyle, layout, actionStyle, ...required } =
-    fixture.cards[0];
+  const { variant, layout, actionStyle, ...required } = fixture.cards[0];
   expect(
     servicesPageSchema.safeParse({ ...fixture, cards: [required] }).success,
   ).toBe(true);
   for (const change of [
     { variant: "invalid" },
     { headingLevel: 2 },
-    { cardStyle: "invalid" },
     { layout: "invalid" },
     { actionStyle: "invalid" },
   ]) {
@@ -36,7 +34,7 @@ it("accepts optional card settings and rejects invalid settings", () => {
   expect(
     servicesPageSchema.safeParse({
       ...fixture,
-      cards: [{ ...required, variant, cardStyle, layout, actionStyle }],
+      cards: [{ ...required, variant, layout, actionStyle }],
     }).success,
   ).toBe(true);
 });

@@ -3,7 +3,6 @@ import type { ServicePromoCardContent } from "@/types/features/services/serviceP
 import {
   cardActionStyleSchema,
   cardLayoutSchema,
-  cardStyleSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
 } from "@/validation/features/services/servicePromoCard";
@@ -18,13 +17,12 @@ export const servicePromoCardSchema = z
     width: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     height: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     titleSize: cardTitleSizeSchema.optional(),
-    cardStyle: cardStyleSchema.optional(),
     layout: cardLayoutSchema.optional(),
     actionStyle: cardActionStyleSchema.optional(),
-    href: z.union([mediaSource, z.string().trim().length(0)]).optional(),
     description: text,
     actionLabel: z.string().optional(),
     image: mediaSource.optional(),
+    action: z.object({ label: text, href: text }).strict().optional(),
   })
   .strict();
 

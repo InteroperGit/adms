@@ -14,7 +14,7 @@ it("passes content and dimensions to the grid and card", async () => {
         variant: "light",
         width: 2,
         height: 3,
-        href: "/#order-inquiry",
+        action: { label: "Подробнее", href: "/services/lettering/" },
       },
     ],
   });
@@ -22,9 +22,9 @@ it("passes content and dimensions to the grid and card", async () => {
   expect(body.querySelector(".grid-card")).toHaveStyle(
     "--card-width: 2; --card-height: 3",
   );
-  expect(getByRole(body, "link", { name: "Example" })).toHaveAttribute(
+  expect(getByRole(body, "link", { name: "Подробнее" })).toHaveAttribute(
     "href",
-    "/#order-inquiry",
+    "/services/lettering/",
   );
 });
 
@@ -38,8 +38,7 @@ it("passes optional card settings and preserves the section heading default", as
         description: "Copy",
         layout: "action-right",
         actionStyle: "filled",
-        href: "/details/",
-        actionLabel: "Details",
+        action: { label: "Details", href: "/details/" },
       },
     ],
   });

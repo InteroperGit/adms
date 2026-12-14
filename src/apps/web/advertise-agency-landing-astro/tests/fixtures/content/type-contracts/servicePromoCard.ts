@@ -15,7 +15,6 @@ export const componentHeading = {
 } satisfies ServicePromoCardProps;
 export const section = {
   ...minimal,
-  cardStyle: "text",
   layout: "action-right",
   actionStyle: "filled",
   variant: "light",
@@ -29,7 +28,6 @@ export const presentation = {
   width: 1,
   height: 1,
   variant: section.variant,
-  cardStyle: section.cardStyle,
   layout: section.layout,
   actionStyle: section.actionStyle,
   action: { label: "Details", href: "/services/sample/" },

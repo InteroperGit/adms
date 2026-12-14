@@ -1,4 +1,4 @@
-{
+﻿{
   "heading": "TEST_HEADING",
   "summary": "TEST_SUMMARY",
   "location": "TEST_LOCATION",
@@ -13,28 +13,33 @@
       "description": "TEST_DESCRIPTION",
       "image": "/icons/services/letter-a.svg",
       "titleSize": "medium",
-      "cardStyle": "text",
-      "href": "/#order-inquiry",
       "variant": "dark",
-      "height": 2
+      "height": 2,
+      "action": {
+        "label": "РџРѕРґСЂРѕР±РЅРµРµ",
+        "href": "/services/svetovye-bukvy/"
+      }
     },
     {
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "image": "/icons/services/approved.svg",
       "titleSize": "small",
-      "cardStyle": "text",
-      "href": "/#order-inquiry",
-      "variant": "light"
+      "variant": "light",
+      "action": {
+        "label": "РџРѕРґСЂРѕР±РЅРµРµ",
+        "href": "/services/soglasovanie-vyvesok/"
+      }
     },
     {
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "titleSize": "large",
-      "cardStyle": "text",
-      "href": "/#order-inquiry",
-      "variant": "accent",
-      "glow": true
+      "variant": "light",
+      "action": {
+        "label": "РџРѕРґСЂРѕР±РЅРµРµ",
+        "href": "/services/poligrafiya-24-7/"
+      }
     }
   ],
   "cardColumns": 2,

@@ -13,12 +13,11 @@ it("accepts a valid service promo card and optional content", () => {
   expect(
     servicePromoCardSchema.parse({
       ...card,
-      href: "/services/example/",
       image: "/service.png",
       width: 2,
       height: 2,
     }),
-  ).toMatchObject({ href: "/services/example/", width: 2 });
+  ).toMatchObject({ width: 2 });
 });
 
 it("accepts omitted settings and explicit presentation settings", () => {
@@ -31,7 +30,6 @@ it("accepts omitted settings and explicit presentation settings", () => {
   expect(
     servicePromoCardSchema.safeParse({
       ...card,
-      cardStyle: "text",
       layout: "action-right",
       actionStyle: "filled",
     }).success,
@@ -44,7 +42,6 @@ it.each([
   { href: "javascript:alert(1)" },
   { image: "//external.test/image.png" },
   { headingLevel: 2 },
-  { cardStyle: "invalid" },
   { layout: "invalid" },
   { actionStyle: "invalid" },
   { extra: true },

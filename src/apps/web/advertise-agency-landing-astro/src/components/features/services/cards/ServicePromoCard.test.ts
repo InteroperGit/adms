@@ -55,13 +55,12 @@ it("applies the default card options", async () => {
   const body = await render(ServicePromoCard, {
     title: "Service",
     description: "Description",
-    href: "/service/",
     action: { label: "Details", href: "/service/" },
   });
   expect(body.querySelector("article")).toHaveClass("card--dark");
   expect(body.querySelector("h3")).toHaveTextContent("Service");
-  expect(body.querySelector(".card-link")).toHaveAttribute("href", "/service/");
   expect(body.querySelector(".content")).toHaveClass("content--content-bottom");
+  expect(body.querySelector(".action")).toHaveAttribute("href", "/service/");
   expect(body.querySelector(".action")).not.toHaveClass("action--filled");
 });
 
@@ -90,37 +89,3 @@ it.each(["small", "medium", "large"] as const)(
     expect(getByRole(body, "heading")).toHaveClass(`title--${titleSize}`);
   },
 );
-
-it("renders a card link alongside independent actions", async () => {
-  const body = await render(ServicePromoCard, {
-    title: "Service",
-    description: "Description",
-    variant: "neutral",
-    href: "/#order-inquiry",
-    action: { label: "Details", href: "/details" },
-  });
-  expect(getByRole(body, "link", { name: "Service" })).toHaveAttribute(
-    "href",
-    "/#order-inquiry",
-  );
-  expect(getByRole(body, "link", { name: "Details" })).toHaveAttribute(
-    "href",
-    "/details",
-  );
-});
-
-it("does not link the text card surface even when href is supplied", async () => {
-  const body = await render(ServicePromoCard, {
-    title: "Service",
-    description: "Description",
-    variant: "neutral",
-    cardStyle: "text",
-    href: "/service/",
-    action: { label: "Details", href: "/details/" },
-  });
-  expect(queryByRole(body, "link", { name: "Service" })).toBeNull();
-  expect(getByRole(body, "link", { name: "Details" })).toHaveAttribute(
-    "href",
-    "/details/",
-  );
-});

@@ -5,7 +5,6 @@ import type { ServicesPageContent } from "@/types/site/services";
 import {
   cardActionStyleSchema,
   cardLayoutSchema,
-  cardStyleSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
 } from "@/validation/features/services/servicePromoCard";
@@ -27,7 +26,6 @@ export const servicesPageSchema = z
             image: mediaSource.optional(),
             variant: cardVariantSchema.optional(),
             titleSize: cardTitleSizeSchema,
-            cardStyle: cardStyleSchema.optional(),
             layout: cardLayoutSchema.optional(),
             actionStyle: cardActionStyleSchema.optional(),
             width: z.number().int().min(1).max(12),

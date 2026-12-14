@@ -2,7 +2,6 @@ import { expect, it } from "vitest";
 import {
   cardActionStyleSchema,
   cardLayoutSchema,
-  cardStyleSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
 } from "./servicePromoCard";
@@ -10,7 +9,6 @@ import {
 it.each([
   [cardVariantSchema, ["dark", "light", "accent", "neutral"], "other"],
   [cardTitleSizeSchema, ["small", "medium", "large"], "other"],
-  [cardStyleSchema, ["text", "link"], "other"],
   [
     cardLayoutSchema,
     ["content-bottom", "action-bottom", "action-right"],

@@ -39,7 +39,6 @@ it("validates optional section card presentation settings", () => {
     schema.safeParse(
       withPresentation({
         variant: "light",
-        cardStyle: "text",
         layout: "action-right",
         actionStyle: "filled",
       }),
@@ -48,7 +47,6 @@ it("validates optional section card presentation settings", () => {
   for (const change of [
     { variant: "invalid" },
     { headingLevel: 3 },
-    { cardStyle: "invalid" },
     { layout: "invalid" },
     { actionStyle: "invalid" },
   ]) {

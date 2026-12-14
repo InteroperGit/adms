@@ -9,7 +9,6 @@
       "height": 1,
       "variant": "dark",
       "titleSize": "large",
-      "cardStyle": "text",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/vyveski/"
@@ -20,7 +19,6 @@
       "height": 1,
       "variant": "accent",
       "titleSize": "small",
-      "cardStyle": "text",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/neon/"
@@ -31,7 +29,6 @@
       "height": 1,
       "variant": "light",
       "titleSize": "small",
-      "cardStyle": "text",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/svetovye-bukvy/"
@@ -42,7 +39,6 @@
       "height": 2,
       "variant": "neutral",
       "titleSize": "small",
-      "cardStyle": "text",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/obyomnye-konstruktsii/"
@@ -53,7 +49,6 @@
       "height": 2,
       "variant": "neutral",
       "titleSize": "small",
-      "cardStyle": "text",
       "action": {
         "label": "TEST_CARDACTIONLABEL",
         "href": "/services/montazh/"

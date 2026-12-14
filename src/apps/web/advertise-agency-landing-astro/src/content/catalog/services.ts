@@ -89,18 +89,14 @@ export function toServiceCatalogItems(
 ): ServiceCatalogItem[] {
   return sourceItems.map((service) => {
     const presentation = services.presentation[service.id];
-    const href = service.href;
-
     return {
       id: service.id,
       title: service.name,
       description: service.description,
-      href,
       width: presentation.width,
       height: presentation.height,
       variant: presentation.variant,
       titleSize: presentation.titleSize,
-      cardStyle: presentation.cardStyle,
       layout: presentation.layout,
       actionStyle: presentation.actionStyle,
       image: presentation.image,

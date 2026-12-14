@@ -13,12 +13,10 @@ const items = ids.map((id) => ({
   id,
   title: id,
   description: `Description ${id}`,
-  href: `/services/${id}/`,
   variant: "dark",
   titleSize: "small",
   width: id === "upakovka-i-zapusk-biznesa" ? 12 : 5,
   height: 1,
-  cardStyle: "text",
   layout: id === "upakovka-i-zapusk-biznesa" ? "action-right" : "action-bottom",
   actionStyle: id === "upakovka-i-zapusk-biznesa" ? "filled" : "ghost",
   action: { label: "Details", href: `/services/${id}/` },
@@ -66,7 +64,6 @@ it("uses the card settings supplied by the page", async () => {
       {
         ...items[0],
         variant: "light",
-        cardStyle: "link",
         layout: "content-bottom",
         actionStyle: "filled",
       },
@@ -75,9 +72,11 @@ it("uses the card settings supplied by the page", async () => {
   expect(body.querySelector("article")).toHaveClass("card--light");
   expect(body.querySelector("h2")).toHaveTextContent(items[0].title);
   expect(body.querySelector(".content")).toHaveClass("content--content-bottom");
-  expect(body.querySelector(".card-link")).toBeNull();
   expect(body.querySelectorAll("article a")).toHaveLength(1);
-  expect(body.querySelector(".action")).toHaveAttribute("href", items[0].href);
+  expect(body.querySelector(".action")).toHaveAttribute(
+    "href",
+    items[0].action.href,
+  );
   expect(body.querySelector(".action")).toHaveClass("action--filled");
 });
 
@@ -96,7 +95,10 @@ it("uses an individual action label when supplied", async () => {
   const body = await render(ServicesCatalog, {
     ...props,
     items: [
-      { ...items[0], action: { label: "Open service", href: items[0].href } },
+      {
+        ...items[0],
+        action: { label: "Open service", href: items[0].action.href },
+      },
     ],
   });
   expect(body.querySelector(".action")).toHaveTextContent("Open service");

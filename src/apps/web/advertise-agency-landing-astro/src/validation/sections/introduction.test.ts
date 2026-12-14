@@ -98,22 +98,6 @@ it.each(["dark", "light", "accent", "neutral", "other"])(
 
 it.each([
   [undefined, true],
-  ["", true],
-  ["/#order-inquiry", true],
-  ["javascript:alert(1)", false],
-  ["//example.com", false],
-])("validates card link %s", (href, valid) => {
-  const cards = introductionFixture.cards;
-  expect(
-    introductionSchema.safeParse({
-      ...introductionFixture,
-      cards: [{ ...cards[0], href }, ...cards.slice(1)],
-    }).success,
-  ).toBe(valid);
-});
-
-it.each([
-  [undefined, true],
   ["small", true],
   ["medium", true],
   ["large", true],

@@ -28,7 +28,7 @@ export const visiblePageCards = servicesPage.cards.flatMap((card) => {
   ) {
     return [];
   }
-  return [{ ...card, href: service.href }];
+  return [{ ...card }];
 });
 
 export const visiblePageCatalogItems: ServiceCatalogItem[] =
@@ -37,12 +37,10 @@ export const visiblePageCatalogItems: ServiceCatalogItem[] =
       id: card.id,
       title: card.name,
       description: card.description,
-      href: card.href,
       width: card.width,
       height: card.height,
       variant: card.variant,
       titleSize: card.titleSize,
-      cardStyle: card.cardStyle,
       layout: card.layout,
       actionStyle: card.actionStyle,
       image: card.image,

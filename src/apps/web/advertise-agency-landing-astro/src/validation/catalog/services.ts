@@ -20,7 +20,6 @@ import { isServicePublished } from "@/validation/policies/servicePublication";
 import {
   cardActionStyleSchema,
   cardLayoutSchema,
-  cardStyleSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
 } from "@/validation/features/services/servicePromoCard";
@@ -139,7 +138,6 @@ function createCatalogSchema<
             height: z.number().int().positive(),
             variant: cardVariantSchema.optional(),
             titleSize: cardTitleSizeSchema.optional(),
-            cardStyle: cardStyleSchema.optional(),
             layout: cardLayoutSchema.optional(),
             actionStyle: cardActionStyleSchema.optional(),
             action: z.object({ href: text, label: text }).strict().optional(),

@@ -26,19 +26,13 @@ const { cards, columns } = Astro.props;
           title={card.title}
           headingLevel={2}
           titleSize={card.titleSize}
-          cardStyle={card.cardStyle}
           layout={card.layout}
           actionStyle={card.actionStyle}
-          href={card.href?.trim() || undefined}
           description={card.description}
           variant={card.variant}
           image={card.image}
           glow={card.glow}
-          action={
-            card.actionLabel?.trim() && card.href?.trim()
-              ? { label: card.actionLabel, href: card.href }
-              : undefined
-          }
+          action={card.action}
         />
       </div>
     ))}

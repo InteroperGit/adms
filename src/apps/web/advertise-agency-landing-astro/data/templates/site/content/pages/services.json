@@ -12,7 +12,6 @@
       "variant": "neutral",
       "titleSize": "small",
       "copyApproved": false,
-      "cardStyle": "text",
       "layout": "action-bottom",
       "actionStyle": "ghost",
       "width": 7,

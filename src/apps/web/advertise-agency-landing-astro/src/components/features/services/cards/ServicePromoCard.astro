@@ -10,8 +10,6 @@ const {
   title,
   headingLevel = 3,
   titleSize = "medium",
-  href,
-  cardStyle = "link",
   layout = "content-bottom",
   description,
   variant = "dark",
@@ -28,13 +26,6 @@ const {
   as="article"
   class:list={["card", `card--${variant}`, { "card--glow": glow }]}
 >
-  {cardStyle === "link" && href?.trim() && (
-    <a
-      class="card-link"
-      href={href}
-      aria-label={title}
-    ></a>
-  )}
   {image && (
     <img
       class="decoration"
@@ -148,18 +139,6 @@ const {
   .content {
     position: relative;
     width: 100%;
-  }
-
-  .card-link {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-  }
-
-  .card-link:focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: -4px;
   }
 
   /* Use the active theme's display typography. */
