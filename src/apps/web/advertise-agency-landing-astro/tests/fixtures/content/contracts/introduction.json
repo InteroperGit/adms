@@ -12,21 +12,27 @@
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "variant": "dark",
-      "height": 2
+      "height": 2,
+      "id": "one",
+      "width": 1
     },
     {
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
-      "variant": "light"
+      "variant": "light",
+      "id": "two",
+      "width": 1,
+      "height": 1
     },
     {
       "title": "TEST_TITLE",
       "description": "TEST_DESCRIPTION",
       "variant": "accent",
-      "glow": true
+      "id": "three",
+      "width": 1,
+      "height": 1
     }
   ],
-  "cardColumns": 2,
   "servicesAction": {
     "href": "/#services",
     "label": "TEST_SERVICES"

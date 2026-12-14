@@ -1,4 +1,6 @@
 import { z } from "astro/zod";
+import { mediaSource, text } from "@/validation/core/shared";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 import type {
   CardActionStyle,
   CardLayout,
@@ -15,6 +17,26 @@ export const cardLayoutSchema = z.enum([
   "action-right",
 ]);
 export const cardActionStyleSchema = z.enum(["filled", "ghost"]);
+
+export const serviceCatalogCardSchema = z
+  .object({
+    id: text,
+    title: text,
+    description: text,
+    width: z.number().int().min(1).max(4),
+    height: z.number().int().positive(),
+    variant: cardVariantSchema.optional(),
+    titleSize: cardTitleSizeSchema.optional(),
+    layout: cardLayoutSchema.optional(),
+    actionStyle: cardActionStyleSchema.optional(),
+    action: z.object({ href: text, label: text }).strict().optional(),
+    image: mediaSource.optional(),
+  })
+  .strict();
+
+export type ServiceCatalogCardContract = AssertContract<
+  SameContract<z.output<typeof serviceCatalogCardSchema>, ServiceCatalogItem>
+>;
 
 export type CardVariantContract = AssertContract<
   SameContract<z.output<typeof cardVariantSchema>, CardVariant>

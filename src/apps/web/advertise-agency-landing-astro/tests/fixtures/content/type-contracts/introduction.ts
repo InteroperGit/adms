@@ -7,8 +7,16 @@ export const value = {
   copyApproved: false,
   action: { label: "TEST_LABEL", href: "/#order-inquiry" },
   servicesAction: { href: "/#services", label: "TEST_SERVICES" },
-  cardColumns: 2,
-  cards: [{ title: "Title", description: "Description", variant: "dark" }],
+  cards: [
+    {
+      id: "service",
+      title: "Title",
+      description: "Description",
+      width: 1,
+      height: 1,
+      variant: "dark",
+    },
+  ],
 } satisfies Domain.IntroductionContent;
 
 export const invalid = {

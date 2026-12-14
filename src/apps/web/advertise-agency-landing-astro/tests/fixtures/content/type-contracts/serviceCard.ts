@@ -1,7 +1,4 @@
-import type {
-  ServiceCardContent,
-  ServiceCardProps,
-} from "@/types/features/services/serviceCard";
+import type { ServiceCardProps } from "@/types/features/services/serviceCard";
 import type { ServicesPageCard } from "@/types/site/services";
 import type { ServiceCatalogCardConfig } from "@/types/features/services/serviceCatalog";
 
@@ -18,12 +15,7 @@ export const section = {
   layout: "action-right",
   actionStyle: "filled",
   variant: "light",
-} satisfies ServiceCardContent;
-export const invalidSectionHeading = {
-  ...minimal,
-  // @ts-expect-error Heading level belongs to the component, not section content.
-  headingLevel: 2,
-} satisfies ServiceCardContent;
+} satisfies ServiceCardProps;
 export const presentation = {
   width: 1,
   height: 1,

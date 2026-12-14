@@ -1,8 +1,5 @@
 import type { Action } from "@/types/common/action";
-import type {
-  CardGridColumns,
-  ServiceCardContent,
-} from "@/types/features/services/serviceCard";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
 
 export interface IntroductionContent {
   heading: string;
@@ -11,6 +8,5 @@ export interface IntroductionContent {
   copyApproved: boolean;
   action: Action;
   servicesAction: Action;
-  cardColumns: CardGridColumns;
-  cards: ServiceCardContent[];
+  cards: ServiceCatalogItem[];
 }

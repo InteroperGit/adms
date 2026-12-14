@@ -12,23 +12,11 @@
       "description": "TEST_DESCRIPTION",
       "titleSize": "medium",
       "variant": "dark",
-      "height": 2
-    },
-    {
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "titleSize": "small",
-      "variant": "light"
-    },
-    {
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "titleSize": "large",
-      "variant": "accent",
-      "glow": true
+      "height": 2,
+      "id": "TEST_ID",
+      "width": 1
     }
   ],
-  "cardColumns": 2,
   "servicesAction": {
     "href": "/#services",
     "label": "TEST_SERVICES"

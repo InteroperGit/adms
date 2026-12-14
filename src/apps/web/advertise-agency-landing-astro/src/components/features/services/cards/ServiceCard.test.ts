@@ -55,8 +55,11 @@ it("renders a distinct action name", async () => {
   const body = await render(ServiceCard, {
     title: "Service",
     description: "Description",
-    action: { label: "Details", href: "/service/" },
-    actionName: "Details about Service",
+    action: {
+      label: "Details",
+      href: "/service/",
+      ariaLabel: "Details about Service",
+    },
   });
   expect(
     getByRole(body, "link", { name: "Details about Service" }),
@@ -73,6 +76,9 @@ it("applies the default card options", async () => {
   expect(body.querySelector("h3")).toHaveTextContent("Service");
   expect(body.querySelector(".content")).toHaveClass("content--content-bottom");
   expect(body.querySelector(".action")).toHaveAttribute("href", "/service/");
+  expect(getByRole(body, "link", { name: "Details" })).not.toHaveAttribute(
+    "aria-label",
+  );
   expect(body.querySelector(".action")).not.toHaveClass("action--filled");
 });
 

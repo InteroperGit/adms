@@ -3,9 +3,16 @@
 import Heading from "@/components/ui/Heading.astro";
 import Button from "@/components/ui/Button.astro";
 import IntroductionLocation from "./IntroductionLocation.astro";
-import IntroductionCardGrid from "./IntroductionCardGrid.astro";
+import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
 import Section from "@/components/ui/Section.astro";
-import { introduction as content } from "@/content/sections/introduction";
+import {
+  introduction as content,
+  visibleIntroductionCards,
+} from "@/content/sections/introduction";
+
+const CATALOG_COLUMNS = 4;
+const CATALOG_ROW_HEIGHT_REM = 9;
+const CATALOG_HEADING_LEVEL = 2;
 ---
 
 <Section
@@ -37,10 +44,15 @@ import { introduction as content } from "@/content/sections/introduction";
         </Button>
       </div>
     </div>
-    <IntroductionCardGrid
-      cards={content.cards}
-      columns={content.cardColumns}
-    />
+    {visibleIntroductionCards.length > 0 && (
+      <ServicesCatalog
+        items={visibleIntroductionCards}
+        columns={CATALOG_COLUMNS}
+        rowHeight={CATALOG_ROW_HEIGHT_REM}
+        headingLevel={CATALOG_HEADING_LEVEL}
+        empty=""
+      />
+    )}
   </div>
 </Section>
 

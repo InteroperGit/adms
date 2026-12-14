@@ -39,9 +39,12 @@ const serviceItems = ids.flatMap((id) => {
           titleSize: "small" as const,
           variant: CARD_VARIANTS[serviceIndex % CARD_VARIANTS.length],
           action: service.href
-            ? { label: "Подробнее", href: service.href }
+            ? {
+                label: "Подробнее",
+                href: service.href,
+                ariaLabel: `Подробнее об услуге: ${service.name}`,
+              }
             : undefined,
-          actionName: `Подробнее об услуге: ${service.name}`,
         },
       ]
     : [];

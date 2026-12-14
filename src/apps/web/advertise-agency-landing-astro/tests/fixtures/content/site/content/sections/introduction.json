@@ -18,7 +18,9 @@
       "action": {
         "label": "РџРѕРґСЂРѕР±РЅРµРµ",
         "href": "/services/svetovye-bukvy/"
-      }
+      },
+      "id": "svetovye-bukvy",
+      "width": 1
     },
     {
       "title": "TEST_TITLE",
@@ -29,7 +31,10 @@
       "action": {
         "label": "РџРѕРґСЂРѕР±РЅРµРµ",
         "href": "/services/soglasovanie-vyvesok/"
-      }
+      },
+      "id": "montazh",
+      "width": 1,
+      "height": 1
     },
     {
       "title": "TEST_TITLE",
@@ -39,10 +44,12 @@
       "action": {
         "label": "РџРѕРґСЂРѕР±РЅРµРµ",
         "href": "/services/poligrafiya-24-7/"
-      }
+      },
+      "id": "neon",
+      "width": 1,
+      "height": 1
     }
   ],
-  "cardColumns": 2,
   "servicesAction": {
     "href": "/#services",
     "label": "TEST_SERVICES"

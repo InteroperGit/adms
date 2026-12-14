@@ -5,7 +5,7 @@ import type {
   CatalogImage,
 } from "@/types/catalog/catalogImage";
 import type { Service, ServicesContent } from "@/types/catalog/services";
-import { mediaSource, text, uniqueValues } from "@/validation/core/shared";
+import { text, uniqueValues } from "@/validation/core/shared";
 import {
   serviceArticleSchema,
   serviceArticleSourceSchema,
@@ -17,12 +17,7 @@ import {
 } from "@/validation/catalog/serviceImage";
 import { getPublicationIssues } from "@/validation/policies/blockPublication";
 import { isServicePublished } from "@/validation/policies/servicePublication";
-import {
-  cardActionStyleSchema,
-  cardLayoutSchema,
-  cardTitleSizeSchema,
-  cardVariantSchema,
-} from "@/validation/features/services/serviceCard";
+import { serviceCatalogCardSchema } from "@/validation/features/services/serviceCard";
 
 const service = z
   .object({
@@ -130,27 +125,9 @@ function createCatalogSchema<
       introduction: text,
       action: z.object({ href: text, label: text }).strict(),
       copyApproved: z.boolean(),
-      cards: z
-        .array(
-          z
-            .object({
-              id: text,
-              title: text,
-              description: text,
-              width: z.number().int().min(1).max(4),
-              height: z.number().int().positive(),
-              variant: cardVariantSchema.optional(),
-              titleSize: cardTitleSizeSchema.optional(),
-              layout: cardLayoutSchema.optional(),
-              actionStyle: cardActionStyleSchema.optional(),
-              action: z.object({ href: text, label: text }).strict().optional(),
-              image: mediaSource.optional(),
-            })
-            .strict(),
-        )
-        .superRefine((cards, context) => {
-          uniqueValues(cards, (card) => card.id, context, "id");
-        }),
+      cards: z.array(serviceCatalogCardSchema).superRefine((cards, context) => {
+        uniqueValues(cards, (card) => card.id, context, "id");
+      }),
       items: z.array(itemSchema).superRefine((items, context) => {
         uniqueValues(items, (item) => item.id, context, "id");
         items.forEach((item, index) => {

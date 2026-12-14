@@ -6,6 +6,9 @@ import { expectContentContract } from "@tests/helpers/contentContract";
 import { introductionSchema } from "@/validation/sections/introduction";
 
 const card = {
+  id: "service",
+  width: 1,
+  height: 1,
   title: "Service",
   variant: "dark",
   description: "Service description",
@@ -13,7 +16,13 @@ const card = {
 
 it("accepts minimal and configured introduction cards", () => {
   for (const value of [
-    { title: card.title, description: card.description },
+    {
+      id: card.id,
+      title: card.title,
+      description: card.description,
+      width: 1,
+      height: 1,
+    },
     card,
     {
       ...card,
@@ -22,6 +31,7 @@ it("accepts minimal and configured introduction cards", () => {
       height: 2,
       layout: "action-right",
       actionStyle: "filled",
+      action: { label: "Details", href: "/services/" },
     },
   ]) {
     expect(
@@ -39,6 +49,7 @@ it.each([
   { headingLevel: 2 },
   { layout: "invalid" },
   { actionStyle: "invalid" },
+  { actionLabel: "Details" },
   { extra: true },
 ])("rejects invalid introduction card data %j", (change) => {
   expect(
@@ -89,32 +100,21 @@ it("rejects invalid action and unknown keys", () => {
   ).toBe(false);
 });
 
-it("checks grid dimensions and rejects cards wider than the grid", () => {
-  const cards = introductionFixture.cards;
+it("rejects duplicate card ids and invalid dimensions", () => {
   expect(
     introductionSchema.safeParse({
       ...introductionFixture,
-      cardColumns: 3,
-      cards: [{ ...cards[0], width: 3, height: 3 }],
-    }).success,
-  ).toBe(true);
-  const result = introductionSchema.safeParse({
-    ...introductionFixture,
-    cardColumns: 2,
-    cards: [{ ...cards[0], width: 3 }],
-  });
-  expect(result.success).toBe(false);
-  if (!result.success) {
-    expect(result.error.issues).toContainEqual(
-      expect.objectContaining({ path: ["cards", 0, "width"] }),
-    );
-  }
-  expect(
-    introductionSchema.safeParse({
-      ...introductionFixture,
-      cards: [{ ...cards[0], height: 4 }],
+      cards: [card, card],
     }).success,
   ).toBe(false);
+  for (const change of [{ width: 0 }, { width: 5 }, { height: 0 }]) {
+    expect(
+      introductionSchema.safeParse({
+        ...introductionFixture,
+        cards: [{ ...card, ...change }],
+      }).success,
+    ).toBe(false);
+  }
 });
 
 it("rejects unsafe card image URLs", () => {
@@ -155,16 +155,3 @@ it.each([
     }).success,
   ).toBe(valid);
 });
-
-it.each([undefined, "", "  ", "Go"])(
-  "accepts optional card action label %s",
-  (actionLabel) => {
-    const cards = introductionFixture.cards;
-    expect(
-      introductionSchema.safeParse({
-        ...introductionFixture,
-        cards: [{ ...cards[0], actionLabel }, ...cards.slice(1)],
-      }).success,
-    ).toBe(true);
-  },
-);
