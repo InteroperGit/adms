@@ -246,6 +246,13 @@ try {
     await readFile(join(ciOutput, "data/articles/projects/1.mdx"), "utf8"),
     await readFile(join(fixtureRoot, "site/articles/projects/1.mdx"), "utf8"),
   );
+  for (const file of ["obyomnye-konstruktsii.mdx", "vyveski.json"]) {
+    const path = `articles/services/${file}`;
+    assert.equal(
+      await readFile(join(ciOutput, "data", path), "utf8"),
+      await readFile(join(fixtureRoot, "site", path), "utf8"),
+    );
+  }
   await expectAbsent(join(ciOutput, "site/settings/site.json"));
   await expectAbsent(join(ciOutput, "articles/projects/1.mdx"));
   assert.equal(

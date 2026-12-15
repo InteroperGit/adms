@@ -14,6 +14,7 @@ import {
   isServicePublished,
 } from "@/validation/policies/servicePublication";
 import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import { loadServiceArticleJson } from "@/content/loaders/serviceArticleJson";
 // prettier-ignore
 import {
   assertPublicationPolicy,
@@ -36,14 +37,21 @@ const articleById = new Map(entries.map((entry) => [entry.id, entry]));
 // Invalid or missing MDX is an error, never an implicit JSON fallback.
 const items = await Promise.all(
   records.items.map(async (record) => {
-    if (record.article.format === "json") {
-      const { format: _format, reason: _reason, ...article } = record.article;
+    const source = record.article;
+    if ("content" in source) {
+      const { format: _format, reason: _reason, ...article } = source;
       return { ...record, article };
     }
-    if (record.article.entry !== record.id) {
-      throw new Error(`Service article id mismatch: ${record.id}`);
+    if (source.entry !== record.id) {
+      throw new Error(
+        `Service article id mismatch: ${record.id} references ${source.entry}`,
+      );
     }
-    const entry = articleById.get(record.article.entry);
+    if (source.format === "json") {
+      const article = await loadServiceArticleJson(source.entry);
+      return { ...record, article };
+    }
+    const entry = articleById.get(source.entry);
     if (!entry) {
       throw new Error(`Missing service article: ${record.id}`);
     }

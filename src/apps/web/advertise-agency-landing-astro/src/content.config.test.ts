@@ -90,6 +90,7 @@ it("registers article collections with their metadata schemas", async () => {
 });
 
 it("uses the E2E content root for synthetic fixture articles", async () => {
+  vi.stubEnv("ARTICLE_CONTENT_ROOT", undefined);
   vi.stubEnv("E2E_CONTENT_ROOT", "@/output/e2e/content");
 
   const { collections } = await import("@/content.config");

@@ -34,6 +34,31 @@ it("parses stable MDX entries and rejects malformed entry names", () => {
   ).toBe(false);
 });
 
+it("accepts external JSON slugs and rejects ambiguous or unsafe references", () => {
+  const article = servicesFixture.items[0].article;
+  const source = {
+    format: "json",
+    entry: "sample-article",
+    reason: "External fixture",
+  };
+  expect(serviceArticleSourceSchema.parse(source)).toEqual(source);
+  for (const entry of ["../sample", "nested/sample", "sample.json"]) {
+    expect(
+      serviceArticleSourceSchema.safeParse({ ...source, entry }).success,
+    ).toBe(false);
+  }
+  expect(
+    serviceArticleSourceSchema.safeParse({
+      ...article,
+      ...source,
+      reason: "Fallback",
+    }).success,
+  ).toBe(false);
+  expect(
+    serviceArticleSourceSchema.safeParse({ ...source, reason: " " }).success,
+  ).toBe(false);
+});
+
 it("rejects empty content, unapproved copy and unknown metadata", () => {
   const service = servicesFixture.items[0];
   expect(

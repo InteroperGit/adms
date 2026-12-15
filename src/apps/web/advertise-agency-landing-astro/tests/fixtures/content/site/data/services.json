@@ -64,24 +64,8 @@
       "copyApproved": false,
       "href": "/services/obyomnye-konstruktsii/",
       "article": {
-        "title": "Sample",
-        "description": "Synthetic article",
-        "approved": false,
-        "content": [
-          {
-            "type": "paragraph",
-            "paragraphs": ["Synthetic copy"]
-          },
-          {
-            "type": "image",
-            "src": "/favicon.svg",
-            "alt": "Synthetic service media",
-            "width": 400,
-            "height": 300
-          }
-        ],
-        "format": "json",
-        "reason": "Synthetic browser fixture"
+        "format": "mdx",
+        "entry": "obyomnye-konstruktsii"
       }
     },
     {
@@ -120,23 +104,8 @@
       "copyApproved": false,
       "href": "/services/vyveski/",
       "article": {
-        "title": "Sample",
-        "description": "Synthetic article",
-        "approved": false,
-        "content": [
-          {
-            "type": "paragraph",
-            "paragraphs": ["Synthetic copy"]
-          },
-          {
-            "type": "image",
-            "src": "/favicon.svg",
-            "alt": "Synthetic service media",
-            "width": 400,
-            "height": 300
-          }
-        ],
         "format": "json",
+        "entry": "vyveski",
         "reason": "Synthetic browser fixture"
       }
     }

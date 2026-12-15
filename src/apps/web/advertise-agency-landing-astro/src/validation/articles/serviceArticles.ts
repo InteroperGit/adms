@@ -17,12 +17,19 @@ export const serviceArticleSchema = serviceArticleMetadataSchema
   })
   .strict();
 
-// A fallback is deliberate and auditable; malformed MDX fails the build.
-export const serviceArticleSourceSchema = z.discriminatedUnion("format", [
+// Strict shapes distinguish a file reference from legacy inline JSON.
+export const serviceArticleSourceSchema = z.union([
   z
     .object({
       format: z.literal("mdx"),
       entry: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    })
+    .strict(),
+  z
+    .object({
+      format: z.literal("json"),
+      entry: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      reason: text,
     })
     .strict(),
   z

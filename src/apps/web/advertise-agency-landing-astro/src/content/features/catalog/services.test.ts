@@ -1,4 +1,5 @@
 // Service aggregate imports resolve authored articles and gate public cards.
+// @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
 import dataFixture from "@site-data/site/data/services.json";
 // prettier-ignore
@@ -37,7 +38,15 @@ it.each(["development", "production"] as const)(
   15_000,
 );
 
-function load(data: Record<string, unknown>, entries: unknown[] = []) {
+function load(
+  data: Record<string, unknown>,
+  entries: unknown[] = [
+    {
+      id: "obyomnye-konstruktsii",
+      data: { title: "MDX", description: "Article", approved: false },
+    },
+  ],
+) {
   vi.resetModules();
   const { items, ...content } = data;
   vi.doUnmock("@site-data/site/content/sections/services.json");
@@ -116,12 +125,56 @@ it("renders MDX metadata and blocks", async () => {
   });
 });
 
+it("loads and validates an external JSON article", async () => {
+  const parsed = await load(fixture).result;
+  const article = parsed.services.items.find(({ id }) => id === "vyveski");
+  expect(article?.article.content[0]).toEqual({
+    type: "paragraph",
+    paragraphs: ["Synthetic external JSON article content"],
+  });
+  expect(parsed.visibleServices).not.toContain(article);
+});
+
+it("rejects a missing external JSON article for its service", async () => {
+  const id = fixture.items[0].id;
+  const data = {
+    ...mdxData(),
+    items: [
+      {
+        ...fixture.items[0],
+        article: { format: "json", entry: id, reason: "External fixture" },
+      },
+    ],
+  };
+  await expect(load(data).result).rejects.toThrow(
+    `Missing service article: ${id}`,
+  );
+});
+
 it("rejects missing articles instead of selecting JSON", async () => {
   const { result } = load(mdxData());
   await expect(result).rejects.toThrow("Missing service article");
 });
 
-it("rejects mismatched article IDs before rendering", async () => {
-  const { result } = load(mdxData("different"));
-  await expect(result).rejects.toThrow("Service article id mismatch");
-});
+it.each(["mdx", "json"])(
+  "rejects a mismatched %s reference",
+  async (format) => {
+    const data = mdxData();
+    const service = data.items[0];
+    const { result } = load({
+      ...data,
+      items: [
+        {
+          ...service,
+          article:
+            format === "json"
+              ? { format, entry: "different", reason: "External fixture" }
+              : { format, entry: "different" },
+        },
+      ],
+    });
+    await expect(result).rejects.toThrow(
+      `Service article id mismatch: ${service.id} references different`,
+    );
+  },
+);

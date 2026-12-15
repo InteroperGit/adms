@@ -25,6 +25,7 @@ import ServicePage, {
 } from "@/pages/services/[id].astro";
 import { services } from "@/content/features/catalog/services";
 import { site } from "@/content/site";
+import { siteSettings } from "@/content/settings/site";
 import { render, renderDocument } from "@tests/helpers/render";
 import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
 import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";
@@ -262,7 +263,7 @@ it.each(serviceRoutes)(
     expect(document.querySelector("main h1")).toHaveTextContent(
       `Route service ${id}`,
     );
-    expect(document.querySelector(".service-demo")).toBeNull();
+    expect(document.querySelector(".service-draft")).toBeNull();
     expect(
       [
         ...document.querySelectorAll(
@@ -275,11 +276,8 @@ it.each(serviceRoutes)(
       "Approved article copy",
     ]);
     expect(
-      document.querySelector('.service-actions a[href="/#order-inquiry"]'),
-    ).toBeInTheDocument();
-    expect(
-      document.querySelector('.service-actions a[href="/#services"]'),
-    ).toHaveTextContent("Все услуги");
+      document.querySelector('.breadcrumb-trail a[href="/services/"]'),
+    ).toHaveTextContent(siteSettings.breadcrumbs.services);
   },
 );
 
@@ -302,9 +300,9 @@ it.each(serviceRoutes)(
       `Summary ${id}`,
       true,
     );
-    const notice = document.querySelector(".service-demo")!;
+    const notice = document.querySelector(".service-draft")!;
     const blocks = document.querySelector(".content-blocks")!;
-    expect(notice).toHaveTextContent(overrides.services.demoNotice);
+    expect(notice).toHaveTextContent(siteSettings.articleDraftNotice);
     expect(notice.compareDocumentPosition(blocks) & 4).toBe(4);
     expect(blocks).toHaveTextContent("Visible demo article copy");
     expect(blocks).not.toHaveTextContent("Withheld draft article copy");
@@ -330,14 +328,11 @@ it.each(serviceRoutes)(
     );
     expect(document.querySelectorAll(".content-block")).toHaveLength(0);
     expect(
-      document.querySelector('.service-actions a[href="/"]'),
-    ).toHaveTextContent("На главную");
+      document.querySelector('.breadcrumb-trail a[href="/"]'),
+    ).toHaveTextContent(siteSettings.breadcrumbs.home);
     expect(
-      document.querySelector('.service-actions a[href="/#services"]'),
-    ).toBeNull();
-    expect(
-      document.querySelector('.service-actions a[href="/#order-inquiry"]'),
-    ).toBeInTheDocument();
+      document.querySelector('.breadcrumb-trail a[href="/services/"]'),
+    ).toHaveTextContent(siteSettings.breadcrumbs.services);
   },
 );
 
@@ -454,7 +449,7 @@ it.each([
       service.article.description,
       !serviceIndex,
     );
-    expect(document.querySelector(".service-demo") !== null).toBe(
+    expect(document.querySelector(".service-draft") !== null).toBe(
       !serviceIndex,
     );
     expect(

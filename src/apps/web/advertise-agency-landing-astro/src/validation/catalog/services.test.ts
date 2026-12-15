@@ -74,6 +74,7 @@ it("parses resolved and source catalogs with MDX or JSON articles", () => {
   const records = createServiceRecordsSchema(["/services/sample/"]);
   for (const article of [
     { format: "mdx", entry: "sample" },
+    { format: "json", entry: "sample", reason: "External fixture" },
     { format: "json", reason: "Fallback", ...item.article },
   ]) {
     expect(records.safeParse(withItem({ article })).success).toBe(true);

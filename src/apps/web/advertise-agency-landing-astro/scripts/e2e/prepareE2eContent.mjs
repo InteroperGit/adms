@@ -163,3 +163,9 @@ for (const entry of validateContentManifest(templates)) {
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, JSON.stringify(value, null, 2));
 }
+
+await cp(
+  resolve(sourcePaths.catalogFixtureRoot, "site/articles/services"),
+  fixturePaths.serviceArticles,
+  { recursive: true },
+);

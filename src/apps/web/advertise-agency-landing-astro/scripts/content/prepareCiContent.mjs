@@ -49,6 +49,11 @@ export async function prepareCiContent({
     await mkdir(dirname(destination), { recursive: true });
     await cp(source, destination);
   }
+  await cp(
+    resolve(fixtureRoot, "site/articles/services"),
+    outputPaths.serviceArticles,
+    { recursive: true, force: false },
+  );
   return target;
 }
 

@@ -1,0 +1,11 @@
+{
+  "title": "Synthetic external JSON service article",
+  "description": "Fixture only",
+  "approved": false,
+  "content": [
+    {
+      "type": "paragraph",
+      "paragraphs": ["Synthetic external JSON article content"]
+    }
+  ]
+}
