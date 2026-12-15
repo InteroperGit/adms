@@ -38,10 +38,6 @@ const articleById = new Map(entries.map((entry) => [entry.id, entry]));
 const items = await Promise.all(
   records.items.map(async (record) => {
     const source = record.article;
-    if ("content" in source) {
-      const { format: _format, reason: _reason, ...article } = source;
-      return { ...record, article };
-    }
     if (source.entry !== record.id) {
       throw new Error(
         `Service article id mismatch: ${record.id} references ${source.entry}`,

@@ -75,10 +75,11 @@ it("parses resolved and source catalogs with MDX or JSON articles", () => {
   for (const article of [
     { format: "mdx", entry: "sample" },
     { format: "json", entry: "sample", reason: "External fixture" },
-    { format: "json", reason: "Fallback", ...item.article },
   ]) {
     expect(records.safeParse(withItem({ article })).success).toBe(true);
   }
+  const inline = { format: "json", reason: "Fallback", ...item.article };
+  expect(records.safeParse(withItem({ article: inline })).success).toBe(false);
 });
 
 it("rejects missing, unknown and malformed published destinations", () => {

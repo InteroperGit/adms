@@ -1,5 +1,28 @@
 // Compile-only examples; this file is never executed.
 import type * as Domain from "@/types/catalog/services";
+import type { z } from "astro/zod";
+import type { serviceArticleSourceSchema } from "@/validation/articles/serviceArticles";
+
+type ArticleSource = z.output<typeof serviceArticleSourceSchema>;
+
+export const mdxSource = {
+  format: "mdx",
+  entry: "sample",
+} satisfies ArticleSource;
+export const jsonSource = {
+  format: "json",
+  entry: "sample",
+  reason: "Synthetic fixture",
+} satisfies ArticleSource;
+export const inlineSource = {
+  format: "json",
+  reason: "Legacy fixture",
+  // @ts-expect-error Inline article fields are not valid sources.
+  title: "Sample",
+  description: "Synthetic article",
+  approved: false,
+  content: [],
+} satisfies ArticleSource;
 
 export const value = {
   heading: "TEST_HEADING",

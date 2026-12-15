@@ -17,7 +17,7 @@ export const serviceArticleSchema = serviceArticleMetadataSchema
   })
   .strict();
 
-// Strict shapes distinguish a file reference from legacy inline JSON.
+// Source records contain references; resolved articles use the schema above.
 export const serviceArticleSourceSchema = z.union([
   z
     .object({
@@ -30,13 +30,6 @@ export const serviceArticleSourceSchema = z.union([
       format: z.literal("json"),
       entry: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       reason: text,
-    })
-    .strict(),
-  z
-    .object({
-      format: z.literal("json"),
-      reason: text,
-      ...serviceArticleSchema.shape,
     })
     .strict(),
 ]);

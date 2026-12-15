@@ -8,24 +8,8 @@
       "copyApproved": false,
       "href": "/services/montazh/",
       "article": {
-        "title": "Sample",
-        "description": "Synthetic article",
-        "approved": false,
-        "content": [
-          {
-            "type": "paragraph",
-            "paragraphs": ["Synthetic copy"]
-          },
-          {
-            "type": "image",
-            "src": "/favicon.svg",
-            "alt": "Synthetic service media",
-            "width": 400,
-            "height": 300
-          }
-        ],
-        "format": "json",
-        "reason": "Synthetic browser fixture"
+        "format": "mdx",
+        "entry": "montazh"
       }
     },
     {
@@ -36,24 +20,8 @@
       "copyApproved": false,
       "href": "/services/neon/",
       "article": {
-        "title": "Sample",
-        "description": "Synthetic article",
-        "approved": false,
-        "content": [
-          {
-            "type": "paragraph",
-            "paragraphs": ["Synthetic copy"]
-          },
-          {
-            "type": "image",
-            "src": "/favicon.svg",
-            "alt": "Synthetic service media",
-            "width": 400,
-            "height": 300
-          }
-        ],
-        "format": "json",
-        "reason": "Synthetic browser fixture"
+        "format": "mdx",
+        "entry": "neon"
       }
     },
     {
@@ -76,24 +44,8 @@
       "copyApproved": false,
       "href": "/services/svetovye-bukvy/",
       "article": {
-        "title": "Sample",
-        "description": "Synthetic article",
-        "approved": false,
-        "content": [
-          {
-            "type": "paragraph",
-            "paragraphs": ["Synthetic copy"]
-          },
-          {
-            "type": "image",
-            "src": "/favicon.svg",
-            "alt": "Synthetic service media",
-            "width": 400,
-            "height": 300
-          }
-        ],
-        "format": "json",
-        "reason": "Synthetic browser fixture"
+        "format": "mdx",
+        "entry": "svetovye-bukvy"
       }
     },
     {

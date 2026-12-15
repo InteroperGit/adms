@@ -40,12 +40,12 @@ it.each(["development", "production"] as const)(
 
 function load(
   data: Record<string, unknown>,
-  entries: unknown[] = [
-    {
-      id: "obyomnye-konstruktsii",
+  entries: unknown[] = fixture.items
+    .filter((item) => item.article.format === "mdx")
+    .map(({ id }) => ({
+      id,
       data: { title: "MDX", description: "Article", approved: false },
-    },
-  ],
+    })),
 ) {
   vi.resetModules();
   const { items, ...content } = data;
@@ -97,14 +97,14 @@ it("uses section card text even when service text changes", async () => {
   expect(parsed.toServiceCatalogItems()).toEqual(fixture.cards);
 });
 
-it("normalizes JSON and gates unapproved cards", async () => {
+it("normalizes external articles and gates unapproved cards", async () => {
   const parsed = await load(fixture).result;
   expect(parsed.services.items.map(({ id }) => id)).toEqual(
     fixture.items.map(({ id }) => id),
   );
-  expect(parsed.services.items[0].article.content).toEqual(
-    fixture.items[0].article.content,
-  );
+  expect(parsed.services.items[0].article.content).toEqual([
+    { type: "paragraph", paragraphs: ["Rendered MDX"] },
+  ]);
   expect(parsed.publishedServices).toEqual([]);
   expect(parsed.visibleServices).toEqual([]);
 }, 15_000);
@@ -123,6 +123,21 @@ it("renders MDX metadata and blocks", async () => {
     type: "paragraph",
     paragraphs: ["Rendered MDX"],
   });
+});
+
+it("rejects legacy inline articles before resolving sources", async () => {
+  const data = mdxData();
+  const article = {
+    format: "json",
+    reason: "Legacy fixture",
+    title: "Inline",
+    description: "Inline article",
+    approved: false,
+    content: [{ type: "paragraph", paragraphs: ["Copy"] }],
+  };
+  await expect(
+    load({ ...data, items: [{ ...data.items[0], article }] }).result,
+  ).rejects.toThrow();
 });
 
 it("loads and validates an external JSON article", async () => {
@@ -152,7 +167,7 @@ it("rejects a missing external JSON article for its service", async () => {
 });
 
 it("rejects missing articles instead of selecting JSON", async () => {
-  const { result } = load(mdxData());
+  const { result } = load(mdxData(), []);
   await expect(result).rejects.toThrow("Missing service article");
 });
 

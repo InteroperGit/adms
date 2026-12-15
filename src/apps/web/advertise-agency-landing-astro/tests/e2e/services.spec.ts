@@ -146,8 +146,11 @@ test("catalog adapts and links to an existing service article", async ({
   );
   await link.click();
   await expect(page).toHaveURL(/\/services\/svetovye-bukvy\/$/);
+  await expect(page.locator("main article")).toContainText(
+    "Synthetic E2E service",
+  );
   await expect(
-    page.getByRole("link", { name: "Обсудить проект" }),
+    page.locator("main article").getByRole("button", { name: "Отправить" }),
   ).toBeVisible();
 });
 

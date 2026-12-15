@@ -9,21 +9,29 @@ process.env.ARTICLE_CONTENT_ROOT = resolve(
   "tests/fixtures/content/site/articles",
 );
 
-// Astro's Vitest config does not sync collections. Use the synthetic service
-// entry built by the real MDX compiler, independent of the local Astro cache.
+// Astro's Vitest config does not sync collections. Compile synthetic entries
+// independently of the local Astro cache.
 vi.mock("astro:content", () => {
-  const id = "obyomnye-konstruktsii";
   return {
     async getCollection(name: string) {
       if (name !== "serviceArticles") {
         return [];
       }
-      // prettier-ignore
-      const { frontmatter, file } = await import(
-        "./fixtures/content/site/articles/services/obyomnye-konstruktsii.mdx"
+      const modules = import.meta.glob<{
+        frontmatter: Record<string, unknown>;
+        file: string;
+      }>("./fixtures/content/site/articles/services/*.mdx");
+      return Promise.all(
+        Object.entries(modules).map(async ([path, load]) => {
+          const { frontmatter, file } = await load();
+          const { content, ...data } = frontmatter;
+          const id = path
+            .split("/")
+            .at(-1)!
+            .replace(/\.mdx$/, "");
+          return { id, data, filePath: file, content, collection: name };
+        }),
       );
-      const { content, ...data } = frontmatter;
-      return [{ id, data, filePath: file, content, collection: name }];
     },
     async render(entry: { content: unknown }) {
       return { remarkPluginFrontmatter: { content: entry.content } };

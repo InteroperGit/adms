@@ -1,6 +1,7 @@
 // Prepare isolated content for the Playwright preview.
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { parseFrontmatter } from "@astrojs/markdown-remark";
 import {
   fixtureSourcePath,
   validateContentManifest,
@@ -64,7 +65,11 @@ for (const entry of validateContentManifest(templates)) {
     }
     service.confirmed = itemOverride.confirmed;
     service.copyApproved = itemOverride.copyApproved;
-    service.article = { ...service.article, ...itemOverride.article };
+    service.article = {
+      format: "json",
+      entry: service.id,
+      reason: "Synthetic E2E publication fixture",
+    };
   }
   if (path === "site/data/projects.json") {
     const project = value.find((item) => item.id === 1);
@@ -168,4 +173,16 @@ await cp(
   resolve(sourcePaths.catalogFixtureRoot, "site/articles/services"),
   fixturePaths.serviceArticles,
   { recursive: true },
+);
+
+// Override only the isolated E2E article, leaving fixture sources unchanged.
+const serviceOverride = overrides.services.item;
+const fixtureArticle = await readFile(
+  resolve(fixturePaths.serviceArticles, `${serviceOverride.id}.mdx`),
+  "utf8",
+);
+const { frontmatter } = parseFrontmatter(fixtureArticle);
+await writeFile(
+  resolve(fixturePaths.serviceArticles, `${serviceOverride.id}.json`),
+  JSON.stringify({ ...frontmatter, ...serviceOverride.article }, null, 2),
 );

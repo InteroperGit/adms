@@ -11,12 +11,12 @@ it("parses valid article metadata and JSON fallback content", () => {
   const service = servicesFixture.items[0];
   expect(serviceArticleSchema.parse(service.article).title).toBe("Sample");
   expect(
-    serviceArticleSourceSchema.parse({
+    serviceArticleSourceSchema.safeParse({
       format: "json",
       ...service.article,
       reason: "Fallback",
-    }).format,
-  ).toBe("json");
+    }).success,
+  ).toBe(false);
 });
 
 it("parses stable MDX entries and rejects malformed entry names", () => {

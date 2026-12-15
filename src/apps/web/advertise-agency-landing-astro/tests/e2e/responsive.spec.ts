@@ -261,11 +261,11 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
   await page.route("**/favicon.svg", (route) => route.abort());
   await page.goto("/services/neon/");
 
-  const image = page.locator('.service-reading img[alt]:not([alt=""])').first();
+  const image = page.locator('.service-article img[alt]:not([alt=""])').first();
   await expect(image).toHaveJSProperty("complete", true);
   await expect(image).toHaveJSProperty("naturalWidth", 0);
   const failedFrame = page
-    .locator(".service-reading .responsive-image-frame")
+    .locator(".service-article .responsive-image-frame")
     .first();
   const failedBox = await failedFrame.boundingBox();
   if (!failedBox) {
@@ -287,7 +287,7 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
   });
   await cleanPage.goto("/services/neon/");
   const cleanImage = cleanPage
-    .locator('.service-reading img[alt]:not([alt=""])')
+    .locator('.service-article img[alt]:not([alt=""])')
     .first();
   await expect(cleanImage).toHaveJSProperty("complete", true);
   await expect
@@ -298,7 +298,7 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
     )
     .toBeGreaterThan(0);
   const cleanFrame = cleanPage
-    .locator(".service-reading .responsive-image-frame")
+    .locator(".service-article .responsive-image-frame")
     .first();
   const cleanBox = await cleanFrame.boundingBox();
   if (!cleanBox) {
@@ -314,7 +314,7 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
 test("image state follows source failures and recovery", async ({ page }) => {
   await page.goto("/services/neon/");
   const frame = page
-    .locator(".service-reading .responsive-image-frame")
+    .locator(".service-article .responsive-image-frame")
     .first();
   const image = frame.locator("img");
   await expect(frame).toHaveAttribute("data-image-state", "loaded");
@@ -338,7 +338,7 @@ test.describe("responsive images without JavaScript", () => {
     );
     await page.goto("/services/neon/");
     const frame = page
-      .locator(".service-reading .responsive-image-frame")
+      .locator(".service-article .responsive-image-frame")
       .first();
     await frame.scrollIntoViewIfNeeded();
     await expect(frame).toHaveAttribute("data-image-state", "idle");

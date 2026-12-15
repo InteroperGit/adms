@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-12-13
+Updated: 2026-12-16
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -31,6 +31,9 @@ verification.
 
 
 ## Recent completed work
+- [422. Migrate service articles to MDX](../docs/codex/tasks/fixed/2026/12/16/422-migrate-services-to-mdx.md).
+  Fixed at user request; full verify remains incomplete after WebKit timeouts.
+
 - [419. Перенести стиль ссылки карточки в action](../docs/codex/tasks/fixed/2026/12/15/419-service-card-action-style.md).
   Fixed. Стиль и доступное имя ссылки заданы в action.
 
