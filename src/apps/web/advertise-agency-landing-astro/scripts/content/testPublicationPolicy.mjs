@@ -16,7 +16,7 @@ const projects = await import(
   await moduleURL("src/validation/catalog/projects.ts")
 );
 const { projectCategories } = await import(
-  await moduleURL("src/content/catalog/projectCategories.ts")
+  await moduleURL("src/content/features/catalog/projectCategories.ts")
 );
 const projectSchemas = projects.createProjectSchemas(
   projectCategories.map(({ slug }) => slug),
@@ -257,7 +257,6 @@ const service = {
   ...catalog.items[0],
   confirmed: true,
   copyApproved: true,
-  image: { ...catalog.items[0].image, approved: true },
   article: {
     title: "Fixture",
     description: "Fixture",

@@ -64,7 +64,6 @@ for (const entry of validateContentManifest(templates)) {
     }
     service.confirmed = itemOverride.confirmed;
     service.copyApproved = itemOverride.copyApproved;
-    service.image = { ...service.image, ...itemOverride.image };
     service.article = { ...service.article, ...itemOverride.article };
   }
   if (path === "site/data/projects.json") {

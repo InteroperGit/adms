@@ -1,19 +1,13 @@
-import type { CatalogFocalPoint, CatalogImage } from "./catalogImage";
 import type { ContentBlock } from "@/types/contentBlocks";
 import type { Action } from "@/types/common/action";
 import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
-
-export type ServiceFocalPoint = CatalogFocalPoint;
-export type ServiceImage = CatalogImage;
 
 export interface Service {
   id: string;
   name: string;
   description: string;
-  claimSource: string;
   confirmed: boolean;
   copyApproved: boolean;
-  image: CatalogImage | null;
   href?: string;
   article: {
     title: string;

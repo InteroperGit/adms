@@ -1,9 +1,5 @@
 import type { SiteMode } from "@/types/site/site";
 import { z } from "astro/zod";
-import type {
-  CatalogFocalPoint,
-  CatalogImage,
-} from "@/types/catalog/catalogImage";
 import type { Service, ServicesContent } from "@/types/catalog/services";
 import { text, uniqueValues } from "@/validation/core/shared";
 import {
@@ -11,10 +7,6 @@ import {
   serviceArticleSourceSchema,
 } from "@/validation/articles/serviceArticles";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
-import {
-  focalPoint,
-  serviceImageSchema,
-} from "@/validation/catalog/serviceImage";
 import { getPublicationIssues } from "@/validation/policies/blockPublication";
 import { isServicePublished } from "@/validation/policies/servicePublication";
 import { serviceCatalogCardSchema } from "@/validation/features/services/serviceCard";
@@ -24,10 +16,8 @@ const service = z
     id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a stable slug"),
     name: text,
     description: text,
-    claimSource: text,
     confirmed: z.boolean(),
     copyApproved: z.boolean(),
-    image: serviceImageSchema.nullable(),
     href: text
       .regex(
         /^\/services\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/,
@@ -115,7 +105,6 @@ function createCatalogSchema<
   Shape extends z.ZodType<{
     id: string;
     href?: string;
-    image: unknown;
   }>,
 >(publishedPaths: readonly string[], itemSchema: Shape, mode: SiteMode) {
   return z
@@ -167,14 +156,12 @@ function createCatalogSchema<
         return;
       }
       content.items.forEach((item, index) => {
-        for (const field of ["image", "href"] as const) {
-          if (!item[field]) {
-            context.addIssue({
-              code: "custom",
-              path: ["items", index, field],
-              message: "Demo cards require an image and a detail page",
-            });
-          }
+        if (!item.href) {
+          context.addIssue({
+            code: "custom",
+            path: ["items", index, "href"],
+            message: "Demo cards require a detail page",
+          });
         }
       });
     });
@@ -188,12 +175,4 @@ export type ServicesSchemaContract = AssertContract<
 
 export type ServiceSchemaContract = AssertContract<
   SameContract<z.output<typeof service>, Service>
->;
-
-export type ServiceImageSchemaContract = AssertContract<
-  SameContract<z.output<typeof serviceImageSchema>, CatalogImage>
->;
-
-export type ServiceFocalPointSchemaContract = AssertContract<
-  SameContract<z.output<typeof focalPoint>, CatalogFocalPoint>
 >;

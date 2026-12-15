@@ -231,7 +231,6 @@ function approvedServices() {
     service.name = `Route service ${service.id}`;
     service.confirmed = true;
     service.copyApproved = true;
-    service.image!.approved = true;
     service.article = {
       title: `Article ${service.id}`,
       description: `Summary ${service.id}`,

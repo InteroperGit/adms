@@ -4,27 +4,8 @@
       "id": "montazh",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "claimSource": "TEST_CLAIMSOURCE",
       "confirmed": false,
       "copyApproved": false,
-      "image": {
-        "src": "/favicon.svg",
-        "alt": "TEST_ALT",
-        "width": 1,
-        "height": 1,
-        "source": "TEST_SOURCE",
-        "projectContext": "TEST_PROJECTCONTEXT",
-        "publicationPermission": "TEST_PUBLICATIONPERMISSION",
-        "approved": false,
-        "desktopFocalPoint": {
-          "x": 1,
-          "y": 1
-        },
-        "mobileFocalPoint": {
-          "x": 1,
-          "y": 1
-        }
-      },
       "href": "/services/montazh/",
       "article": {
         "title": "Sample",
@@ -51,27 +32,8 @@
       "id": "neon",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "claimSource": "TEST_CLAIMSOURCE",
       "confirmed": false,
       "copyApproved": false,
-      "image": {
-        "src": "/favicon.svg",
-        "alt": "TEST_ALT",
-        "width": 1,
-        "height": 1,
-        "source": "TEST_SOURCE",
-        "projectContext": "TEST_PROJECTCONTEXT",
-        "publicationPermission": "TEST_PUBLICATIONPERMISSION",
-        "approved": false,
-        "desktopFocalPoint": {
-          "x": 1,
-          "y": 1
-        },
-        "mobileFocalPoint": {
-          "x": 1,
-          "y": 1
-        }
-      },
       "href": "/services/neon/",
       "article": {
         "title": "Sample",
@@ -98,27 +60,8 @@
       "id": "obyomnye-konstruktsii",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "claimSource": "TEST_CLAIMSOURCE",
       "confirmed": false,
       "copyApproved": false,
-      "image": {
-        "src": "/favicon.svg",
-        "alt": "TEST_ALT",
-        "width": 1,
-        "height": 1,
-        "source": "TEST_SOURCE",
-        "projectContext": "TEST_PROJECTCONTEXT",
-        "publicationPermission": "TEST_PUBLICATIONPERMISSION",
-        "approved": false,
-        "desktopFocalPoint": {
-          "x": 1,
-          "y": 1
-        },
-        "mobileFocalPoint": {
-          "x": 1,
-          "y": 1
-        }
-      },
       "href": "/services/obyomnye-konstruktsii/",
       "article": {
         "title": "Sample",
@@ -145,27 +88,8 @@
       "id": "svetovye-bukvy",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "claimSource": "TEST_CLAIMSOURCE",
       "confirmed": false,
       "copyApproved": false,
-      "image": {
-        "src": "/favicon.svg",
-        "alt": "TEST_ALT",
-        "width": 1,
-        "height": 1,
-        "source": "TEST_SOURCE",
-        "projectContext": "TEST_PROJECTCONTEXT",
-        "publicationPermission": "TEST_PUBLICATIONPERMISSION",
-        "approved": false,
-        "desktopFocalPoint": {
-          "x": 1,
-          "y": 1
-        },
-        "mobileFocalPoint": {
-          "x": 1,
-          "y": 1
-        }
-      },
       "href": "/services/svetovye-bukvy/",
       "article": {
         "title": "Sample",
@@ -192,27 +116,8 @@
       "id": "vyveski",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "claimSource": "TEST_CLAIMSOURCE",
       "confirmed": false,
       "copyApproved": false,
-      "image": {
-        "src": "/favicon.svg",
-        "alt": "TEST_ALT",
-        "width": 1,
-        "height": 1,
-        "source": "TEST_SOURCE",
-        "projectContext": "TEST_PROJECTCONTEXT",
-        "publicationPermission": "TEST_PUBLICATIONPERMISSION",
-        "approved": false,
-        "desktopFocalPoint": {
-          "x": 1,
-          "y": 1
-        },
-        "mobileFocalPoint": {
-          "x": 1,
-          "y": 1
-        }
-      },
       "href": "/services/vyveski/",
       "article": {
         "title": "Sample",

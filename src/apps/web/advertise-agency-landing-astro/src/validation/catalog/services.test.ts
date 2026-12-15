@@ -102,34 +102,16 @@ it("requires each service link to use its own catalog ID", () => {
   );
 });
 
-it("requires demo images and detail links but permits text-only drafts", () => {
+it("requires detail links for demos but permits drafts without one", () => {
   const setup = createServicesSchema(["/services/sample/"], "development");
   expect(setup.safeParse(source).success).toBe(true);
-  for (const change of [{ image: null }, { href: undefined }]) {
-    expect(setup.safeParse(withItem(change)).success).toBe(false);
-    expect(schema.safeParse(withItem(change)).success).toBe(true);
-  }
+  expect(setup.safeParse(withItem({ href: undefined })).success).toBe(false);
+  expect(schema.safeParse(withItem({ href: undefined })).success).toBe(true);
 });
 
-it("checks image focal boundaries, dimensions, media and unknown keys", () => {
-  expect(
-    schema.safeParse(
-      withItem({
-        image: { ...item.image, desktopFocalPoint: { x: 0, y: 100 } },
-      }),
-    ).success,
-  ).toBe(true);
-  for (const change of [
-    { width: 0 },
-    { height: 1.5 },
-    { src: "javascript:alert(1)" },
-    { mobileFocalPoint: { x: -1, y: 101 } },
-    { extra: true },
-  ]) {
-    expect(
-      schema.safeParse(withItem({ image: { ...item.image, ...change } }))
-        .success,
-    ).toBe(false);
+it("rejects removed catalog fields", () => {
+  for (const change of [{ image: null }, { claimSource: "Legacy source" }]) {
+    expect(schema.safeParse(withItem(change)).success).toBe(false);
   }
 });
 
@@ -142,7 +124,6 @@ it("requires approved blocks for approved service articles", () => {
         ...item,
         confirmed: true,
         copyApproved: true,
-        image: { ...item.image, approved: false },
         article: { ...item.article, approved: true },
       },
     ],

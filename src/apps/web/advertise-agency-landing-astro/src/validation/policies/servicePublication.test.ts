@@ -41,25 +41,10 @@ it("requires every card approval and permits explicit preview", () => {
   }
 });
 
-it("publishes services and articles independently of the catalog image", () => {
-  const content = approvedContent();
-  const service = content.items[0];
-  for (const image of [{ ...service.image!, approved: false }, null]) {
-    service.image = image;
-    expect(isServicePublished(content, service)).toBe(true);
-    expect(getVisibleServices(content, "production")).toEqual([service]);
-    expect(isServiceArticlePublished(content, service, "production")).toBe(
-      true,
-    );
-    expect(getPublishedServicePaths(content, "production")).toEqual([
-      service.href,
-    ]);
-  }
-});
-
 it("requires approved article content and an existing route", () => {
   const content = approvedContent();
   const service = content.items[0];
+  expect(isServicePublished(content, service)).toBe(true);
   expect(isServiceArticlePublished(content, service, "production")).toBe(true);
   expect(getVisibleServices(content, "production")).toEqual([service]);
   expect(getPublishedServicePaths(content, "production")).toEqual([

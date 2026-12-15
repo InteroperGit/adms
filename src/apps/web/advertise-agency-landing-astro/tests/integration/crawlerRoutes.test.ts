@@ -129,7 +129,6 @@ describe("sitemap.xml", () => {
       ...source,
       confirmed: true,
       copyApproved: true,
-      image: { ...source.image!, approved: false },
       article: { ...source.article, approved: true, content: blocks },
     };
     content.services = {

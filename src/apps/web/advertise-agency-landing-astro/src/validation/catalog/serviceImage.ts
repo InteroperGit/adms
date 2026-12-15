@@ -1,5 +1,10 @@
 import { z } from "astro/zod";
 import { mediaSource, text } from "@/validation/core/shared";
+import type {
+  CatalogFocalPoint,
+  CatalogImage,
+} from "@/types/catalog/catalogImage";
+import type { AssertContract, SameContract } from "@/validation/core/shared";
 
 export const focalPoint = z
   .object({
@@ -22,3 +27,11 @@ export const serviceImageSchema = z
     mobileFocalPoint: focalPoint,
   })
   .strict();
+
+export type CatalogImageSchemaContract = AssertContract<
+  SameContract<z.output<typeof serviceImageSchema>, CatalogImage>
+>;
+
+export type CatalogFocalPointSchemaContract = AssertContract<
+  SameContract<z.output<typeof focalPoint>, CatalogFocalPoint>
+>;
