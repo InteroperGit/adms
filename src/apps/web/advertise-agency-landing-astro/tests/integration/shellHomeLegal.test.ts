@@ -15,6 +15,7 @@ import Privacy from "@/pages/privacy-policy.astro";
 import Terms from "@/pages/terms-of-use.astro";
 import { services } from "@/content/features/catalog/services";
 import { site } from "@/content/site";
+import { siteSettings } from "@/content/settings/site";
 import { privacyPolicy, termsOfUse } from "@/content/pages/legal";
 import { render, renderDocument } from "@tests/helpers/render";
 import legalFixture from "@site-data/legal/legalDocument.json";
@@ -548,6 +549,20 @@ it("renders the services index route", async () => {
   expect(document.querySelector(".catalog-intro")).not.toHaveTextContent(
     "TEST_DEMONOTICE",
   );
+});
+
+it("uses the configured home breadcrumb on the services index", async () => {
+  const original = siteSettings.breadcrumbs.home.href;
+  siteSettings.breadcrumbs.home.href = "/custom-home/";
+  try {
+    const document = await renderDocument(ServicesIndex);
+    expect(document.querySelector("nav.breadcrumb-trail a")).toHaveAttribute(
+      "href",
+      "/custom-home/",
+    );
+  } finally {
+    siteSettings.breadcrumbs.home.href = original;
+  }
 });
 
 it("keeps every Astro page in the route coverage inventory", () => {

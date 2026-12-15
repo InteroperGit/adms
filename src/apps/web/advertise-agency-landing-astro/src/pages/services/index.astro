@@ -9,8 +9,10 @@ import {
   visiblePageCatalogItems,
 } from "@/content/pages/services";
 import { siteMode } from "@/content/settings/siteMode";
+import { getBreadcrumb } from "@/content/settings/site";
 
 const demo = siteMode === "development";
+const breadcrumbsItems = [getBreadcrumb("home")];
 const CATALOG_COLUMNS = 12;
 const CATALOG_ROW_HEIGHT_REM = 9;
 const CATALOG_HEADING_LEVEL = 2;
@@ -25,7 +27,7 @@ const CATALOG_HEADING_LEVEL = 2;
     aria-labelledby="services-index-heading"
   >
     <Breadcrumbs
-      items={[{ label: "Главная", href: "/" }]}
+      items={breadcrumbsItems}
       current={servicesPage.heading}
     />
     <header class="catalog-intro">

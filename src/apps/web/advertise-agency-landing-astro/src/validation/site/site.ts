@@ -2,7 +2,7 @@ import { z } from "astro/zod";
 import type { ArticleReveal } from "@/types/site/site";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import { actionRailConfigSchema } from "@/validation/site/actionRail";
-import { mediaSource } from "@/validation/core/shared";
+import { mediaSource, safeLink, text } from "@/validation/core/shared";
 
 const DEFAULT_ARTICLE_REVEAL_DELAY_MS = 200;
 
@@ -28,6 +28,8 @@ export const linkSchema = z
     href: z.string(),
   })
   .strict();
+
+const breadcrumbLinkSchema = z.object({ label: text, href: safeLink }).strict();
 
 const footerSocialLinkSchema = linkSchema.extend({
   href: z.url({ protocol: /^https$/ }),
@@ -60,13 +62,7 @@ export const siteSettingsSchema = z
     title: z.string(),
     description: z.string(),
     articleDraftNotice: z.string(),
-    breadcrumbs: z
-      .object({
-        home: z.string(),
-        projects: z.string(),
-        services: z.string(),
-      })
-      .strict(),
+    breadcrumbs: z.record(text, breadcrumbLinkSchema),
     titleTemplate: z.string().min(1),
     actionRails: actionRailConfigSchema,
     imageGallery: z

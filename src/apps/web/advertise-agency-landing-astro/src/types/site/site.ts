@@ -87,11 +87,7 @@ export interface SiteConfig {
   title: string;
   description: string;
   articleDraftNotice: string;
-  breadcrumbs: {
-    home: string;
-    projects: string;
-    services: string;
-  };
+  breadcrumbs: Record<string, { label: string; href: string }>;
   logoText: string;
   company: CompanyConfig;
   integrations: IntegrationsConfig;

@@ -7,7 +7,7 @@ import Layout from "@/layouts/Layout.astro";
 import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
 import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { services } from "@/content/features/catalog/services";
-import { siteSettings } from "@/content/settings/site";
+import { getBreadcrumb, siteSettings } from "@/content/settings/site";
 import { siteMode } from "@/content/settings/siteMode";
 // prettier-ignore
 import {
@@ -26,6 +26,7 @@ if (!service) {
   throw new Error(`Unknown service: ${Astro.props.serviceId}`);
 }
 const { article } = service;
+const breadcrumbsItems = [getBreadcrumb("home"), getBreadcrumb("services")];
 // Index only when service and article publication rules permit it.
 const published = isServiceArticlePublished(services, service, siteMode);
 ---
@@ -37,13 +38,7 @@ const published = isServiceArticlePublished(services, service, siteMode);
 >
   <article class="site-container service-article">
     <Breadcrumbs
-      items={[
-        { label: siteSettings.breadcrumbs.home, href: "/" },
-        {
-          label: siteSettings.breadcrumbs.services,
-          href: "/services/",
-        },
-      ]}
+      items={breadcrumbsItems}
       current={service.name}
     />
     <div class="service-heading">

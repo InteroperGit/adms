@@ -164,6 +164,22 @@ it("renders approved project content and catalog navigation", async () => {
   expect(article.querySelector('a[href="/#contacts"]')).toBeNull();
 });
 
+it("uses the configured project breadcrumb destination", async () => {
+  const original = siteSettings.breadcrumbs.projects.href;
+  siteSettings.breadcrumbs.projects.href = "/custom-projects/";
+  try {
+    const document = await renderDocument(ProjectDetail, {
+      props: { project: catalogProjects(1)[0] },
+      params: { id: "1" },
+    });
+    expect(
+      document.querySelector("[data-project-catalog-return]"),
+    ).toHaveAttribute("href", "/custom-projects/");
+  } finally {
+    siteSettings.breadcrumbs.projects.href = original;
+  }
+});
+
 it.each(["demo", "empty", "nested-demo"])(
   "renders project edge case %s with publication metadata",
   async (kind) => {
@@ -277,7 +293,7 @@ it.each(serviceRoutes)(
     ]);
     expect(
       document.querySelector('.breadcrumb-trail a[href="/services/"]'),
-    ).toHaveTextContent(siteSettings.breadcrumbs.services);
+    ).toHaveTextContent(siteSettings.breadcrumbs.services.label);
   },
 );
 
@@ -329,10 +345,10 @@ it.each(serviceRoutes)(
     expect(document.querySelectorAll(".content-block")).toHaveLength(0);
     expect(
       document.querySelector('.breadcrumb-trail a[href="/"]'),
-    ).toHaveTextContent(siteSettings.breadcrumbs.home);
+    ).toHaveTextContent(siteSettings.breadcrumbs.home.label);
     expect(
       document.querySelector('.breadcrumb-trail a[href="/services/"]'),
-    ).toHaveTextContent(siteSettings.breadcrumbs.services);
+    ).toHaveTextContent(siteSettings.breadcrumbs.services.label);
   },
 );
 

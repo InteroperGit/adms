@@ -170,7 +170,7 @@ it.each(catalogRoutes)(
       'nav[aria-label="Хлебные крошки"]',
     )!;
     expect(breadcrumbs.querySelector('a[href="/"]')).toHaveTextContent(
-      projectCatalogPage.homeLabel,
+      site.breadcrumbs.home.label,
     );
     const breadcrumbCurrent = breadcrumbs.querySelector(
       '[aria-current="page"]',

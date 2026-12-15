@@ -3,9 +3,18 @@
   "description": "TEST_DESCRIPTION",
   "articleDraftNotice": "TEST_ARTICLEDRAFTNOTICE",
   "breadcrumbs": {
-    "home": "TEST_ARTICLE_BREADCRUMB_HOME",
-    "projects": "TEST_ARTICLE_BREADCRUMB_PROJECTS",
-    "services": "TEST_ARTICLE_BREADCRUMB_SERVICES"
+    "home": {
+      "label": "Главная",
+      "href": "/"
+    },
+    "projects": {
+      "label": "TEST_ARTICLE_BREADCRUMB_PROJECTS",
+      "href": "/projects/"
+    },
+    "services": {
+      "label": "TEST_ARTICLE_BREADCRUMB_SERVICES",
+      "href": "/services/"
+    }
   },
   "articleReveal": {
     "effect": "fade",

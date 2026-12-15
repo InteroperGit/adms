@@ -16,9 +16,9 @@ export const value = {
   description: "TEST_DESCRIPTION",
   articleDraftNotice: "TEST_ARTICLEDRAFTNOTICE",
   breadcrumbs: {
-    home: "TEST_ARTICLE_BREADCRUMB_HOME",
-    projects: "TEST_ARTICLE_BREADCRUMB_PROJECTS",
-    services: "TEST_ARTICLE_BREADCRUMB_SERVICES",
+    home: { label: "Главная", href: "/" },
+    projects: { label: "Projects", href: "/projects/" },
+    services: { label: "Services", href: "/services/" },
   },
   logoText: "TEST_LOGOTEXT",
   company: {

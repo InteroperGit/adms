@@ -7,7 +7,7 @@ import ProjectDetailHeader from
   '@/components/features/projects/ProjectDetailHeader.astro';
 import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { projects } from "@/content/features/catalog/projects";
-import { siteSettings } from "@/content/settings/site";
+import { getBreadcrumb } from "@/content/settings/site";
 import type { Project } from "@/types/catalog/project";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 
@@ -19,7 +19,13 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props as { project: Project };
-const projectsHref = "/projects/";
+const breadcrumbsItems = [
+  getBreadcrumb("home"),
+  {
+    ...getBreadcrumb("projects"),
+    attributes: { "data-project-catalog-return": true },
+  },
+];
 const published = isProjectPublished(project);
 ---
 
@@ -30,14 +36,7 @@ const published = isProjectPublished(project);
 >
   <article class="site-container project-detail">
     <Breadcrumbs
-      items={[
-        { label: siteSettings.breadcrumbs.home, href: "/" },
-        {
-          label: siteSettings.breadcrumbs.projects,
-          href: projectsHref,
-          attributes: { "data-project-catalog-return": true },
-        },
-      ]}
+      items={breadcrumbsItems}
       current={project.title}
     />
     <ProjectDetailHeader
@@ -58,17 +57,20 @@ const published = isProjectPublished(project);
 </Layout>
 
 <script>
+  const PROJECT_CATALOG_PATH_PATTERN = /^\/projects\/(?:page\/[1-9]\d*\/)?$/;
   const link = document.querySelector<HTMLAnchorElement>(
     "[data-project-catalog-return]",
   );
   try {
     const stored = sessionStorage.getItem("project-catalog-return");
     const target = stored ? new URL(stored, location.origin) : null;
-    if (
+    const canRestoreCatalog =
       link &&
+      link.origin === location.origin &&
+      link.pathname === "/projects/" &&
       target?.origin === location.origin &&
-      /^\/projects\/(?:page\/[1-9]\d*\/)?$/.test(target.pathname)
-    ) {
+      PROJECT_CATALOG_PATH_PATTERN.test(target.pathname);
+    if (canRestoreCatalog) {
       link.href = target.href;
     }
   } catch {

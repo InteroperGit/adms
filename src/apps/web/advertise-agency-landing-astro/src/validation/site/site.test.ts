@@ -72,6 +72,30 @@ it("validates article reveal modes and defaults older settings to fade", () => {
   ).toBe(false);
 });
 
+it("validates breadcrumb labels and destinations", () => {
+  const home = { label: "Start", href: "/start/" };
+  expect(
+    siteSettingsSchema.parse({
+      ...settings,
+      breadcrumbs: { ...settings.breadcrumbs, customPage: home },
+    }).breadcrumbs.customPage,
+  ).toEqual(home);
+
+  for (const invalid of [
+    { label: " ", href: "/" },
+    { label: "Start", href: "javascript:alert(1)" },
+    { label: "Start", href: "//example.test/" },
+    { label: "Start" },
+  ]) {
+    expect(
+      siteSettingsSchema.safeParse({
+        ...settings,
+        breadcrumbs: { ...settings.breadcrumbs, home: invalid },
+      }).success,
+    ).toBe(false);
+  }
+});
+
 it("validates homepage transition and surface settings", () => {
   const section = physical.sections.sections[0];
   for (const transition of ["crest", "wave", "diagonal", "none"]) {

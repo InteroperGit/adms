@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
 import Catalog from "@/components/features/catalog/Catalog.astro";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import { getProjectCategory } from "@/content/features/catalog/projectCategories";
+import { getBreadcrumb } from "@/content/settings/site";
 import {
   availableProjectCategories,
   projects,
@@ -15,6 +16,7 @@ import {
 } from "@/content/sections/projects";
 
 const basePath = "/projects/";
+const breadcrumbsItems = [getBreadcrumb("home")];
 const pageSize = projectCatalogSettings.pageSize;
 const pageCount = Math.max(1, Math.ceil(projects.length / pageSize));
 interface Props {
@@ -60,7 +62,7 @@ const pageHref = (page: number) =>
     </script>
     <div class="site-container">
       <Breadcrumbs
-        items={[{ label: projectCatalogPage.homeLabel, href: "/" }]}
+        items={breadcrumbsItems}
         current={projectCatalogPage.title}
       />
       <header class="catalog-intro">
