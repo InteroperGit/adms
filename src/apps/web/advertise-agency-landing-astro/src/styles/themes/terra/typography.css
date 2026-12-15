@@ -49,6 +49,8 @@
   --site-h5-leading: 1.3;
   --site-h6-leading: 1.3;
   --site-section-heading-color: var(--site-display-accent);
+  --site-page-heading-color: var(--site-section-heading-color);
+  --site-article-heading-color: var(--site-page-heading-color);
 }
 
 @layer base {

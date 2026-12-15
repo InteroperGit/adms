@@ -51,6 +51,8 @@
   --site-heading-size: clamp(1.75rem, 2.8vw, 2.5rem);
   --content-block-heading-size: clamp(1.25rem, 2vw, 1.5rem);
   --site-section-heading-color: var(--site-h2-color);
+  --site-page-heading-color: var(--site-section-heading-color);
+  --site-article-heading-color: var(--site-page-heading-color);
   --site-section-title-weight: 700;
   --site-section-subtitle-size: 1.125rem;
 }

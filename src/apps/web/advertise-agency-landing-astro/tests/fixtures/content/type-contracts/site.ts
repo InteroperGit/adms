@@ -14,6 +14,12 @@ export const value = {
   },
   title: "TEST_TITLE",
   description: "TEST_DESCRIPTION",
+  articleDraftNotice: "TEST_ARTICLEDRAFTNOTICE",
+  breadcrumbs: {
+    home: "TEST_ARTICLE_BREADCRUMB_HOME",
+    projects: "TEST_ARTICLE_BREADCRUMB_PROJECTS",
+    services: "TEST_ARTICLE_BREADCRUMB_SERVICES",
+  },
   logoText: "TEST_LOGOTEXT",
   company: {
     contacts: {

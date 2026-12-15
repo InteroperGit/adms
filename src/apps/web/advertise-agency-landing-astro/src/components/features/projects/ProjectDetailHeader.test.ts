@@ -13,7 +13,9 @@ it("renders the supplied title, client, and valid date metadata", async () => {
   });
   const body = await render(Component, { project });
 
-  expect(body.querySelector("h1")?.textContent).toBe("Storefront refresh");
+  const heading = body.querySelector("h1");
+  expect(heading?.textContent).toBe("Storefront refresh");
+  expect(heading).toHaveClass("text-article-title");
   expect(body.querySelector("dt")?.textContent).toBe("Заказчик");
   expect(body.querySelector("dd")?.textContent).toBe("North Market");
   expect(body.querySelector("time")?.getAttribute("datetime")).toBe(
@@ -29,4 +31,15 @@ it("shows the fallback when a project date is not provided", async () => {
 
   expect(body.querySelector("time")).toBeNull();
   expect(body.textContent).toContain("Уточняется");
+});
+
+it("labels an unpublished project article as a draft", async () => {
+  const body = await render(Component, {
+    project: buildProject(),
+    draft: true,
+  });
+
+  expect(body.querySelector(".project-draft")).toHaveTextContent(
+    "TEST_ARTICLEDRAFTNOTICE",
+  );
 });

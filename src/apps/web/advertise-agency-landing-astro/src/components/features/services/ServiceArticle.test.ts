@@ -4,14 +4,26 @@ import { getByRole } from "@testing-library/dom";
 import Component from "@/components/features/services/ServiceArticle.astro";
 import { render } from "@tests/helpers/render";
 
-it("renders demo article blocks with a disclosure", async () => {
+it("renders service breadcrumbs, title, disclosure, and article blocks", async () => {
   const body = await render(Component, { serviceId: "svetovye-bukvy" });
   expect(Component).toBeDefined();
-  expect(getByRole(body, "heading", { level: 1 })).toBeInTheDocument();
-  expect(body.querySelector(".service-demo")).toBeInTheDocument();
+  const heading = getByRole(body, "heading", { level: 1 });
+  expect(heading).toHaveClass("text-article-title");
+  expect(body.querySelector('[aria-current="page"]')).toHaveTextContent(
+    heading.textContent ?? "",
+  );
+  expect(body.querySelector("nav a[href='/']")).toHaveTextContent(
+    "TEST_ARTICLE_BREADCRUMB_HOME",
+  );
+  expect(body.querySelector("nav a[href='/services/']")).toHaveTextContent(
+    "TEST_ARTICLE_BREADCRUMB_SERVICES",
+  );
+  expect(body.querySelector(".service-draft")).toBeInTheDocument();
   expect(body.querySelector(".content-block")).toBeInTheDocument();
-  expect(body.querySelectorAll(".service-actions a")).not.toHaveLength(0);
-  expect(body.querySelector(".service-demo")).toHaveTextContent(/demo/i);
+  expect(body.querySelector(".service-actions")).toBeNull();
+  expect(body.querySelector(".service-draft")).toHaveTextContent(
+    "TEST_ARTICLEDRAFTNOTICE",
+  );
 });
 
 it("fails the render for an unknown service identifier", async () => {

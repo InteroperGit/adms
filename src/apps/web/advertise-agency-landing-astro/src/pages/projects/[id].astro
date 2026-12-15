@@ -7,7 +7,7 @@ import ProjectDetailHeader from
   '@/components/features/projects/ProjectDetailHeader.astro';
 import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { projects } from "@/content/features/catalog/projects";
-import { projectSection } from "@/content/sections/projects";
+import { siteSettings } from "@/content/settings/site";
 import type { Project } from "@/types/catalog/project";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 
@@ -31,16 +31,19 @@ const published = isProjectPublished(project);
   <article class="site-container project-detail">
     <Breadcrumbs
       items={[
-        { label: "Главная", href: "/" },
+        { label: siteSettings.breadcrumbs.home, href: "/" },
         {
-          label: projectSection.title,
+          label: siteSettings.breadcrumbs.projects,
           href: projectsHref,
           attributes: { "data-project-catalog-return": true },
         },
       ]}
       current={project.title}
     />
-    <ProjectDetailHeader project={project} />
+    <ProjectDetailHeader
+      project={project}
+      draft={!published}
+    />
     {/* The page owns category/approval; blocks own reading order. */}
     <ContentBlocks
       blocks={project.content}

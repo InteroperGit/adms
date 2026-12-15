@@ -59,6 +59,14 @@ export const siteSettingsSchema = z
       ),
     title: z.string(),
     description: z.string(),
+    articleDraftNotice: z.string(),
+    breadcrumbs: z
+      .object({
+        home: z.string(),
+        projects: z.string(),
+        services: z.string(),
+      })
+      .strict(),
     titleTemplate: z.string().min(1),
     actionRails: actionRailConfigSchema,
     imageGallery: z

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { getByRole, queryByRole } from "@testing-library/dom";
-import ServiceCard from "@/components/features/services/cards/ServiceCard.astro";
+import ServiceCard from "@/components/features/services/ServiceCard.astro";
 import { render } from "@tests/helpers/render";
 
 it.each(["dark", "light", "accent", "neutral"] as const)(

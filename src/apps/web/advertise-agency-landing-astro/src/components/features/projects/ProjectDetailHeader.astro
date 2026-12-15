@@ -1,16 +1,19 @@
 ---
 // Present the project title and the small set of verified attribution fields.
 import type { Project } from "@/types/catalog/project";
+import { siteSettings } from "@/content/settings/site";
 
 interface Props {
   project: Project;
+  draft?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, draft = false } = Astro.props;
 ---
 
 <header class="project-heading">
-  <h1>{project.title}</h1>
+  <h1 class="text-article-title">{project.title}</h1>
+  {draft && <p class="project-draft">{siteSettings.articleDraftNotice}</p>}
   <dl class="project-meta">
     <div>
       <dt>Заказчик</dt>
@@ -34,6 +37,14 @@ const { project } = Astro.props;
   .project-heading {
     max-width: 50rem;
     margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  /* Distinguish unpublished article copy from verified project information. */
+  .project-draft {
+    margin-block: 1rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-primary);
+    color: var(--site-muted);
   }
 
   /* Keep one prominent document heading across narrow viewports. */

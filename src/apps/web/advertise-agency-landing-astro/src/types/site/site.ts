@@ -86,6 +86,12 @@ export interface SiteConfig {
   imageGallery: ImageGalleryConfig;
   title: string;
   description: string;
+  articleDraftNotice: string;
+  breadcrumbs: {
+    home: string;
+    projects: string;
+    services: string;
+  };
   logoText: string;
   company: CompanyConfig;
   integrations: IntegrationsConfig;
