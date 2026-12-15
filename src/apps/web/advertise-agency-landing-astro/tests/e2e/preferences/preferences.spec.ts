@@ -157,7 +157,7 @@ test("document focus and motion respect accessibility preferences", async ({
   await expectDocumentFocus(page, "dark");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const selector of ["html", "body", "header"]) {
+  for (const selector of ["html", "body", "[data-auto-hide-header]"]) {
     const element = page.locator(selector);
     await expect(element).toHaveCSS("scroll-behavior", "auto");
     // Engines serialize this tiny duration in decimal or scientific form.

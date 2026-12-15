@@ -5,12 +5,17 @@ import { getPaginationItems } from "./pagination";
 
 interface Props {
   currentPage: number;
-  label: string;
+  labels: {
+    pagination: string;
+    paginationFirst: string;
+    paginationLast: string;
+    paginationPage: string;
+  };
   pageCount: number;
   pageHref: (page: number) => string;
 }
 
-const { currentPage, label, pageCount, pageHref } = Astro.props;
+const { currentPage, labels, pageCount, pageHref } = Astro.props;
 const items = getPaginationItems(pageCount, currentPage);
 const hasPrevious = currentPage > 1;
 const hasNext = currentPage < pageCount;
@@ -19,7 +24,10 @@ const hasNext = currentPage < pageCount;
 <nav
   class="catalog-pagination"
   data-catalog-pagination
-  aria-label={label}
+  data-pagination-first={labels.paginationFirst}
+  data-pagination-last={labels.paginationLast}
+  data-pagination-page={labels.paginationPage}
+  aria-label={labels.pagination}
   hidden={pageCount <= 1}
 >
   {/* Keep the direction controls mounted so filtering only updates state. */}
@@ -62,10 +70,10 @@ const hasNext = currentPage < pageCount;
           href={pageHref(item)}
           aria-label={
             item === 1
-              ? "First page"
+              ? labels.paginationFirst
               : item === pageCount
-                ? "Last page"
-                : `Page ${item}`
+                ? labels.paginationLast
+                : labels.paginationPage.replace("{page}", String(item))
           }
           aria-current={item === currentPage ? "page" : undefined}
         >

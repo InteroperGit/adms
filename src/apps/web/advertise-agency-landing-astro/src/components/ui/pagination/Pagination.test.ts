@@ -5,6 +5,12 @@ import { render } from "@tests/helpers/render";
 import { getPaginationItems } from "@/components/ui/pagination/pagination";
 import Component from "@/components/ui/pagination/Pagination.astro";
 
+const labels = {
+  paginationFirst: "Первая страница",
+  paginationLast: "Последняя страница",
+  paginationPage: "Страница {page}",
+};
+
 it.each([
   { total: 1, current: 1, expected: [] },
   { total: 7, current: 4, expected: [1, 2, 3, 4, 5, 6, 7] },
@@ -25,13 +31,26 @@ it.each([
 it("renders accessible links from the supplied route builder", async () => {
   const body = await render(Component, {
     currentPage: 2,
-    label: "Article pages",
+    labels: { ...labels, pagination: "Article pages" },
     pageCount: 4,
     pageHref: (page: number) => `/articles/page/${page}/?topic=design#list`,
   });
   const nav = body.querySelector("nav");
 
   expect(nav).toHaveAttribute("aria-label", "Article pages");
+  expect(nav).toHaveAttribute("data-pagination-page", "Страница {page}");
+  expect(nav?.querySelector('[data-catalog-page="1"]')).toHaveAttribute(
+    "aria-label",
+    "Первая страница",
+  );
+  expect(nav?.querySelector('[data-catalog-page="2"]')).toHaveAttribute(
+    "aria-label",
+    "Страница 2",
+  );
+  expect(nav?.querySelector('[data-catalog-page="4"]')).toHaveAttribute(
+    "aria-label",
+    "Последняя страница",
+  );
   expect(nav?.querySelector("[data-catalog-page-count]")).toHaveTextContent(
     "2 из 4",
   );
@@ -52,7 +71,7 @@ it.each([
 ])("disables the edge control on page %s", async (currentPage, label) => {
   const body = await render(Component, {
     currentPage,
-    label: "Project pages",
+    labels: { ...labels, pagination: "Project pages" },
     pageCount: 3,
     pageHref: (page: number) => `/projects/page/${page}/`,
   });
@@ -65,7 +84,7 @@ it.each([
 it.each([0, 1])("hides navigation for %s pages", async (pageCount) => {
   const body = await render(Component, {
     currentPage: 1,
-    label: "Project pages",
+    labels: { ...labels, pagination: "Project pages" },
     pageCount,
     pageHref: (page: number) => `/projects/page/${page}/`,
   });
@@ -75,7 +94,7 @@ it.each([0, 1])("hides navigation for %s pages", async (pageCount) => {
 it("renders the shortened window for page 6 of 20", async () => {
   const body = await render(Component, {
     currentPage: 6,
-    label: "Project pages",
+    labels: { ...labels, pagination: "Project pages" },
     pageCount: 20,
     pageHref: (page: number) => `/projects/page/${page}/`,
   });

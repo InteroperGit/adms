@@ -16,17 +16,24 @@ import "/src/styles/global.css";
 // Caller-supplied data and presentation options for this component.
 export interface Props {
   title?: string;
+  titleSuffix?: string;
   description?: string;
   noindex?: boolean;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const {
+  title,
+  titleSuffix = "",
+  description = site.description,
+  noindex = false,
+} = Astro.props;
 const pageTitle =
   title && title !== site.logoText
     ? site.titleTemplate
         .replaceAll("{siteName}", site.logoText)
         .replaceAll("{pageTitle}", title)
     : (title ?? site.title);
+const finalPageTitle = `${pageTitle}${titleSuffix}`;
 // Astro.site is undefined until a verified production URL is configured.
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
@@ -48,7 +55,7 @@ const canonicalURL = Astro.site
     {/* Apply the preference before subsequent styles or content can paint. */}
     <ThemeInit />
     {/* Use caller metadata with validated site defaults. */}
-    <title>{pageTitle}</title>
+    <title>{finalPageTitle}</title>
     <meta
       name="description"
       content={description}
@@ -82,7 +89,7 @@ const canonicalURL = Astro.site
     />
     <meta
       property="og:title"
-      content={pageTitle}
+      content={finalPageTitle}
     />
     <meta
       property="og:description"
@@ -100,7 +107,7 @@ const canonicalURL = Astro.site
     />
     <meta
       name="twitter:title"
-      content={pageTitle}
+      content={finalPageTitle}
     />
     <meta
       name="twitter:description"

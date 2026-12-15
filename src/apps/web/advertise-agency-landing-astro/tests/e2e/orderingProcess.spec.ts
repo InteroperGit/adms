@@ -19,6 +19,7 @@ test("ordering steps scroll in one accessible horizontal carousel", async ({
     height: viewportHeights.tallPhone,
   });
   await page.goto("/");
+  await page.locator("#cookie-banner [data-cookie-choice='accepted']").click();
 
   const carousel = page.locator("#ordering-process .card-carousel");
   const viewport = carousel.locator(".card-carousel-viewport");

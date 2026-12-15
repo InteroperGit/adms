@@ -151,9 +151,10 @@ function initializeGallery(gallery: HTMLElement): void {
   image.addEventListener("load", updateImageClip);
 
   // Scroll only after opening: a closed dialog has no thumbnail geometry.
-  const revealThumbnail = (): void => {
+  const revealThumbnail = (instant = false): void => {
     if (dialog.open) {
       thumbnails[currentIndex]?.scrollIntoView({
+        behavior: instant ? "instant" : "auto",
         block: "nearest",
         inline: "nearest",
       });
@@ -196,7 +197,7 @@ function initializeGallery(gallery: HTMLElement): void {
       window.addEventListener("resize", updateImageClip);
     }
     updateImageClip();
-    revealThumbnail();
+    revealThumbnail(true);
     closeButton.focus();
   };
 

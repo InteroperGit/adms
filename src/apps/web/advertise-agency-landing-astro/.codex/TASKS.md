@@ -7,6 +7,9 @@ verification.
 
 ## Active tasks
 
+- [420. Исправить статическую пагинацию и runtime каталога проектов](../docs/codex/tasks/todo/420-projects-catalog-pagination.md).
+  Todo. Осталось разрешить сохранение query/hash без JS для статических ссылок.
+
 - [416. Отделить контракт контента страницы услуг от view-модели](../docs/codex/tasks/todo/416-separate-services-page-content-contract.md).
   Todo. Отделить `ServicesPageCardContent` от настроек компонента.
 

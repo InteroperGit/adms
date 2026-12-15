@@ -93,6 +93,9 @@ it("composes a caller card with controls, results and pagination", async () => {
       emptyMessage: "No projects.",
       emptyTitle: "No projects yet",
       pagination: "Project pages",
+      paginationFirst: "Первая страница",
+      paginationLast: "Последняя страница",
+      paginationPage: "Страница {page}",
       reset: "Reset filters",
       results: "Catalog results",
       search: "Search projects",
@@ -142,13 +145,14 @@ it.each(catalogRoutes)(
       url:
         `https://request.test${path}?q=sign&category=sample` +
         `${page > 1 ? "&page=99" : ""}#results`,
-      params: page === 2 ? { page: "2" } : {},
+      params: page > 1 ? { page: String(page) } : {},
       site: "https://production.test/",
     });
     expectPage(document);
     expectMetadata(
       document,
-      `${site.logoText} | ${projectCatalogPage.title}`,
+      `${site.logoText} | ${projectCatalogPage.title}` +
+        (page > 1 ? ` — страница ${page}` : ""),
       projectCatalogPage.description,
     );
     expectCanonical(document, path);
@@ -211,14 +215,11 @@ it.each(catalogRoutes)(
     const pagination = document.querySelector("[data-catalog-pagination]")!;
     expect(pagination).not.toHaveAttribute("hidden");
     expect(
-      pagination.querySelector('a[aria-label="First page"]'),
-    ).toHaveAttribute("href", "/projects/?q=sign&category=sample#results");
+      pagination.querySelector('a[aria-label="Первая страница"]'),
+    ).toHaveAttribute("href", "/projects/");
     expect(
-      pagination.querySelector('a[aria-label="Last page"]'),
-    ).toHaveAttribute(
-      "href",
-      "/projects/page/3/?q=sign&category=sample#results",
-    );
+      pagination.querySelector('a[aria-label="Последняя страница"]'),
+    ).toHaveAttribute("href", "/projects/page/3/");
     if (current === 1) {
       expect(pagination.querySelector('a[aria-label="Назад"]')).toHaveAttribute(
         "aria-disabled",
@@ -228,16 +229,13 @@ it.each(catalogRoutes)(
     if (current === 2) {
       expect(pagination.querySelector('a[aria-label="Назад"]')).toHaveAttribute(
         "href",
-        "/projects/?q=sign&category=sample#results",
+        "/projects/",
       );
     }
     if (current < 3) {
       expect(
         pagination.querySelector('a[aria-label="Вперёд"]'),
-      ).toHaveAttribute(
-        "href",
-        "/projects/page/" + `${current + 1}/?q=sign&category=sample#results`,
-      );
+      ).toHaveAttribute("href", "/projects/page/" + `${current + 1}/`);
     }
     if (current === 3) {
       expect(
@@ -245,7 +243,7 @@ it.each(catalogRoutes)(
       ).toHaveAttribute("aria-disabled", "true");
       expect(pagination.querySelector('a[aria-label="Назад"]')).toHaveAttribute(
         "href",
-        "/projects/page/2/?q=sign&category=sample#results",
+        "/projects/page/2/",
       );
     }
   },
@@ -344,9 +342,9 @@ it.each([
   { query: "-1", current: 1 },
   { query: "invalid", current: 1 },
   { query: "1.5", current: 1 },
-  { query: "99", current: 3 },
+  { query: "99", current: 1 },
 ])(
-  "normalizes catalog query page=$query to page $current",
+  "ignores catalog query page=$query and renders page $current",
   async ({ query, current }) => {
     overrides.projects = catalogProjects();
     const document = await renderDocument(ProjectsIndex, {

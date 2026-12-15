@@ -79,7 +79,10 @@ describe("catalog browser state", () => {
           <button type="button" data-catalog-reset>Reset</button>
         </section>
         <div data-catalog-results tabindex="-1"></div>
-        <nav data-catalog-pagination>
+        <nav data-catalog-pagination
+          data-pagination-first="Первая страница"
+          data-pagination-last="Последняя страница"
+          data-pagination-page="Страница {page}">
           <a data-catalog-previous aria-label="Назад"><span>Назад</span></a>
           <span data-catalog-page-count></span>
           <div data-catalog-pages></div>
@@ -214,6 +217,21 @@ describe("catalog browser state", () => {
     expect(window.location.search).toBe("?keep=1");
   });
 
+  it("selects all categories when history contains an unknown category", async () => {
+    const elements = await start("/projects/?category=signs", 4);
+    window.history.pushState(null, "", "/projects/?category=unknown");
+    window.dispatchEvent(new dom.window.PopStateEvent("popstate"));
+    expect(elements.category.value).toBe("");
+    expect(elements.category.selectedIndex).toBe(0);
+    expect(elements.count.textContent).toBe("4");
+  });
+
+  it("ignores numeric legacy page queries when choosing visible cards", async () => {
+    const elements = await start("/projects/?page=3", 8);
+    expect(visible(elements.cards)).toEqual([0, 1]);
+    expect(link("Вперёд").getAttribute("href")).toBe("/projects/page/2/");
+  });
+
   it("debounces input and replaces URL after the last edit", async () => {
     const elements = await start("/projects/page/3/?keep=1#results");
     const replace = vi.spyOn(window.history, "replaceState");
@@ -291,6 +309,14 @@ describe("catalog browser state", () => {
     expect(pages.querySelector('[aria-current="page"]')).toHaveTextContent(
       String(page),
     );
+    expect(pages.querySelector('[data-catalog-page="1"]')).toHaveAttribute(
+      "aria-label",
+      "Первая страница",
+    );
+    expect(pages.querySelector('[data-catalog-page="20"]')).toHaveAttribute(
+      "aria-label",
+      "Последняя страница",
+    );
     expect(
       document.querySelector("[data-catalog-page-count]"),
     ).toHaveTextContent(`${page} из 20`);
@@ -340,7 +366,7 @@ describe("catalog browser state", () => {
     expect(window.location.search).toBe("?keep=1");
     expect(window.location.hash).toBe("#results");
     expect(document.activeElement).toBe(elements.results);
-    fireEvent.click(link("Last page"));
+    fireEvent.click(link("Последняя страница"));
     expect(visible(elements.cards)).toEqual([4, 5]);
   });
 

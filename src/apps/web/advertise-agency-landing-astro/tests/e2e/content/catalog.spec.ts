@@ -189,6 +189,45 @@ test("direct URLs, reload and history restore catalog results", async ({
   await expect(count).toHaveText("0");
 });
 
+test("unknown categories select all categories on entry and history", async ({
+  page,
+}) => {
+  await page.goto("/projects/?category=unknown");
+  const category = page.locator('select[name="category"]');
+  await expect(category).toHaveValue("");
+  await expect(page.locator("[data-catalog-count]")).toHaveAttribute(
+    "aria-live",
+    "polite",
+  );
+  await category.selectOption("sample");
+  await page.goBack();
+  await expect(category).toHaveValue("");
+});
+
+test("query results stay hidden until the catalog script applies filters", async ({
+  page,
+}) => {
+  let releaseScripts: () => void = () => {};
+  const scriptsReady = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+  await page.route("**/_astro/*.js", async (route) => {
+    await scriptsReady;
+    await route.continue();
+  });
+  await page.goto("/projects/?q=Synthetic%20project%202", {
+    waitUntil: "commit",
+  });
+  const results = page.locator("[data-catalog-results]");
+  await expect(results).toBeAttached();
+  await expect(results).toHaveCSS("visibility", "hidden");
+  releaseScripts();
+  await expect(results).toHaveCSS("visibility", "visible");
+  await expect(
+    results.locator("[data-catalog-item]:visible [data-project-link]"),
+  ).toHaveAttribute("href", "/projects/2/");
+});
+
 test("project article return restores filters and the catalog anchor", async ({
   page,
 }) => {

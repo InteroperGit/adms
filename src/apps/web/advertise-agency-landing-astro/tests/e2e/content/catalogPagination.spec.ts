@@ -11,13 +11,13 @@ test("pagination links navigate, reload and select the current page", async ({
     "[data-catalog-item]:visible [data-project-link]",
   );
 
-  await pagination.getByRole("link", { name: "Page 2" }).click();
+  await pagination.getByRole("link", { name: "Страница 2" }).click();
   await expect
     .poll(() => new URL(page.url()).pathname)
     .toBe("/projects/page/2/");
   await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
   await expect(
-    pagination.getByRole("link", { name: "Page 2" }),
+    pagination.getByRole("link", { name: "Страница 2" }),
   ).toHaveAttribute("aria-current", "page");
 
   await page.reload();
@@ -34,7 +34,7 @@ test("pagination links navigate, reload and select the current page", async ({
   await expect(
     page
       .locator("[data-catalog-pagination]")
-      .getByRole("link", { name: "Last page" }),
+      .getByRole("link", { name: "Последняя страница" }),
   ).toHaveAttribute("aria-current", "page");
 });
 
@@ -64,14 +64,25 @@ test("pagination boundaries expose disabled direction controls", async ({
   await expect(lastNext).toHaveAttribute("tabindex", "-1");
 });
 
+test("legacy page queries retain the first static page", async ({ page }) => {
+  await page.goto("/projects/?page=3");
+  await expect(
+    page.locator("[data-catalog-item]:visible [data-project-link]"),
+  ).toHaveAttribute("href", "/projects/1/");
+  await expect(page.locator('[data-catalog-page="1"]')).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
 test("keyboard pagination moves focus to the result grid", async ({
   page,
   browserName,
 }) => {
   await page.goto("/projects/");
   const pagination = page.locator("[data-catalog-pagination]");
-  const pageTwo = pagination.getByRole("link", { name: "Page 2" });
-  const first = pagination.getByRole("link", { name: "First page" });
+  const pageTwo = pagination.getByRole("link", { name: "Страница 2" });
+  const first = pagination.getByRole("link", { name: "Первая страница" });
   // Windows WebKit skips native links in its default Tab sequence.
   if (browserName === "webkit") {
     await pageTwo.focus();
@@ -114,7 +125,9 @@ test("pagination changes layout at the site viewport boundaries", async ({
     } else {
       await expect(count).toBeHidden();
       await expect(window.getByRole("link")).toHaveCount(3);
-      await expect(window.getByRole("link", { name: "Page 2" })).toBeVisible();
+      await expect(
+        window.getByRole("link", { name: "Страница 2" }),
+      ).toBeVisible();
     }
     if (width < 1024) {
       await expect(label).toBeHidden();
@@ -136,16 +149,33 @@ test.describe("static catalog pagination", () => {
     await page.setViewportSize({ width: 375, height: 850 });
     await page.goto("/projects/");
     const pagination = page.locator("[data-catalog-pagination]");
+    const visible = page.locator(
+      "[data-catalog-item]:visible [data-project-link]",
+    );
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toHaveAttribute("href", "/projects/1/");
     const previous = pagination.getByRole("link", { name: "Назад" });
     await expect(previous).not.toHaveAttribute("href");
     await pagination.getByRole("link", { name: "Вперёд" }).click();
     await expect(page).toHaveURL(/\/projects\/page\/2\//);
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toHaveAttribute("href", "/projects/2/");
+    await expect(pagination.locator('[aria-current="page"]')).toHaveText("2");
     await expect(pagination.locator("[data-catalog-page-count]")).toBeVisible();
     await expect(pagination.locator("[data-catalog-page-count]")).toHaveText(
       "2 из 3",
     );
     await previous.click();
     await expect(page).toHaveURL(/\/projects\/$/);
+    await expect(visible).toHaveAttribute("href", "/projects/1/");
+
+    await page.goto("/projects/page/3/");
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toHaveAttribute("href", "/projects/3/");
+    await expect(pagination.locator('[aria-current="page"]')).toHaveText("3");
+    await previous.click();
+    await expect(page).toHaveURL(/\/projects\/page\/2\//);
+    await expect(visible).toHaveAttribute("href", "/projects/2/");
   });
 });
 
@@ -159,7 +189,7 @@ test("category pagination preserves state through history navigation", async ({
     "[data-catalog-item]:visible [data-project-link]",
   );
 
-  await pagination.getByRole("link", { name: "Last page" }).click();
+  await pagination.getByRole("link", { name: "Последняя страница" }).click();
   await expect
     .poll(() => {
       const url = new URL(page.url());

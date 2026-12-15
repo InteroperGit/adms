@@ -9,6 +9,16 @@ test("project and service catalog headings share their typography", async ({
     for (const path of ["/services/", "/projects/", "/projects/page/2/"]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
+      if (path.startsWith("/projects/")) {
+        await expect(page.locator(".catalog-intro")).toHaveCSS(
+          "overflow-wrap",
+          "break-word",
+        );
+        await expect(page.locator(".catalog-page")).toHaveCSS(
+          "overflow-wrap",
+          "normal",
+        );
+      }
       styles.push(
         await page.locator("main .catalog-intro").evaluate((intro) => {
           const properties = (selector: string) => {

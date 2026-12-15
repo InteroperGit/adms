@@ -25,6 +25,7 @@ interface CatalogElements {
   input: HTMLInputElement;
   category: HTMLSelectElement;
   cards: HTMLElement[];
+  records: CatalogRecord[];
   count: HTMLElement;
   countValue: HTMLElement;
   empty: HTMLElement;
@@ -86,11 +87,13 @@ function getElements(): CatalogElements | undefined {
   );
   const next = root.querySelector<HTMLAnchorElement>("[data-catalog-next]");
   const rawPageSize = root.dataset.catalogPageSize;
+  const basePath = root.dataset.catalogBasePath;
   const pageSize = Number(rawPageSize);
   const cards = Array.from(
     root.querySelectorAll<HTMLElement>("[data-catalog-item]"),
   );
   if (
+    !basePath ||
     !form ||
     !input ||
     !category ||
@@ -114,6 +117,10 @@ function getElements(): CatalogElements | undefined {
     input,
     category,
     cards,
+    records: cards.map((card) => ({
+      category: card.dataset.category ?? "",
+      searchText: card.dataset.search ?? "",
+    })),
     count,
     countValue,
     empty,
@@ -124,7 +131,7 @@ function getElements(): CatalogElements | undefined {
     previous,
     next,
     pageSize,
-    basePath: root.dataset.catalogBasePath ?? "/projects/",
+    basePath,
   };
 }
 
@@ -139,7 +146,7 @@ function readState(basePath: string): {
     ? window.location.pathname.slice(pagePrefix.length)
     : "";
   const routePage = routeSuffix.match(/^(\d+)\/?$/)?.[1];
-  const rawPage = routePage ?? params.get("page") ?? "";
+  const rawPage = routePage ?? "";
   const parsedPage = /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
   return {
     query: params.get("q") ?? "",
@@ -153,22 +160,8 @@ function writeState(
   page: number,
   mode: "push" | "replace",
 ): void {
-  const params = new URLSearchParams(window.location.search);
-  params.delete("q");
-  params.delete("category");
-  params.delete("page");
-  const query = elements.input.value.trim();
-  if (query) {
-    params.set("q", query);
-  }
-  if (elements.category.value) {
-    params.set("category", elements.category.value);
-  }
-  const path =
-    page > 1 ? `${elements.basePath}page/${page}/` : elements.basePath;
-  const suffix = params.toString();
+  const url = pageUrl(elements, page);
   const hash = window.location.hash;
-  const url = `${path}${suffix ? `?${suffix}` : ""}${hash}`;
   const current = `${window.location.pathname}${window.location.search}${hash}`;
   if (url === current) {
     return;
@@ -220,11 +213,16 @@ function renderPagination(
       link.textContent = String(page);
       const label =
         page === 1
-          ? "First page"
+          ? elements.pagination.dataset.paginationFirst
           : page === total
-            ? "Last page"
-            : `Page ${page}`;
-      link.setAttribute("aria-label", label);
+            ? elements.pagination.dataset.paginationLast
+            : elements.pagination.dataset.paginationPage?.replace(
+                "{page}",
+                String(page),
+              );
+      if (label) {
+        link.setAttribute("aria-label", label);
+      }
       link.href = pageUrl(elements, page);
       if (page === current) {
         link.setAttribute("aria-current", "page");
@@ -257,20 +255,17 @@ function applyFilters(
   elements: CatalogElements,
   requestedPage: number,
 ): number {
-  const records = elements.cards.map((card) => ({
-    category: card.dataset.category ?? "",
-    searchText: card.dataset.search ?? "",
-  }));
   const matching = filterCatalog(
-    records,
+    elements.records,
     elements.input.value,
     elements.category.value,
   );
   const total = Math.max(1, Math.ceil(matching.length / elements.pageSize));
   const page = Math.min(Math.max(requestedPage, 1), total);
   const start = (page - 1) * elements.pageSize;
+  const positions = new Map(matching.map((record, index) => [record, index]));
   elements.cards.forEach((card, index) => {
-    const matchIndex = matching.indexOf(records[index]);
+    const matchIndex = positions.get(elements.records[index]) ?? -1;
     card.hidden = matchIndex < start || matchIndex >= start + elements.pageSize;
   });
   elements.countValue.textContent = String(matching.length);
@@ -305,6 +300,9 @@ function initializeCatalog(): void {
   const state = readState(elements.basePath);
   elements.input.value = state.query;
   elements.category.value = state.category;
+  if (elements.category.selectedIndex < 0) {
+    elements.category.value = "";
+  }
   const resetPage = (push: boolean) => update(elements, 1, push);
   elements.input.addEventListener("input", () => {
     window.clearTimeout(elements.searchTimer);
@@ -326,15 +324,15 @@ function initializeCatalog(): void {
   });
   elements.pagination.addEventListener("click", (event) => {
     // Modified clicks keep native new-tab/window behavior and link URLs.
-    if (
+    const shouldUseNativeNavigation =
       event.defaultPrevented ||
       event.button !== 0 ||
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
       event.altKey ||
-      !(event.target instanceof Element)
-    ) {
+      !(event.target instanceof Element);
+    if (shouldUseNativeNavigation) {
       return;
     }
     const link = event.target.closest<HTMLAnchorElement>(
@@ -352,9 +350,14 @@ function initializeCatalog(): void {
     const next = readState(elements.basePath);
     elements.input.value = next.query;
     elements.category.value = next.category;
+    if (elements.category.selectedIndex < 0) {
+      elements.category.value = "";
+    }
     applyFilters(elements, next.page);
   });
   const actualPage = applyFilters(elements, state.page);
+  delete elements.root.closest<HTMLElement>("[data-catalog-pending]")?.dataset
+    .catalogPending;
   if (state.category !== elements.category.value || actualPage !== state.page) {
     writeState(elements, actualPage, "replace");
   }

@@ -1,5 +1,6 @@
 ---
-import ProjectsIndex from "@/pages/projects/index.astro";
+// Generate numbered catalog pages from the published project count.
+import ProjectCatalogPage from "@/components/features/projects/ProjectCatalogPage.astro";
 import { projects } from "@/content/features/catalog/projects";
 import { projectCatalogSettings } from "@/content/sections/projects";
 
@@ -14,4 +15,4 @@ export function getStaticPaths() {
 }
 ---
 
-<ProjectsIndex />
+<ProjectCatalogPage currentPage={Number(Astro.params.page)} />

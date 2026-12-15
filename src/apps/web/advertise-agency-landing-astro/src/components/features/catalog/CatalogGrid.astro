@@ -2,11 +2,11 @@
 // Render caller-provided cards with searchable metadata and static paging.
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
-interface Props {
-  Item: AstroComponentFactory;
+interface Props<T extends Record<string, unknown>> {
+  Item: (props: T) => ReturnType<AstroComponentFactory>;
   items: {
     category: string;
-    props: Record<string, unknown>;
+    props: T;
     searchText: string;
   }[];
   page: number;

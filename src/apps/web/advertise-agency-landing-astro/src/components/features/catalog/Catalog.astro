@@ -7,15 +7,15 @@ import CatalogEmpty from "./CatalogEmpty.astro";
 import CatalogGrid from "./CatalogGrid.astro";
 import Pagination from "@/components/ui/pagination/Pagination.astro";
 
-interface Props {
-  Item: AstroComponentFactory;
+interface Props<T extends Record<string, unknown>> {
+  Item: (props: T) => ReturnType<AstroComponentFactory>;
   basePath: string;
   categories: { value: string; label: string }[];
   currentPage: number;
   id: string;
   items: {
     category: string;
-    props: Record<string, unknown>;
+    props: T;
     searchText: string;
   }[];
   labels: {
@@ -25,6 +25,9 @@ interface Props {
     emptyMessage: string;
     emptyTitle: string;
     pagination: string;
+    paginationFirst: string;
+    paginationLast: string;
+    paginationPage: string;
     reset: string;
     results: string;
     search: string;
@@ -93,7 +96,7 @@ const {
   />
   <Pagination
     currentPage={currentPage}
-    label={labels.pagination}
+    labels={labels}
     pageCount={pageCount}
     pageHref={pageHref}
   />

@@ -28,6 +28,9 @@ it("composes catalog blocks around a caller card", async () => {
       emptyMessage: "No projects.",
       emptyTitle: "No projects yet",
       pagination: "Project pages",
+      paginationFirst: "Первая страница",
+      paginationLast: "Последняя страница",
+      paginationPage: "Страница {page}",
       reset: "Reset filters",
       results: "Catalog results",
       search: "Search projects",
@@ -55,4 +58,12 @@ it("composes catalog blocks around a caller card", async () => {
     "hidden",
   );
   expect(body.querySelector("[data-catalog-pagination]")).toBeInTheDocument();
+  expect(body.querySelector("[data-catalog-results]")).toHaveAttribute(
+    "tabindex",
+    "-1",
+  );
+  expect(body.querySelector("[data-catalog-count]")).toHaveAttribute(
+    "aria-live",
+    "polite",
+  );
 });

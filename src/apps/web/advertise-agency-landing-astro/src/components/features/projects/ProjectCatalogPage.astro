@@ -1,0 +1,126 @@
+---
+// Render the project catalog with static routes and progressive enhancement.
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import Catalog from "@/components/features/catalog/Catalog.astro";
+import ProjectCard from "@/components/features/projects/ProjectCard.astro";
+import { getProjectCategory } from "@/content/features/catalog/projectCategories";
+import {
+  availableProjectCategories,
+  projects,
+} from "@/content/features/catalog/projects";
+import {
+  projectCatalogSettings,
+  projectCatalogPage,
+} from "@/content/sections/projects";
+
+const basePath = "/projects/";
+const pageSize = projectCatalogSettings.pageSize;
+const pageCount = Math.max(1, Math.ceil(projects.length / pageSize));
+interface Props {
+  currentPage?: number;
+}
+const { currentPage = 1 } = Astro.props;
+const items = projects.map((project) => {
+  const category = getProjectCategory(project.category);
+  return {
+    category: project.category ?? "",
+    searchText: [
+      project.title,
+      project.client,
+      project.description,
+      category?.label,
+    ]
+      .filter(Boolean)
+      .join(" "),
+    props: { project },
+  };
+});
+const pageHref = (page: number) =>
+  page > 1 ? `${basePath}page/${page}/` : basePath;
+---
+
+<Layout
+  title={projectCatalogPage.title}
+  titleSuffix={currentPage > 1 ? ` — страница ${currentPage}` : undefined}
+  description={projectCatalogPage.description}
+>
+  <div class="catalog-page">
+    <script is:inline>
+      // Hide stale static results until a query has been applied.
+      if (new URLSearchParams(location.search).has("q")) {
+        const catalogPage = document.currentScript.parentElement;
+        const FALLBACK_DELAY_MS = 5000;
+        catalogPage.dataset.catalogPending = "";
+        // Restore static content if the enhancement cannot load.
+        window.setTimeout(() => {
+          delete catalogPage.dataset.catalogPending;
+        }, FALLBACK_DELAY_MS);
+      }
+    </script>
+    <div class="site-container">
+      <Breadcrumbs
+        items={[{ label: projectCatalogPage.homeLabel, href: "/" }]}
+        current={projectCatalogPage.title}
+      />
+      <header class="catalog-intro">
+        <h1 class="text-page-title">{projectCatalogPage.title}</h1>
+        <p class="catalog-subtitle text-subtitle-large">
+          {projectCatalogPage.subtitle}
+        </p>
+      </header>
+      <Catalog
+        Item={ProjectCard}
+        basePath={basePath}
+        categories={availableProjectCategories.map(({ slug, label }) => ({
+          value: slug,
+          label,
+        }))}
+        currentPage={currentPage}
+        id="project-catalog"
+        items={items}
+        labels={projectCatalogPage.labels}
+        pageCount={pageCount}
+        pageHref={pageHref}
+        pageSize={pageSize}
+        resultsId="catalog-results"
+      />
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import "@/components/features/catalog/catalogRuntime";
+  import "@/components/features/projects/projectCatalogRuntime";
+</script>
+
+<style>
+  /* Keep the catalog content aligned with the shared page container. */
+  .catalog-page {
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+
+  /* Avoid displaying unfiltered cards while the search initializes. */
+  .catalog-page[data-catalog-pending] :global([data-catalog-results]) {
+    visibility: hidden;
+  }
+
+  /* Keep the catalog heading and subtitle readable at narrow widths. */
+  .catalog-intro {
+    max-width: 65ch;
+    margin-bottom: 3rem;
+    overflow-wrap: break-word;
+  }
+
+  /* Style the catalog's primary heading. */
+  .catalog-intro h1 {
+    margin: 0;
+    color: var(--site-section-heading-color);
+  }
+
+  /* Subdue supporting catalog copy. */
+  .catalog-subtitle {
+    margin: 0;
+    color: var(--site-muted);
+  }
+</style>
