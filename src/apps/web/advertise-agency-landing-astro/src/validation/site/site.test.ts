@@ -43,6 +43,26 @@ it("validates each physical site JSON node and the assembled config", () => {
   ).toMatchObject({ success: false });
 });
 
+it("validates mobile bottom navigation icon identifiers", () => {
+  expect(navigationSchema.parse(navigation).bottomMenu).toHaveLength(4);
+  expect(
+    navigationSchema.safeParse({
+      ...navigation,
+      bottomMenu: navigation.bottomMenu.map((item, index) =>
+        index === 0 ? { ...item, icon: "custom:briefcase" } : item,
+      ),
+    }).success,
+  ).toBe(true);
+  expect(
+    navigationSchema.safeParse({
+      ...navigation,
+      bottomMenu: navigation.bottomMenu.map((item, index) =>
+        index === 0 ? { ...item, icon: "" } : item,
+      ),
+    }).success,
+  ).toBe(false);
+});
+
 it("validates article reveal modes and defaults older settings to fade", () => {
   expect(
     siteSettingsSchema.parse({ ...settings, articleReveal: undefined })

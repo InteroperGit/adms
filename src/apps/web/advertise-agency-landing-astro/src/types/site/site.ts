@@ -9,7 +9,7 @@ export interface ArticleReveal {
 export interface MenuItem {
   label: string;
   href: string;
-  icon?: "users" | "tools" | "projects" | "star" | "location";
+  icon?: string;
 }
 
 export interface LegalItem {
@@ -92,6 +92,7 @@ export interface SiteConfig {
   company: CompanyConfig;
   integrations: IntegrationsConfig;
   menu: MenuItem[];
+  bottomMenu: MenuItem[];
   legal: LegalItem[];
   footer: FooterConfig;
 }

@@ -54,6 +54,12 @@ export const value = {
       href: "/#contacts",
     },
   ],
+  bottomMenu: [
+    { label: "Services", href: "/#services", icon: "tools" },
+    { label: "Projects", href: "/#projects", icon: "projects" },
+    { label: "Reviews", href: "/#reviews", icon: "star" },
+    { label: "Contacts", href: "/#contacts", icon: "location" },
+  ],
   legal: [
     {
       label: "Privacy",

@@ -112,9 +112,12 @@ export const navigationSchema = z
   .object({
     menu: z.array(
       linkSchema.extend({
-        icon: z
-          .enum(["users", "tools", "projects", "star", "location"])
-          .optional(),
+        icon: z.string().min(1).optional(),
+      }),
+    ),
+    bottomMenu: z.array(
+      linkSchema.extend({
+        icon: z.string().min(1).optional(),
       }),
     ),
     legal: z.array(linkSchema),

@@ -10,5 +10,27 @@
       "label": "TEST_LABEL",
       "href": "/test-destination"
     }
+  ],
+  "bottomMenu": [
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-services",
+      "icon": "tools"
+    },
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-projects",
+      "icon": "projects"
+    },
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-reviews",
+      "icon": "star"
+    },
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-contacts",
+      "icon": "location"
+    }
   ]
 }

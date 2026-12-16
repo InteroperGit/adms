@@ -2,13 +2,15 @@
 // Keep the most-used section links available at the bottom of mobile pages.
 import { FolderKanban, MapPin, Star, Wrench } from "@lucide/astro";
 import Link from "@/components/ui/Link.astro";
+import { site } from "@/content/site";
 
-const items = [
-  { label: "Услуги", href: "/#services", Icon: Wrench },
-  { label: "Проекты", href: "/#projects", Icon: FolderKanban },
-  { label: "Отзывы", href: "/#reviews", Icon: Star },
-  { label: "Контакты", href: "/#contacts", Icon: MapPin },
-];
+const iconByKey = {
+  tools: Wrench,
+  projects: FolderKanban,
+  star: Star,
+  location: MapPin,
+} as const;
+const items = site.bottomMenu;
 ---
 
 {/* Keep the supplied section links in one thumb-friendly navigation row. */}
@@ -17,20 +19,26 @@ const items = [
   aria-label="Мобильная навигация"
 >
   <ul>
-    {items.map(({ label, href, Icon }) => (
-      <li>
-        <Link
-          href={href}
-          class="mobile-bottom-nav-link"
-        >
-          <Icon
-            size={22}
-            aria-hidden="true"
-          />
-          <span>{label}</span>
-        </Link>
-      </li>
-    ))}
+    {items.map(({ label, href, icon }) => {
+      const Icon = icon
+        ? (iconByKey[icon as keyof typeof iconByKey] ?? Wrench)
+        : Wrench;
+
+      return (
+        <li>
+          <Link
+            href={href}
+            class="mobile-bottom-nav-link"
+          >
+            <Icon
+              size={22}
+              aria-hidden="true"
+            />
+            <span>{label}</span>
+          </Link>
+        </li>
+      );
+    })}
   </ul>
 </nav>
 
