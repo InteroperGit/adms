@@ -27,7 +27,7 @@ it("renders the introduction actions and one details link per card", async () =>
   expect(articles).toHaveLength(visibleIntroductionCards.length);
   visibleIntroductionCards.forEach((card, index) => {
     expect(articles[index]).toHaveTextContent(card.title);
-    expect(articles[index].querySelector("h2")).toBeInTheDocument();
+    expect(articles[index].querySelector("p.title")).toBeInTheDocument();
     if (card.action) {
       expect(articles[index].querySelector("a")).toHaveAttribute(
         "href",

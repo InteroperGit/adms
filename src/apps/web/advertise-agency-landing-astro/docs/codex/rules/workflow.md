@@ -114,6 +114,14 @@ Desktop, OneDrive or another synchronized folder.
 - On every move, preserve the numbered filename and update status, relative
   links and plan references outside previously archived tasks, and
   `.codex/TASKS.md`.
+- In each task, keep a chronological status history. Record the date and time of
+  every status change, including initial creation, in ISO 8601 format with the
+  UTC offset for Europe/Moscow (for example, `2026-12-16T14:30:00+03:00`).
+  Preserve earlier entries when a task changes status again.
+- On transition from `todo` to `fixed`, record the elapsed development time in
+  the task as the `fixed` timestamp minus the latest `todo` timestamp, in days,
+  hours and minutes. This is elapsed time, including pauses. If the `todo`
+  timestamp is unavailable, record the duration as unknown; do not invent it.
 - Optional phases: `harness/build/phase-01-name.md`; context:
   `harness/context/`.
 - Auxiliary names: descriptive lowercase hyphenated slugs, `.md` for Markdown;

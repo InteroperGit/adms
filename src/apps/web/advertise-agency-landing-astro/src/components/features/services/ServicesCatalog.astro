@@ -1,7 +1,6 @@
 ---
 // Render visible services in catalog order without reserving hidden slots.
 import ServiceCard from "@/components/features/services/ServiceCard.astro";
-import type { CardHeadingLevel } from "@/types/features/services/serviceCard";
 import type { ServiceCatalogItem } from "@/types/features/services/serviceCard";
 
 interface Props {
@@ -9,10 +8,9 @@ interface Props {
   empty: string;
   columns: number;
   rowHeight: number;
-  headingLevel: CardHeadingLevel;
 }
 
-const { items, empty, columns, rowHeight, headingLevel } = Astro.props;
+const { items, empty, columns, rowHeight } = Astro.props;
 ---
 
 {items.length ? (
@@ -27,7 +25,6 @@ const { items, empty, columns, rowHeight, headingLevel } = Astro.props;
       >
         <ServiceCard
           title={service.title}
-          headingLevel={headingLevel}
           titleSize={service.titleSize ?? "small"}
           description={service.description}
           variant={service.variant}

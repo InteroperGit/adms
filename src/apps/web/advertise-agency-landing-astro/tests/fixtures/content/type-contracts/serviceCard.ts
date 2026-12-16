@@ -6,10 +6,6 @@ export const minimal = {
   title: "Title",
   description: "Description",
 } satisfies ServiceCardProps;
-export const componentHeading = {
-  ...minimal,
-  headingLevel: 4,
-} satisfies ServiceCardProps;
 export const section = {
   ...minimal,
   layout: "action-right",

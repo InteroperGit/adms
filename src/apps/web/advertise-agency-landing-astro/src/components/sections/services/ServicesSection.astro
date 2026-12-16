@@ -16,7 +16,6 @@ const { items = services.items } = Astro.props;
 const catalogItems = toServiceCatalogItems(items);
 const CATALOG_COLUMNS = 4;
 const CATALOG_ROW_HEIGHT_REM = 9;
-const CATALOG_HEADING_LEVEL = 2;
 ---
 
 {catalogItems.length > 0 && (
@@ -31,7 +30,6 @@ const CATALOG_HEADING_LEVEL = 2;
   >
     <ServicesCatalog
       items={catalogItems}
-      headingLevel={CATALOG_HEADING_LEVEL}
       columns={CATALOG_COLUMNS}
       rowHeight={CATALOG_ROW_HEIGHT_REM}
       empty=""

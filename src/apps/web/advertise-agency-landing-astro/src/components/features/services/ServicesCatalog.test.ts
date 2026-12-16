@@ -28,20 +28,21 @@ const props = {
   empty: "Empty",
   columns: 12,
   rowHeight: 18,
-  headingLevel: 2 as const,
 };
 
 it("preserves page order and gives each article one named link", async () => {
   const body = await render(ServicesCatalog, { ...props, items });
   const cards = [...body.querySelectorAll("article")];
-  expect(cards.map((card) => card.querySelector("h2")?.textContent)).toEqual([
+  expect(
+    cards.map((card) => card.querySelector("p.title")?.textContent),
+  ).toEqual([
     "interernye-logotipy",
     "vyveski",
     "soglasovanie-vyvesok",
     "upakovka-i-zapusk-biznesa",
   ]);
   for (const card of cards) {
-    const name = card.querySelector("h2")?.textContent;
+    const name = card.querySelector("p.title")?.textContent;
     expect(card.querySelectorAll("a")).toHaveLength(1);
     expect(card.querySelector("a")).toHaveTextContent("Details");
     expect(card.querySelector("a")?.textContent?.trim()).toBe("Details");
@@ -77,7 +78,7 @@ it("uses the card settings supplied by the page", async () => {
     ],
   });
   expect(body.querySelector("article")).toHaveClass("card--light");
-  expect(body.querySelector("h2")).toHaveTextContent(items[0].title);
+  expect(body.querySelector("p.title")).toHaveTextContent(items[0].title);
   expect(body.querySelector(".content")).toHaveClass("content--content-bottom");
   expect(body.querySelectorAll("article a")).toHaveLength(1);
   expect(body.querySelector(".action")).toHaveAttribute(
@@ -97,9 +98,9 @@ it("defaults a missing title size to small and keeps an explicit size", async ()
     ...props,
     items: [withoutTitleSize, { ...items[1], titleSize: "large" }],
   });
-  const headings = body.querySelectorAll("h2");
-  expect(headings[0]).toHaveClass("title--small");
-  expect(headings[1]).toHaveClass("title--large");
+  const titles = body.querySelectorAll("p.title");
+  expect(titles[0]).toHaveClass("title--small");
+  expect(titles[1]).toHaveClass("title--large");
 });
 
 it("renders an empty message and allows services without a route", async () => {

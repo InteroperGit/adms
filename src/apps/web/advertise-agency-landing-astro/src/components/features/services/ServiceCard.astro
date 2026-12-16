@@ -8,22 +8,19 @@ export type Props = ServiceCardProps;
 
 const {
   title,
-  headingLevel = 3,
   titleSize = "medium",
   layout = "content-bottom",
   description,
   variant = "dark",
   image,
-  tags = [],
   action,
-  glow = false,
 } = Astro.props;
 ---
 
 {/* The surface is deliberately not itself a link. */}
 <Card
   as="article"
-  class:list={["card", `card--${variant}`, { "card--glow": glow }]}
+  class:list={["card", `card--${variant}`]}
 >
   {image && (
     <img
@@ -37,32 +34,8 @@ const {
     />
   )}
   <div class:list={["content", `content--${layout}`]}>
-    {headingLevel === 2 ? (
-      <h2 class:list={["title", `title--${titleSize}`]}>{title}</h2>
-    ) : headingLevel === 4 ? (
-      <h4 class:list={["title", `title--${titleSize}`]}>{title}</h4>
-    ) : (
-      <h3 class:list={["title", `title--${titleSize}`]}>{title}</h3>
-    )}
+    <p class:list={["title", `title--${titleSize}`]}>{title}</p>
     <p class="description">{description}</p>
-    {tags.length > 0 && (
-      <ul class="tags">
-        {tags.map((tag) => (
-          <li>
-            {tag.href ? (
-              <a
-                class="tag"
-                href={tag.href}
-              >
-                {tag.label}
-              </a>
-            ) : (
-              <span class="tag">{tag.label}</span>
-            )}
-          </li>
-        ))}
-      </ul>
-    )}
     {action && (
       /* Explicit tab order keeps the action keyboard reachable in WebKit. */
       <a
@@ -166,11 +139,6 @@ const {
     --card-title-size: var(--typography-card-title-large);
   }
 
-  /* Preserve the neon treatment before interaction. */
-  .card--glow .title {
-    text-shadow: 0 0 12px currentColor;
-  }
-
   /* Match the theme's card copy. */
   .description {
     margin: 0.4rem 0 0;
@@ -180,18 +148,7 @@ const {
       var(--typography-card-text-font-family);
   }
 
-  /* Wrap tags naturally on narrow screens. */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Keep text tags and links visually consistent. */
-  .tag,
+  /* Keep the action visible and accessible on each card surface. */
   .action {
     position: relative;
     z-index: 2;
@@ -210,12 +167,7 @@ const {
     border-color: var(--site-cta);
   }
 
-  /* Tags have a pill shape. */
-  .tag {
-    border-radius: 999px;
-  }
-
-  /* Keep the primary card action separate from the tags. */
+  /* Separate the primary card action from the description. */
   .action {
     margin-top: 1rem;
     border-radius: var(--site-button-radius);
@@ -255,10 +207,9 @@ const {
       gap: 0 2rem;
     }
 
-    /* Keep optional tags with the title and description. */
+    /* Keep the title and description in the text column. */
     .content--action-right .title,
-    .content--action-right .description,
-    .content--action-right .tags {
+    .content--action-right .description {
       grid-column: 1;
     }
 
@@ -299,7 +250,6 @@ const {
   }
 
   /* Make the focused action visible independently of the surface. */
-  .tag:focus-visible,
   .action:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;

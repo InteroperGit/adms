@@ -13,7 +13,6 @@ import { getBreadcrumb } from "@/content/settings/site";
 const breadcrumbsItems = [getBreadcrumb("home")];
 const CATALOG_COLUMNS = 12;
 const CATALOG_ROW_HEIGHT_REM = 9;
-const CATALOG_HEADING_LEVEL = 2;
 ---
 
 <Layout
@@ -45,7 +44,6 @@ const CATALOG_HEADING_LEVEL = 2;
       empty={servicesPage.empty}
       columns={CATALOG_COLUMNS}
       rowHeight={CATALOG_ROW_HEIGHT_REM}
-      headingLevel={CATALOG_HEADING_LEVEL}
     />
   </Section>
 </Layout>

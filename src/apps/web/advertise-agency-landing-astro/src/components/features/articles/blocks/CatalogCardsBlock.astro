@@ -35,7 +35,6 @@ const serviceItems = ids.flatMap((id) => {
         {
           title: service.name,
           description: service.description,
-          headingLevel: 3 as const,
           titleSize: "small" as const,
           variant: CARD_VARIANTS[serviceIndex % CARD_VARIANTS.length],
           action: service.href
