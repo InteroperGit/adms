@@ -3,6 +3,7 @@
 import type { ImageBlock as ImageContent } from "@/types/contentBlocks";
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 import type { ImageCrop } from "@/components/ui/media/types";
+import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 
 interface Props {
   block: ImageContent;
@@ -10,18 +11,29 @@ interface Props {
   crop?: ImageCrop;
 }
 const { block, priority = false, crop } = Astro.props as Props;
+// Match the frame's crop so the height limit also works for portrait media.
+const ratio =
+  crop === "cover-4:3"
+    ? 4 / 3
+    : crop === "cover-3:2"
+      ? 3 / 2
+      : block.width / block.height;
+const desktopWidthLimit = `calc(70vh * ${ratio})`;
+const sizes =
+  `${viewportQueries.desktop} min(100vw, ${desktopWidthLimit}), ` + "100vw";
 ---
 
 {/* Captions retain the author's qualification of the image. */}
 <figure
   class="content-image"
   id={block.id}
+  style={{ "--content-image-width-limit": desktopWidthLimit }}
 >
   <ResponsiveImage
     {...block}
     priority={priority}
     crop={crop}
-    sizes="(min-width: 47.5rem) 68ch, 94vw"
+    sizes={sizes}
   />
   {block.caption && <figcaption>{block.caption}</figcaption>}
 </figure>
@@ -35,19 +47,28 @@ const { block, priority = false, crop } = Astro.props as Props;
     overflow-wrap: anywhere;
   }
 
-  /* Preserve the single image's intrinsic frame and transparent background. */
+  /* Keep the image frame transparent against the article surface. */
   .content-image :global(.responsive-image-frame) {
-    --image-ratio: var(--media-ratio);
     background: transparent;
   }
 
   /* Keep article captions readable below the reserved media frame. */
   .content-image figcaption {
-    max-width: 65ch;
+    max-inline-size: var(--site-reading-width);
     margin: 0;
     margin-block-start: var(--content-block-caption-gap);
     color: var(--content-block-caption);
     font-size: 0.9375rem;
     line-height: 1.5;
+  }
+
+  /* Keep desktop media within the reading measure and viewport height. */
+  @media (--viewport-desktop) {
+    .content-image {
+      max-width: min(
+        var(--site-reading-width),
+        var(--content-image-width-limit)
+      );
+    }
   }
 </style>

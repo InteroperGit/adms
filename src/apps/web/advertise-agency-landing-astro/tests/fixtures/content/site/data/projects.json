@@ -37,10 +37,10 @@
         {
           "type": "image",
           "id": "single-image",
-          "src": "/favicon.svg",
+          "src": "/src/assets/introduction/storefront-sign.webp",
           "alt": "Single image",
-          "width": 400,
-          "height": 300
+          "width": 1200,
+          "height": 900
         }
       ]
     }

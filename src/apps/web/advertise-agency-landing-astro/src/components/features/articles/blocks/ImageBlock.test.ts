@@ -43,3 +43,37 @@ it("omits an absent caption while preserving lazy media defaults", async () => {
   expect(body.querySelector("figcaption")).toBeNull();
   expect(body.querySelector("img")).toHaveAttribute("loading", "lazy");
 });
+
+it("sizes optimized images for the article container", async () => {
+  const body = await render(ImageBlock, {
+    block: {
+      type: "image",
+      src: "/src/assets/introduction/storefront-sign.webp",
+      alt: "Fixture",
+      width: 1200,
+      height: 900,
+    },
+  });
+
+  expect(body.querySelector("img")).toHaveAttribute(
+    "sizes",
+    "(width >= 1024px) min(100vw, calc(70vh * 1.3333333333333333)), 100vw",
+  );
+  expect(body.querySelector("img")).toHaveAttribute("srcset");
+});
+
+it("uses the portrait ratio to limit the frame width", async () => {
+  const body = await render(ImageBlock, {
+    block: {
+      type: "image",
+      src: "/fixture.webp",
+      alt: "Portrait",
+      width: 400,
+      height: 800,
+    },
+  });
+
+  expect(body.querySelector("figure")).toHaveStyle(
+    "--content-image-width-limit: calc(70vh * 0.5)",
+  );
+});

@@ -251,6 +251,99 @@ test("homepage keeps configured surfaces and shared action spacing", async ({
   );
 });
 
+test("article image frames respect the selected crop", async ({ page }) => {
+  for (const width of [viewportWidths.mobile, viewportWidths.largeDesktop]) {
+    await page.setViewportSize({ width, height: viewportHeights.standard });
+    for (const [path, selector, expectedRatio] of [
+      ["/projects/1/", "#single-image", 2],
+      ["/services/neon/", ".content-image", 4 / 3],
+    ] as const) {
+      await page.goto(path);
+      const frame = page.locator(`${selector} .responsive-image-frame`).first();
+      if (path === "/projects/1/") {
+        const image = frame.locator("img");
+        await expect(image).toHaveAttribute(
+          "sizes",
+          "(width >= 1024px) min(100vw, calc(70vh * 1.3333333333333333)), " +
+            "100vw",
+        );
+        await expect(image).toHaveJSProperty("complete", true);
+        const selection = await image.evaluate((element: HTMLImageElement) => {
+          const candidates = element.srcset.split(",").map((candidate) => {
+            const [src, size] = candidate.trim().split(/\s+/);
+            return {
+              src: new URL(src, document.baseURI).href,
+              width: +size.slice(0, -1),
+            };
+          });
+          return {
+            selected: candidates.find(
+              (candidate) => candidate.src === element.currentSrc,
+            )?.width,
+            largest: Math.max(
+              ...candidates.map((candidate) => candidate.width),
+            ),
+            required: element.getBoundingClientRect().width * devicePixelRatio,
+          };
+        });
+        expect(selection.selected).toBeDefined();
+        expect(selection.selected!).toBeGreaterThanOrEqual(
+          Math.min(selection.required, selection.largest),
+        );
+      }
+      // Simulate a wide authored image to distinguish its ratio from the crop.
+      await frame.evaluate((element) => {
+        element.style.setProperty("--media-ratio", "2 / 1");
+        const image = element.querySelector("img")!;
+        image.removeAttribute("srcset");
+        image.width = 800;
+        image.height = 400;
+        image.src =
+          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' " +
+          "width='800' height='400'%3E%3C/svg%3E";
+      });
+      const box = await frame.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width / box!.height).toBeCloseTo(expectedRatio, 2);
+    }
+  }
+});
+
+test("article portraits fit desktop height and retain mobile width", async ({
+  page,
+}) => {
+  for (const width of [viewportWidths.mobile, viewportWidths.largeDesktop]) {
+    await page.setViewportSize({ width, height: viewportHeights.standard });
+    await page.goto("/projects/1/");
+    const figure = page.locator("#single-image");
+    const frame = figure.locator(".responsive-image-frame");
+    // Model the ratio and reserved frame of an authored portrait image.
+    await figure.evaluate((element) => {
+      element.style.setProperty(
+        "--content-image-width-limit",
+        "calc(70vh * 0.5)",
+      );
+      const frame = element.querySelector<HTMLElement>(
+        ".responsive-image-frame",
+      )!;
+      frame.style.setProperty("--media-ratio", "1 / 2");
+    });
+    const box = await frame.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.width / box!.height).toBeCloseTo(0.5, 2);
+    if (width === viewportWidths.largeDesktop) {
+      expect(box!.height).toBeLessThanOrEqual(
+        viewportHeights.standard * 0.7 + 1,
+      );
+    } else {
+      const parentWidth = await figure.evaluate(
+        (element) => element.parentElement!.getBoundingClientRect().width,
+      );
+      expect(box!.width).toBeCloseTo(parentWidth, 0);
+    }
+  }
+});
+
 test("failed service image preserves loaded geometry", async ({ page }) => {
   await page.setViewportSize({
     width: viewportWidths.mobile,
