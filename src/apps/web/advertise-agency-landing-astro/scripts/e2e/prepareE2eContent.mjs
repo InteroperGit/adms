@@ -12,7 +12,6 @@ import {
 } from "../../src/content/loaders/contentPaths.mjs";
 
 const root = resolve("output/playwright/content");
-const SERVICES_PAGE_PATH = "site/content/pages/services.json";
 const sourcePaths = getContentPaths();
 const fixturePaths = getContentPaths(
   { ...process.env, E2E_CONTENT_ROOT: root },
@@ -47,12 +46,6 @@ for (const entry of validateContentManifest(templates)) {
       value.yandexMap.enabled = true;
       value.yandexReviews.enabled = true;
     }
-  }
-  if (path === SERVICES_PAGE_PATH) {
-    value.copyApproved = true;
-    value.cards.find(
-      (card) => card.id === overrides.services.item.id,
-    ).copyApproved = true;
   }
   if (path === "site/data/services.json") {
     const itemOverride = overrides.services.item;

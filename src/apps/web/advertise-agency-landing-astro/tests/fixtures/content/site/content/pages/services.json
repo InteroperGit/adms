@@ -3,97 +3,82 @@
   "subtitle": "TEST_CATALOG_SUBTITLE",
   "introduction": "TEST_CATALOG_INTRODUCTION",
   "empty": "TEST_CATALOG_EMPTY",
-  "copyApproved": false,
   "cards": [
     {
       "id": "vyveski",
-      "title": "TEST_PAGE_VYVESKI",
-      "description": "TEST_PAGE_DESCRIPTION",
       "variant": "dark",
       "titleSize": "large",
-      "copyApproved": false,
       "layout": "action-bottom",
       "width": 7,
       "height": 1,
+      "image": "/icons/services/vyveski.svg",
       "action": {
-        "label": "TEST_CATALOG_ACTION",
+        "label": "TEST_PAGE_ACTION",
         "href": "/services/vyveski/",
-        "style": "ghost",
-        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_VYVESKI"
-      },
-      "image": "/icons/services/vyveski.svg"
+        "ariaLabel": "TEST_PAGE_ARIA_vyveski",
+        "style": "ghost"
+      }
     },
     {
       "id": "svetovye-bukvy",
-      "title": "TEST_PAGE_SVETOVYE",
-      "description": "TEST_PAGE_DESCRIPTION",
       "variant": "light",
       "titleSize": "small",
-      "copyApproved": false,
       "layout": "action-bottom",
       "width": 5,
       "height": 1,
+      "image": "/icons/services/svetovye-bukvy.svg",
       "action": {
-        "label": "TEST_CATALOG_ACTION",
+        "label": "TEST_PAGE_ACTION",
         "href": "/services/svetovye-bukvy/",
-        "style": "ghost",
-        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_SVETOVYE"
-      },
-      "image": "/icons/services/svetovye-bukvy.svg"
+        "ariaLabel": "TEST_PAGE_ARIA_svetovye-bukvy",
+        "style": "ghost"
+      }
     },
     {
       "id": "neon",
-      "title": "TEST_PAGE_NEON",
-      "description": "TEST_PAGE_DESCRIPTION",
       "variant": "neutral",
       "titleSize": "small",
-      "copyApproved": false,
       "layout": "action-bottom",
       "width": 5,
       "height": 1,
+      "image": "/icons/services/neon.svg",
       "action": {
-        "label": "TEST_CATALOG_ACTION",
+        "label": "TEST_PAGE_ACTION",
         "href": "/services/neon/",
-        "style": "ghost",
-        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_NEON"
-      },
-      "image": "/icons/services/neon.svg"
+        "ariaLabel": "TEST_PAGE_ARIA_neon",
+        "style": "ghost"
+      }
     },
     {
       "id": "obyomnye-konstruktsii",
-      "title": "TEST_PAGE_KONSTRUKTSII",
-      "description": "TEST_PAGE_DESCRIPTION",
       "variant": "accent",
       "titleSize": "small",
-      "copyApproved": false,
       "layout": "action-bottom",
       "width": 4,
       "height": 1,
+      "image": "/icons/services/obyomnye-konstruktsii.svg",
       "action": {
-        "label": "TEST_CATALOG_ACTION",
+        "label": "TEST_PAGE_ACTION",
         "href": "/services/obyomnye-konstruktsii/",
-        "style": "ghost",
-        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_KONSTRUKTSII"
-      },
-      "image": "/icons/services/obyomnye-konstruktsii.svg"
+        "ariaLabel": "TEST_PAGE_ARIA_obyomnye-konstruktsii",
+        "style": "ghost"
+      }
     },
     {
       "id": "montazh",
-      "title": "TEST_PAGE_MONTAZH",
-      "description": "TEST_PAGE_DESCRIPTION",
       "variant": "dark",
       "titleSize": "small",
-      "copyApproved": false,
       "layout": "action-right",
       "width": 12,
       "height": 1,
+      "image": "/icons/services/montazh.svg",
       "action": {
-        "label": "TEST_CATALOG_ACTION",
+        "label": "TEST_PAGE_ACTION",
         "href": "/services/montazh/",
-        "style": "filled",
-        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_PAGE_MONTAZH"
-      },
-      "image": "/icons/services/montazh.svg"
+        "ariaLabel": "TEST_PAGE_ARIA_montazh",
+        "style": "filled"
+      }
     }
-  ]
+  ],
+  "status": "draft"
 }

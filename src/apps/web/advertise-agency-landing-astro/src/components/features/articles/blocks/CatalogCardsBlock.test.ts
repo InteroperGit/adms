@@ -36,7 +36,7 @@ it("renders a catalog project using its native destination", async () => {
 });
 
 it.each([
-  ["service", "montazh", "TEST_NAME"],
+  ["service", "montazh", "TEST_NAME_MONTAZH"],
   ["pricing", "sample", "TEST_DEMOPRICELABEL"],
   ["businessSolution", "solution-0", "TEST_TITLE"],
 ] as const)("renders the existing %s card", async (catalog, recordId, text) => {
@@ -54,9 +54,9 @@ it("renders service details and an action for linked records", async () => {
       recordIds: ["montazh"],
     },
   });
-  expect(body).toHaveTextContent("TEST_DESCRIPTION");
+  expect(body).toHaveTextContent("TEST_DESCRIPTION_MONTAZH");
   const link = getByRole(body, "link", {
-    name: "Подробнее об услуге: TEST_NAME",
+    name: "Подробнее об услуге: TEST_NAME_MONTAZH",
   });
   expect(link).toHaveAttribute("href", "/services/montazh/");
   expect(link).toHaveTextContent("Подробнее");

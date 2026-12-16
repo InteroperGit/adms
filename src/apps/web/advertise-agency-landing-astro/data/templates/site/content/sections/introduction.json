@@ -11,10 +11,13 @@
       "id": "TEST_ID",
       "width": 1,
       "height": 2,
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
       "titleSize": "medium",
-      "variant": "dark"
+      "variant": "dark",
+      "action": {
+        "label": "TEST_CATALOG_ACTION",
+        "href": "/services/TEST_ID/",
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_TITLE"
+      }
     }
   ],
   "servicesAction": {

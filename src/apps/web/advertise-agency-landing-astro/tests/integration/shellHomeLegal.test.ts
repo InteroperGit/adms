@@ -21,10 +21,16 @@ import { render, renderDocument } from "@tests/helpers/render";
 import legalFixture from "@site-data/legal/legalDocument.json";
 import servicesPageFixture from "@site-data/site/content/pages/services.json";
 import {
+  servicesPage,
+  visiblePageCatalogItems,
+} from "@/content/pages/services";
+import {
   expectPage as expectDocumentContract,
   expectMetadata,
   expectCanonical,
 } from "@tests/helpers/pageContract";
+
+vi.mock("@/content/settings/siteMode", () => ({ siteMode: "development" }));
 
 const overrides = vi.hoisted(() => ({
   services: undefined as ServicesContent | undefined,
@@ -136,7 +142,7 @@ function expectPage(document: Document) {
   expect(new Set(ids).size).toBe(ids.length);
 }
 
-function expectHomeFragmentsResolve(document: Document, servicesEmpty = false) {
+function expectHomeFragmentsResolve(document: Document) {
   const documentUrl = new URL(document.URL);
   const links = [...document.querySelectorAll<HTMLAnchorElement>("a[href]")];
 
@@ -151,10 +157,6 @@ function expectHomeFragmentsResolve(document: Document, servicesEmpty = false) {
     }
 
     const id = decodeURIComponent(target.hash.slice(1));
-    if (servicesEmpty && id === "services") {
-      expect(document.getElementById(id)).toBeNull();
-      continue;
-    }
     expect(document.getElementById(id)).toBeInTheDocument();
   }
 }
@@ -227,9 +229,9 @@ it("omits optional homepage sections when their content is empty", async () => {
     site: "https://production.test/",
   });
   expectPage(document);
-  expectHomeFragmentsResolve(document, true);
+  expectHomeFragmentsResolve(document);
   expect(
-    document.querySelector('.mobile-bottom-nav a[href="/#services"]'),
+    document.querySelector('.mobile-bottom-nav a[href="/services/"]'),
   ).toBeInTheDocument();
   const sections = [...document.querySelectorAll("main section[id]")].map(
     (section) => section.id,
@@ -550,6 +552,42 @@ it("renders the services index route", async () => {
     "TEST_DEMONOTICE",
   );
 });
+
+it.each([
+  ["draft", true],
+  ["draft", false],
+  ["published", true],
+  ["published", false],
+] as const)(
+  "uses page status %s for noindex with cards=%s",
+  async (status, hasCards) => {
+    const originalStatus = servicesPage.status;
+    const originalCards = [...visiblePageCatalogItems];
+    try {
+      servicesPage.status = status;
+      if (!hasCards) {
+        visiblePageCatalogItems.splice(0);
+      }
+      const document = await renderDocument(ServicesIndex);
+      expect(document.head.querySelector('meta[name="robots"]') !== null).toBe(
+        status === "draft",
+      );
+      expect(document.querySelectorAll(".catalog-item").length > 0).toBe(
+        hasCards,
+      );
+      if (!hasCards) {
+        expect(document.body).toHaveTextContent(servicesPage.empty);
+      }
+    } finally {
+      servicesPage.status = originalStatus;
+      visiblePageCatalogItems.splice(
+        0,
+        visiblePageCatalogItems.length,
+        ...originalCards,
+      );
+    }
+  },
+);
 
 it("uses the configured home breadcrumb on the services index", async () => {
   const original = siteSettings.breadcrumbs.home.href;

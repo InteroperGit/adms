@@ -12,24 +12,24 @@
       "id": "one",
       "width": 1,
       "height": 2,
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
-      "variant": "dark"
+      "variant": "dark",
+      "action": {
+        "label": "TEST_ACTION",
+        "href": "/services/sample/",
+        "ariaLabel": "TEST_ACTION_ARIA",
+        "style": "ghost"
+      }
     },
     {
       "id": "two",
       "width": 1,
       "height": 1,
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
       "variant": "light"
     },
     {
       "id": "three",
       "width": 1,
       "height": 1,
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
       "variant": "accent"
     }
   ],

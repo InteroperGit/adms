@@ -5,11 +5,16 @@ import Button from "@/components/ui/Button.astro";
 import IntroductionLocation from "./IntroductionLocation.astro";
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
 import Section from "@/components/ui/Section.astro";
+import { visibleServices } from "@/content/features/catalog/services";
 import {
   introduction as content,
   visibleIntroductionCards,
 } from "@/content/sections/introduction";
 
+const servicesHref =
+  content.servicesAction.href === "/#services" && visibleServices.length === 0
+    ? "/services/"
+    : content.servicesAction.href;
 const CATALOG_COLUMNS = 2;
 const CATALOG_ROW_HEIGHT_REM = 9;
 const CATALOG_HEADING_LEVEL = 2;
@@ -37,7 +42,7 @@ const CATALOG_HEADING_LEVEL = 2;
           {content.action.label}
         </Button>
         <Button
-          href={content.servicesAction.href}
+          href={servicesHref}
           variant="outline"
         >
           {content.servicesAction.label}

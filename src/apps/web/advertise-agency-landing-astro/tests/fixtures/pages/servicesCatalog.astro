@@ -2,7 +2,7 @@
 // Provide synthetic cards for isolated responsive catalog checks.
 import Layout from "@/layouts/Layout.astro";
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
-import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCard";
 
 const CARD_COUNT = 8;
 const items = Array.from(
@@ -30,12 +30,30 @@ const items = Array.from(
   title="Synthetic catalog"
   noindex
 >
-  <div class="site-container">
+  <div
+    id="catalog-fixture"
+    class="site-container"
+  >
     <ServicesCatalog
       items={items}
       empty="Empty"
       columns={12}
       rowHeight={18}
+      headingLevel={2}
+    />
+  </div>
+  <div
+    id="services"
+    class="site-container"
+  >
+    <ServicesCatalog
+      items={items.slice(0, 5).map((item, index) => ({
+        ...item,
+        width: index === 4 ? 2 : 1,
+      }))}
+      empty="Empty"
+      columns={4}
+      rowHeight={9}
       headingLevel={2}
     />
   </div>

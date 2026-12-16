@@ -32,8 +32,6 @@ export const value = {
   cards: [
     {
       id: "sample",
-      title: "TEST_CARD_TITLE",
-      description: "TEST_CARD_DESCRIPTION",
       width: 1,
       height: 1,
       variant: "neutral",

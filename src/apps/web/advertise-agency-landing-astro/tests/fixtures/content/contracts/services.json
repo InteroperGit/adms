@@ -33,11 +33,11 @@
       "height": 1,
       "variant": "neutral",
       "action": {
-        "label": "TEST_CARDACTIONLABEL",
-        "href": "/services/sample/"
-      },
-      "title": "TEST_CARD_TITLE_1",
-      "description": "TEST_CARD_DESCRIPTION_1"
+        "label": "TEST_ACTION",
+        "href": "/services/sample/",
+        "ariaLabel": "TEST_ACTION_ARIA",
+        "style": "ghost"
+      }
     }
   ]
 }

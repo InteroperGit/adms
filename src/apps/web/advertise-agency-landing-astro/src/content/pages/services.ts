@@ -1,9 +1,7 @@
 import data from "@site-data/site/content/pages/services.json";
 import { parseContent } from "@/validation/core/parseContent";
 import { servicesPageSchema } from "@/validation/site/services";
-import { services, visibleServices } from "@/content/features/catalog/services";
-import { siteMode } from "@/content/settings/siteMode";
-import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import { buildServiceCards } from "@/content/features/catalog/services";
 
 export const servicesPage = parseContent(
   servicesPageSchema,
@@ -11,38 +9,7 @@ export const servicesPage = parseContent(
   "data/content/data/site/content/pages/services.json",
 );
 
-const known = new Set(services.items.map((service) => service.id));
-const visible = new Map(
-  visibleServices.map((service) => [service.id, service]),
+export const visiblePageCatalogItems = buildServiceCards(
+  servicesPage.cards,
+  "data/content/data/site/content/pages/services.json",
 );
-
-export const visiblePageCards = servicesPage.cards.flatMap((card) => {
-  if (!known.has(card.id)) {
-    throw new Error(`Unknown services page card: ${card.id}`);
-  }
-  const service = visible.get(card.id);
-  if (
-    !service ||
-    (siteMode === "production" &&
-      (!servicesPage.copyApproved || !card.copyApproved))
-  ) {
-    return [];
-  }
-  return [{ ...card }];
-});
-
-export const visiblePageCatalogItems: ServiceCatalogItem[] =
-  visiblePageCards.map((card) => {
-    return {
-      id: card.id,
-      title: card.title,
-      description: card.description,
-      width: card.width,
-      height: card.height,
-      variant: card.variant,
-      titleSize: card.titleSize,
-      layout: card.layout,
-      image: card.image,
-      action: card.action,
-    };
-  });

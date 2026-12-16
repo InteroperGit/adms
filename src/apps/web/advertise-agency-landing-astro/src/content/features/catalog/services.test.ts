@@ -68,7 +68,8 @@ function mdxData(entry = fixture.items[0].id) {
   };
 }
 
-it("orders selected services by section cards", async () => {
+it("builds cards in configured order from visible service data", async () => {
+  vi.doMock("@/content/settings/siteMode", () => ({ siteMode: "development" }));
   const parsed = await load(fixture).result;
   const selected = [parsed.services.items[1], parsed.services.items[0]];
   const cards = parsed.toServiceCatalogItems(selected);
@@ -77,24 +78,40 @@ it("orders selected services by section cards", async () => {
       .filter((card) => selected.some((item) => item.id === card.id))
       .map((card) => card.id),
   );
-  expect(cards).toEqual(
-    fixture.cards.filter((card) =>
-      selected.some((item) => item.id === card.id),
-    ),
+  const record = selected.find((item) => item.id === cards[0].id)!;
+  const config = fixture.cards.find((card) => card.id === cards[0].id)!;
+  expect(cards[0]).toMatchObject({
+    title: record.name,
+    description: record.description,
+    action: config.action,
+  });
+  expect(parsed.toServiceCatalogItems([])).toEqual([]);
+  const action = {
+    label: "Custom action",
+    href: "/different-destination/",
+    ariaLabel: "Custom accessible name",
+    style: "filled" as const,
+  };
+  const input = { id: record.id, width: 1, height: 1 };
+  record.href = undefined;
+  const [custom, withoutAction] = parsed.buildServiceCards(
+    [{ ...input, action }, input],
+    "fixture.json",
   );
+  expect(custom.action).toEqual(action);
+  expect(withoutAction.action).toBeUndefined();
+  expect(() =>
+    parsed.buildServiceCards(
+      [{ id: "unknown", width: 1, height: 1 }],
+      "fixture.json",
+      [],
+    ),
+  ).toThrow("fixture.json: Unknown service card: unknown");
 });
 
-it("uses section card text even when service text changes", async () => {
-  const data = {
-    ...fixture,
-    items: fixture.items.map((item) => ({
-      ...item,
-      name: "Changed service name",
-      description: "Changed service description",
-    })),
-  };
-  const parsed = await load(data).result;
-  expect(parsed.toServiceCatalogItems()).toEqual(fixture.cards);
+it("filters production cards by service status", async () => {
+  const parsed = await load(fixture).result;
+  expect(parsed.toServiceCatalogItems(parsed.services.items)).toEqual([]);
 });
 
 it("normalizes external articles and gates unapproved cards", async () => {

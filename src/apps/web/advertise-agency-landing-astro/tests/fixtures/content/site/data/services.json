@@ -2,8 +2,8 @@
   "items": [
     {
       "id": "montazh",
-      "name": "TEST_NAME",
-      "description": "TEST_DESCRIPTION",
+      "name": "TEST_NAME_MONTAZH",
+      "description": "TEST_DESCRIPTION_MONTAZH",
       "href": "/services/montazh/",
       "article": {
         "format": "mdx",
@@ -13,8 +13,8 @@
     },
     {
       "id": "neon",
-      "name": "TEST_NAME",
-      "description": "TEST_DESCRIPTION",
+      "name": "TEST_NAME_NEON",
+      "description": "TEST_DESCRIPTION_NEON",
       "href": "/services/neon/",
       "article": {
         "format": "mdx",
@@ -24,8 +24,8 @@
     },
     {
       "id": "obyomnye-konstruktsii",
-      "name": "TEST_NAME",
-      "description": "TEST_DESCRIPTION",
+      "name": "TEST_NAME_OBYOMNYE_KONSTRUKTSII",
+      "description": "TEST_DESCRIPTION_OBYOMNYE_KONSTRUKTSII",
       "href": "/services/obyomnye-konstruktsii/",
       "article": {
         "format": "mdx",
@@ -35,8 +35,8 @@
     },
     {
       "id": "svetovye-bukvy",
-      "name": "TEST_NAME",
-      "description": "TEST_DESCRIPTION",
+      "name": "TEST_NAME_SVETOVYE_BUKVY",
+      "description": "TEST_DESCRIPTION_SVETOVYE_BUKVY",
       "href": "/services/svetovye-bukvy/",
       "article": {
         "format": "mdx",
@@ -46,8 +46,8 @@
     },
     {
       "id": "vyveski",
-      "name": "TEST_NAME",
-      "description": "TEST_DESCRIPTION",
+      "name": "TEST_NAME_VYVESKI",
+      "description": "TEST_DESCRIPTION_VYVESKI",
       "href": "/services/vyveski/",
       "article": {
         "format": "json",

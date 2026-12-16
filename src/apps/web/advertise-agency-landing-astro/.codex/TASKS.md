@@ -14,6 +14,9 @@ verification.
 
 ## Recent completed work
 
+- [424. Service card data](../docs/codex/tasks/fixed/2026/12/16/424-service-card-data.md).
+  Archived at user request; template validation and `pnpm verify` remain open.
+
 - [423. Унифицировать статусы публикации услуг](../docs/codex/tasks/fixed/2026/12/16/423-service-publication-status.md).
   Перенесена по указанию пользователя; полная проверка остаётся незакрытой.
 

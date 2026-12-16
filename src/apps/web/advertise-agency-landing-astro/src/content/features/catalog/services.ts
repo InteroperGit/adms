@@ -13,7 +13,10 @@ import {
   getVisibleServices,
   isServicePublished,
 } from "@/validation/policies/servicePublication";
-import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import type {
+  ServiceCardConfig,
+  ServiceCatalogItem,
+} from "@/types/features/services/serviceCard";
 import { loadServiceArticleJson } from "@/content/loaders/serviceArticleJson";
 // prettier-ignore
 import {
@@ -28,7 +31,8 @@ const servicePaths = data.items.flatMap((item) =>
 const records = parseContent(
   createServiceRecordsSchema(servicePaths, siteMode),
   data,
-  "data/content/data/site/data/services.json",
+  "data/content/data/site/data/services.json and " +
+    "data/content/data/site/content/sections/services.json",
 );
 const entries = await getCollection("serviceArticles");
 const articleById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -67,7 +71,8 @@ const items = await Promise.all(
 export const services = parseContent(
   createServicesSchema(servicePaths, siteMode),
   { ...records, items },
-  "data/content/data/site/data/services.json",
+  "data/content/data/site/data/services.json and " +
+    "data/content/data/site/content/sections/services.json",
 );
 services.items.forEach((service) =>
   assertPublicationPolicy(
@@ -88,9 +93,39 @@ export const publishedServices = services.items.filter((item) =>
 
 export const visibleServices = getVisibleServices(services, siteMode);
 
-export function toServiceCatalogItems(
-  sourceItems: readonly (typeof services.items)[number][] = services.items,
+// Validate every reference before applying publication or caller selection.
+export function buildServiceCards(
+  cards: readonly ServiceCardConfig[],
+  source: string,
+  selected: readonly (typeof services.items)[number][] = visibleServices,
 ): ServiceCatalogItem[] {
-  const selectedIds = new Set(sourceItems.map((service) => service.id));
-  return services.cards.filter((card) => selectedIds.has(card.id));
+  const known = new Map(services.items.map((item) => [item.id, item]));
+  const visible = new Set(visibleServices.map((item) => item.id));
+  const selectedIds = new Set(selected.map((item) => item.id));
+  return cards.flatMap((card) => {
+    const service = known.get(card.id);
+    if (!service) {
+      throw new Error(`${source}: Unknown service card: ${card.id}`);
+    }
+    if (!visible.has(card.id) || !selectedIds.has(card.id)) {
+      return [];
+    }
+    return [
+      {
+        ...card,
+        title: service.name,
+        description: service.description,
+      },
+    ];
+  });
+}
+
+export function toServiceCatalogItems(
+  sourceItems: readonly (typeof services.items)[number][] = visibleServices,
+): ServiceCatalogItem[] {
+  return buildServiceCards(
+    services.cards,
+    "data/content/data/site/content/sections/services.json",
+    sourceItems,
+  );
 }

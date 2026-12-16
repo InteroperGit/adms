@@ -9,7 +9,7 @@ import {
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import { getPublicationIssues } from "@/validation/policies/blockPublication";
 import { isServicePublished } from "@/validation/policies/servicePublication";
-import { serviceCatalogCardSchema } from "@/validation/features/services/serviceCard";
+import { serviceCardConfigSchema } from "@/validation/features/services/serviceCard";
 
 const service = z
   .object({
@@ -122,7 +122,7 @@ function createCatalogSchema<
       heading: text,
       introduction: text,
       action: z.object({ href: text, label: text }).strict(),
-      cards: z.array(serviceCatalogCardSchema).superRefine((cards, context) => {
+      cards: z.array(serviceCardConfigSchema).superRefine((cards, context) => {
         uniqueValues(cards, (card) => card.id, context, "id");
       }),
       items: z.array(itemSchema).superRefine((items, context) => {

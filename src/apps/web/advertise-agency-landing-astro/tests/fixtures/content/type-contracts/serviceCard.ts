@@ -1,6 +1,6 @@
 import type { ServiceCardProps } from "@/types/features/services/serviceCard";
-import type { ServicesPageCard } from "@/types/site/services";
-import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import type { ServiceCardConfig } from "@/types/features/services/serviceCard";
+import type { ServiceCatalogItem } from "@/types/features/services/serviceCard";
 
 export const minimal = {
   title: "Title",
@@ -33,13 +33,16 @@ export const presentation = {
 } satisfies ServiceCatalogItem;
 export const page = {
   id: "sample",
-  title: "Title",
-  description: "Description",
   width: 1,
   height: 1,
-  copyApproved: false,
+  action: { label: "Details", href: "/custom/", style: "ghost" },
   layout: "action-bottom",
-} satisfies ServicesPageCard;
+} satisfies ServiceCardConfig;
+export const configuredCatalogItem = {
+  ...page,
+  title: "Title",
+  description: "Description",
+} satisfies ServiceCatalogItem;
 export const invalid = {
   ...minimal,
   // @ts-expect-error Unknown layouts are not supported.

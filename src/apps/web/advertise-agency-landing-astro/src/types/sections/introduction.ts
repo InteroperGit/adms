@@ -1,5 +1,5 @@
 import type { Action } from "@/types/common/action";
-import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import type { ServiceCardConfig } from "@/types/features/services/serviceCard";
 
 export interface IntroductionContent {
   heading: string;
@@ -8,5 +8,5 @@ export interface IntroductionContent {
   copyApproved: boolean;
   action: Action;
   servicesAction: Action;
-  cards: ServiceCatalogItem[];
+  cards: ServiceCardConfig[];
 }

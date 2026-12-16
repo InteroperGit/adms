@@ -9,17 +9,13 @@ const card = {
   id: "service",
   width: 1,
   height: 1,
-  title: "Service",
   variant: "dark",
-  description: "Service description",
 };
 
 it("accepts minimal and configured introduction cards", () => {
   for (const value of [
     {
       id: card.id,
-      title: card.title,
-      description: card.description,
       width: 1,
       height: 1,
     },
@@ -30,7 +26,7 @@ it("accepts minimal and configured introduction cards", () => {
       width: 2,
       height: 2,
       layout: "action-right",
-      action: { label: "Details", href: "/services/", style: "filled" },
+      action: { label: "Details", href: "/custom/", style: "filled" },
     },
   ]) {
     expect(
@@ -41,13 +37,14 @@ it("accepts minimal and configured introduction cards", () => {
 });
 
 it.each([
-  { title: " " },
+  { title: "legacy" },
   { variant: "unknown" },
   { href: "javascript:alert(1)" },
   { image: "//external.test/image.png" },
   { headingLevel: 2 },
   { layout: "invalid" },
   { actionStyle: "filled" },
+  { action: { label: "Details", href: "javascript:alert(1)" } },
   { actionLabel: "Details" },
   { extra: true },
 ])("rejects invalid introduction card data %j", (change) => {

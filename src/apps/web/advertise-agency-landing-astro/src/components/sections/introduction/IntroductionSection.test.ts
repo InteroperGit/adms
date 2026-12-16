@@ -7,6 +7,7 @@ import {
   visibleIntroductionCards,
 } from "@/content/sections/introduction";
 import { render } from "@tests/helpers/render";
+import { visibleServices } from "@/content/features/catalog/services";
 
 it("renders the introduction actions and one details link per card", async () => {
   const body = await render(Component, {});
@@ -16,7 +17,12 @@ it("renders the introduction actions and one details link per card", async () =>
   );
   expect(
     getByRole(body, "link", { name: introduction.servicesAction.label }),
-  ).toHaveAttribute("href", introduction.servicesAction.href);
+  ).toHaveAttribute(
+    "href",
+    introduction.servicesAction.href === "/#services" && !visibleServices.length
+      ? "/services/"
+      : introduction.servicesAction.href,
+  );
   const articles = body.querySelectorAll("article");
   expect(articles).toHaveLength(visibleIntroductionCards.length);
   visibleIntroductionCards.forEach((card, index) => {

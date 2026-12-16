@@ -40,15 +40,14 @@ it("validates optional section card presentation settings", () => {
       withCard({
         variant: "light",
         layout: "action-right",
-        action: { label: "Details", href: "/services/", style: "filled" },
+        action: { label: "Details", href: "/custom/", style: "filled" },
       }),
     ).success,
   ).toBe(true);
   for (const change of [
-    { title: undefined },
-    { title: "  " },
-    { description: undefined },
-    { description: "  " },
+    { title: "Legacy" },
+    { description: "Legacy" },
+    { action: { label: "Details", href: "javascript:alert(1)" } },
     { variant: "invalid" },
     { headingLevel: 3 },
     { layout: "invalid" },

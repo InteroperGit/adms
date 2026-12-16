@@ -4,7 +4,7 @@ import {
   cardLayoutSchema,
   cardTitleSizeSchema,
   cardVariantSchema,
-  serviceCatalogCardSchema,
+  serviceCardConfigSchema,
 } from "./serviceCard";
 
 it.each([
@@ -23,42 +23,34 @@ it.each([
   expect(schema.safeParse(invalid).success).toBe(false);
 });
 
-it("validates nested catalog card actions and rejects the legacy field", () => {
-  const card = {
-    id: "service",
-    title: "Service",
-    description: "Description",
-    width: 1,
-    height: 1,
+it("validates strict card configuration and dimensions", () => {
+  const card = { id: "service", width: 1, height: 1 };
+  const action = {
+    label: "Read",
+    href: "/custom/",
+    ariaLabel: "Read about service",
+    style: "ghost",
   };
-  const action = { label: "Details", href: "/service/" };
+  expect(serviceCardConfigSchema.parse({ ...card, action })).toEqual({
+    ...card,
+    action,
+  });
   for (const change of [
-    {},
-    { style: "filled" },
-    { style: "ghost", ariaLabel: "Details about Service" },
-  ]) {
-    const value = { ...card, action: { ...action, ...change } };
-    expect(serviceCatalogCardSchema.parse(value)).toEqual(value);
-  }
-  for (const change of [
-    { style: "other" },
-    { ariaLabel: "" },
-    { ariaLabel: "  " },
-    { ariaLabel: 42 },
-    { extra: true },
+    { width: 0 },
+    { width: 5 },
+    { width: 1.5 },
+    { height: 0 },
+    { height: 1.5 },
+    { actionStyle: "ghost" },
+    { action: { ...action, style: "other" } },
+    { action: { ...action, href: "javascript:alert(1)" } },
+    { action: { ...action, label: " " } },
+    { action: { ...action, extra: true } },
+    { title: "Old" },
+    { description: "Old" },
   ]) {
     expect(
-      serviceCatalogCardSchema.safeParse({
-        ...card,
-        action: { ...action, ...change },
-      }).success,
+      serviceCardConfigSchema.safeParse({ ...card, ...change }).success,
     ).toBe(false);
   }
-  expect(
-    serviceCatalogCardSchema.safeParse({
-      ...card,
-      action,
-      actionStyle: "filled",
-    }).success,
-  ).toBe(false);
 });

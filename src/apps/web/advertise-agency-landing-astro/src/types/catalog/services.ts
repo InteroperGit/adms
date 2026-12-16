@@ -1,6 +1,6 @@
 import type { ContentBlock } from "@/types/contentBlocks";
 import type { Action } from "@/types/common/action";
-import type { ServiceCatalogItem } from "@/types/features/services/serviceCatalog";
+import type { ServiceCardConfig } from "@/types/features/services/serviceCard";
 
 export interface Service {
   id: string;
@@ -22,6 +22,6 @@ export interface ServicesContent {
   heading: string;
   introduction: string;
   action: Action;
-  cards: ServiceCatalogItem[];
+  cards: ServiceCardConfig[];
   items: Service[];
 }

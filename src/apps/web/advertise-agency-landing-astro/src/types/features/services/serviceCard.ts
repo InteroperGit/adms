@@ -29,3 +29,19 @@ export interface ServiceCardProps {
   action?: CardAction;
   glow?: boolean;
 }
+
+export interface ServiceCardConfig {
+  id: string;
+  width: number;
+  height: number;
+  image?: string;
+  variant?: CardVariant;
+  titleSize?: CardTitleSize;
+  layout?: CardLayout;
+  action?: CardAction;
+}
+
+export interface ServiceCatalogItem extends ServiceCardConfig {
+  title: string;
+  description: string;
+}

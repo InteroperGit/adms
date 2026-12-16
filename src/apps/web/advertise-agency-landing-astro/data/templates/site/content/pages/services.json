@@ -3,25 +3,22 @@
   "subtitle": "TEST_CATALOG_SUBTITLE",
   "introduction": "TEST_CATALOG_INTRODUCTION",
   "empty": "TEST_CATALOG_EMPTY",
-  "copyApproved": false,
   "cards": [
     {
       "id": "TEST_ID",
-      "title": "TEST_TITLE",
-      "description": "TEST_DESCRIPTION",
       "variant": "neutral",
       "titleSize": "small",
-      "copyApproved": false,
       "layout": "action-bottom",
       "width": 7,
       "height": 1,
+      "image": "/icons/services/test.svg",
       "action": {
         "label": "TEST_CATALOG_ACTION",
         "href": "/services/TEST_ID/",
-        "style": "ghost",
-        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_TITLE"
-      },
-      "image": "/icons/services/test.svg"
+        "ariaLabel": "TEST_CATALOG_ACTION об услуге: TEST_TITLE",
+        "style": "ghost"
+      }
     }
-  ]
+  ],
+  "status": "draft"
 }

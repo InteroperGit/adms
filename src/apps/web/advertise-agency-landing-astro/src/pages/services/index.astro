@@ -8,10 +8,8 @@ import {
   servicesPage,
   visiblePageCatalogItems,
 } from "@/content/pages/services";
-import { siteMode } from "@/content/settings/siteMode";
 import { getBreadcrumb } from "@/content/settings/site";
 
-const demo = siteMode === "development";
 const breadcrumbsItems = [getBreadcrumb("home")];
 const CATALOG_COLUMNS = 12;
 const CATALOG_ROW_HEIGHT_REM = 9;
@@ -20,7 +18,7 @@ const CATALOG_HEADING_LEVEL = 2;
 
 <Layout
   title={servicesPage.heading}
-  noindex={demo || !servicesPage.copyApproved}
+  noindex={servicesPage.status === "draft"}
 >
   <Section
     id="services-index"

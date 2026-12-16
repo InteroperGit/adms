@@ -255,18 +255,16 @@ const catalog = { ...catalogContent, ...catalogData };
 const paths = catalog.items.map((item) => item.href);
 const service = {
   ...catalog.items[0],
-  confirmed: true,
-  copyApproved: true,
+  status: "published",
   article: {
     title: "Fixture",
     description: "Fixture",
-    approved: true,
+    status: "published",
     content: [paragraph, image],
   },
 };
 const serviceCatalog = {
   ...catalog,
-  copyApproved: true,
   cards: catalog.cards.filter((card) => card.id === service.id),
   items: [service],
 };

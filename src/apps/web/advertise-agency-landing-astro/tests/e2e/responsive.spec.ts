@@ -44,6 +44,7 @@ for (const [width, mode, columns] of [
       new RegExp(`^(?:[^ ]+ ){${columns - 1}}[^ ]+$`),
     );
     if (mode === "tablet") {
+      await page.goto("/__e2e/services-catalog/");
       const grid = page.locator("#services .catalog-grid");
       const cards = grid.locator(".catalog-item article");
       await expect(grid).toHaveCSS("grid-template-columns", /^\S+ \S+$/);
@@ -61,6 +62,7 @@ for (const [width, mode, columns] of [
       expect(secondCard!.y).toBeCloseTo(firstCard!.y, 0);
       expect(lastCard!.width).toBeCloseTo(gridBox!.width, 0);
       expect(lastCard!.y).toBeGreaterThan(firstCard!.y);
+      await page.goto("/");
     }
     await expect(page.locator(".desktop-navigation")).toBeVisible({
       visible: mode !== "mobile",

@@ -10,8 +10,6 @@ export const value = {
   cards: [
     {
       id: "service",
-      title: "Title",
-      description: "Description",
       width: 1,
       height: 1,
       variant: "dark",

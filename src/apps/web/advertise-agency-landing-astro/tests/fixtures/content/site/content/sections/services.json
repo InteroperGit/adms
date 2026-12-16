@@ -14,12 +14,10 @@
       "variant": "neutral",
       "titleSize": "small",
       "action": {
-        "label": "TEST_CARDACTIONLABEL",
+        "label": "TEST_SECTION_ACTION",
         "href": "/services/montazh/",
-        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_1"
-      },
-      "title": "TEST_CARD_TITLE_1",
-      "description": "TEST_CARD_DESCRIPTION_1"
+        "ariaLabel": "TEST_SECTION_ARIA_montazh"
+      }
     },
     {
       "id": "neon",
@@ -28,12 +26,10 @@
       "variant": "accent",
       "titleSize": "small",
       "action": {
-        "label": "TEST_CARDACTIONLABEL",
+        "label": "TEST_SECTION_ACTION",
         "href": "/services/neon/",
-        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_2"
-      },
-      "title": "TEST_CARD_TITLE_2",
-      "description": "TEST_CARD_DESCRIPTION_2"
+        "ariaLabel": "TEST_SECTION_ARIA_neon"
+      }
     },
     {
       "id": "obyomnye-konstruktsii",
@@ -42,12 +38,10 @@
       "variant": "neutral",
       "titleSize": "small",
       "action": {
-        "label": "TEST_CARDACTIONLABEL",
+        "label": "TEST_SECTION_ACTION",
         "href": "/services/obyomnye-konstruktsii/",
-        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_3"
-      },
-      "title": "TEST_CARD_TITLE_3",
-      "description": "TEST_CARD_DESCRIPTION_3"
+        "ariaLabel": "TEST_SECTION_ARIA_obyomnye-konstruktsii"
+      }
     },
     {
       "id": "svetovye-bukvy",
@@ -56,12 +50,10 @@
       "variant": "light",
       "titleSize": "small",
       "action": {
-        "label": "TEST_CARDACTIONLABEL",
+        "label": "TEST_SECTION_ACTION",
         "href": "/services/svetovye-bukvy/",
-        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_4"
-      },
-      "title": "TEST_CARD_TITLE_4",
-      "description": "TEST_CARD_DESCRIPTION_4"
+        "ariaLabel": "TEST_SECTION_ARIA_svetovye-bukvy"
+      }
     },
     {
       "id": "vyveski",
@@ -70,12 +62,10 @@
       "variant": "dark",
       "titleSize": "large",
       "action": {
-        "label": "TEST_CARDACTIONLABEL",
+        "label": "TEST_SECTION_ACTION",
         "href": "/services/vyveski/",
-        "ariaLabel": "TEST_CARDACTIONLABEL об услуге: TEST_CARD_TITLE_5"
-      },
-      "title": "TEST_CARD_TITLE_5",
-      "description": "TEST_CARD_DESCRIPTION_5"
+        "ariaLabel": "TEST_SECTION_ARIA_vyveski"
+      }
     }
   ]
 }
