@@ -11,22 +11,24 @@ test.describe("touch gallery", () => {
   test("image taps do not open the lightbox or navigate", async ({ page }) => {
     await page.goto("/projects/1/");
     const originalUrl = page.url();
-    for (const layout of ["tiles", "single"]) {
-      const gallery = page.locator(`[data-gallery-layout="${layout}"]`).first();
-      const tile = gallery.locator(".gallery-tile").first();
-      await expect(tile).toHaveAttribute("aria-disabled", "true");
-      await expect(tile).toHaveAttribute("tabindex", "-1");
-      await tile.scrollIntoViewIfNeeded();
-      const box = await tile.boundingBox();
-      expect(box).not.toBeNull();
-      await page.touchscreen.tap(
-        box!.x + box!.width / 2,
-        box!.y + box!.height / 2,
-      );
-      await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
-      await expect(gallery.locator("[data-gallery-dialog]")).toBeHidden();
-      await expect(page).toHaveURL(originalUrl);
-    }
+    const gallery = page.locator('[data-gallery-layout="tiles"]').first();
+    const tile = gallery.locator(".gallery-tile").first();
+    await expect(tile).toHaveAttribute("aria-disabled", "true");
+    await expect(tile).toHaveAttribute("tabindex", "-1");
+    await tile.scrollIntoViewIfNeeded();
+    const box = await tile.boundingBox();
+    expect(box).not.toBeNull();
+    await page.touchscreen.tap(
+      box!.x + box!.width / 2,
+      box!.y + box!.height / 2,
+    );
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(gallery.locator("[data-gallery-dialog]")).toBeHidden();
+    await expect(page).toHaveURL(originalUrl);
+    const singleImage = page.locator("#single-image img");
+    await singleImage.tap();
+    await expect(page).toHaveURL(originalUrl);
+    await expect(page.locator("#single-image dialog")).toHaveCount(0);
   });
 });
 
@@ -205,27 +207,20 @@ test("second gallery tile opens and restores its focus", async ({ page }) => {
   await expect(tile).toBeFocused();
 });
 
-test("single article image opens without gallery navigation", async ({
+test("single article image does not zoom or open on interaction", async ({
   page,
 }) => {
   await page.goto("/projects/1/");
-  const gallery = page.locator('[data-gallery-layout="single"]').first();
-  const tile = gallery.locator(".gallery-tile");
-  const dialog = gallery.locator("[data-gallery-dialog]");
+  const originalUrl = page.url();
+  const figure = page.locator("#single-image");
+  const image = figure.locator("img");
 
-  await tile.click();
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator("[data-gallery-image]")).toHaveAttribute(
-    "alt",
-    "Single image",
-  );
-  await expect(dialog.locator("[data-gallery-previous]")).toHaveCount(0);
-  await expect(dialog.locator("[data-gallery-next]")).toHaveCount(0);
-  await expect(dialog.locator(".gallery-position")).toHaveCount(0);
-
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(tile).toBeFocused();
+  await expect(image).toHaveAttribute("alt", "Single image");
+  await image.hover();
+  await expect(image).toHaveCSS("transform", "none");
+  await image.click();
+  await expect(page).toHaveURL(originalUrl);
+  await expect(figure.locator("a, dialog, [data-gallery]")).toHaveCount(0);
 });
 
 test("nine-image article gallery opens every tile in the lightbox", async ({

@@ -1,7 +1,7 @@
 ---
 // Render authored media with a production URL and reserved intrinsic space.
 import type { ImageBlock as ImageContent } from "@/types/contentBlocks";
-import ImageGallery from "@/components/ui/media/ImageGallery.astro";
+import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
 import type { ImageCrop } from "@/components/ui/media/types";
 
 interface Props {
@@ -13,16 +13,18 @@ const { block, priority = false, crop } = Astro.props as Props;
 ---
 
 {/* Captions retain the author's qualification of the image. */}
-<div class="content-image">
-  <ImageGallery
-    images={[block]}
-    id={block.id}
-    caption={block.caption}
+<figure
+  class="content-image"
+  id={block.id}
+>
+  <ResponsiveImage
+    {...block}
     priority={priority}
-    layout="single"
     crop={crop}
+    sizes="(min-width: 47.5rem) 68ch, 94vw"
   />
-</div>
+  {block.caption && <figcaption>{block.caption}</figcaption>}
+</figure>
 
 <style>
   /* Keep a standalone image as one responsive media group in the stream. */
@@ -33,10 +35,19 @@ const { block, priority = false, crop } = Astro.props as Props;
     overflow-wrap: anywhere;
   }
 
+  /* Preserve the single image's intrinsic frame and transparent background. */
+  .content-image :global(.responsive-image-frame) {
+    --image-ratio: var(--media-ratio);
+    background: transparent;
+  }
+
   /* Keep article captions readable below the reserved media frame. */
-  .content-image :global(.media-gallery-caption) {
+  .content-image figcaption {
+    max-width: 65ch;
+    margin: 0;
     margin-block-start: var(--content-block-caption-gap);
     color: var(--content-block-caption);
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 </style>

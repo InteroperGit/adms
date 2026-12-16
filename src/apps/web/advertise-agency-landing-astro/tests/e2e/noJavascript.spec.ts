@@ -55,12 +55,11 @@ test.describe("without JavaScript", () => {
     page,
   }) => {
     await page.goto("/projects/1/");
-    const singleImage = page.locator(
-      '[data-gallery-layout="single"] .gallery-tile',
-    );
-    await expect(singleImage).toHaveAttribute("href", "/favicon.svg");
+    const singleImage = page.locator("#single-image img");
+    await expect(singleImage).toBeVisible();
     await singleImage.click();
-    await expect(page).toHaveURL(/\/favicon\.svg$/);
+    await expect(page).toHaveURL(/\/projects\/1\/$/);
+    await expect(page.locator("#single-image a")).toHaveCount(0);
 
     await page.goto("/projects/1/");
     const gallery = page.locator('[data-gallery-layout="tiles"]');
