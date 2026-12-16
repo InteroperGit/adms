@@ -54,14 +54,14 @@ it("registers article collections with their metadata schemas", async () => {
     serviceArticleMetadataSchema.safeParse({
       title: "Service",
       description: "Description",
-      approved: false,
+      status: "draft",
     }).success,
   ).toBe(true);
   expect(
     serviceArticleMetadataSchema.safeParse({
       title: "Service",
       description: "Description",
-      approved: "false",
+      status: "invalid",
     }).success,
   ).toBe(false);
   expect(
@@ -74,7 +74,7 @@ it("registers article collections with their metadata schemas", async () => {
     serviceArticleMetadataSchema.safeParse({
       title: "Fixture",
       description: "Description",
-      approved: true,
+      status: "published",
     }).success,
   ).toBe(true);
   expect(option(collections.serviceArticles, "loader")).toMatchObject({

@@ -13,32 +13,28 @@ import {
 function approvedContent() {
   const schema = createServicesSchema(["/services/sample/"]);
   const content = schema.parse(buildFixture(fixture));
-  content.copyApproved = true;
+
   const service = content.items[0];
-  service.confirmed = true;
-  service.copyApproved = true;
-  service.article.approved = true;
+  service.status = "published";
+
+  service.article.status = "published";
   return content;
 }
 
-it("requires every card approval and permits explicit preview", () => {
-  for (const gate of ["section", "confirmed", "copy"]) {
-    const content = approvedContent();
-    const service = content.items[0];
-    if (gate === "section") {
-      content.copyApproved = false;
-    }
-    if (gate === "confirmed") {
-      service.confirmed = false;
-    }
-    if (gate === "copy") {
-      service.copyApproved = false;
-    }
-    expect(isServicePublished(content, service)).toBe(false);
-    expect(getVisibleServices(content, "production")).toEqual([]);
-    expect(getPublishedServicePaths(content, "production")).toEqual([]);
-    expect(getVisibleServices(content, "development")).toBe(content.items);
-  }
+it("uses the service status for catalog visibility and the article for routes", () => {
+  const content = approvedContent();
+  const service = content.items[0];
+  service.status = "draft";
+  expect(isServicePublished(content, service)).toBe(false);
+  expect(getVisibleServices(content, "production")).toEqual([]);
+  expect(getPublishedServicePaths(content, "production")).toEqual([]);
+  expect(getVisibleServices(content, "development")).toBe(content.items);
+
+  service.status = "published";
+  service.article.status = "draft";
+  expect(isServicePublished(content, service)).toBe(true);
+  expect(isServiceArticlePublished(content, service, "production")).toBe(false);
+  expect(getPublishedServicePaths(content, "production")).toEqual([]);
 });
 
 it("requires approved article content and an existing route", () => {
@@ -58,11 +54,11 @@ it("requires approved article content and an existing route", () => {
   expect(getVisibleServices(content, "production")).toEqual([service]);
   expect(getPublishedServicePaths(content, "production")).toEqual([]);
   service.href = "/services/sample/";
-  service.article.approved = false;
+  service.article.status = "draft";
   expect(isServiceArticlePublished(content, service, "production")).toBe(false);
   expect(getVisibleServices(content, "production")).toEqual([service]);
   expect(getPublishedServicePaths(content, "production")).toEqual([]);
-  service.article.approved = true;
+  service.article.status = "published";
   service.article.content = [];
   expect(isServiceArticlePublished(content, service, "production")).toBe(false);
   service.article.content = [

@@ -44,7 +44,7 @@ function load(
     .filter((item) => item.article.format === "mdx")
     .map(({ id }) => ({
       id,
-      data: { title: "MDX", description: "Article", approved: false },
+      data: { title: "MDX", description: "Article", status: "draft" },
     })),
 ) {
   vi.resetModules();
@@ -114,7 +114,7 @@ it("renders MDX metadata and blocks", async () => {
   const { result } = load(mdxData(), [
     {
       id,
-      data: { title: "MDX", description: "Article", approved: false },
+      data: { title: "MDX", description: "Article", status: "draft" },
     },
   ]);
   const parsed = await result;
@@ -132,7 +132,7 @@ it("rejects legacy inline articles before resolving sources", async () => {
     reason: "Legacy fixture",
     title: "Inline",
     description: "Inline article",
-    approved: false,
+    status: "draft",
     content: [{ type: "paragraph", paragraphs: ["Copy"] }],
   };
   await expect(

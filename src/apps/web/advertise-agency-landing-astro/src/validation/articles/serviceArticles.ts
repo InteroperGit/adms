@@ -7,7 +7,7 @@ export const serviceArticleMetadataSchema = z
   .object({
     title: text,
     description: text,
-    approved: z.boolean(),
+    status: z.enum(["draft", "published"]),
   })
   .strict();
 

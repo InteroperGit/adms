@@ -1,12 +1,10 @@
 {
   "services": {
-    "copyApproved": true,
     "item": {
       "id": "svetovye-bukvy",
-      "confirmed": true,
-      "copyApproved": true,
+      "status": "published",
       "article": {
-        "approved": true,
+        "status": "published",
         "content": [
           {
             "type": "paragraph",

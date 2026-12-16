@@ -4,13 +4,12 @@
       "id": "TEST_ID",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/test-destination",
       "article": {
         "format": "json",
         "entry": "TEST_ENTRY"
-      }
+      },
+      "status": "draft"
     }
   ]
 }

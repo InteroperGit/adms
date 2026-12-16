@@ -48,9 +48,6 @@ for (const entry of validateContentManifest(templates)) {
       value.yandexReviews.enabled = true;
     }
   }
-  if (path === "site/content/sections/services.json") {
-    value.copyApproved = overrides.services.copyApproved;
-  }
   if (path === SERVICES_PAGE_PATH) {
     value.copyApproved = true;
     value.cards.find(
@@ -63,8 +60,7 @@ for (const entry of validateContentManifest(templates)) {
     if (!service) {
       throw new Error(`E2E service not found: ${itemOverride.id}`);
     }
-    service.confirmed = itemOverride.confirmed;
-    service.copyApproved = itemOverride.copyApproved;
+    service.status = itemOverride.status;
     service.article = {
       format: "json",
       entry: service.id,

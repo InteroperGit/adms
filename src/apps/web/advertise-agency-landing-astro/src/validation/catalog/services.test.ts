@@ -117,19 +117,28 @@ it("rejects removed catalog fields", () => {
   }
 });
 
-it("requires approved blocks for approved service articles", () => {
+it("requires a published article and approved blocks for published services", () => {
   const approved = {
     ...source,
-    copyApproved: true,
     items: [
       {
         ...item,
-        confirmed: true,
-        copyApproved: true,
-        article: { ...item.article, approved: true },
+        status: "published",
+        article: { ...item.article, status: "published" },
       },
     ],
   };
+  expect(
+    schema.safeParse({
+      ...approved,
+      items: [
+        {
+          ...approved.items[0],
+          article: { ...approved.items[0].article, status: "draft" },
+        },
+      ],
+    }).success,
+  ).toBe(false);
   expect(schema.safeParse(approved).success).toBe(false);
   const service = approved.items[0];
   expect(
@@ -152,6 +161,16 @@ it("requires approved blocks for approved service articles", () => {
       ],
     }).success,
   ).toBe(true);
+});
+
+it("rejects legacy service and section publication flags", () => {
+  expect(schema.safeParse(withItem({ confirmed: true })).success).toBe(false);
+  expect(schema.safeParse(withItem({ copyApproved: true })).success).toBe(
+    false,
+  );
+  expect(schema.safeParse({ ...source, copyApproved: true }).success).toBe(
+    false,
+  );
 });
 
 it("matches embedded forms to service context and category", () => {

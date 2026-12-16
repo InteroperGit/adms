@@ -33,7 +33,7 @@ it("reports syntax, metadata and block errors with the source file", async () =>
     "Invalid service article JSON: sample",
   );
   for (const [value, field] of [
-    [{ ...fixture, approved: "yes" }, "approved"],
+    [{ ...fixture, status: "invalid" }, "status"],
     [{ ...fixture, content: [] }, "content"],
   ] as const) {
     await writeFile(file, JSON.stringify(value));

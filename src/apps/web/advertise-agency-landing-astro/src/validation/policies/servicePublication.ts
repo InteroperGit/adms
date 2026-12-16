@@ -3,8 +3,11 @@ import type { Service, ServicesContent } from "@/types/catalog/services";
 import { getVisibleBlocks, hasDemoBlocks } from "./blockPublication";
 
 /** Share the agency publication decision across cards and article metadata. */
-export function isServicePublished(content: ServicesContent, service: Service) {
-  return content.copyApproved && service.confirmed && service.copyApproved;
+export function isServicePublished(
+  _content: ServicesContent,
+  service: Service,
+) {
+  return service.status === "published";
 }
 
 /** A published category alone does not authorize indexing its draft article. */
@@ -16,7 +19,7 @@ export function isServiceArticlePublished(
   return (
     mode === "production" &&
     isServicePublished(content, service) &&
-    service.article.approved &&
+    service.article.status === "published" &&
     getVisibleBlocks(service.article.content).length > 0 &&
     !hasDemoBlocks(service.article.content)
   );

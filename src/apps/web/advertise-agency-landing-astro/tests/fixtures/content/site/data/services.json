@@ -4,62 +4,57 @@
       "id": "montazh",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/services/montazh/",
       "article": {
         "format": "mdx",
         "entry": "montazh"
-      }
+      },
+      "status": "draft"
     },
     {
       "id": "neon",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/services/neon/",
       "article": {
         "format": "mdx",
         "entry": "neon"
-      }
+      },
+      "status": "draft"
     },
     {
       "id": "obyomnye-konstruktsii",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/services/obyomnye-konstruktsii/",
       "article": {
         "format": "mdx",
         "entry": "obyomnye-konstruktsii"
-      }
+      },
+      "status": "draft"
     },
     {
       "id": "svetovye-bukvy",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/services/svetovye-bukvy/",
       "article": {
         "format": "mdx",
         "entry": "svetovye-bukvy"
-      }
+      },
+      "status": "draft"
     },
     {
       "id": "vyveski",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/services/vyveski/",
       "article": {
         "format": "json",
         "entry": "vyveski",
         "reason": "Synthetic browser fixture"
-      }
+      },
+      "status": "draft"
     }
   ]
 }

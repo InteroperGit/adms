@@ -243,15 +243,15 @@ it("generates service routes from catalog IDs and passes typed props", () => {
 
 function approvedServices() {
   const content = cloneFixture(services);
-  content.copyApproved = true;
+
   for (const service of content.items) {
     service.name = `Route service ${service.id}`;
-    service.confirmed = true;
-    service.copyApproved = true;
+    service.status = "published";
+
     service.article = {
       title: `Article ${service.id}`,
       description: `Summary ${service.id}`,
-      approved: true,
+      status: "published",
       content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     };
   }
@@ -329,7 +329,7 @@ it.each(serviceRoutes)(
   "keeps empty service route $id usable",
   async ({ component, id }) => {
     overrides.services = approvedServices();
-    overrides.services.copyApproved = false;
+    overrides.services.items[0].status = "draft";
     const service = overrides.services.items.find((item) => item.id === id)!;
     service.article.content = [];
     const document = await renderDocument(component, {
@@ -398,7 +398,7 @@ it.each([
     overrides.services = approvedServices();
     const service = overrides.services.items[0];
     service.article.content = cloneFixture(blocks);
-    service.article.approved = state !== "draft";
+    service.article.status = state === "draft" ? "draft" : "published";
     overrides.services.items = [
       service,
       {

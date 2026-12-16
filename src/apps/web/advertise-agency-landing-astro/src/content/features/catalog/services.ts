@@ -74,14 +74,14 @@ services.items.forEach((service) =>
     service.article.content,
     siteMode === "production" &&
       isServicePublished(services, service) &&
-      service.article.approved
+      service.article.status === "published"
       ? "published"
       : "demo",
     `service ${service.id}`,
   ),
 );
 
-/** Public cards require confirmed claims and approved copy. */
+/** Public cards require published services. */
 export const publishedServices = services.items.filter((item) =>
   isServicePublished(services, item),
 );

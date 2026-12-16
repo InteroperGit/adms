@@ -16,8 +16,7 @@ const service = z
     id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a stable slug"),
     name: text,
     description: text,
-    confirmed: z.boolean(),
-    copyApproved: z.boolean(),
+    status: z.enum(["draft", "published"]),
     href: text
       .regex(
         /^\/services\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/,
@@ -36,6 +35,16 @@ export function createServicesSchema(
   return createCatalogSchema(publishedPaths, service, mode).superRefine(
     (catalog, context) => {
       catalog.items.forEach((item, itemIndex) => {
+        if (
+          item.status === "published" &&
+          item.article.status !== "published"
+        ) {
+          context.addIssue({
+            code: "custom",
+            path: ["items", itemIndex, "article", "status"],
+            message: "Published services require a published article",
+          });
+        }
         if (item.href && item.href !== `/services/${item.id}/`) {
           context.addIssue({
             code: "custom",
@@ -46,7 +55,7 @@ export function createServicesSchema(
         const status =
           mode === "production" &&
           isServicePublished(catalog, item) &&
-          item.article.approved
+          item.article.status === "published"
             ? "published"
             : "demo";
         getPublicationIssues(item.article.content, status).forEach(
@@ -113,7 +122,6 @@ function createCatalogSchema<
       heading: text,
       introduction: text,
       action: z.object({ href: text, label: text }).strict(),
-      copyApproved: z.boolean(),
       cards: z.array(serviceCatalogCardSchema).superRefine((cards, context) => {
         uniqueValues(cards, (card) => card.id, context, "id");
       }),

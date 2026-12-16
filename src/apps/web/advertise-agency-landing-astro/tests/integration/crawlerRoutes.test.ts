@@ -127,21 +127,27 @@ describe("sitemap.xml", () => {
     const source = cloneFixture(services.items[0]);
     const approved = {
       ...source,
-      confirmed: true,
-      copyApproved: true,
-      article: { ...source.article, approved: true, content: blocks },
+      status: "published" as const,
+      article: {
+        ...source.article,
+        status: "published" as const,
+        content: blocks,
+      },
     };
     content.services = {
       ...cloneFixture(services),
-      copyApproved: true,
       items: [
         { ...approved, href: "/services/approved/" },
         {
           ...approved,
           href: "/services/draft/",
-          article: { ...approved.article, approved: false },
+          article: { ...approved.article, status: "draft" as const },
         },
-        { ...approved, href: "/services/unconfirmed/", confirmed: false },
+        {
+          ...approved,
+          href: "/services/unconfirmed/",
+          status: "draft" as const,
+        },
         { ...approved, href: undefined },
       ],
     };

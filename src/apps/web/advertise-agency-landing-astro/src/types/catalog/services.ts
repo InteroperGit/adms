@@ -6,13 +6,12 @@ export interface Service {
   id: string;
   name: string;
   description: string;
-  confirmed: boolean;
-  copyApproved: boolean;
+  status: "draft" | "published";
   href?: string;
   article: {
     title: string;
     description: string;
-    approved: boolean;
+    status: "draft" | "published";
     /** Ordered article material, normalized from MDX or approved fallback. */
     content: ContentBlock[];
   };
@@ -23,7 +22,6 @@ export interface ServicesContent {
   heading: string;
   introduction: string;
   action: Action;
-  copyApproved: boolean;
   cards: ServiceCatalogItem[];
   items: Service[];
 }

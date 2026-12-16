@@ -20,7 +20,7 @@ export const inlineSource = {
   // @ts-expect-error Inline article fields are not valid sources.
   title: "Sample",
   description: "Synthetic article",
-  approved: false,
+  status: "draft",
   content: [],
 } satisfies ArticleSource;
 
@@ -28,7 +28,7 @@ export const value = {
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
   action: { href: "/test", label: "TEST_ACTIONLABEL" },
-  copyApproved: false,
+
   cards: [
     {
       id: "sample",
@@ -44,13 +44,13 @@ export const value = {
       id: "sample",
       name: "TEST_NAME",
       description: "TEST_DESCRIPTION",
-      confirmed: false,
-      copyApproved: false,
+      status: "draft",
+
       href: "/services/sample/",
       article: {
         title: "Sample",
         description: "Synthetic article",
-        approved: false,
+        status: "draft",
         content: [
           {
             type: "paragraph",
@@ -66,6 +66,6 @@ export const value = {
 export const Service = value.items[0] satisfies Domain.Service;
 export const invalid = {
   ...value,
-  // @ts-expect-error copyApproved must retain its domain type.
-  copyApproved: "yes",
+  // @ts-expect-error Service status must retain its domain type.
+  items: [{ ...value.items[0], status: "invalid" }],
 } satisfies Domain.ServicesContent;

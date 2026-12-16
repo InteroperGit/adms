@@ -1,26 +1,24 @@
 {
   "heading": "TEST_HEADING",
   "introduction": "TEST_INTRODUCTION",
-  "copyApproved": false,
   "items": [
     {
       "id": "sample",
       "name": "TEST_NAME",
       "description": "TEST_DESCRIPTION",
-      "confirmed": false,
-      "copyApproved": false,
       "href": "/services/sample/",
       "article": {
         "title": "Sample",
         "description": "Synthetic article",
-        "approved": false,
+        "status": "draft",
         "content": [
           {
             "type": "paragraph",
             "paragraphs": ["Synthetic copy"]
           }
         ]
-      }
+      },
+      "status": "draft"
     }
   ],
   "demoNotice": "TEST_DEMONOTICE",
