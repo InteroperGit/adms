@@ -1,5 +1,5 @@
-// Fail releases missing the production origin or generated SEO metadata.
-import { readFile } from "node:fs/promises";
+﻿// Verify production origins and metadata for every generated project route.
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = new URL("../..", import.meta.url);
@@ -16,19 +16,37 @@ if (origin.pathname !== "/" || origin.search || origin.hash) {
   throw new Error("PUBLIC_SITE_URL must contain only an HTTPS origin");
 }
 
-const routes = [
+const fixedRoutes = [
   "index.html",
   "privacy-policy/index.html",
   "terms-of-use/index.html",
-  "projects/1/index.html",
-  "projects/2/index.html",
-  "projects/3/index.html",
-  "services/vyveski/index.html",
-  "services/svetovye-bukvy/index.html",
-  "services/obyomnye-konstruktsii/index.html",
-  "services/neon/index.html",
-  "services/montazh/index.html",
+  "services/index.html",
 ];
+const serviceRoot = new URL("dist/services/", root);
+let serviceEntries = [];
+try {
+  serviceEntries = await readdir(serviceRoot, { withFileTypes: true });
+} catch (error) {
+  if (error.code !== "ENOENT") {
+    throw error;
+  }
+}
+const serviceRoutes = serviceEntries
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => `services/${entry.name}/index.html`);
+const projectRoot = new URL("dist/projects/", root);
+let projectEntries = [];
+try {
+  projectEntries = await readdir(projectRoot, { withFileTypes: true });
+} catch (error) {
+  if (error.code !== "ENOENT") {
+    throw error;
+  }
+}
+const projectRoutes = projectEntries
+  .filter((entry) => entry.isDirectory() && /^\d+$/.test(entry.name))
+  .map((entry) => `projects/${entry.name}/index.html`);
+const routes = [...fixedRoutes, ...serviceRoutes, ...projectRoutes];
 const expectedOrigin = origin.href;
 const errors = [];
 
@@ -38,11 +56,16 @@ function meta(html, pattern, label, route) {
   }
 }
 
+function routePath(route) {
+  if (route === "index.html") {
+    return "/";
+  }
+  return `/${route.replace(/\/index\.html$/, "")}/`;
+}
+
 for (const route of routes) {
   const html = await readFile(new URL(join("dist", route), root), "utf8");
-  const path =
-    route === "index.html" ? "/" : `/${route.replace("/index.html", "")}/`;
-  const canonical = new URL(path, origin).href;
+  const canonical = new URL(routePath(route), origin).href;
   meta(
     html,
     new RegExp(`<link rel="canonical" href="${canonical}"`),
@@ -65,6 +88,34 @@ if (!robots.includes(`Sitemap: ${new URL("sitemap.xml", origin).href}`)) {
 const sitemap = await readFile(new URL("dist/sitemap.xml", root), "utf8");
 if (!sitemap.includes(expectedOrigin)) {
   errors.push("sitemap.xml: wrong origin");
+}
+const generatedProjectRoutes = new Set(projectRoutes);
+const sitemapProjectRoutes = new Set();
+for (const match of sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
+  let location;
+  try {
+    location = new URL(match[1]);
+  } catch {
+    continue;
+  }
+  if (location.origin !== origin.origin) {
+    continue;
+  }
+  const projectMatch = location.pathname.match(/^\/projects\/(\d+)\/$/);
+  if (projectMatch) {
+    sitemapProjectRoutes.add(`projects/${projectMatch[1]}/index.html`);
+  }
+}
+for (const route of projectRoutes) {
+  const path = routePath(route);
+  if (!sitemap.includes(new URL(path, origin).href)) {
+    errors.push(`sitemap.xml: missing generated project ${path}`);
+  }
+}
+for (const route of sitemapProjectRoutes) {
+  if (!generatedProjectRoutes.has(route)) {
+    errors.push(`sitemap.xml: missing generated page ${route}`);
+  }
 }
 
 if (errors.length) {

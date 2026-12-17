@@ -1,4 +1,4 @@
-// Static HTML composition; browser scripts remain covered by E2E.
+﻿// Static HTML composition; browser scripts remain covered by E2E.
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
 // prettier-ignore
@@ -126,7 +126,7 @@ function catalogProjects(count = 3): Project[] {
     buildProject({
       id: index + 1,
       title: `Route project ${index + 1}`,
-      status: index === 1 ? "demo" : "published",
+      status: index === 1 ? "draft" : "published",
       content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     }),
   );
@@ -189,7 +189,7 @@ it.each(["demo", "empty", "nested-demo"])(
         : (cloneFixture(demoBlocksFixture) as ContentBlock[]);
     const project = buildProject({
       title: "Edge project",
-      status: kind === "nested-demo" ? "published" : "demo",
+      status: kind === "nested-demo" ? "published" : "draft",
       date: undefined,
       content,
     });
@@ -389,12 +389,11 @@ it.each([
     }
     const project = buildProject({
       id: 81,
-      status:
-        state === "draft" ? "draft" : state === "demo" ? "demo" : "published",
+      status: state === "draft" || state === "demo" ? "draft" : "published",
       content: blocks,
     });
     // Match the real loader boundary: drafts never reach route generation.
-    overrides.projects = getVisibleProjects([project]);
+    overrides.projects = getVisibleProjects([project], "development");
     overrides.services = approvedServices();
     const service = overrides.services.items[0];
     service.article.content = cloneFixture(blocks);
@@ -409,7 +408,7 @@ it.each([
     ];
     const projectPaths = getProjectStaticPaths();
     expect(projectPaths).toEqual(
-      state === "draft"
+      state === "draft" || state === "demo"
         ? []
         : [
             {
@@ -425,7 +424,7 @@ it.each([
       },
     ]);
     const expectedPaths = [];
-    if (state !== "draft") {
+    if (state !== "draft" && state !== "demo") {
       const document = await renderDocument(ProjectDetail, {
         props: projectPaths[0].props,
         url: "https://request.test/projects/81/?tracking=1",

@@ -7,9 +7,11 @@ import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import Section from "@/components/ui/Section.astro";
 import { projectSection } from "@/content/sections/projects";
 import { projects } from "@/content/features/catalog/projects";
+import { siteMode } from "@/content/settings/siteMode";
 
-// Keep the homepage concise while the catalogue remains the complete source.
-const featuredProjects = projects.slice(0, 3);
+// Development previews include drafts so editors can reach them from home.
+const featuredProjects =
+  siteMode === "development" ? projects : projects.slice(0, 3);
 ---
 
 <Section

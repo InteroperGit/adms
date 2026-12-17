@@ -11,6 +11,7 @@ const env = {
   SITE_MODE:
     process.env.E2E_DEVELOPMENT_MODE === "1" ? "development" : "production",
   E2E_CONTENT_ROOT: "./output/playwright/content",
+  PUBLIC_SITE_URL: "https://agency.example",
   PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY: "e2e-public-key",
 };
 const astro = resolve("node_modules/astro/bin/astro.mjs");

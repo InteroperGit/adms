@@ -125,7 +125,7 @@ function catalogProjects(count = 3): Project[] {
     buildProject({
       id: index + 1,
       title: `Route project ${index + 1}`,
-      status: index === 1 ? "demo" : "published",
+      status: index === 1 ? "draft" : "published",
       content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     }),
   );
@@ -284,7 +284,7 @@ it("aligns public project routes, cards, count and categories", async () => {
       category: "sample",
       content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
     }),
-    buildProject({ id: 11, status: "demo", category: "other", content: [] }),
+    buildProject({ id: 11, status: "draft", category: "other", content: [] }),
     buildProject({
       id: 12,
       status: "published",
@@ -302,7 +302,6 @@ it("aligns public project routes, cards, count and categories", async () => {
   );
   expect(projectPaths.map(({ props }) => props.project.status)).toEqual([
     "published",
-    "demo",
     "published",
   ]);
 
@@ -334,7 +333,7 @@ it("aligns public project routes, cards, count and categories", async () => {
     [...document.querySelectorAll("#project-catalog-category option")].map(
       (option) => option.getAttribute("value"),
     ),
-  ).toEqual(["", "sample", "other"]);
+  ).toEqual(["", "sample"]);
 });
 
 it.each([

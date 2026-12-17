@@ -1,4 +1,4 @@
-/** Shared metadata recorded for authored content blocks. */
+﻿/** Shared metadata recorded for authored content blocks. */
 export interface ContentBlockProvenance {
   source: string;
   rights?: string | null;
@@ -6,7 +6,9 @@ export interface ContentBlockProvenance {
   approvedAt?: string | null;
 }
 
-export type ContentBlockStatus = "draft" | "demo" | "published";
+import type { PublicationStatus } from "@/types/common/publicationStatus";
+
+export type ContentBlockStatus = PublicationStatus | "demo";
 
 export interface ContentBlockMeta {
   id?: string;

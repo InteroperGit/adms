@@ -1,8 +1,9 @@
-import { z } from "astro/zod";
+﻿import { z } from "astro/zod";
 import { text, uniqueValues } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import type { ServicesPageContent } from "@/types/site/services";
 import { serviceCardConfigSchema } from "@/validation/features/services/serviceCard";
+import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 
 export const servicesPageSchema = z
   .object({
@@ -10,7 +11,7 @@ export const servicesPageSchema = z
     subtitle: text,
     introduction: text,
     empty: text,
-    status: z.enum(["draft", "published"]),
+    status: publicationStatusSchema,
     cards: z
       .array(
         serviceCardConfigSchema.extend({

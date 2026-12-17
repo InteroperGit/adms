@@ -86,6 +86,28 @@ it("assigns distinct anchors and field IDs to multiple article forms", async () 
   expect(body.querySelector("#led-letters")).toBeNull();
 });
 
+it("does not render a project form on an unpublished page", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      {
+        type: "order-form",
+        formId: "general-inquiry",
+        context: "project",
+        category: "sample",
+        status: "published",
+      },
+    ],
+    context: {
+      kind: "project",
+      projectId: 4,
+      category: "sample",
+      published: false,
+    },
+  });
+
+  expect(body.querySelector("form")).toBeNull();
+});
+
 it("renders every block with semantic output and safe links", async () => {
   const body = await render(ContentBlocks, { blocks });
 

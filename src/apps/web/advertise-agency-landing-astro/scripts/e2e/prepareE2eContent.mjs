@@ -61,11 +61,46 @@ for (const entry of validateContentManifest(templates)) {
     };
   }
   if (path === "site/data/projects.json") {
-    const project = value.find((item) => item.id === 1);
-    if (!project) {
-      throw new Error("E2E project not found: 1");
+    const publishedIds = new Set(overrides.projects.publishedIds);
+    for (const id of publishedIds) {
+      const project = value.find((item) => item.id === id);
+      if (!project) {
+        throw new Error(`E2E project not found: ${id}`);
+      }
+      project.status = "published";
+      for (const block of project.article.content) {
+        block.status = "published";
+        block.provenance = {
+          ...overrides.projects.approval,
+          ...block.provenance,
+        };
+        if (block.type !== "image-gallery") {
+          continue;
+        }
+        for (const image of block.images) {
+          image.status = "published";
+          image.provenance = {
+            ...overrides.projects.approval,
+            ...image.provenance,
+          };
+        }
+        if (id === overrides.projects.nestedDemoId && block.images.length > 0) {
+          block.images[0].status = "demo";
+          block.images[0].kind = "demo";
+        }
+      }
     }
-    project.article.content.push(...overrides.projectBlocks);
+    const project = value.find((item) => item.id === 1);
+    project.article.content.push(
+      ...overrides.projectBlocks.map((block) => ({
+        ...block,
+        status: "published",
+        provenance: {
+          ...overrides.projects.approval,
+          ...block.provenance,
+        },
+      })),
+    );
   }
   if (path === "site/data/productionAndGuarantees.json") {
     // Publish just two synthetic panels for browser interaction checks.

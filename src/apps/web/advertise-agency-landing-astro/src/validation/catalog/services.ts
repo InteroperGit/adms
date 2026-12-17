@@ -1,4 +1,4 @@
-import type { SiteMode } from "@/types/site/site";
+﻿import type { SiteMode } from "@/types/site/site";
 import { z } from "astro/zod";
 import type { Service, ServicesContent } from "@/types/catalog/services";
 import { text, uniqueValues } from "@/validation/core/shared";
@@ -10,13 +10,14 @@ import type { AssertContract, SameContract } from "@/validation/core/shared";
 import { getPublicationIssues } from "@/validation/policies/blockPublication";
 import { isServicePublished } from "@/validation/policies/servicePublication";
 import { serviceCardConfigSchema } from "@/validation/features/services/serviceCard";
+import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 
 const service = z
   .object({
     id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a stable slug"),
     name: text,
     description: text,
-    status: z.enum(["draft", "published"]),
+    status: publicationStatusSchema,
     href: text
       .regex(
         /^\/services\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/,

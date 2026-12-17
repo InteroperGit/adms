@@ -1,4 +1,4 @@
-// Visible demos have public destinations but cannot enter the indexable map.
+﻿// Drafts are editorial previews and never enter production route maps.
 import { expect, it } from "vitest";
 import { buildProject } from "@tests/helpers/fixtures";
 import { projectCategories } from "@/content/features/catalog/projectCategories";
@@ -9,21 +9,59 @@ import {
   isProjectPublished,
 } from "@/validation/policies/projectPublication";
 
-it("separates draft, demo, published and nested demo projects", () => {
+it("limits drafts to development and excludes nested demos from indexing", () => {
   const published = buildProject({ id: 1, status: "published", content: [] });
   const draft = buildProject({ id: 2, status: "draft" });
-  const demo = buildProject({ id: 3, status: "demo" });
   const nestedDemo = buildProject({
-    id: 4,
+    id: 3,
     status: "published",
     content: [{ type: "paragraph", paragraphs: ["Demo"], status: "demo" }],
   });
-  const records = [draft, demo, published, nestedDemo];
-  expect(records.map(isProjectPublished)).toEqual([false, false, true, false]);
-  expect(getVisibleProjects(records)).toEqual([demo, published, nestedDemo]);
+  const records = [draft, published, nestedDemo];
+  expect(getVisibleProjects(records, "development")).toEqual(records);
+  expect(getVisibleProjects(records, "production")).toEqual([
+    published,
+    nestedDemo,
+  ]);
+  expect(records.map(isProjectPublished)).toEqual([false, true, false]);
   expect(getPublishedProjectPaths(records)).toEqual(["/projects/1/"]);
-  expect(getVisibleProjects([])).toEqual([]);
+  expect(getVisibleProjects([], "development")).toEqual([]);
   expect(getPublishedProjectPaths([])).toEqual([]);
+});
+
+it("keeps published owners with nested demo media out of indexable routes", () => {
+  const approval = {
+    source: "Synthetic fixture",
+    rights: "Local test asset",
+    approvedBy: "Fixture reviewer",
+    approvedAt: "2026-10-19",
+  };
+  const nestedDemo = buildProject({
+    id: 4,
+    status: "published",
+    content: [
+      {
+        type: "image-gallery",
+        status: "published",
+        provenance: approval,
+        images: [
+          {
+            src: "/favicon.svg",
+            alt: "Synthetic demo media",
+            width: 512,
+            height: 512,
+            status: "demo",
+            kind: "demo",
+            provenance: approval,
+          },
+        ],
+      },
+    ],
+  });
+  expect(getVisibleProjects([nestedDemo], "development")).toEqual([nestedDemo]);
+  expect(getVisibleProjects([nestedDemo], "production")).toEqual([nestedDemo]);
+  expect(isProjectPublished(nestedDemo)).toBe(false);
+  expect(getPublishedProjectPaths([nestedDemo])).toEqual([]);
 });
 
 it("returns represented categories without assigning a fallback", () => {

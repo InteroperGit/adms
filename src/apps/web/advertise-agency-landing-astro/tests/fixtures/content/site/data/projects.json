@@ -2,7 +2,7 @@
   {
     "id": 1,
     "category": "sample",
-    "status": "demo",
+    "status": "draft",
     "title": "Synthetic project 1",
     "client": "Sample",
     "attribution": "generic",
@@ -48,7 +48,7 @@
   {
     "id": 2,
     "category": "sample",
-    "status": "demo",
+    "status": "draft",
     "title": "Synthetic project 2",
     "client": "Sample",
     "attribution": "generic",
@@ -144,7 +144,7 @@
   {
     "id": 3,
     "category": "other",
-    "status": "demo",
+    "status": "draft",
     "title": "Synthetic project 3",
     "client": "Sample",
     "attribution": "generic",
@@ -175,6 +175,25 @@
               "height": 300
             }
           ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "category": "sample",
+    "status": "draft",
+    "title": "Synthetic draft project",
+    "client": "Sample",
+    "attribution": "generic",
+    "description": "Synthetic draft project",
+    "article": {
+      "format": "json",
+      "reason": "Synthetic browser fixture",
+      "content": [
+        {
+          "type": "paragraph",
+          "paragraphs": ["Development-only synthetic draft"]
         }
       ]
     }

@@ -170,7 +170,7 @@ await check([paragraph], true, "draft");
 await check(
   [{ ...paragraph, status: "demo", provenance: undefined }],
   true,
-  "demo",
+  "draft",
 );
 assert.equal(
   contentBlocksSchema.safeParse([

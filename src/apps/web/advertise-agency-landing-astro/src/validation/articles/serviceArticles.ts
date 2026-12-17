@@ -1,13 +1,14 @@
-// MDX frontmatter and JSON fallback share metadata and block validation.
+﻿// MDX frontmatter and JSON fallback share metadata and block validation.
 import { z } from "astro/zod";
 import { contentBlocksSchema } from "@/validation/articles/contentBlocks";
 import { text } from "@/validation/core/shared";
+import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 
 export const serviceArticleMetadataSchema = z
   .object({
     title: text,
     description: text,
-    status: z.enum(["draft", "published"]),
+    status: publicationStatusSchema,
   })
   .strict();
 

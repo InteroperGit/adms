@@ -2,7 +2,7 @@
   {
     "id": 1,
     "category": "TEST_CATEGORY",
-    "status": "demo",
+    "status": "draft",
     "title": "TEST_TITLE",
     "client": "TEST_CLIENT",
     "attribution": "TEST_ATTRIBUTION",

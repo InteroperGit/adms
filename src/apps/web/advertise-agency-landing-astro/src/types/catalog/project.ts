@@ -1,4 +1,5 @@
-import type { ContentBlock } from "@/types/features/articles/contentBlocks";
+﻿import type { ContentBlock } from "@/types/features/articles/contentBlocks";
+import type { PublicationStatus } from "@/types/common/publicationStatus";
 
 export interface ProjectApproval {
   source: string;
@@ -30,7 +31,7 @@ export interface ProjectCategoryConfig {
 export interface Project {
   id: number;
   category?: ProjectCategory | null;
-  status: "draft" | "demo" | "published";
+  status: PublicationStatus;
   title: string;
   client: string;
   /** ISO calendar date for the project milestone, when known. */

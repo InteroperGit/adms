@@ -1,4 +1,14 @@
 {
+  "projects": {
+    "publishedIds": [1, 2, 3],
+    "nestedDemoId": 3,
+    "approval": {
+      "source": "Synthetic E2E fixture",
+      "rights": "Local test asset; synthetic fixture only",
+      "approvedBy": "Synthetic E2E reviewer",
+      "approvedAt": "2026-10-19"
+    }
+  },
   "services": {
     "item": {
       "id": "svetovye-bukvy",
@@ -210,7 +220,7 @@
       "type": "catalog-cards",
       "id": "e2e-catalog-cards",
       "catalog": "project",
-      "recordIds": ["2", "3"]
+      "recordIds": ["1", "2"]
     }
   ]
 }

@@ -1,7 +1,8 @@
-import { z } from "astro/zod";
+﻿import { z } from "astro/zod";
 import type { ProjectCategory } from "@/types/catalog/project";
 import type { Project } from "@/types/catalog/project";
 import { contentBlocksSchema } from "@/validation/articles/contentBlocks";
+import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 import { date, text, id, uniqueIds } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import {
@@ -26,7 +27,7 @@ const projectMetadataBaseSchema = z
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
       .nullable()
       .optional(),
-    status: z.enum(["draft", "demo", "published"]),
+    status: publicationStatusSchema,
     title: text,
     client: text,
     date: date.optional(),

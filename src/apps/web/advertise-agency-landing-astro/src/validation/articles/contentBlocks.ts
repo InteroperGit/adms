@@ -1,4 +1,5 @@
-import { z } from "astro/zod";
+﻿import { z } from "astro/zod";
+import { contentBlockStatusSchema } from "@/validation/core/publicationStatus";
 import type {
   CalloutBlock,
   CatalogCardsBlock,
@@ -39,7 +40,7 @@ export { provenance };
 const meta = {
   id: blockId,
   provenance: provenance.optional(),
-  status: z.enum(["draft", "demo", "published"]).optional(),
+  status: contentBlockStatusSchema.optional(),
 };
 
 const FIRST_PRINTABLE_ASCII = 32;

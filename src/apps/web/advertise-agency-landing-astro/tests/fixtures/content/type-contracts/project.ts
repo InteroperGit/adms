@@ -4,7 +4,7 @@ import type * as Domain from "@/types/catalog/project";
 export const value = {
   id: 1,
   category: "sample",
-  status: "demo",
+  status: "published",
   title: "Sample",
   client: "Sample",
   attribution: "generic",

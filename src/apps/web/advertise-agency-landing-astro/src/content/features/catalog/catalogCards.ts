@@ -1,4 +1,4 @@
-// Resolve article references after all catalog loaders have completed.
+﻿// Resolve article references after all catalog loaders have completed.
 import { projectRecords, projects } from "./projects";
 import { services, visibleServices, publishedServices } from "./services";
 import {
@@ -49,16 +49,27 @@ export function assertCatalogReferences(
   blocks.forEach((block) => {
     if (block.type === "catalog-cards") {
       const approved = {
-        project: projects.filter(isProjectPublished),
+        project: projectRecords.filter(isProjectPublished),
         service: publishedServices,
         pricing: publishedPricingExamples,
         businessSolution: businessSolutions,
       }[block.catalog];
+      const productionVisible = {
+        project: projectRecords.filter(
+          (project) => project.status === "published",
+        ),
+        service: visibleServices,
+        pricing: visiblePricingExamples,
+        businessSolution: businessSolutions,
+      }[block.catalog];
       block.recordIds.forEach((recordId) => {
-        const visible = resolveCatalogCard(block, recordId, source);
+        resolveCatalogCard(block, recordId, source);
+        const availableInProduction = productionVisible.some(
+          (item) => String(item.id) === recordId,
+        );
         if (
           published &&
-          visible &&
+          availableInProduction &&
           !approved.some((item) => String(item.id) === recordId)
         ) {
           throw new Error(

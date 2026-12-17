@@ -1,4 +1,4 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 // Project source records and resolved articles share metadata constraints.
 import { expect, it } from "vitest";
 import projectFixture from "@site-data/contracts/project.json";
@@ -102,6 +102,9 @@ it("rejects unknown categories, dates, metadata and malformed sources", () => {
   expect(
     projectArticleMetadataSchema.safeParse({ projectId: -1 }).success,
   ).toBe(false);
+  expect(
+    projectMetadataSchema.safeParse({ ...metadata, status: "demo" }).success,
+  ).toBe(false);
 });
 
 it("rejects legacy fields on authored project records", () => {
@@ -127,9 +130,10 @@ it("requires visible content and publication evidence outside drafts", () => {
     projectSchema.safeParse({ ...metadata, status: "draft", content: [] })
       .success,
   ).toBe(true);
-  expect(projectSchema.safeParse({ ...metadata, content: [] }).success).toBe(
-    false,
-  );
+  expect(
+    projectSchema.safeParse({ ...metadata, status: "published", content: [] })
+      .success,
+  ).toBe(false);
   expect(
     projectSchema.safeParse({ ...projectFixture, status: "published" }).success,
   ).toBe(false);

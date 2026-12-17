@@ -1,16 +1,17 @@
-import { z } from "astro/zod";
+﻿import { z } from "astro/zod";
 import {
   carouselItemSchema,
   carouselOptionsSchema,
 } from "@/validation/media/imageCarousel";
 import { provenance } from "@/validation/core/provenance";
 import { text, uniqueValues } from "@/validation/core/shared";
+import { contentBlockStatusSchema } from "@/validation/core/publicationStatus";
 
 export const mediaItemSchema = z
   .object({
     ...carouselItemSchema.shape,
     id: text,
-    status: z.enum(["draft", "demo", "published"]),
+    status: contentBlockStatusSchema,
     provenance: provenance.optional(),
   })
   .strict()

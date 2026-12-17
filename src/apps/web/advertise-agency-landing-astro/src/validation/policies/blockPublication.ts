@@ -1,11 +1,13 @@
-// Share editorial gates between validators, renderers and indexable routes.
+﻿// Share editorial gates between validators, renderers and indexable routes.
 import type {
   ContentBlock,
   ContentBlockMeta,
   ContentImage,
 } from "@/types/features/articles/contentBlocks";
 
-export type ArticlePublication = "draft" | "demo" | "published";
+import type { PublicationStatus } from "@/types/common/publicationStatus";
+
+export type ArticlePublication = PublicationStatus | "demo";
 
 export interface PublicationIssue {
   block: number;

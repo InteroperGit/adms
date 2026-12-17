@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -11,6 +11,9 @@ verification.
   Todo. Осталось разрешить сохранение query/hash без JS для статических ссылок.
 
 ## Deferred tasks
+
+- [425. Унифицировать статус публикации проектов и услуг](../docs/codex/tasks/backlog/425-project-publication-status.md).
+  Backlog. Общий статус и показ черновиков проектов только в development.
 
 ## Recent completed work
 

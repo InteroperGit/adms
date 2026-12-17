@@ -159,7 +159,7 @@ const wrapperId = (block: ContentBlock) =>
         />
       )}
       {block.type === "video" && <VideoBlock block={block} />}
-      {block.type === "order-form" && (
+      {block.type === "order-form" && (!context || context.published) && (
         <OrderFormBlock
           block={block}
           index={index}

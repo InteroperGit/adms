@@ -1,4 +1,4 @@
-// Resolve articles before applying public project and category views.
+﻿// Resolve articles before applying public project and category views.
 import { afterEach, expect, it, vi } from "vitest";
 import { buildProject } from "@tests/helpers/fixtures";
 import { projectCategories } from "@/content/features/catalog/projectCategories";
@@ -6,14 +6,26 @@ import { projectCategories } from "@/content/features/catalog/projectCategories"
 afterEach(() => {
   vi.doUnmock("astro:content");
   vi.doUnmock("@site-data/site/data/projects.json");
+  vi.unstubAllEnvs();
   vi.resetModules();
 });
 
 function record(id: number, format: "json" | "mdx" = "json") {
   const { content, ...metadata } = buildProject({
     id,
-    status: "demo",
-    content: [{ type: "paragraph", paragraphs: ["Article"] }],
+    status: "published",
+    content: [
+      {
+        type: "paragraph",
+        paragraphs: ["Article"],
+        status: "published",
+        provenance: {
+          source: "Synthetic test fixture",
+          approvedBy: "Fixture reviewer",
+          approvedAt: "2026-10-19",
+        },
+      },
+    ],
   });
   return {
     ...metadata,
@@ -24,11 +36,22 @@ function record(id: number, format: "json" | "mdx" = "json") {
   };
 }
 
-function load(records: unknown[], entries: unknown[] = []) {
+function load(
+  records: unknown[],
+  entries: unknown[] = [],
+  mode: "development" | "production" = "production",
+) {
   vi.resetModules();
+  vi.stubEnv("SITE_MODE", mode);
   const render = vi.fn(async () => ({
     remarkPluginFrontmatter: {
-      content: [{ type: "paragraph", paragraphs: ["Rendered MDX"] }],
+      content: [
+        {
+          type: "paragraph",
+          paragraphs: ["Rendered MDX"],
+          status: "demo",
+        },
+      ],
     },
   }));
   vi.doMock("@site-data/site/data/projects.json", () => ({
@@ -62,10 +85,28 @@ it("resolves article formats and hides draft categories", async () => {
   expect(parsed.projects[1].content[0]).toEqual({
     type: "paragraph",
     paragraphs: ["Rendered MDX"],
+    status: "demo",
   });
   expect(parsed.availableProjectCategories).toEqual([visibleCategory]);
   expect(render).toHaveBeenCalledOnce();
 });
+
+it.each([
+  { mode: "development" as const, visible: [1, 2] },
+  { mode: "production" as const, visible: [1] },
+])(
+  "applies $mode visibility to published and draft projects",
+  async ({ mode, visible }) => {
+    const published = record(1);
+    published.status = "published";
+    const draft = record(2);
+    draft.status = "draft";
+    const { result } = load([published, draft], [], mode);
+    const parsed = await result;
+    expect(parsed.projectRecords.map(({ id }) => id)).toEqual([1, 2]);
+    expect(parsed.projects.map(({ id }) => id)).toEqual(visible);
+  },
+);
 
 it.each([{ entries: [] }, { entries: [{ id: "1", data: { projectId: 2 } }] }])(
   "rejects absent or mismatched MDX without fallback %#",

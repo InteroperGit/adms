@@ -1,10 +1,10 @@
-// @vitest-environment node
+﻿// @vitest-environment node
 import { expect, it, vi } from "vitest";
 
 vi.mock("@/content/features/catalog/projects", () => ({
   projectRecords: [
     { id: 1, content: [] },
-    { id: 2, content: [] },
+    { id: 2, status: "draft", content: [] },
   ],
   projects: [{ id: 1 }],
 }));
@@ -66,4 +66,14 @@ it("rejects demo cards in published articles", () => {
       true,
     ),
   ).toThrow("Demo catalog reference in published project 1: pricing price");
+});
+
+it("does not reject development-only draft previews in published articles", () => {
+  expect(() =>
+    assertCatalogReferences(
+      [{ type: "catalog-cards", catalog: "project", recordIds: ["2"] }],
+      "service service",
+      true,
+    ),
+  ).not.toThrow();
 });

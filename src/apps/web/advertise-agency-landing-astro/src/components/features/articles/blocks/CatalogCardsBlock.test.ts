@@ -1,6 +1,19 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
+vi.mock("@/content/features/catalog/projects", () => {
+  const projects = [1, 2].map((id) => ({
+    id,
+    status: "published",
+    title: `Synthetic project ${id}`,
+    client: "Synthetic client",
+    attribution: "generic",
+    description: "Synthetic project description",
+    category: "sample",
+    content: [],
+  }));
+  return { projectRecords: projects, projects };
+});
 vi.mock("@/content/features/catalog/services", async (importOriginal) => {
   const original =
     await importOriginal<

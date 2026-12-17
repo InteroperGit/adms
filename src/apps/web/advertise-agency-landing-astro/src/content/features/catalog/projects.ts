@@ -1,7 +1,8 @@
-import data from "@site-data/site/data/projects.json";
+﻿import data from "@site-data/site/data/projects.json";
 import { getCollection, render } from "astro:content";
 import { createProjectSchemas } from "@/validation/catalog/projects";
 import { projectCategories } from "./projectCategories";
+import { siteMode } from "@/content/settings/siteMode";
 import { parseContent } from "@/validation/core/parseContent";
 import {
   getAvailableProjectCategories,
@@ -54,7 +55,7 @@ projectRecords.forEach((project) =>
     `project ${project.id}`,
   ),
 );
-export const projects = getVisibleProjects(projectRecords);
+export const projects = getVisibleProjects(projectRecords, siteMode);
 export const availableProjectCategories = getAvailableProjectCategories(
   projects,
   projectCategories,

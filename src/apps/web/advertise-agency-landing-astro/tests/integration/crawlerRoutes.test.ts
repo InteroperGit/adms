@@ -1,4 +1,4 @@
-// Exercise endpoint responses with real publication decisions at the boundary.
+﻿// Exercise endpoint responses with real publication decisions at the boundary.
 // @vitest-environment node
 import type { APIContext, APIRoute } from "astro";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -117,7 +117,7 @@ describe("sitemap.xml", () => {
     content.projects = [
       buildProject({ id: 10, status: "published", content: blocks }),
       buildProject({ id: 11, status: "draft", content: blocks }),
-      buildProject({ id: 12, status: "demo", content: blocks }),
+      buildProject({ id: 12, status: "draft", content: blocks }),
       buildProject({
         id: 13,
         status: "published",

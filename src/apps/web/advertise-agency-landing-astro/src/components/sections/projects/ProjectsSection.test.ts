@@ -6,25 +6,40 @@ import { render } from "@tests/helpers/render";
 import { projectSection } from "@/content/sections/projects";
 
 const collection = vi.hoisted(() => ({ empty: false }));
+const mode = vi.hoisted(() => ({ value: "development" }));
 
-vi.mock("@/content/features/catalog/projects", async (importOriginal) => {
-  const actual =
-    await importOriginal<
-      typeof import("@/content/features/catalog/projects")
-    >();
+vi.mock("@/content/features/catalog/projects", () => {
+  const projects = Array.from({ length: 4 }, (_, index) => ({
+    id: index + 1,
+    status: "published" as const,
+    title: `Synthetic project ${index + 1}`,
+    client: "Synthetic client",
+    attribution: "generic" as const,
+    description: "Synthetic project description",
+    category: "sample",
+    content: [],
+  }));
 
   return {
     get projects() {
-      return collection.empty ? [] : actual.projects;
+      return collection.empty ? [] : projects;
     },
   };
 });
 
+vi.mock("@/content/settings/siteMode", () => ({
+  get siteMode() {
+    return mode.value;
+  },
+}));
+
 afterEach(() => {
   collection.empty = false;
+  mode.value = "development";
 });
 
 it("shows the first three projects with their named detail links", async () => {
+  mode.value = "production";
   const body = await render(Component, {});
   const cards = body.querySelectorAll(".catalog-card");
 
@@ -39,6 +54,19 @@ it("shows the first three projects with their named detail links", async () => {
   expect(
     getByRole(body, "link", { name: projectSection.action.label }),
   ).toHaveAttribute("href", "/projects/");
+});
+
+it("shows the complete project collection in development", async () => {
+  const body = await render(Component, {});
+
+  expect(body.querySelectorAll(".catalog-card")).toHaveLength(4);
+});
+
+it("keeps the homepage catalogue concise in production", async () => {
+  mode.value = "production";
+  const body = await render(Component, {});
+
+  expect(body.querySelectorAll(".catalog-card")).toHaveLength(3);
 });
 
 it("handles an empty project collection", async () => {

@@ -15,7 +15,7 @@ const image: ImageBlock = {
 };
 const project = (): Project => ({
   id: 42,
-  status: "demo",
+  status: "draft",
   title: "Sample project",
   client: "Sample client",
   attribution: "generic",

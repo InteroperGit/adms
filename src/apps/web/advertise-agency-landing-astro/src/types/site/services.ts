@@ -1,3 +1,4 @@
+﻿import type { PublicationStatus } from "@/types/common/publicationStatus";
 import type { ServiceCardConfig } from "@/types/features/services/serviceCard";
 
 export interface ServicesPageContent {
@@ -5,6 +6,6 @@ export interface ServicesPageContent {
   subtitle: string;
   introduction: string;
   empty: string;
-  status: "draft" | "published";
+  status: PublicationStatus;
   cards: ServiceCardConfig[];
 }
