@@ -2,7 +2,6 @@
 import type * as Domain from "@/types/sections/faq";
 
 export const value = {
-  demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
   subtitle: "TEST_SUBTITLE",
   inquiry: { label: "TEST_INQUIRYLABEL", href: "/#order-inquiry" },

@@ -56,7 +56,6 @@ export interface MaintenanceContent {
 }
 
 export interface ProductionAndGuaranteesContent {
-  demoNotice: string;
   heading: string;
   introduction: string;
   ariaLabel: string;

@@ -33,9 +33,10 @@ it("renders selected visible services in card order", async () => {
   });
 });
 
-it("omits the section when the selected collection is empty", async () => {
+it("keeps the section anchor when the selected collection is empty", async () => {
   const body = await render(Component, { items: [] });
-  expect(body.querySelector("section#services")).toBeNull();
+  expect(body.querySelector("section#services")).toBeInTheDocument();
+  expect(body.querySelectorAll(".card")).toHaveLength(0);
 });
 
 it("renders visible default services", async () => {

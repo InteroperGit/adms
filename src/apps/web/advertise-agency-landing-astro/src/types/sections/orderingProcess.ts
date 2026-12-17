@@ -11,7 +11,6 @@ export interface OrderingProcessStep {
 }
 
 export interface OrderingProcessContent {
-  demoNotice: string;
   heading: string;
   introduction: string;
   action: Action;

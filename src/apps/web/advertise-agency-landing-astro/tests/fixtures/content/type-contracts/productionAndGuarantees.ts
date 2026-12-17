@@ -79,7 +79,6 @@ export const MaintenanceContent =
   value.maintenance satisfies Domain.MaintenanceContent;
 
 export const content = {
-  demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
   ariaLabel: "TEST_ARIALABEL",

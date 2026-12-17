@@ -21,7 +21,6 @@
       "status": "draft"
     }
   ],
-  "demoNotice": "TEST_DEMONOTICE",
   "action": {
     "href": "/services",
     "label": "TEST_ACTIONLABEL"

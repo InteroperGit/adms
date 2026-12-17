@@ -118,7 +118,6 @@ function createCatalogSchema<
 >(publishedPaths: readonly string[], itemSchema: Shape, mode: SiteMode) {
   return z
     .object({
-      demoNotice: text,
       heading: text,
       introduction: text,
       action: z.object({ href: text, label: text }).strict(),

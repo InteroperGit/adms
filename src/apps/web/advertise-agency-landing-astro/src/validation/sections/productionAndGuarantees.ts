@@ -85,7 +85,6 @@ const maintenance = z
 
 export const productionAndGuaranteesContentSchema = z
   .object({
-    demoNotice: text,
     heading: text,
     introduction: text,
     ariaLabel: text,

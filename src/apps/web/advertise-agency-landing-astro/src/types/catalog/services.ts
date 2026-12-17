@@ -12,7 +12,6 @@ export interface Service {
 }
 
 export interface ServicesContent {
-  demoNotice: string;
   heading: string;
   introduction: string;
   action: Action;

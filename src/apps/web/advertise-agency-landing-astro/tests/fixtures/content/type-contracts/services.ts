@@ -58,7 +58,6 @@ export const value = {
       },
     },
   ],
-  demoNotice: "TEST_DEMONOTICE",
 } satisfies Domain.ServicesContent;
 
 export const Service = value.items[0] satisfies Domain.Service;

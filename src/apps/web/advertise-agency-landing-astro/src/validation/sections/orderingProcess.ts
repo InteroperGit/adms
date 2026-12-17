@@ -17,7 +17,6 @@ const step = z
 
 export const orderingProcessSchema = z
   .object({
-    demoNotice: text,
     heading: text,
     introduction: text,
     action: z.object({ href: text, label: text }).strict(),

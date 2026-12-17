@@ -61,7 +61,6 @@ export const faqSchema = z
 
 export const faqContentSchema = z
   .object({
-    demoNotice: text,
     heading: text,
     subtitle: text,
     inquiry: z.object({ label: text, href: safeLink }).strict(),

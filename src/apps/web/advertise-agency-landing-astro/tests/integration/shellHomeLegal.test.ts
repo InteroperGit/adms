@@ -221,7 +221,7 @@ it("composes homepage sections in editorial order", async () => {
   );
 });
 
-it("omits optional homepage sections when their content is empty", async () => {
+it("keeps the services anchor when optional homepage content is empty", async () => {
   overrides.hideOffers = true;
   overrides.services = { ...services, items: [] };
   const document = await renderDocument(Homepage, {
@@ -231,7 +231,7 @@ it("omits optional homepage sections when their content is empty", async () => {
   expectPage(document);
   expectHomeFragmentsResolve(document);
   expect(
-    document.querySelector('.mobile-bottom-nav a[href="/services/"]'),
+    document.querySelector('.mobile-bottom-nav a[href="/#services"]'),
   ).toBeInTheDocument();
   const sections = [...document.querySelectorAll("main section[id]")].map(
     (section) => section.id,
@@ -240,6 +240,7 @@ it("omits optional homepage sections when their content is empty", async () => {
   expect(sections).toEqual([
     "introduction",
     "about",
+    "services",
     "projects",
     "pricing",
     "ordering-process",

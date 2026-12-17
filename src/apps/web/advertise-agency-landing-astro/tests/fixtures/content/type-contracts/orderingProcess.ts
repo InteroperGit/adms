@@ -2,7 +2,6 @@
 import type * as Domain from "@/types/sections/orderingProcess";
 
 export const value = {
-  demoNotice: "TEST_DEMONOTICE",
   heading: "TEST_HEADING",
   introduction: "TEST_INTRODUCTION",
   action: { href: "/test", label: "TEST_ACTION_LABEL" },

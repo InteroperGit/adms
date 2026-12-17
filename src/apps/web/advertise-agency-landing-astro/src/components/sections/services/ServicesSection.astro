@@ -18,24 +18,22 @@ const CATALOG_COLUMNS = 4;
 const CATALOG_ROW_HEIGHT_REM = 9;
 ---
 
-{catalogItems.length > 0 && (
-  <Section
-    id="services"
-    title={services.heading}
-    subtitle={services.introduction}
-    headingClass="services-introduction"
-    background="none"
-    class="services"
-    action={services.action}
-  >
-    <ServicesCatalog
-      items={catalogItems}
-      columns={CATALOG_COLUMNS}
-      rowHeight={CATALOG_ROW_HEIGHT_REM}
-      empty=""
-    />
-  </Section>
-)}
+<Section
+  id="services"
+  title={services.heading}
+  subtitle={services.introduction}
+  headingClass="services-introduction"
+  background="none"
+  class="services"
+  action={services.action}
+>
+  <ServicesCatalog
+    items={catalogItems}
+    columns={CATALOG_COLUMNS}
+    rowHeight={CATALOG_ROW_HEIGHT_REM}
+    empty=""
+  />
+</Section>
 <style>
   /* Keep the introduction readable above the card matrix. */
   .services :global(.services-introduction) {

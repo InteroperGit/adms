@@ -12,7 +12,6 @@ export interface FaqItem {
 }
 
 export interface FaqContent {
-  demoNotice: string;
   heading: string;
   subtitle: string;
   inquiry: Action;
