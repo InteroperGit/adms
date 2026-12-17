@@ -1,5 +1,5 @@
 ---
-// Present the project title and the small set of verified attribution fields.
+// Present the project title and the small set of verified client fields.
 import type { Project } from "@/types/catalog/projects";
 import { siteSettings } from "@/content/settings/site";
 
@@ -33,7 +33,7 @@ const { project, draft = false } = Astro.props;
 </header>
 
 <style>
-  /* Keep the title and attribution together above the lead image. */
+  /* Keep the title and client metadata above the lead image. */
   .project-heading {
     max-width: 50rem;
     margin-bottom: clamp(1.5rem, 3vw, 2.5rem);

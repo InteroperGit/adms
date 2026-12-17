@@ -69,7 +69,6 @@ it("composes a caller card with controls, results and pagination", async () => {
     status: "published",
     title: "Fixture project",
     client: "Fixture client",
-    attribution: "generic",
     description: "Fixture description",
     content: [],
   };

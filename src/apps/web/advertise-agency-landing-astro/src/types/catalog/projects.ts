@@ -36,7 +36,6 @@ export interface Project {
   client: string;
   /** ISO calendar date for the project milestone, when known. */
   date?: string;
-  attribution: "named" | "generic";
   description: string;
   /** Keep editorial approval references separate from visitor-facing copy. */
   evidence?: ProjectEvidence;

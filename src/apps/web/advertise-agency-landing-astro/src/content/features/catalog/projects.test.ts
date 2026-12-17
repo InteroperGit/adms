@@ -108,6 +108,24 @@ it.each([
   },
 );
 
+it("loads named and anonymized client labels without attribution", async () => {
+  const named = record(1);
+  named.client = "North Market";
+  const anonymized = record(2);
+  anonymized.client = "Client 4";
+
+  const { result } = load([named, anonymized]);
+  const parsed = await result;
+
+  expect(parsed.projects.map(({ client }) => client)).toEqual([
+    "North Market",
+    "Client 4",
+  ]);
+  for (const project of parsed.projectRecords) {
+    expect(project).not.toHaveProperty("attribution");
+  }
+});
+
 it.each([{ entries: [] }, { entries: [{ id: "1", data: { projectId: 2 } }] }])(
   "rejects absent or mismatched MDX without fallback %#",
   async ({ entries }) => {

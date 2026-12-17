@@ -7,7 +7,6 @@ export const value = {
   status: "published",
   title: "Sample",
   client: "Sample",
-  attribution: "generic",
   description: "Synthetic project",
   content: [
     {
@@ -56,4 +55,10 @@ export const invalid = {
   ...value,
   // @ts-expect-error status must retain its domain type.
   status: "archived",
+} satisfies Domain.Project;
+
+export const invalidAttribution = {
+  ...value,
+  // @ts-expect-error Project no longer defines this classifier.
+  attribution: "generic",
 } satisfies Domain.Project;

@@ -5,7 +5,6 @@
     "status": "draft",
     "title": "Synthetic project 1",
     "client": "Sample",
-    "attribution": "generic",
     "description": "Synthetic project",
     "article": {
       "format": "json",
@@ -51,7 +50,6 @@
     "status": "draft",
     "title": "Synthetic project 2",
     "client": "Sample",
-    "attribution": "generic",
     "description": "Synthetic project",
     "article": {
       "format": "json",
@@ -147,7 +145,6 @@
     "status": "draft",
     "title": "Synthetic project 3",
     "client": "Sample",
-    "attribution": "generic",
     "description": "Synthetic project",
     "article": {
       "format": "json",
@@ -185,7 +182,6 @@
     "status": "draft",
     "title": "Synthetic draft project",
     "client": "Sample",
-    "attribution": "generic",
     "description": "Synthetic draft project",
     "article": {
       "format": "json",

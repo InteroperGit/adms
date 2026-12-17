@@ -18,7 +18,6 @@ const project = (): Project => ({
   status: "draft",
   title: "Sample project",
   client: "Sample client",
-  attribution: "generic",
   description: "Summary",
   category: "sample",
   content: [],

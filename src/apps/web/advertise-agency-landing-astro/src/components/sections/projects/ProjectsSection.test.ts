@@ -14,7 +14,6 @@ vi.mock("@/content/features/catalog/projects", () => {
     status: "published" as const,
     title: `Synthetic project ${index + 1}`,
     client: "Synthetic client",
-    attribution: "generic" as const,
     description: "Synthetic project description",
     category: "sample",
     content: [],

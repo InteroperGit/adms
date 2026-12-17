@@ -1,4 +1,4 @@
-// Verify project title, attribution fields, and optional milestone date.
+// Verify project title, client fields, and optional milestone date.
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { buildProject } from "@tests/helpers/fixtures";
@@ -22,6 +22,14 @@ it("renders the supplied title, client, and valid date metadata", async () => {
     "2025-04-18",
   );
   expect(body.querySelector("time")?.textContent).toBe("2025-04-18");
+});
+
+it("renders an anonymized client label", async () => {
+  const body = await render(Component, {
+    project: buildProject({ client: "Client 4" }),
+  });
+
+  expect(body.querySelector("dd")?.textContent).toBe("Client 4");
 });
 
 it("shows the fallback when a project date is not provided", async () => {

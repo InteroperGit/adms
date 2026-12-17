@@ -5,7 +5,6 @@
     "status": "draft",
     "title": "TEST_TITLE",
     "client": "TEST_CLIENT",
-    "attribution": "TEST_ATTRIBUTION",
     "description": "TEST_DESCRIPTION",
     "evidence": {
       "copy": null,

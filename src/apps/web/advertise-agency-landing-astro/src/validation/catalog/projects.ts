@@ -31,7 +31,6 @@ const projectMetadataBaseSchema = z
     title: text,
     client: text,
     date: date.optional(),
-    attribution: z.enum(["named", "generic"]),
     description: text,
     evidence: z
       .object({

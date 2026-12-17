@@ -83,6 +83,7 @@ it("rejects unknown categories, dates, metadata and malformed sources", () => {
     { category: "not-registered" },
     { date: "yesterday" },
     { id: 0 },
+    { attribution: "generic" },
     { extra: true },
     { title: undefined },
   ]) {

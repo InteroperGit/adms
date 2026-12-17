@@ -25,7 +25,7 @@ const category = getProjectCategory(project.category);
 const metadata = `${project.client}${project.date ? `, ${project.date}` : ""}`;
 ---
 
-{/* Keep project routing, attribution context and category metadata intact. */}
+{/* Keep project routing, client context and category metadata intact. */}
 <CatalogCard
   title={project.title}
   titleId={`project-${project.id}`}
