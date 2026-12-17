@@ -13,7 +13,7 @@ Status: backlog
 Вставка по ссылке на видео одной согласованной платформы с обложкой и ссылкой
 для открытия у провайдера. Опора — текущий `VideoBlock.astro`.
 
-Для изменения блока используйте `src/types/contentBlocks.ts`,
+Для изменения блока используйте `src/types/features/articles/contentBlocks.ts`,
 `src/validation/contentBlocks.ts`, `src/content/mdxBlocks.mjs`,
 `src/components/features/articles/ContentBlocks.astro` и
 `src/validation/policies/blockPublication.ts`. Примеры и тестовые данные храните

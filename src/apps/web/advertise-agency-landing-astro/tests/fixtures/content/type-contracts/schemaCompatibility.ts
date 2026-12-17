@@ -5,7 +5,10 @@ import type {
   BusinessSolutionItem,
   BusinessSolutionsContent,
 } from "@/types/catalog/businessSolutions";
-import type { ContentBlock, TableOfContentsBlock } from "@/types/contentBlocks";
+import type {
+  ContentBlock,
+  TableOfContentsBlock,
+} from "@/types/features/articles/contentBlocks";
 import type { FaqContent, FaqItem } from "@/types/sections/faq";
 import type { CarouselContent } from "@/types/media/imageCarousel";
 import type { IntroductionContent } from "@/types/sections/introduction";
@@ -17,7 +20,8 @@ import type { ProductionAndGuaranteesData } from "@/types/sections/productionAnd
 import type { Project as DomainProject } from "@/types/catalog/project";
 import type { Review as DomainReview } from "@/types/sections/review";
 import type { ServicesContent } from "@/types/catalog/services";
-import type { AboutMediaItem } from "@/types/sections/aboutMedia";
+import type { Article } from "@/types/features/articles/article";
+import type { AboutMediaItem } from "@/types/sections/about";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import type { businessSolutionsSchema } from "@/validation/catalog/businessSolutions";
 import type { businessSolutionsContentSchema } from "@/validation/catalog/businessSolutions";
@@ -41,6 +45,9 @@ import type { productionAndGuaranteesSchema }
 import type { createProjectSchemas } from "@/validation/catalog/projects";
 import type { reviewSchema } from "@/validation/sections/reviews";
 import type { servicesSchema } from "@/validation/catalog/services";
+// prettier-ignore
+import type { serviceArticleSchema }
+  from "@/validation/articles/serviceArticles";
 
 export type Business = AssertContract<
   SameContract<z.output<typeof businessSolutionsSchema>, BusinessSolutionItem[]>
@@ -98,6 +105,9 @@ export type Review = AssertContract<
 >;
 export type Services = AssertContract<
   SameContract<z.output<typeof servicesSchema>, ServicesContent>
+>;
+export type ArticleContract = AssertContract<
+  SameContract<z.output<typeof serviceArticleSchema>, Article>
 >;
 
 // Missing and surplus keys must fail the shared comparison helper itself.

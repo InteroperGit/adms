@@ -9,7 +9,7 @@ import ServiceArticle
   from "@/components/features/services/ServiceArticle.astro";
 import fixture from "@site-data/articles/blocks/renderingBlocks.json";
 import download from "@site-data/articles/mdx/download.json";
-import type { ContentBlock } from "@/types/contentBlocks";
+import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 import type { Project } from "@/types/catalog/project";
 import type { ServicesContent } from "@/types/catalog/services";
 import ProjectDetail, {

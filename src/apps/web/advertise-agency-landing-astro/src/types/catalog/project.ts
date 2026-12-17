@@ -1,4 +1,4 @@
-import type { ContentBlock } from "@/types/contentBlocks";
+import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 
 export interface ProjectApproval {
   source: string;

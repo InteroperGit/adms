@@ -1,3 +1,8 @@
+import type {
+  ContentBlockProvenance,
+  ContentBlockStatus,
+} from "@/types/features/articles/contentBlocks";
+import type { CarouselItem } from "@/types/media/imageCarousel";
 import type { Action } from "@/types/common/action";
 
 export interface AboutContent {
@@ -24,4 +29,9 @@ export interface AboutContent {
 export interface Stat {
   value: string;
   label: string;
+}
+
+export interface AboutMediaItem extends CarouselItem<string> {
+  status: ContentBlockStatus;
+  provenance?: ContentBlockProvenance;
 }

@@ -1,5 +1,5 @@
 // Page-owned context is passed by composition, never read from authored MDX.
-import type { OrderFormBlock } from "@/types/contentBlocks";
+import type { OrderFormBlock } from "@/types/features/articles/contentBlocks";
 import { getOrderFormRegistration } from "@/validation/forms/orderFormRegistry";
 
 export type ArticleContext =

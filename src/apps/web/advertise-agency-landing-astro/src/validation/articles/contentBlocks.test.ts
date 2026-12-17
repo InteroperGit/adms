@@ -2,7 +2,7 @@
 // Boundary coverage for every content-block schema and its union.
 import { describe, expect, it } from "vitest";
 import f from "@site-data/articles/blocks/contentBlockBoundaries.json";
-import type { ContentBlock } from "@/types/contentBlocks";
+import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 import {
   catalogCardsBlock,
   downloadBlock,

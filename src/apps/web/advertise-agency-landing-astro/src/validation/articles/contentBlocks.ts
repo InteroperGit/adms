@@ -21,7 +21,7 @@ import type {
   TableOfContentsBlock,
   UnorderedListBlock,
   VideoBlock,
-} from "@/types/contentBlocks";
+} from "@/types/features/articles/contentBlocks";
 import { safeCarouselUrl } from "@/validation/media/imageCarousel";
 import { mediaSource, text } from "@/validation/core/shared";
 import { provenance } from "@/validation/core/provenance";

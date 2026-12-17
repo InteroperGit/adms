@@ -7,7 +7,10 @@ import {
   publishedPricingExamples,
 } from "./pricing";
 import { businessSolutions } from "./businessSolutions";
-import type { CatalogCardsBlock, ContentBlock } from "@/types/contentBlocks";
+import type {
+  CatalogCardsBlock,
+  ContentBlock,
+} from "@/types/features/articles/contentBlocks";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 import { isServiceArticlePublished } from "@/validation/policies/servicePublication";
 import { siteMode } from "@/content/settings/siteMode";

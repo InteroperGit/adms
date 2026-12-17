@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import type { Project } from "@/types/catalog/project";
-import type { ImageBlock } from "@/types/contentBlocks";
+import type { ImageBlock } from "@/types/features/articles/contentBlocks";
 import { render } from "@tests/helpers/render";
 
 const image: ImageBlock = {

@@ -3,7 +3,7 @@ import type {
   ContentBlock,
   ContentBlockMeta,
   ContentImage,
-} from "@/types/contentBlocks";
+} from "@/types/features/articles/contentBlocks";
 
 export type ArticlePublication = "draft" | "demo" | "published";
 

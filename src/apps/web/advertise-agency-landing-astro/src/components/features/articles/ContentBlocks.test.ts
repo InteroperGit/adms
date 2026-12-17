@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { getAllByRole, getByRole, queryByRole } from "@testing-library/dom";
 import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import fixture from "@site-data/articles/blocks/renderingBlocks.json";
-import type { ContentBlock } from "@/types/contentBlocks";
+import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 import { render } from "@tests/helpers/render";
 
 const blocks = fixture as ContentBlock[];

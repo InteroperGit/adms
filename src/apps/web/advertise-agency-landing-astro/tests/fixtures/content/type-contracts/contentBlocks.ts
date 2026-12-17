@@ -1,5 +1,5 @@
 // Each discriminant must keep its own payload contract.
-import type * as Domain from "@/types/contentBlocks";
+import type * as Domain from "@/types/features/articles/contentBlocks";
 
 export const FaqBlock = {
   type: "faq",
