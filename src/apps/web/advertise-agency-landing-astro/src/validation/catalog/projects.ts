@@ -1,6 +1,6 @@
-﻿import { z } from "astro/zod";
-import type { ProjectCategory } from "@/types/catalog/project";
-import type { Project } from "@/types/catalog/project";
+import { z } from "astro/zod";
+import type { ProjectCategory } from "@/types/catalog/projects";
+import type { Project } from "@/types/catalog/projects";
 import { contentBlocksSchema } from "@/validation/articles/contentBlocks";
 import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 import { date, text, id, uniqueIds } from "@/validation/core/shared";

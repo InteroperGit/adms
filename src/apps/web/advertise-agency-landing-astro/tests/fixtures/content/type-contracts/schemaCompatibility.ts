@@ -17,7 +17,7 @@ import type { OrderInquiryContent } from "@/types/orderInquiry";
 import type { OrderingProcessContent } from "@/types/sections/orderingProcess";
 import type { PricingContent } from "@/types/catalog/pricing";
 import type { ProductionAndGuaranteesData } from "@/types/sections/productionAndGuarantees";
-import type { Project as DomainProject } from "@/types/catalog/project";
+import type { Project as DomainProject } from "@/types/catalog/projects";
 import type { Review as DomainReview } from "@/types/sections/review";
 import type { ServicesContent } from "@/types/catalog/services";
 import type { Article } from "@/types/features/articles/article";

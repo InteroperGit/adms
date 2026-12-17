@@ -1,10 +1,10 @@
-﻿// Exercise endpoint responses with real publication decisions at the boundary.
+// Exercise endpoint responses with real publication decisions at the boundary.
 // @vitest-environment node
 import type { APIContext, APIRoute } from "astro";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import { GET as robots } from "@/pages/robots.txt";
-import type { Project } from "@/types/catalog/project";
+import type { Project } from "@/types/catalog/projects";
 import type { ServicesContent } from "@/types/catalog/services";
 import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
 import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";

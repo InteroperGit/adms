@@ -1,4 +1,4 @@
-﻿// Static HTML composition; browser scripts remain covered by E2E.
+// Static HTML composition; browser scripts remain covered by E2E.
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
 // prettier-ignore
@@ -10,7 +10,7 @@ import ServiceArticle
 import fixture from "@site-data/articles/blocks/renderingBlocks.json";
 import download from "@site-data/articles/mdx/download.json";
 import type { ContentBlock } from "@/types/features/articles/contentBlocks";
-import type { Project } from "@/types/catalog/project";
+import type { Project } from "@/types/catalog/projects";
 import type { ServicesContent } from "@/types/catalog/services";
 import ProjectDetail, {
   getStaticPaths as getProjectStaticPaths,

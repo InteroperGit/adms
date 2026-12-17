@@ -1,4 +1,4 @@
-﻿---
+---
 // Generate static project pages from validated metadata and content blocks.
 import Layout from "@/layouts/Layout.astro";
 import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
@@ -9,7 +9,7 @@ import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { projects } from "@/content/features/catalog/projects";
 import { siteMode } from "@/content/settings/siteMode";
 import { getBreadcrumb } from "@/content/settings/site";
-import type { Project } from "@/types/catalog/project";
+import type { Project } from "@/types/catalog/projects";
 import { isProjectPublished } from "@/validation/policies/projectPublication";
 
 export function getStaticPaths() {

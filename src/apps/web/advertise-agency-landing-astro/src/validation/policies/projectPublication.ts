@@ -1,6 +1,6 @@
-﻿import type { SiteMode } from "@/types/site/site";
-import type { Project, ProjectCategory } from "@/types/catalog/project";
-import type { ProjectCategoryConfig } from "@/types/catalog/project";
+import type { SiteMode } from "@/types/site/site";
+import type { Project, ProjectCategory } from "@/types/catalog/projects";
+import type { ProjectCategoryConfig } from "@/types/catalog/projects";
 import { hasDemoBlocks } from "./blockPublication";
 
 /** Page status alone cannot promote a visible demo block into a real case. */
