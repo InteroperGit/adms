@@ -11,6 +11,9 @@ and reading routes for documentation, Astro/UI, content, API and release work.
 Topic guides cover development, testing and release; schemas, templates and
 source code own detailed field and component contracts.
 
+Browse the [project file index](docs/project-index/project-index.md) for links
+to all files tracked in this application.
+
 ## Agent references
 
 - [Project instructions](AGENTS.md)

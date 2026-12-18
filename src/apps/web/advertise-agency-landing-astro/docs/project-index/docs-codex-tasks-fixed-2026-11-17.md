@@ -1,0 +1,22 @@
+# `docs/codex/tasks/fixed/2026/11/17/`
+
+[Back to the project file index](project-index.md)
+
+- [`docs/codex/tasks/fixed/2026/11/17/161-content-migration-baseline.md`](../codex/tasks/fixed/2026/11/17/161-content-migration-baseline.md)
+- [`docs/codex/tasks/fixed/2026/11/17/162-content-migration-tooling.md`](../codex/tasks/fixed/2026/11/17/162-content-migration-tooling.md)
+- [`docs/codex/tasks/fixed/2026/11/17/163-content-migration-settings.md`](../codex/tasks/fixed/2026/11/17/163-content-migration-settings.md)
+- [`docs/codex/tasks/fixed/2026/11/17/164-content-migration-primary-sections.md`](../codex/tasks/fixed/2026/11/17/164-content-migration-primary-sections.md)
+- [`docs/codex/tasks/fixed/2026/11/17/165-content-migration-home-sections.md`](../codex/tasks/fixed/2026/11/17/165-content-migration-home-sections.md)
+- [`docs/codex/tasks/fixed/2026/11/17/166-content-migration-commercial-sections.md`](../codex/tasks/fixed/2026/11/17/166-content-migration-commercial-sections.md)
+- [`docs/codex/tasks/fixed/2026/11/17/167-content-migration-primary-lists.md`](../codex/tasks/fixed/2026/11/17/167-content-migration-primary-lists.md)
+- [`docs/codex/tasks/fixed/2026/11/17/168-content-migration-supporting-lists.md`](../codex/tasks/fixed/2026/11/17/168-content-migration-supporting-lists.md)
+- [`docs/codex/tasks/fixed/2026/11/17/169-content-migration-pages.md`](../codex/tasks/fixed/2026/11/17/169-content-migration-pages.md)
+- [`docs/codex/tasks/fixed/2026/11/17/170-content-migration-remove-config.md`](../codex/tasks/fixed/2026/11/17/170-content-migration-remove-config.md)
+- [`docs/codex/tasks/fixed/2026/11/17/204-automate-content-migration-161-170.md`](../codex/tasks/fixed/2026/11/17/204-automate-content-migration-161-170.md)
+- [`docs/codex/tasks/fixed/2026/11/17/205-content-refactor-master.md`](../codex/tasks/fixed/2026/11/17/205-content-refactor-master.md)
+- [`docs/codex/tasks/fixed/2026/11/17/206-content-audit-baseline.md`](../codex/tasks/fixed/2026/11/17/206-content-audit-baseline.md)
+- [`docs/codex/tasks/fixed/2026/11/17/207-content-target-structure.md`](../codex/tasks/fixed/2026/11/17/207-content-target-structure.md)
+- [`docs/codex/tasks/fixed/2026/11/17/208-content-module-migration.md`](../codex/tasks/fixed/2026/11/17/208-content-module-migration.md)
+- [`docs/codex/tasks/fixed/2026/11/17/209-content-validation-refactor.md`](../codex/tasks/fixed/2026/11/17/209-content-validation-refactor.md)
+- [`docs/codex/tasks/fixed/2026/11/17/210-content-loading-optimization.md`](../codex/tasks/fixed/2026/11/17/210-content-loading-optimization.md)
+- [`docs/codex/tasks/fixed/2026/11/17/211-content-regression-acceptance.md`](../codex/tasks/fixed/2026/11/17/211-content-regression-acceptance.md)

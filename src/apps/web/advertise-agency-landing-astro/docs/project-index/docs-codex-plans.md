@@ -1,0 +1,22 @@
+# `docs/codex/plans/`
+
+[Back to the project file index](project-index.md)
+
+- [`docs/codex/plans/done/20261001_222426_plan.md`](../codex/plans/done/20261001_222426_plan.md)
+- [`docs/codex/plans/done/20261002_134818_plan.md`](../codex/plans/done/20261002_134818_plan.md)
+- [`docs/codex/plans/done/20261005_044149_plan.md`](../codex/plans/done/20261005_044149_plan.md)
+- [`docs/codex/plans/done/20261008_220500_code-review-plan.md`](../codex/plans/done/20261008_220500_code-review-plan.md)
+- [`docs/codex/plans/done/20261010_050339_plan.md`](../codex/plans/done/20261010_050339_plan.md)
+- [`docs/codex/plans/done/20261012_universal-content-blocks-plan.md`](../codex/plans/done/20261012_universal-content-blocks-plan.md)
+- [`docs/codex/plans/done/20261014_content-block-visual-refinement-plan.md`](../codex/plans/done/20261014_content-block-visual-refinement-plan.md)
+- [`docs/codex/plans/done/20261014_content-template-extraction-plan.md`](../codex/plans/done/20261014_content-template-extraction-plan.md)
+- [`docs/codex/plans/done/20261015_component-test-colocation-plan.md`](../codex/plans/done/20261015_component-test-colocation-plan.md)
+- [`docs/codex/plans/done/20261016_031828_unit-test-suite-plan.md`](../codex/plans/done/20261016_031828_unit-test-suite-plan.md)
+- [`docs/codex/plans/done/20261018_colocated-unit-tests-plan.md`](../codex/plans/done/20261018_colocated-unit-tests-plan.md)
+- [`docs/codex/plans/done/20261018_todo-model-assessment.md`](../codex/plans/done/20261018_todo-model-assessment.md)
+- [`docs/codex/plans/done/20261019_e2e-test-suite-plan.md`](../codex/plans/done/20261019_e2e-test-suite-plan.md)
+- [`docs/codex/plans/done/20261022-ui-components-review.md`](../codex/plans/done/20261022-ui-components-review.md)
+- [`docs/codex/plans/done/20261114_site-content-structure-migration-plan.md`](../codex/plans/done/20261114_site-content-structure-migration-plan.md)
+- [`docs/codex/plans/done/20261202-component-style-refactoring.md`](../codex/plans/done/20261202-component-style-refactoring.md)
+- [`docs/codex/plans/done/20261208-scripts-reorganization.md`](../codex/plans/done/20261208-scripts-reorganization.md)
+- [`docs/codex/plans/done/sales-and-seo-plan.md`](../codex/plans/done/sales-and-seo-plan.md)

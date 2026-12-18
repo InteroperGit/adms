@@ -1,0 +1,21 @@
+# `docs/codex/tasks/fixed/2026/10/16/`
+
+[Back to the project file index](project-index.md)
+
+- [`docs/codex/tasks/fixed/2026/10/16/091-unit-test-infrastructure.md`](../codex/tasks/fixed/2026/10/16/091-unit-test-infrastructure.md)
+- [`docs/codex/tasks/fixed/2026/10/16/092-validation-shared-and-parser.md`](../codex/tasks/fixed/2026/10/16/092-validation-shared-and-parser.md)
+- [`docs/codex/tasks/fixed/2026/10/16/093-validation-content-blocks.md`](../codex/tasks/fixed/2026/10/16/093-validation-content-blocks.md)
+- [`docs/codex/tasks/fixed/2026/10/16/094-validation-basic-domains.md`](../codex/tasks/fixed/2026/10/16/094-validation-basic-domains.md)
+- [`docs/codex/tasks/fixed/2026/10/16/095-validation-commerce-and-catalog.md`](../codex/tasks/fixed/2026/10/16/095-validation-commerce-and-catalog.md)
+- [`docs/codex/tasks/fixed/2026/10/16/096-colocated-test-infrastructure.md`](../codex/tasks/fixed/2026/10/16/096-colocated-test-infrastructure.md)
+- [`docs/codex/tasks/fixed/2026/10/16/096-content-publication-logic.md`](../codex/tasks/fixed/2026/10/16/096-content-publication-logic.md)
+- [`docs/codex/tasks/fixed/2026/10/16/097-inquiry-payload-tests.md`](../codex/tasks/fixed/2026/10/16/097-inquiry-payload-tests.md)
+- [`docs/codex/tasks/fixed/2026/10/16/097-migrate-existing-component-tests.md`](../codex/tasks/fixed/2026/10/16/097-migrate-existing-component-tests.md)
+- [`docs/codex/tasks/fixed/2026/10/16/098-image-and-chart-utils.md`](../codex/tasks/fixed/2026/10/16/098-image-and-chart-utils.md)
+- [`docs/codex/tasks/fixed/2026/10/16/098-test-content-and-form-components.md`](../codex/tasks/fixed/2026/10/16/098-test-content-and-form-components.md)
+- [`docs/codex/tasks/fixed/2026/10/16/099-inquiry-browser-module.md`](../codex/tasks/fixed/2026/10/16/099-inquiry-browser-module.md)
+- [`docs/codex/tasks/fixed/2026/10/16/099-test-sections-projects-and-ui.md`](../codex/tasks/fixed/2026/10/16/099-test-sections-projects-and-ui.md)
+- [`docs/codex/tasks/fixed/2026/10/16/100-preserve-integration-browser-coverage.md`](../codex/tasks/fixed/2026/10/16/100-preserve-integration-browser-coverage.md)
+- [`docs/codex/tasks/fixed/2026/10/16/101-update-component-test-gates.md`](../codex/tasks/fixed/2026/10/16/101-update-component-test-gates.md)
+- [`docs/codex/tasks/fixed/2026/10/16/102-wavy-section-transitions.md`](../codex/tasks/fixed/2026/10/16/102-wavy-section-transitions.md)
+- [`docs/codex/tasks/fixed/2026/10/16/115-prettier-eslint-playwright.md`](../codex/tasks/fixed/2026/10/16/115-prettier-eslint-playwright.md)

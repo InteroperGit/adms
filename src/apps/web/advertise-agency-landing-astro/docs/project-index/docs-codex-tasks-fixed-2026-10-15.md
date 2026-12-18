@@ -1,0 +1,20 @@
+# `docs/codex/tasks/fixed/2026/10/15/`
+
+[Back to the project file index](project-index.md)
+
+- [`docs/codex/tasks/fixed/2026/10/15/067-404-page.md`](../codex/tasks/fixed/2026/10/15/067-404-page.md)
+- [`docs/codex/tasks/fixed/2026/10/15/088-test-infrastructure.md`](../codex/tasks/fixed/2026/10/15/088-test-infrastructure.md)
+- [`docs/codex/tasks/fixed/2026/10/15/089-unit-validation-and-utilities.md`](../codex/tasks/fixed/2026/10/15/089-unit-validation-and-utilities.md)
+- [`docs/codex/tasks/fixed/2026/10/15/090-ui-and-card-components.md`](../codex/tasks/fixed/2026/10/15/090-ui-and-card-components.md)
+- [`docs/codex/tasks/fixed/2026/10/15/091-content-block-components.md`](../codex/tasks/fixed/2026/10/15/091-content-block-components.md)
+- [`docs/codex/tasks/fixed/2026/10/15/092-client-state-modules.md`](../codex/tasks/fixed/2026/10/15/092-client-state-modules.md)
+- [`docs/codex/tasks/fixed/2026/10/15/093-section-integration-tests.md`](../codex/tasks/fixed/2026/10/15/093-section-integration-tests.md)
+- [`docs/codex/tasks/fixed/2026/10/15/094-playwright-smoke-and-e2e.md`](../codex/tasks/fixed/2026/10/15/094-playwright-smoke-and-e2e.md)
+- [`docs/codex/tasks/fixed/2026/10/15/095-coverage-ci-and-quality-gates.md`](../codex/tasks/fixed/2026/10/15/095-coverage-ci-and-quality-gates.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-09-chart-block.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-09-chart-block.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-10-video-contract-media-policy.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-10-video-contract-media-policy.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-11-video-renderer-fallback.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-11-video-renderer-fallback.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-12-video-browser-acceptance.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-12-video-browser-acceptance.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-13-order-form-block.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-13-order-form-block.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-14-content-blocks-integration.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-14-content-blocks-integration.md)
+- [`docs/codex/tasks/fixed/2026/10/15/20261014-vcb-15-final-checks-documentation.md`](../codex/tasks/fixed/2026/10/15/20261014-vcb-15-final-checks-documentation.md)

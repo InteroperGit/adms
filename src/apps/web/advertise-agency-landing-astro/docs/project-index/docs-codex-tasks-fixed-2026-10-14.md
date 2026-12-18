@@ -1,0 +1,20 @@
+# `docs/codex/tasks/fixed/2026/10/14/`
+
+[Back to the project file index](project-index.md)
+
+- [`docs/codex/tasks/fixed/2026/10/14/03a-heading-block.md`](../codex/tasks/fixed/2026/10/14/03a-heading-block.md)
+- [`docs/codex/tasks/fixed/2026/10/14/083-inventory-content-history.md`](../codex/tasks/fixed/2026/10/14/083-inventory-content-history.md)
+- [`docs/codex/tasks/fixed/2026/10/14/084-create-content-templates.md`](../codex/tasks/fixed/2026/10/14/084-create-content-templates.md)
+- [`docs/codex/tasks/fixed/2026/10/14/084a-document-template-comments-and-examples.md`](../codex/tasks/fixed/2026/10/14/084a-document-template-comments-and-examples.md)
+- [`docs/codex/tasks/fixed/2026/10/14/085-initialize-base-content.md`](../codex/tasks/fixed/2026/10/14/085-initialize-base-content.md)
+- [`docs/codex/tasks/fixed/2026/10/14/086-update-validation-ci-docs.md`](../codex/tasks/fixed/2026/10/14/086-update-validation-ci-docs.md)
+- [`docs/codex/tasks/fixed/2026/10/14/087-remove-content-and-rewrite-history.md`](../codex/tasks/fixed/2026/10/14/087-remove-content-and-rewrite-history.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-01-tokens-section-shell.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-01-tokens-section-shell.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-02-visual-fixture-matrix.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-02-visual-fixture-matrix.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-03-paragraph-block.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-03-paragraph-block.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-04-list-block.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-04-list-block.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-05-table-block.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-05-table-block.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-06-quote-footnote-blocks.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-06-quote-footnote-blocks.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-07-image-block-content-image.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-07-image-block-content-image.md)
+- [`docs/codex/tasks/fixed/2026/10/14/20261014-vcb-08-image-gallery-block.md`](../codex/tasks/fixed/2026/10/14/20261014-vcb-08-image-gallery-block.md)
+- [`docs/codex/tasks/fixed/2026/10/14/restored-content-structure-migration.md`](../codex/tasks/fixed/2026/10/14/restored-content-structure-migration.md)
