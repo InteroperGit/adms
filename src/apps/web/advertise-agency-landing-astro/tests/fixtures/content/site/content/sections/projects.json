@@ -1,4 +1,5 @@
 {
+  "featuredProjectLimit": 3,
   "pageSize": 1,
   "catalogTitle": "Проекты",
   "catalogSubtitle": "TEST_PROJECT_CATALOG_SUBTITLE",

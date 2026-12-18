@@ -29,5 +29,10 @@ export const projectCatalogPage = parseContent(
 
 export const projectSection = {
   ...data,
+  featuredProjectLimit: parseContent(
+    z.number().int().positive().default(3),
+    "featuredProjectLimit" in data ? data.featuredProjectLimit : undefined,
+    "data/content/data/site/content/sections/projects.json#featuredProjectLimit",
+  ),
   action: z.object({ href: text, label: text }).strict().parse(data.action),
 };

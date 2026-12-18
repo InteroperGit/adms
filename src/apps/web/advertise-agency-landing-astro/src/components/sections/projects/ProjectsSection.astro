@@ -7,11 +7,8 @@ import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import Section from "@/components/ui/Section.astro";
 import { projectSection } from "@/content/sections/projects";
 import { projects } from "@/content/features/catalog/projects";
-import { siteMode } from "@/content/settings/siteMode";
 
-// Development previews include drafts so editors can reach them from home.
-const featuredProjects =
-  siteMode === "development" ? projects : projects.slice(0, 3);
+const featuredProjects = projects.slice(-projectSection.featuredProjectLimit);
 ---
 
 <Section

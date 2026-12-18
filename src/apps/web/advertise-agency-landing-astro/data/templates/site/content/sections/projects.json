@@ -1,4 +1,5 @@
 {
+  "featuredProjectLimit": 3,
   "pageSize": 1,
   "catalogTitle": "Название каталога проектов",
   "catalogSubtitle": "Подзаголовок каталога проектов",

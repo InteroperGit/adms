@@ -42,36 +42,28 @@ afterEach(() => {
   mode.value = "development";
 });
 
-it("shows the first three projects with their named detail links", async () => {
-  mode.value = "production";
-  const body = await render(Component, {});
-  const cards = body.querySelectorAll(".catalog-card");
+it.each(["development", "production"])(
+  "shows the last three projects in %s with their named detail links",
+  async (siteMode) => {
+    mode.value = siteMode;
+    const body = await render(Component, {});
+    const cards = body.querySelectorAll(".catalog-card");
 
-  expect(getByRole(body, "heading", { level: 2 })).toBeInTheDocument();
-  expect(cards.length).toBeGreaterThan(0);
-  expect(cards.length).toBeLessThanOrEqual(3);
-  cards.forEach((card) => {
-    expect(card.querySelector(".catalog-action")?.getAttribute("href")).toMatch(
-      /^\/projects\/synthetic-project-\d+\/$/,
-    );
-  });
-  expect(
-    getByRole(body, "link", { name: projectSection.action.label }),
-  ).toHaveAttribute("href", "/projects/");
-});
-
-it("shows the complete project collection in development", async () => {
-  const body = await render(Component, {});
-
-  expect(body.querySelectorAll(".catalog-card")).toHaveLength(4);
-});
-
-it("keeps the homepage catalogue concise in production", async () => {
-  mode.value = "production";
-  const body = await render(Component, {});
-
-  expect(body.querySelectorAll(".catalog-card")).toHaveLength(3);
-});
+    expect(getByRole(body, "heading", { level: 2 })).toBeInTheDocument();
+    expect(
+      Array.from(cards, (card) =>
+        card.querySelector(".catalog-action")?.getAttribute("href"),
+      ),
+    ).toEqual([
+      "/projects/synthetic-project-2/",
+      "/projects/synthetic-project-3/",
+      "/projects/synthetic-project-4/",
+    ]);
+    expect(
+      getByRole(body, "link", { name: projectSection.action.label }),
+    ).toHaveAttribute("href", "/projects/");
+  },
+);
 
 it("handles an empty project collection", async () => {
   collection.empty = true;
