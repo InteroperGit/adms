@@ -4,6 +4,8 @@ import { expect, it } from "vitest";
 import ImageGallery from "@/components/ui/media/ImageGallery.astro";
 import { render } from "@tests/helpers/render";
 
+const carouselThreshold = 6;
+
 it("renders every image as a native link in the tile gallery", async () => {
   const image = (src: string) => ({
     src,
@@ -13,6 +15,7 @@ it("renders every image as a native link in the tile gallery", async () => {
   });
   const body = await render(ImageGallery, {
     images: [image("/one.webp"), image("/two.webp")],
+    carouselThreshold,
   });
   expect(body.querySelector(".gallery-grid")).toBeInTheDocument();
   expect(
@@ -31,7 +34,7 @@ it("selects the carousel by default above the configured threshold", async () =>
     width: 800,
     height: 600,
   }));
-  const body = await render(ImageGallery, { images });
+  const body = await render(ImageGallery, { images, carouselThreshold });
 
   expect(body.querySelector(".media-gallery")).toHaveAttribute(
     "data-gallery-view",
@@ -47,7 +50,7 @@ it("keeps up to three images in tiles without view controls", async () => {
     width: 800,
     height: 600,
   }));
-  const body = await render(ImageGallery, { images });
+  const body = await render(ImageGallery, { images, carouselThreshold });
 
   expect(body.querySelector(".media-gallery")).toHaveAttribute(
     "data-gallery-view",
@@ -64,7 +67,7 @@ it("shows view controls for four or more images", async () => {
     width: 800,
     height: 600,
   }));
-  const body = await render(ImageGallery, { images });
+  const body = await render(ImageGallery, { images, carouselThreshold });
 
   expect(
     body.querySelector("[data-gallery-view-button=tiles]"),
@@ -89,6 +92,7 @@ it("sizes a standalone detail image to its reading column", async () => {
       },
     ],
     layout: "single",
+    carouselThreshold,
   });
   const gallery = body.querySelector(".media-gallery");
   const image = body.querySelector(".gallery-tile img");
@@ -107,6 +111,7 @@ it("renders no interactive surface for an empty gallery", async () => {
   const body = await render(ImageGallery, {
     images: [],
     caption: "Empty gallery",
+    carouselThreshold,
   });
   expect(body.querySelector(".media-gallery")).toBeNull();
   expect(body.querySelector("[data-gallery-dialog]")).toBeNull();

@@ -8,6 +8,23 @@ import { defineConfig } from "eslint/config";
 
 export default defineConfig(
   {
+    files: ["src/components/ui/**/*.astro"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            "@/content/**",
+            "@/components/features/**",
+            "@/components/forms/**",
+            "@/components/sections/**",
+            "@/components/site-shell/**",
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       "node_modules/**",
       ".astro/**",

@@ -4,6 +4,7 @@
 import type { ImageGalleryBlock as GalleryBlock }
   from "@/types/features/articles/contentBlocks";
 import ImageGallery from "@/components/ui/media/ImageGallery.astro";
+import { site } from "@/content/site";
 
 interface Props {
   block: GalleryBlock;
@@ -20,6 +21,7 @@ const { block, priority = false } = Astro.props as Props;
     caption={block.caption}
     priority={priority}
     layout="tiles"
+    carouselThreshold={site.imageGallery.carouselThreshold}
   />
 </div>
 

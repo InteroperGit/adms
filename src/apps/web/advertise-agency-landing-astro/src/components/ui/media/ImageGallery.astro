@@ -9,7 +9,6 @@ import type { GalleryImage } from "./types";
 import CardCarousel from "@/components/ui/carousel/card-carousel/CardCarousel.astro";
 import ImageGalleryCard from "./ImageGalleryCard.astro";
 import ImageGalleryViewSwitcher from "./ImageGalleryViewSwitcher.astro";
-import { site } from "@/content/site";
 
 interface Props {
   images: MediaImage[];
@@ -18,6 +17,7 @@ interface Props {
   priority?: boolean;
   layout?: "tiles" | "single";
   crop?: ImageCrop;
+  carouselThreshold: number;
 }
 
 const GALLERY_TABLET_IMAGE_SIZE = "28rem";
@@ -30,6 +30,7 @@ const {
   priority = false,
   layout = "tiles",
   crop,
+  carouselThreshold,
 } = Astro.props as Props;
 const images: GalleryImage[] = await Promise.all(
   sourceImages.map(async (image) => ({
@@ -40,9 +41,7 @@ const images: GalleryImage[] = await Promise.all(
 const galleryId = id ?? `gallery-${crypto.randomUUID()}`;
 const canSwitchView = layout === "tiles" && images.length > 3;
 const defaultView =
-  images.length > 3 && images.length > site.imageGallery.carouselThreshold
-    ? "carousel"
-    : "tiles";
+  images.length > 3 && images.length > carouselThreshold ? "carousel" : "tiles";
 ---
 
 {images.length > 0 && (

@@ -4,11 +4,12 @@
 // Variant/size default to primary/md; rest attributes and slot pass through.
 
 import type { HTMLAttributes } from "astro/types";
+import type { ButtonSize, ButtonVariant } from "@/types/common/button";
 
 // The href property selects which native element callers may configure.
 type StyleProps = {
-  variant?: "primary" | "cta" | "secondary" | "outline" | "ghost" | "link";
-  size?: "sm" | "md" | "lg";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   class?: string;
 };
 
