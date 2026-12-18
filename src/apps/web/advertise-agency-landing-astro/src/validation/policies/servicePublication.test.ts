@@ -65,7 +65,7 @@ it("requires approved article content and an existing route", () => {
     { type: "paragraph", paragraphs: ["Hidden"], status: "draft" },
   ];
   expect(isServiceArticlePublished(content, service, "production")).toBe(false);
-  service.article.content[0].status = "demo";
+  service.article.content[0].status = "draft";
   expect(isServiceArticlePublished(content, service, "production")).toBe(false);
   service.article.content[0].status = "published";
   expect(isServiceArticlePublished(content, service, "development")).toBe(

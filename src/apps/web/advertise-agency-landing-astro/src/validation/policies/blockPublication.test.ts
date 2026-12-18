@@ -6,7 +6,6 @@ import {
   assertPublicationPolicy,
   getPublicationIssues,
   getVisibleBlocks,
-  hasDemoBlocks,
 } from "@/validation/policies/blockPublication";
 
 const approved = {
@@ -42,33 +41,6 @@ it("removes nested drafts, empty galleries and dangling note chains", () => {
   expect(getVisibleBlocks([])).toEqual([]);
 });
 
-it("detects visible demo metadata, video kind and nested media kind", () => {
-  expect(hasDemoBlocks([])).toBe(false);
-  expect(hasDemoBlocks([{ ...paragraph, status: "draft" }])).toBe(false);
-  expect(hasDemoBlocks([{ ...paragraph, status: "demo" }])).toBe(true);
-  expect(hasDemoBlocks([paragraph])).toBe(false);
-  for (const type of ["image", "image-gallery", "video"]) {
-    const block = buildContentBlocks().find((b) => b.type === type)!;
-    expect(hasDemoBlocks([block])).toBe(false);
-    if (block.type === "image-gallery") {
-      block.images[0].kind = "demo";
-    } else if (block.type === "image" || block.type === "video") {
-      block.kind = "demo";
-    }
-    expect(hasDemoBlocks([block])).toBe(true);
-    block.status = "draft";
-    expect(hasDemoBlocks([block])).toBe(false);
-  }
-  const gallery = buildContentBlocks().find(
-    (block) => block.type === "image-gallery",
-  );
-  if (gallery?.type !== "image-gallery") {
-    throw new Error("Missing gallery");
-  }
-  gallery.images[0].status = "demo";
-  expect(hasDemoBlocks([gallery])).toBe(true);
-});
-
 it("requires explicit and inherited approval but permits demo copy", () => {
   expect(getPublicationIssues([], "published")).toEqual([]);
   expect(getPublicationIssues([paragraph], "draft")).toEqual([]);
@@ -83,7 +55,7 @@ it("requires explicit and inherited approval but permits demo copy", () => {
     expect(
       getPublicationIssues(
         [{ ...paragraph, status: "published", provenance }],
-        "demo",
+        "draft",
       ),
     ).toEqual([{ block: 0, message: "Block needs approval" }]);
   }
@@ -91,18 +63,18 @@ it("requires explicit and inherited approval but permits demo copy", () => {
     getPublicationIssues(
       [
         { ...paragraph, provenance: approved },
-        { ...paragraph, status: "demo" },
+        { ...paragraph, status: "draft" },
       ],
       "published",
     ),
   ).toEqual([]);
   const draft = { ...paragraph, status: "draft" as const };
-  expect(getPublicationIssues([draft], "demo")).toEqual([]);
+  expect(getPublicationIssues([draft], "draft")).toEqual([]);
   expect(getPublicationIssues([draft], "published")).toEqual([
     { block: 0, message: "Block is draft" },
   ]);
   expect(() =>
-    assertPublicationPolicy([paragraph], "demo", "fixture"),
+    assertPublicationPolicy([paragraph], "draft", "fixture"),
   ).not.toThrow();
 });
 
@@ -130,8 +102,7 @@ it("checks video rights for each publication trigger and skips drafts", () => {
   const video = buildContentBlocks().find((b) => b.type === "video")!;
   expect(getPublicationIssues([video], "draft")).toEqual([]);
   for (const block of [
-    { ...video, status: "demo" as const },
-    { ...video, kind: "demo" as const },
+    { ...video, status: "draft" as const },
     { ...video, status: "published" as const },
   ]) {
     expect(getPublicationIssues([block], "draft")).toContainEqual({
@@ -159,26 +130,26 @@ it("requires individual media approvals and rights with source indexes", () => {
   gallery.status = "published";
   gallery.provenance = approved;
   gallery.images[0].status = "draft";
-  expect(getPublicationIssues([paragraph, gallery], "demo")).toEqual([
+  expect(getPublicationIssues([paragraph, gallery], "draft")).toEqual([
     { block: 1, message: "Media 2 needs approval" },
   ]);
   gallery.images[1].provenance = approved;
   expect(getPublicationIssues([gallery], "draft")).toEqual([]);
-  gallery.status = "demo";
-  gallery.images[1].kind = "demo";
+  gallery.status = "draft";
   gallery.images[1].provenance = { source: "Evidence", rights: " " };
-  expect(getPublicationIssues([gallery], "demo")).toEqual([
+  expect(getPublicationIssues([gallery], "draft")).toEqual([
     { block: 0, message: "Media 2 needs rights" },
   ]);
   const image = buildContentBlocks().find((b) => b.type === "image")!;
   expect(getPublicationIssues([image], "draft")).toEqual([]);
   expect(
-    getPublicationIssues([{ ...image, status: "demo", kind: "demo" }], "demo"),
+    getPublicationIssues([{ ...image, status: "draft" }], "draft"),
   ).toEqual([{ block: 0, message: "Media 1 needs rights" }]);
-  expect(
-    getPublicationIssues([{ ...image, kind: "demo" }], "draft"),
-  ).toContainEqual({ block: 0, message: "Media 1 needs rights" });
-  gallery.images[1] = { ...gallery.images[1], kind: "demo" };
+  expect(getPublicationIssues([{ ...image }], "draft")).toContainEqual({
+    block: 0,
+    message: "Media 1 needs rights",
+  });
+  gallery.images[1] = { ...gallery.images[1] };
   expect(getPublicationIssues([gallery], "draft")).toContainEqual({
     block: 0,
     message: "Media 2 needs rights",
@@ -200,8 +171,8 @@ it("requires independent media evidence before publication", async () => {
     await import("@/validation/policies/blockPublication");
   const provenance = { source: "source", rights: "rights" };
   expect(isVisibleMedia({ status: "draft", provenance })).toBe(false);
-  expect(isVisibleMedia({ status: "demo" })).toBe(false);
-  expect(isVisibleMedia({ status: "demo", provenance })).toBe(true);
+  expect(isVisibleMedia({ status: "draft" })).toBe(false);
+  expect(isVisibleMedia({ status: "draft", provenance })).toBe(true);
   expect(isVisibleMedia({ status: "published", provenance })).toBe(false);
   expect(
     isVisibleMedia({
@@ -224,10 +195,10 @@ it("requires rights for a published download", () => {
     status: "published",
     provenance: { ...approved, rights: null },
   };
-  expect(getPublicationIssues([block], "demo")).toEqual([
+  expect(getPublicationIssues([block], "draft")).toEqual([
     { block: 0, message: "Download needs rights" },
   ]);
   expect(
-    getPublicationIssues([{ ...block, provenance: approved }], "demo"),
+    getPublicationIssues([{ ...block, provenance: approved }], "draft"),
   ).toEqual([]);
 });

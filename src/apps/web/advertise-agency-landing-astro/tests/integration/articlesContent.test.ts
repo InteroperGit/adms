@@ -29,7 +29,7 @@ import { siteSettings } from "@/content/settings/site";
 import { render, renderDocument } from "@tests/helpers/render";
 import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
 import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";
-import demoBlocksFixture from "@site-data/publication/demoBlocks.json";
+import validBlocksFixture from "@site-data/articles/blocks/validBlocks.json";
 import {
   expectPage,
   expectMetadata,
@@ -182,16 +182,16 @@ it("uses the configured project breadcrumb destination", async () => {
   }
 });
 
-it.each(["demo", "empty", "nested-demo"])(
+it.each(["draft", "empty", "nested-draft"])(
   "renders project edge case %s with publication metadata",
   async (kind) => {
     const content =
       kind === "empty"
         ? []
-        : (cloneFixture(demoBlocksFixture) as ContentBlock[]);
+        : (cloneFixture(validBlocksFixture) as ContentBlock[]);
     const project = buildProject({
       title: "Edge project",
-      status: kind === "nested-demo" ? "published" : "draft",
+      status: kind === "nested-draft" ? "published" : "draft",
       date: undefined,
       article: { content },
     });
@@ -304,7 +304,9 @@ it.each(serviceRoutes)(
   async ({ component, id }) => {
     overrides.services = approvedServices();
     const service = overrides.services.items.find((item) => item.id === id)!;
-    service.article.content = cloneFixture(demoBlocksFixture) as ContentBlock[];
+    service.article.content = cloneFixture(
+      validBlocksFixture,
+    ) as ContentBlock[];
     const document = await renderDocument(component, {
       props: {
         service: overrides.services.items.find((item) => item.id === id),
@@ -357,8 +359,8 @@ it.each(serviceRoutes)(
 it.each([
   { state: "approved", projectIndex: true, serviceIndex: true },
   { state: "draft", projectIndex: false, serviceIndex: false },
-  { state: "demo", projectIndex: false, serviceIndex: false },
-  { state: "nested-demo", projectIndex: false, serviceIndex: false },
+  { state: "draft", projectIndex: false, serviceIndex: false },
+  { state: "nested-draft", projectIndex: false, serviceIndex: false },
   { state: "empty", projectIndex: true, serviceIndex: false },
 ])(
   "aligns $state static routes, metadata and sitemap publication",
@@ -366,7 +368,7 @@ it.each([
     let blocks = cloneFixture(publishedBlocksFixture) as ContentBlock[];
     if (state === "empty") {
       blocks = [];
-    } else if (state === "nested-demo") {
+    } else if (state === "nested-draft") {
       blocks.push({
         type: "image-gallery",
         images: [
@@ -375,7 +377,7 @@ it.each([
             alt: "Visible nested demonstration",
             width: 400,
             height: 300,
-            status: "demo",
+            status: "draft",
           },
           {
             src: "/media/withheld.jpg",
@@ -386,12 +388,12 @@ it.each([
           },
         ],
       });
-    } else if (state === "demo") {
-      blocks = cloneFixture(demoBlocksFixture) as ContentBlock[];
+    } else if (state === "draft") {
+      blocks = cloneFixture(validBlocksFixture) as ContentBlock[];
     }
     const project = buildProject({
       id: "synthetic-project-81",
-      status: state === "draft" || state === "demo" ? "draft" : "published",
+      status: state === "draft" || state === "draft" ? "draft" : "published",
       article: { content: blocks },
     });
     // Match the real loader boundary: drafts never reach route generation.
@@ -410,7 +412,7 @@ it.each([
     ];
     const projectPaths = getProjectStaticPaths();
     expect(projectPaths).toEqual(
-      state === "draft" || state === "demo"
+      state === "draft" || state === "draft"
         ? []
         : [
             {
@@ -426,7 +428,7 @@ it.each([
       },
     ]);
     const expectedPaths = [];
-    if (state !== "draft" && state !== "demo") {
+    if (state !== "draft" && state !== "draft") {
       const document = await renderDocument(ProjectDetail, {
         props: projectPaths[0].props,
         url: "https://request.test/projects/synthetic-project-81/?tracking=1",
@@ -445,7 +447,7 @@ it.each([
       expect(
         document.querySelector('img[alt="Withheld nested draft"]'),
       ).toBeNull();
-      if (state === "nested-demo") {
+      if (state === "nested-draft") {
         expect(
           document.querySelector('img[alt="Visible nested demonstration"]'),
         ).toBeInTheDocument();
@@ -475,7 +477,7 @@ it.each([
     expect(document.querySelector("main")).not.toHaveTextContent(
       "Withheld draft article copy",
     );
-    if (state === "nested-demo") {
+    if (state === "nested-draft") {
       expect(
         document.querySelector('img[alt="Visible nested demonstration"]'),
       ).toBeInTheDocument();

@@ -40,7 +40,7 @@ it("retains media regardless of publication status", async () => {
   vi.doMock("@site-data/site/data/aboutMedia.json", () => ({
     default: [
       { ...base, id: "1", status: "draft" },
-      { ...base, id: "2", status: "demo" },
+      { ...base, id: "2", status: "draft" },
       { ...base, id: "3", status: "published" },
     ],
   }));

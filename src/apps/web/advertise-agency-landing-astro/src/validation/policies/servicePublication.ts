@@ -1,6 +1,6 @@
 import type { SiteMode } from "@/types/site/site";
 import type { Service, ServicesContent } from "@/types/catalog/services";
-import { getVisibleBlocks, hasDemoBlocks } from "./blockPublication";
+import { getVisibleBlocks } from "./blockPublication";
 
 /** Share the agency publication decision across cards and article metadata. */
 export function isServicePublished(
@@ -20,8 +20,7 @@ export function isServiceArticlePublished(
     mode === "production" &&
     isServicePublished(content, service) &&
     service.article.status === "published" &&
-    getVisibleBlocks(service.article.content).length > 0 &&
-    !hasDemoBlocks(service.article.content)
+    getVisibleBlocks(service.article.content).length > 0
   );
 }
 
@@ -38,7 +37,6 @@ export function getPublishedServicePaths(
     .map((service) => service.href!);
 }
 
-/** Demonstration visibility does not change any agency approval flags. */
 export function getVisibleServices(content: ServicesContent, mode: SiteMode) {
   if (mode === "development") {
     return content.items;

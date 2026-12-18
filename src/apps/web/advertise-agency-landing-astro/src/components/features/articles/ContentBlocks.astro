@@ -4,10 +4,7 @@
 import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 import { site } from "@/content/site";
 import type { ArticleContext } from "@/validation/forms/articleContext";
-import {
-  getVisibleBlocks,
-  hasDemoBlocks,
-} from "@/validation/policies/blockPublication";
+import { getVisibleBlocks } from "@/validation/policies/blockPublication";
 import CalloutBlock from "./blocks/CalloutBlock.astro";
 import CatalogCardsBlock from "./blocks/CatalogCardsBlock.astro";
 import ChartBlock from "./blocks/ChartBlock.astro";
@@ -81,10 +78,6 @@ const tocHeadings = visibleBlocks
     anchor: anchors.get(block)!,
     parent: parents.get(block),
   })) as HeadingBlockWithTarget[];
-const demo = hasDemoBlocks(blocks);
-// A mixed demo stream cannot enable production forms via an approved owner.
-const formContext =
-  context && demo ? { ...context, published: false } : context;
 const firstMediaIndex = visibleBlocks.findIndex(
   (block) => block.type === "image" || block.type === "image-gallery",
 );
@@ -166,7 +159,7 @@ const wrapperId = (block: ContentBlock) =>
           context={
             block.status === "published" && context
               ? { ...context, published: true }
-              : formContext
+              : context
           }
         />
       )}

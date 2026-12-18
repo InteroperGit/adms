@@ -81,7 +81,7 @@ services.items.forEach((service) =>
       isServicePublished(services, service) &&
       service.article.status === "published"
       ? "published"
-      : "demo",
+      : "draft",
     `service ${service.id}`,
   ),
 );

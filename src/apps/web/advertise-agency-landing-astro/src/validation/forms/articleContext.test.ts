@@ -46,7 +46,7 @@ it("rejects absent owners, unpublished pages and mismatched references", () => {
   ).toBeUndefined();
   for (const change of [
     { status: "draft" as const },
-    { status: "demo" as const },
+    { status: "draft" as const },
     { context: "service" as const },
     { category: "unknown" },
     { formId: "unknown" },

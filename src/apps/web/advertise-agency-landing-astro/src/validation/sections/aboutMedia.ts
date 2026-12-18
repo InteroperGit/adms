@@ -5,13 +5,13 @@ import {
 } from "@/validation/media/imageCarousel";
 import { provenance } from "@/validation/core/provenance";
 import { text, uniqueValues } from "@/validation/core/shared";
-import { contentBlockStatusSchema } from "@/validation/core/publicationStatus";
+import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 
 export const mediaItemSchema = z
   .object({
     ...carouselItemSchema.shape,
     id: text,
-    status: contentBlockStatusSchema,
+    status: publicationStatusSchema.optional(),
     provenance: provenance.optional(),
   })
   .strict()

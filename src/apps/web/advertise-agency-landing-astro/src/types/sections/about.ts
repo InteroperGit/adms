@@ -1,7 +1,4 @@
-import type {
-  ContentBlockProvenance,
-  ContentBlockStatus,
-} from "@/types/features/articles/contentBlocks";
+import type { ContentBlockProvenance } from "@/types/features/articles/contentBlocks";
 import type { CarouselItem } from "@/types/media/imageCarousel";
 import type { Action } from "@/types/common/action";
 
@@ -32,6 +29,6 @@ export interface Stat {
 }
 
 export interface AboutMediaItem extends CarouselItem<string> {
-  status: ContentBlockStatus;
+  status?: import("@/types/common/publicationStatus").PublicationStatus;
   provenance?: ContentBlockProvenance;
 }

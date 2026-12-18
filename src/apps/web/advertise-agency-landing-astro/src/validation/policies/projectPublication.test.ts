@@ -16,18 +16,18 @@ it("limits drafts to development and excludes nested demos from indexing", () =>
     article: { content: [] },
   });
   const draft = buildProject({ id: "synthetic-project-2", status: "draft" });
-  const nestedDemo = buildProject({
+  const nestedDraft = buildProject({
     id: "synthetic-project-3",
     status: "published",
     article: {
-      content: [{ type: "paragraph", paragraphs: ["Demo"], status: "demo" }],
+      content: [{ type: "paragraph", paragraphs: ["Demo"], status: "draft" }],
     },
   });
-  const records = [draft, published, nestedDemo];
+  const records = [draft, published, nestedDraft];
   expect(getVisibleProjects(records, "development")).toEqual(records);
   expect(getVisibleProjects(records, "production")).toEqual([
     published,
-    nestedDemo,
+    nestedDraft,
   ]);
   expect(records.map(isProjectPublished)).toEqual([false, true, false]);
   expect(getPublishedProjectPaths(records)).toEqual([
@@ -44,7 +44,7 @@ it("keeps published owners with nested demo media out of indexable routes", () =
     approvedBy: "Fixture reviewer",
     approvedAt: "2026-10-19",
   };
-  const nestedDemo = buildProject({
+  const nestedDraft = buildProject({
     id: "synthetic-project-4",
     status: "published",
     article: {
@@ -59,8 +59,7 @@ it("keeps published owners with nested demo media out of indexable routes", () =
               alt: "Synthetic demo media",
               width: 512,
               height: 512,
-              status: "demo",
-              kind: "demo",
+              status: "draft",
               provenance: approval,
             },
           ],
@@ -68,10 +67,14 @@ it("keeps published owners with nested demo media out of indexable routes", () =
       ],
     },
   });
-  expect(getVisibleProjects([nestedDemo], "development")).toEqual([nestedDemo]);
-  expect(getVisibleProjects([nestedDemo], "production")).toEqual([nestedDemo]);
-  expect(isProjectPublished(nestedDemo)).toBe(false);
-  expect(getPublishedProjectPaths([nestedDemo])).toEqual([]);
+  expect(getVisibleProjects([nestedDraft], "development")).toEqual([
+    nestedDraft,
+  ]);
+  expect(getVisibleProjects([nestedDraft], "production")).toEqual([
+    nestedDraft,
+  ]);
+  expect(isProjectPublished(nestedDraft)).toBe(false);
+  expect(getPublishedProjectPaths([nestedDraft])).toEqual([]);
 });
 
 it("returns represented categories without assigning a fallback", () => {

@@ -81,7 +81,7 @@ it("uses the general inquiry form when the specialized form is not approved", as
       formId: "led-letters",
       context: "project",
       category: "led-letters",
-      status: "demo",
+      status: "draft",
     },
     context: {
       kind: "project",

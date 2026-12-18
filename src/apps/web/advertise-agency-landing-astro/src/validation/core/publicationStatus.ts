@@ -9,8 +9,3 @@ const _publicationStatusContract: PublicationStatusOutput extends PublicationSta
     : false
   : false = true;
 void _publicationStatusContract;
-
-export const contentBlockStatusSchema = z.union([
-  publicationStatusSchema,
-  z.literal("demo"),
-]);

@@ -168,7 +168,7 @@ export const invalidTableOfContents: Domain.TableOfContentsBlock = {
   extra: true,
 };
 export const level = 6 satisfies Domain.HeadingLevel;
-export const status = "demo" satisfies Domain.ContentBlockStatus;
+export const status = "draft";
 export const meta = { status } satisfies Domain.ContentBlockMeta;
 export const provenance = {
   source: "Fixture editor",

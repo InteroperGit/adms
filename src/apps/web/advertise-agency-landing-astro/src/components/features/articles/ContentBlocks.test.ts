@@ -147,7 +147,7 @@ it("keeps drafts out and discloses demo media in the stream", async () => {
     (block): block is Extract<ContentBlock, { type: "image-gallery" }> =>
       block.type === "image-gallery",
   )!;
-  const demoBlocks: ContentBlock[] = [
+  const draftBlocks: ContentBlock[] = [
     { ...blocks[0], status: "draft" },
     {
       type: "table-of-contents",
@@ -156,17 +156,17 @@ it("keeps drafts out and discloses demo media in the stream", async () => {
     },
     {
       ...blocks.find((block) => block.type === "image")!,
-      status: "demo",
+      status: "draft",
     },
     {
       ...gallery,
       images: [
         { ...gallery.images[0], status: "draft" },
-        { ...gallery.images[1], status: "demo" },
+        { ...gallery.images[1], status: "draft" },
       ],
     },
   ];
-  const body = await render(ContentBlocks, { blocks: demoBlocks });
+  const body = await render(ContentBlocks, { blocks: draftBlocks });
 
   expect(queryByRole(body, "heading", { name: "Fixture heading" })).toBeNull();
   expect(body.querySelector('nav[aria-label="Hidden contents"]')).toBeNull();

@@ -139,7 +139,7 @@ describe("sitemap.xml", () => {
         status: "published",
         article: {
           content: [
-            { type: "paragraph", paragraphs: ["Demo"], status: "demo" },
+            { type: "paragraph", paragraphs: ["Demo"], status: "draft" },
           ],
         },
       }),

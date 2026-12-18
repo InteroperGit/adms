@@ -5,7 +5,7 @@
       "synthetic-project-2",
       "synthetic-project-3"
     ],
-    "nestedDemoId": "synthetic-project-3",
+    "nestedDraftId": "synthetic-project-3",
     "approval": {
       "source": "Synthetic E2E fixture",
       "rights": "Local test asset; synthetic fixture only",

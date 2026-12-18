@@ -85,9 +85,11 @@ for (const entry of validateContentManifest(templates)) {
             ...image.provenance,
           };
         }
-        if (id === overrides.projects.nestedDemoId && block.images.length > 0) {
-          block.images[0].status = "demo";
-          block.images[0].kind = "demo";
+        if (
+          id === overrides.projects.nestedDraftId &&
+          block.images.length > 0
+        ) {
+          block.images[0].status = "draft";
         }
       }
     }

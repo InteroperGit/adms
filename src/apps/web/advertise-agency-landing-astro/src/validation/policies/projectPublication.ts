@@ -1,13 +1,9 @@
 import type { SiteMode } from "@/types/site/site";
 import type { Project, ProjectCategory } from "@/types/catalog/projects";
 import type { ProjectCategoryConfig } from "@/types/catalog/projects";
-import { hasDemoBlocks } from "./blockPublication";
 
-/** Page status alone cannot promote a visible demo block into a real case. */
 export function isProjectPublished(project: Project): boolean {
-  return (
-    project.status === "published" && !hasDemoBlocks(project.article.content)
-  );
+  return project.status === "published";
 }
 
 /** Development includes drafts; production exposes published projects only. */

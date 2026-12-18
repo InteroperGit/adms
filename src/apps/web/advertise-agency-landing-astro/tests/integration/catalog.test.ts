@@ -26,7 +26,7 @@ import { site } from "@/content/site";
 import { render, renderDocument } from "@tests/helpers/render";
 import { buildProject, cloneFixture } from "@tests/helpers/fixtures";
 import publishedBlocksFixture from "@site-data/publication/publishedBlocks.json";
-import demoBlocksFixture from "@site-data/publication/demoBlocks.json";
+import validBlocksFixture from "@site-data/articles/blocks/validBlocks.json";
 import {
   expectPage,
   expectMetadata,
@@ -306,7 +306,7 @@ it("aligns public project routes, cards, count and categories", async () => {
       id: "synthetic-project-12",
       status: "published",
       category: undefined,
-      article: { content: cloneFixture(demoBlocksFixture) as ContentBlock[] },
+      article: { content: cloneFixture(validBlocksFixture) as ContentBlock[] },
     }),
     buildProject({
       id: "synthetic-project-13",

@@ -51,7 +51,7 @@ function load(
         {
           type: "paragraph",
           paragraphs: ["Rendered MDX"],
-          status: "demo",
+          status: "draft",
         },
       ],
     },
@@ -102,7 +102,7 @@ it("resolves article formats and hides draft categories", async () => {
   expect(parsed.projects[1].article.content[0]).toEqual({
     type: "paragraph",
     paragraphs: ["Rendered MDX"],
-    status: "demo",
+    status: "draft",
   });
   expect(parsed.availableProjectCategories).toEqual([visibleCategory]);
   expect(render).toHaveBeenCalledOnce();

@@ -8,13 +8,11 @@ export interface ContentBlockProvenance {
 
 import type { PublicationStatus } from "@/types/common/publicationStatus";
 
-export type ContentBlockStatus = PublicationStatus | "demo";
-
 export interface ContentBlockMeta {
   id?: string;
   provenance?: ContentBlockProvenance;
   /** Optional per-block publication state for editorial review. */
-  status?: ContentBlockStatus;
+  status?: PublicationStatus;
 }
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -87,8 +85,6 @@ export interface ContentImage extends ContentBlockMeta {
   width: number;
   height: number;
   caption?: string;
-  /** Distinguish preview media without inventing installation approval. */
-  kind?: "demo" | "installation";
   cropGuidance?: string;
   focalPoint?: { x: number; y: number };
   mobileFocalPoint?: { x: number; y: number };
@@ -113,7 +109,6 @@ export interface VideoBlock extends ContentBlockMeta {
   height: number;
   caption?: string;
   transcript?: string;
-  kind?: "demo" | "installation";
 }
 
 export interface OrderFormBlock extends ContentBlockMeta {

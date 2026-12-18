@@ -13,7 +13,7 @@ it("validates every media record and rejects duplicate ids", () => {
     imageAlt: "",
     imageWidth: 1,
     imageHeight: 1,
-    status: "demo",
+    status: "draft",
   };
   expect(aboutMediaSchema.safeParse([item]).success).toBe(true);
   expect(aboutMediaSchema.safeParse([item, item]).success).toBe(false);

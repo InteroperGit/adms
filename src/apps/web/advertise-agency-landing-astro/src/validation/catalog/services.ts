@@ -58,7 +58,7 @@ export function createServicesSchema(
           isServicePublished(catalog, item) &&
           item.article.status === "published"
             ? "published"
-            : "demo";
+            : "draft";
         getPublicationIssues(item.article.content, status).forEach(
           ({ block, message }) =>
             context.addIssue({

@@ -1,20 +1,17 @@
-﻿// Share editorial gates between validators, renderers and indexable routes.
+// Share editorial gates between validators, renderers and indexable routes.
 import type {
   ContentBlock,
   ContentBlockMeta,
-  ContentImage,
 } from "@/types/features/articles/contentBlocks";
 
 import type { PublicationStatus } from "@/types/common/publicationStatus";
-
-export type ArticlePublication = PublicationStatus | "demo";
 
 export interface PublicationIssue {
   block: number;
   message: string;
 }
 
-function mediaItems(block: ContentBlock): ContentImage[] {
+function mediaItems(block: ContentBlock): ContentBlockMeta[] {
   if (block.type === "image") {
     return [block];
   }
@@ -52,19 +49,6 @@ export function getVisibleBlocks(blocks: ContentBlock[]): ContentBlock[] {
   }
 }
 
-/** Demo media cannot become an indexable claim through its parent article. */
-export function hasDemoBlocks(blocks: ContentBlock[]): boolean {
-  return getVisibleBlocks(blocks).some(
-    (block) =>
-      block.status === "demo" ||
-      ((block.type === "video" || block.type === "image") &&
-        block.kind === "demo") ||
-      mediaItems(block).some(
-        (image) => image.status === "demo" || image.kind === "demo",
-      ),
-  );
-}
-
 /**
  * Explicit published blocks always require approval. An indexable article
  * also requires approval for inherited, unclassified content. Drafts may be
@@ -73,7 +57,7 @@ export function hasDemoBlocks(blocks: ContentBlock[]): boolean {
  */
 export function getPublicationIssues(
   blocks: ContentBlock[],
-  pageStatus: ArticlePublication,
+  pageStatus: PublicationStatus,
 ): PublicationIssue[] {
   const issues: PublicationIssue[] = [];
   blocks.forEach((block, index) => {
@@ -87,7 +71,7 @@ export function getPublicationIssues(
       }
       const needsApproval =
         value.status === "published" ||
-        (pageStatus === "published" && value.status !== "demo");
+        (pageStatus === "published" && value.status !== "draft");
       if (
         needsApproval &&
         (!value.provenance?.approvedBy?.trim() ||
@@ -97,15 +81,12 @@ export function getPublicationIssues(
       }
     };
     check(block, "Block");
-    if (block.status === "draft") {
-      return;
-    }
-    if (block.type === "video" || block.type === "download") {
+    if (
+      block.status !== "draft" &&
+      (block.type === "video" || block.type === "download")
+    ) {
       const needsRights =
-        block.status === "published" ||
-        block.status === "demo" ||
-        (block.type === "video" && block.kind === "demo") ||
-        pageStatus === "published";
+        block.status === "published" || pageStatus === "published";
       if (needsRights && !block.provenance?.rights?.trim()) {
         issue(`${block.type === "video" ? "Video" : "Download"} needs rights`);
       }
@@ -115,7 +96,7 @@ export function getPublicationIssues(
       if (block.type === "image-gallery") {
         check(image, label);
       }
-      const needsRights = image.kind === "demo";
+      const needsRights = false;
       if (
         image.status !== "draft" &&
         needsRights &&
@@ -140,7 +121,7 @@ export function getPublicationIssues(
 /** Throw a source-labelled error when publication policy is violated. */
 export function assertPublicationPolicy(
   blocks: ContentBlock[],
-  pageStatus: ArticlePublication,
+  pageStatus: PublicationStatus,
   source: string,
 ) {
   const issues = getPublicationIssues(blocks, pageStatus);

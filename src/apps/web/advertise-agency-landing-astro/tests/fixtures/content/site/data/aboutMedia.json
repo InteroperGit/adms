@@ -5,7 +5,6 @@
     "image": "/a.png",
     "imageAlt": "TEST_IMAGEALT",
     "imageWidth": 1,
-    "imageHeight": 1,
-    "status": "demo"
+    "imageHeight": 1
   }
 ]

@@ -25,7 +25,6 @@ export function getArticleFormRegistration(
   if (
     !owner?.published ||
     block.status === "draft" ||
-    block.status === "demo" ||
     block.context !== owner.kind ||
     block.category !== owner.category
   ) {

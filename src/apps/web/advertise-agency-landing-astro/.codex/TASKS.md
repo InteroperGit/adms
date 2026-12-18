@@ -15,6 +15,9 @@ verification.
 
 ## Deferred tasks
 
+- [428. Удалить демо-функционал контент-блоков](../docs/codex/tasks/backlog/428-remove-content-block-demo-status.md).
+  Backlog. Удалить демо-логику и перевести прежние демо-блоки в черновики.
+
 - [425. Унифицировать статус публикации проектов и услуг](../docs/codex/tasks/backlog/425-project-publication-status.md).
   Backlog. Общий статус и показ черновиков проектов только в development.
 

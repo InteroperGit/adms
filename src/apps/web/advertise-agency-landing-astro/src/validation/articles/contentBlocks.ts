@@ -1,5 +1,5 @@
 ﻿import { z } from "astro/zod";
-import { contentBlockStatusSchema } from "@/validation/core/publicationStatus";
+import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 import type {
   CalloutBlock,
   CatalogCardsBlock,
@@ -40,7 +40,7 @@ export { provenance };
 const meta = {
   id: blockId,
   provenance: provenance.optional(),
-  status: contentBlockStatusSchema.optional(),
+  status: publicationStatusSchema.optional(),
 };
 
 const FIRST_PRINTABLE_ASCII = 32;
@@ -227,7 +227,6 @@ export const contentImage = z
     width: z.number().int().positive(),
     height: z.number().int().positive(),
     caption: text.optional(),
-    kind: z.enum(["demo", "installation"]).optional(),
     cropGuidance: text.optional(),
     focalPoint: focalPoint.optional(),
     mobileFocalPoint: focalPoint.optional(),
@@ -271,7 +270,6 @@ export const videoBlock = z
     height: z.number().int().positive(),
     caption: text.optional(),
     transcript: text.optional(),
-    kind: z.enum(["demo", "installation"]).optional(),
   })
   .strict();
 
@@ -402,7 +400,7 @@ export const contentBlocksSchema = z
   .array(contentBlockSchema)
   .superRefine((blocks, context) => {
     // Explicit approvals apply to MDX and JSON even on a demo owner page.
-    getPublicationIssues(blocks, "demo").forEach(({ block, message }) => {
+    getPublicationIssues(blocks, "draft").forEach(({ block, message }) => {
       context.addIssue({ code: "custom", path: [block], message });
     });
     const ids = new Set<string>();

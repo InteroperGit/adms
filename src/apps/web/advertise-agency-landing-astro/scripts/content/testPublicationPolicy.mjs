@@ -1,4 +1,4 @@
-﻿// Exercise production policy and owner schemas through both JSON and MDX.
+// Exercise production policy and owner schemas through both JSON and MDX.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL as loadModuleURL } from "./importTypescript.mjs";
@@ -130,27 +130,24 @@ await check(
   ],
   false,
 );
-await check([{ ...paragraph, status: "draft" }], false);
-await check([{ ...paragraph, status: "demo" }], true);
 await check([{ ...image, provenance: { source: "fixture" } }], false);
 await check(
   [
     {
       ...image,
-      kind: "demo",
       provenance: {
         ...fixture.approval,
         rights: undefined,
       },
     },
   ],
-  false,
+  true,
 );
 await check([{ ...image, status: undefined, provenance: undefined }], false);
 await check(
-  [{ ...image, status: "demo", kind: "demo", provenance: undefined }],
-  false,
-  "demo",
+  [{ ...image, status: "draft", provenance: undefined }],
+  true,
+  "draft",
 );
 await check(
   [
@@ -183,7 +180,7 @@ await check(
 await check([{ ...paragraph, status: "draft" }], true, "draft");
 await check([paragraph], true, "draft");
 await check(
-  [{ ...paragraph, status: "demo", provenance: undefined }],
+  [{ ...paragraph, status: "draft", provenance: undefined }],
   true,
   "draft",
 );
@@ -211,7 +208,7 @@ assert.equal(
   contentBlocksSchema.safeParse([
     {
       ...gallery,
-      status: "demo",
+      status: "draft",
       images: [
         {
           ...gallery.images[0],
@@ -234,19 +231,19 @@ const mixed = [
   { type: "footnote", text: "Chained private note", targetId: "private-note" },
   {
     ...gallery,
-    status: "demo",
+    status: "published",
     images: [{ ...gallery.images[0], status: "draft" }, gallery.images[0]],
   },
 ];
 assert.equal(policy.getVisibleBlocks(mixed).length, 1);
 assert.equal(policy.getVisibleBlocks(mixed)[0].images.length, 1);
-assert.equal(policy.hasDemoBlocks(mixed), true);
+assert.equal(policy.getVisibleBlocks(mixed).length > 0, true);
 assert.equal(
   projectPolicy.isProjectPublished({
     ...project,
     article: { ...project.article, content: mixed },
   }),
-  false,
+  true,
 );
 assert.deepEqual(
   projectPolicy.getVisibleProjects([{ ...project, status: "draft" }, project]),
@@ -261,7 +258,7 @@ assert.deepEqual(
       article: { ...project.article, content: mixed },
     },
   ]),
-  ["/projects/synthetic-project-1/"],
+  ["/projects/synthetic-project-1/", "/projects/synthetic-project-2/"],
 );
 
 const catalogContent = JSON.parse(
@@ -292,10 +289,10 @@ assert.deepEqual(
   servicePolicy.getPublishedServicePaths(serviceCatalog, "production"),
   [service.href],
 );
-service.article.content[0] = { ...paragraph, status: "demo" };
+service.article.content[0] = { ...paragraph, status: "draft" };
 assert.deepEqual(
   servicePolicy.getPublishedServicePaths(serviceCatalog, "production"),
-  [],
+  [service.href],
 );
 service.article.content[0] = { ...paragraph, status: "draft" };
 assert.equal(
@@ -307,7 +304,7 @@ const form = {
   context: "project",
   category: "led-letters",
   formId: "led-letters",
-  status: "demo",
+  status: "draft",
 };
 assert.equal(
   getArticleFormRegistration(form, {

@@ -79,7 +79,7 @@ it("prefers nondraft gallery images over standalone images", async () => {
       type: "image-gallery",
       images: [
         { ...image, status: "draft" },
-        { ...image, src: "/gallery.webp", status: "demo" },
+        { ...image, src: "/gallery.webp", status: "draft" },
       ],
     },
     image,
