@@ -1,10 +1,10 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import { expect, it, vi } from "vitest";
 
 vi.mock("@/content/features/catalog/projects", () => ({
   projectRecords: [
-    { id: 1, content: [] },
-    { id: 2, status: "draft", content: [] },
+    { id: 1, article: { content: [] } },
+    { id: 2, status: "draft", article: { content: [] } },
   ],
   projects: [{ id: 1 }],
 }));

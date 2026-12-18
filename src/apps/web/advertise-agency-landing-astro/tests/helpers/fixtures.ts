@@ -32,12 +32,24 @@ export function buildContentBlocks(
 }
 
 /** Build a minimal project article for catalog and article tests. */
-export function buildProject(overrides: Partial<Project> = {}): Project {
-  const source = projectFixture as unknown as Project;
-  return buildFixture(source, {
-    content: cloneFixture(source.content),
-    ...overrides,
-  });
+export function buildProject(
+  overrides: Omit<Partial<Project>, "article"> & {
+    article?: Partial<Project["article"]>;
+  } = {},
+): Project {
+  const source = cloneFixture(projectFixture) as Project;
+  const { article, ...metadata } = overrides;
+  const project = { ...source, ...cloneFixture(metadata) };
+  return {
+    ...project,
+    article: {
+      ...source.article,
+      title: project.title,
+      description: project.description,
+      status: project.status,
+      ...cloneFixture(article),
+    },
+  };
 }
 
 /** Build a plain JSON value when a test needs an isolated arbitrary fixture. */

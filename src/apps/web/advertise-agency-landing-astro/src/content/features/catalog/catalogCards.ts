@@ -1,4 +1,4 @@
-﻿// Resolve article references after all catalog loaders have completed.
+// Resolve article references after all catalog loaders have completed.
 import { projectRecords, projects } from "./projects";
 import { services, visibleServices, publishedServices } from "./services";
 import {
@@ -83,7 +83,7 @@ export function assertCatalogReferences(
 
 projectRecords.forEach((project) =>
   assertCatalogReferences(
-    project.content,
+    project.article.content,
     `project ${project.id}`,
     isProjectPublished(project),
   ),

@@ -92,7 +92,9 @@ describe("robots.txt", () => {
 
 describe("sitemap.xml", () => {
   it("returns an empty valid document without a configured site", async () => {
-    content.projects = [buildProject({ status: "published", content: [] })];
+    content.projects = [
+      buildProject({ status: "published", article: { content: [] } }),
+    ];
     const response = await sitemap();
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe(
@@ -113,15 +115,25 @@ describe("sitemap.xml", () => {
   });
 
   it("includes approved articles and excludes drafts and demos", async () => {
-    const blocks = cloneFixture(publishedBlocksFixture) as Project["content"];
+    const blocks = cloneFixture(
+      publishedBlocksFixture,
+    ) as Project["article"]["content"];
     content.projects = [
-      buildProject({ id: 10, status: "published", content: blocks }),
-      buildProject({ id: 11, status: "draft", content: blocks }),
-      buildProject({ id: 12, status: "draft", content: blocks }),
+      buildProject({
+        id: 10,
+        status: "published",
+        article: { content: blocks },
+      }),
+      buildProject({ id: 11, status: "draft", article: { content: blocks } }),
+      buildProject({ id: 12, status: "draft", article: { content: blocks } }),
       buildProject({
         id: 13,
         status: "published",
-        content: [{ type: "paragraph", paragraphs: ["Demo"], status: "demo" }],
+        article: {
+          content: [
+            { type: "paragraph", paragraphs: ["Demo"], status: "demo" },
+          ],
+        },
       }),
     ];
     const source = cloneFixture(services.items[0]);

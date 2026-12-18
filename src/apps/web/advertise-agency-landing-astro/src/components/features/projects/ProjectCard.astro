@@ -13,7 +13,7 @@ export interface Props {
 }
 
 const { project } = Astro.props;
-const photo = getVisibleBlocks(project.content).find(
+const photo = getVisibleBlocks(project.article.content).find(
   (block) => block.type === "image" || block.type === "image-gallery",
 );
 const image = photo

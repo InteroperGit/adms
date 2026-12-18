@@ -127,7 +127,9 @@ function catalogProjects(count = 3): Project[] {
       id: index + 1,
       title: `Route project ${index + 1}`,
       status: index === 1 ? "draft" : "published",
-      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
+      article: {
+        content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
+      },
     }),
   );
 }
@@ -191,7 +193,7 @@ it.each(["demo", "empty", "nested-demo"])(
       title: "Edge project",
       status: kind === "nested-demo" ? "published" : "draft",
       date: undefined,
-      content,
+      article: { content },
     });
     const document = await renderDocument(ProjectDetail, {
       props: { project },
@@ -390,7 +392,7 @@ it.each([
     const project = buildProject({
       id: 81,
       status: state === "draft" || state === "demo" ? "draft" : "published",
-      content: blocks,
+      article: { content: blocks },
     });
     // Match the real loader boundary: drafts never reach route generation.
     overrides.projects = getVisibleProjects([project], "development");
@@ -518,7 +520,7 @@ it.each(["project", "service"] as const)(
             id: 82,
             status: "published",
             category: "led-letters",
-            content: blocks,
+            article: { content: blocks },
           }),
         },
       });

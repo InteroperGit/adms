@@ -5,7 +5,9 @@ import { hasDemoBlocks } from "./blockPublication";
 
 /** Page status alone cannot promote a visible demo block into a real case. */
 export function isProjectPublished(project: Project): boolean {
-  return project.status === "published" && !hasDemoBlocks(project.content);
+  return (
+    project.status === "published" && !hasDemoBlocks(project.article.content)
+  );
 }
 
 /** Development includes drafts; production exposes published projects only. */

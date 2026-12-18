@@ -1,4 +1,4 @@
-﻿// Drafts are editorial previews and never enter production route maps.
+// Drafts are editorial previews and never enter production route maps.
 import { expect, it } from "vitest";
 import { buildProject } from "@tests/helpers/fixtures";
 import { projectCategories } from "@/content/features/catalog/projectCategories";
@@ -10,12 +10,18 @@ import {
 } from "@/validation/policies/projectPublication";
 
 it("limits drafts to development and excludes nested demos from indexing", () => {
-  const published = buildProject({ id: 1, status: "published", content: [] });
+  const published = buildProject({
+    id: 1,
+    status: "published",
+    article: { content: [] },
+  });
   const draft = buildProject({ id: 2, status: "draft" });
   const nestedDemo = buildProject({
     id: 3,
     status: "published",
-    content: [{ type: "paragraph", paragraphs: ["Demo"], status: "demo" }],
+    article: {
+      content: [{ type: "paragraph", paragraphs: ["Demo"], status: "demo" }],
+    },
   });
   const records = [draft, published, nestedDemo];
   expect(getVisibleProjects(records, "development")).toEqual(records);
@@ -39,24 +45,26 @@ it("keeps published owners with nested demo media out of indexable routes", () =
   const nestedDemo = buildProject({
     id: 4,
     status: "published",
-    content: [
-      {
-        type: "image-gallery",
-        status: "published",
-        provenance: approval,
-        images: [
-          {
-            src: "/favicon.svg",
-            alt: "Synthetic demo media",
-            width: 512,
-            height: 512,
-            status: "demo",
-            kind: "demo",
-            provenance: approval,
-          },
-        ],
-      },
-    ],
+    article: {
+      content: [
+        {
+          type: "image-gallery",
+          status: "published",
+          provenance: approval,
+          images: [
+            {
+              src: "/favicon.svg",
+              alt: "Synthetic demo media",
+              width: 512,
+              height: 512,
+              status: "demo",
+              kind: "demo",
+              provenance: approval,
+            },
+          ],
+        },
+      ],
+    },
   });
   expect(getVisibleProjects([nestedDemo], "development")).toEqual([nestedDemo]);
   expect(getVisibleProjects([nestedDemo], "production")).toEqual([nestedDemo]);

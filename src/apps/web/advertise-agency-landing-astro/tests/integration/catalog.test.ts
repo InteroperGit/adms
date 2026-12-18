@@ -70,7 +70,12 @@ it("composes a caller card with controls, results and pagination", async () => {
     title: "Fixture project",
     client: "Fixture client",
     description: "Fixture description",
-    content: [],
+    article: {
+      title: "Fixture project",
+      description: "Fixture description",
+      status: "published",
+      content: [],
+    },
   };
   const body = await render(Catalog, {
     Item: ProjectCard,
@@ -125,7 +130,9 @@ function catalogProjects(count = 3): Project[] {
       id: index + 1,
       title: `Route project ${index + 1}`,
       status: index === 1 ? "draft" : "published",
-      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
+      article: {
+        content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
+      },
     }),
   );
 }
@@ -281,14 +288,21 @@ it("aligns public project routes, cards, count and categories", async () => {
       id: 10,
       status: "published",
       category: "sample",
-      content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
+      article: {
+        content: cloneFixture(publishedBlocksFixture) as ContentBlock[],
+      },
     }),
-    buildProject({ id: 11, status: "draft", category: "other", content: [] }),
+    buildProject({
+      id: 11,
+      status: "draft",
+      category: "other",
+      article: { content: [] },
+    }),
     buildProject({
       id: 12,
       status: "published",
       category: undefined,
-      content: cloneFixture(demoBlocksFixture) as ContentBlock[],
+      article: { content: cloneFixture(demoBlocksFixture) as ContentBlock[] },
     }),
     buildProject({ id: 13, status: "draft", category: "other" }),
   ];

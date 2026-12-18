@@ -62,7 +62,16 @@ const records = JSON.parse(
   await readFile(`${fixtureRoot}/site/data/projects.json`, "utf8"),
 );
 const { article: _source, ...metadata } = records[0];
-const project = { ...metadata, status: "published", content: approved };
+const project = {
+  ...metadata,
+  status: "published",
+  article: {
+    title: metadata.title,
+    description: metadata.description,
+    status: "published",
+    content: approved,
+  },
+};
 projectSchemas.projectSchema.parse(project);
 assert.deepEqual(policy.getPublicationIssues(approved, "published"), []);
 assert.equal(projectPolicy.isProjectPublished(project), true);
@@ -76,7 +85,11 @@ const components = {
   "order-form": "OrderFormBlock",
 };
 async function check(blocks, valid, status = "published") {
-  const value = { ...project, status, content: blocks };
+  const value = {
+    ...project,
+    status,
+    article: { ...project.article, status, content: blocks },
+  };
   assert.equal(projectSchemas.projectSchema.safeParse(value).success, valid);
   // Literal attributes use the same production normalization as authored MDX.
   const source = blocks
@@ -89,7 +102,7 @@ async function check(blocks, valid, status = "published") {
   assert.equal(
     projectSchemas.projectSchema.safeParse({
       ...value,
-      content: result.content,
+      article: { ...value.article, content: result.content },
     }).success,
     valid,
   );
@@ -229,7 +242,7 @@ assert.equal(policy.hasDemoBlocks(mixed), true);
 assert.equal(
   projectPolicy.isProjectPublished({
     ...project,
-    content: mixed,
+    article: { ...project.article, content: mixed },
   }),
   false,
 );
@@ -240,7 +253,7 @@ assert.deepEqual(
 assert.deepEqual(
   projectPolicy.getPublishedProjectPaths([
     project,
-    { ...project, id: 2, content: mixed },
+    { ...project, id: 2, article: { ...project.article, content: mixed } },
   ]),
   ["/projects/1/"],
 );

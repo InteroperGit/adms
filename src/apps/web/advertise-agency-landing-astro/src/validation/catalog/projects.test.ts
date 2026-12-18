@@ -18,12 +18,13 @@ const {
   projectsSchema,
 } = createProjectSchemas(projectCategories.map(({ slug }) => slug));
 
-const { content, ...metadata } = projectFixture;
+const { article, ...metadata } = projectFixture;
+const { content } = article;
 const form = {
   type: "order-form",
   formId: "general-inquiry",
   context: "project",
-};
+} as const;
 const approval = {
   source: "Evidence",
   approvedBy: "Reviewer",
@@ -58,22 +59,19 @@ it("accepts optional metadata and approved published blocks", () => {
       ...metadata,
       category: null,
       date: "2026-10-16",
-      evidence: {
-        copy: approval,
-        specifications: null,
-        timing: null,
-        outcome: null,
-        attribution: null,
-      },
     }).success,
   ).toBe(true);
   expect(
     projectSchema.safeParse({
       ...metadata,
       status: "published",
-      content: [
-        { type: "paragraph", paragraphs: ["Approved"], provenance: approval },
-      ],
+      article: {
+        ...article,
+        status: "published",
+        content: [
+          { type: "paragraph", paragraphs: ["Approved"], provenance: approval },
+        ],
+      },
     }).success,
   ).toBe(true);
 });
@@ -110,7 +108,13 @@ it("rejects unknown categories, dates, metadata and malformed sources", () => {
 
 it("rejects legacy fields on authored project records", () => {
   const article = { format: "mdx", entry: "sample" };
-  for (const field of ["photos", "details", "story", "shortDescription"]) {
+  for (const field of [
+    "photos",
+    "details",
+    "story",
+    "shortDescription",
+    "evidence",
+  ]) {
     expect(
       projectRecordsSchema.safeParse([{ ...metadata, article, [field]: [] }])
         .success,
@@ -128,30 +132,31 @@ it("rejects duplicate record IDs and duplicate resolved IDs", () => {
 
 it("requires visible content and publication evidence outside drafts", () => {
   expect(
-    projectSchema.safeParse({ ...metadata, status: "draft", content: [] })
-      .success,
+    projectSchema.safeParse(buildProject({ article: { content: [] } })).success,
   ).toBe(true);
   expect(
-    projectSchema.safeParse({ ...metadata, status: "published", content: [] })
-      .success,
+    projectSchema.safeParse(
+      buildProject({ status: "published", article: { content: [] } }),
+    ).success,
   ).toBe(false);
   expect(
-    projectSchema.safeParse({ ...projectFixture, status: "published" }).success,
+    projectSchema.safeParse(buildProject({ status: "published" })).success,
   ).toBe(false);
 });
 
 it("matches embedded form context and category to its owning article", () => {
   expect(
-    projectSchema.safeParse({ ...metadata, content: [form] }).success,
+    projectSchema.safeParse(buildProject({ article: { content: [form] } }))
+      .success,
   ).toBe(true);
   for (const change of [{ context: "service" }, { category: "other" }]) {
     const result = projectSchema.safeParse({
-      ...metadata,
-      content: [{ ...form, ...change }],
+      ...projectFixture,
+      article: { ...article, content: [{ ...form, ...change }] },
     });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].path).toEqual(["content", 0]);
+      expect(result.error.issues[0].path).toEqual(["article", "content", 0]);
     }
   }
 });
@@ -159,7 +164,34 @@ it("matches embedded form context and category to its owning article", () => {
 it("builds valid isolated projects and preserves explicit empty content", () => {
   const project = buildProject();
   expect(projectSchema.safeParse(project).success).toBe(true);
-  project.content.length = 0;
-  expect(buildProject().content.length).toBeGreaterThan(0);
-  expect(buildProject({ content: [] }).content).toEqual([]);
+  project.article.content.length = 0;
+  expect(buildProject().article.content.length).toBeGreaterThan(0);
+  expect(buildProject({ article: { content: [] } }).article.content).toEqual(
+    [],
+  );
+});
+
+it("requires a matching article and rejects top-level content", () => {
+  expect(projectSchema.safeParse(metadata).success).toBe(false);
+  expect(projectSchema.safeParse({ ...projectFixture, content }).success).toBe(
+    false,
+  );
+  for (const [field, value] of [
+    ["title", "Different"],
+    ["description", "Different"],
+    ["status", "published"],
+  ] as const) {
+    const result = projectSchema.safeParse({
+      ...projectFixture,
+      article: { ...article, [field]: value },
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(
+        result.error.issues.some(
+          (issue) => issue.path.join(".") === `article.${field}`,
+        ),
+      ).toBe(true);
+    }
+  }
 });

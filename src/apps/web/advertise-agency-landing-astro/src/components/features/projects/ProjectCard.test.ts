@@ -20,7 +20,12 @@ const project = (): Project => ({
   client: "Sample client",
   description: "Summary",
   category: "sample",
-  content: [],
+  article: {
+    title: "Sample project",
+    description: "Summary",
+    status: "draft",
+    content: [],
+  },
 });
 
 it("renders text-only copy, category and named detail action", async () => {
@@ -45,7 +50,7 @@ it("selects a visible image after drafts and empty galleries", async () => {
   const item = project();
   item.date = "2026-10-15";
   item.category = null;
-  item.content = [
+  item.article.content = [
     { ...image, status: "draft", src: "/hidden.webp" },
     { type: "image-gallery", images: [{ ...image, status: "draft" }] },
     { type: "paragraph", paragraphs: ["Copy"] },
@@ -69,7 +74,7 @@ it("selects a visible image after drafts and empty galleries", async () => {
 
 it("prefers nondraft gallery images over standalone images", async () => {
   const item = project();
-  item.content = [
+  item.article.content = [
     {
       type: "image-gallery",
       images: [
@@ -85,7 +90,7 @@ it("prefers nondraft gallery images over standalone images", async () => {
 
 it("omits media when every supplied image is a draft", async () => {
   const item = project();
-  item.content = [{ ...image, status: "draft" }];
+  item.article.content = [{ ...image, status: "draft" }];
   const body = await render(ProjectCard, { project: item });
   expect(body.querySelector("img, .responsive-image-frame")).toBeNull();
   expect(body.querySelector(".catalog-action")).toHaveAttribute(

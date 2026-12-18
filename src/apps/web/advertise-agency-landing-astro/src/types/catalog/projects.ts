@@ -1,19 +1,5 @@
-﻿import type { ContentBlock } from "@/types/features/articles/contentBlocks";
+import type { Article } from "@/types/features/articles/article";
 import type { PublicationStatus } from "@/types/common/publicationStatus";
-
-export interface ProjectApproval {
-  source: string;
-  approvedBy: string;
-  approvedAt: string;
-}
-
-export interface ProjectEvidence {
-  copy: ProjectApproval | null;
-  specifications: ProjectApproval | null;
-  timing: ProjectApproval | null;
-  outcome: ProjectApproval | null;
-  attribution: ProjectApproval | null;
-}
 
 export type ProjectCategory = string;
 
@@ -25,8 +11,8 @@ export interface ProjectCategoryConfig {
 }
 
 /**
- * Catalog and SEO metadata for a project article.
- * Article material belongs in content blocks.
+ * Catalog metadata plus the resolved article for a project.
+ * Article material is available through `article.content`.
  */
 export interface Project {
   id: number;
@@ -37,7 +23,5 @@ export interface Project {
   /** ISO calendar date for the project milestone, when known. */
   date?: string;
   description: string;
-  /** Keep editorial approval references separate from visitor-facing copy. */
-  evidence?: ProjectEvidence;
-  content: ContentBlock[];
+  article: Article;
 }

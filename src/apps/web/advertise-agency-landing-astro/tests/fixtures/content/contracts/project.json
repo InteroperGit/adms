@@ -5,10 +5,15 @@
   "title": "Sample",
   "client": "Sample",
   "description": "Synthetic project",
-  "content": [
-    {
-      "type": "paragraph",
-      "paragraphs": ["Synthetic copy"]
-    }
-  ]
+  "article": {
+    "title": "Sample",
+    "description": "Synthetic project",
+    "status": "draft",
+    "content": [
+      {
+        "type": "paragraph",
+        "paragraphs": ["Synthetic copy"]
+      }
+    ]
+  }
 }

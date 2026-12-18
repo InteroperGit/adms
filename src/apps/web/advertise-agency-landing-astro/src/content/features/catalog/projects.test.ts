@@ -1,4 +1,4 @@
-﻿// Resolve articles before applying public project and category views.
+// Resolve articles before applying public project and category views.
 import { afterEach, expect, it, vi } from "vitest";
 import { buildProject } from "@tests/helpers/fixtures";
 import { projectCategories } from "@/content/features/catalog/projectCategories";
@@ -11,27 +11,29 @@ afterEach(() => {
 });
 
 function record(id: number, format: "json" | "mdx" = "json") {
-  const { content, ...metadata } = buildProject({
+  const { article, ...metadata } = buildProject({
     id,
     status: "published",
-    content: [
-      {
-        type: "paragraph",
-        paragraphs: ["Article"],
-        status: "published",
-        provenance: {
-          source: "Synthetic test fixture",
-          approvedBy: "Fixture reviewer",
-          approvedAt: "2026-10-19",
+    article: {
+      content: [
+        {
+          type: "paragraph",
+          paragraphs: ["Article"],
+          status: "published",
+          provenance: {
+            source: "Synthetic test fixture",
+            approvedBy: "Fixture reviewer",
+            approvedAt: "2026-10-19",
+          },
         },
-      },
-    ],
+      ],
+    },
   });
   return {
     ...metadata,
     article:
       format === "json"
-        ? { format, reason: "Synthetic fixture", content }
+        ? { format, reason: "Synthetic fixture", content: article.content }
         : { format, entry: String(id) },
   };
 }
@@ -82,7 +84,15 @@ it("resolves article formats and hides draft categories", async () => {
   const parsed = await result;
   expect(parsed.projectRecords.map(({ id }) => id)).toEqual([1, 2, 3]);
   expect(parsed.projects.map(({ id }) => id)).toEqual([1, 2]);
-  expect(parsed.projects[1].content[0]).toEqual({
+  for (const project of parsed.projectRecords) {
+    expect(project.article).toMatchObject({
+      title: project.title,
+      description: project.description,
+      status: project.status,
+    });
+    expect(project).not.toHaveProperty("content");
+  }
+  expect(parsed.projects[1].article.content[0]).toEqual({
     type: "paragraph",
     paragraphs: ["Rendered MDX"],
     status: "demo",

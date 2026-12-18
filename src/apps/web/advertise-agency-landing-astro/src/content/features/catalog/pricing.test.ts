@@ -14,7 +14,18 @@ function load(status: string, linked = false, mode = "development") {
   vi.resetModules();
   vi.doMock("@/content/settings/siteMode", () => ({ siteMode: mode }));
   vi.doMock("@/content/features/catalog/projects", () => ({
-    projects: [{ id: 1, status, content: [] }],
+    projects: [
+      {
+        id: 1,
+        status,
+        article: {
+          title: "Synthetic project",
+          description: "Synthetic project",
+          status,
+          content: [],
+        },
+      },
+    ],
   }));
   const data = structuredClone(fixture);
   if (linked) {

@@ -6,13 +6,6 @@
     "title": "TEST_TITLE",
     "client": "TEST_CLIENT",
     "description": "TEST_DESCRIPTION",
-    "evidence": {
-      "copy": null,
-      "specifications": null,
-      "timing": null,
-      "outcome": null,
-      "attribution": null
-    },
     "article": {
       "format": "json",
       "entry": "TEST_ENTRY"

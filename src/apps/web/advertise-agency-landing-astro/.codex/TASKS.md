@@ -17,6 +17,10 @@ verification.
 
 ## Recent completed work
 
+- [426. Перевести Project с content на article](../docs/codex/tasks/fixed/2026/12/18/426-project-content-to-article.md).
+  Fixed. `Project.article` внедрён во все loaders, consumers, fixtures и тесты;
+  `pnpm verify` прошёл.
+
 - [424. Service card data](../docs/codex/tasks/fixed/2026/12/16/424-service-card-data.md).
   Archived at user request; template validation and `pnpm verify` remain open.
 

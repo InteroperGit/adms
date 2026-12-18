@@ -50,7 +50,7 @@ const published = isProjectPublished(project);
     />
     {/* The page owns category/approval; blocks own reading order. */}
     <ContentBlocks
-      blocks={project.content}
+      blocks={project.article.content}
       context={{
         kind: "project",
         projectId: project.id,

@@ -1,4 +1,4 @@
-﻿import data from "@site-data/site/data/projects.json";
+import data from "@site-data/site/data/projects.json";
 import { getCollection, render } from "astro:content";
 import { createProjectSchemas } from "@/validation/catalog/projects";
 import { projectCategories } from "./projectCategories";
@@ -28,8 +28,16 @@ const articleById = new Map(entries.map((entry) => [entry.id, entry]));
 const resolved = await Promise.all(
   records.map(async (record) => {
     const { article, ...metadata } = record;
+    const articleMetadata = {
+      title: metadata.title,
+      description: metadata.description,
+      status: metadata.status,
+    };
     if (article.format === "json") {
-      return { ...metadata, content: article.content };
+      return {
+        ...metadata,
+        article: { ...articleMetadata, content: article.content },
+      };
     }
     const entry = articleById.get(article.entry);
     if (
@@ -40,7 +48,10 @@ const resolved = await Promise.all(
       throw new Error(`Missing/mismatched project article: ${record.id}`);
     }
     const { remarkPluginFrontmatter } = await render(entry);
-    return { ...metadata, content: remarkPluginFrontmatter.content };
+    return {
+      ...metadata,
+      article: { ...articleMetadata, content: remarkPluginFrontmatter.content },
+    };
   }),
 );
 export const projectRecords = parseContent(
@@ -50,7 +61,7 @@ export const projectRecords = parseContent(
 );
 projectRecords.forEach((project) =>
   assertPublicationPolicy(
-    project.content,
+    project.article.content,
     project.status,
     `project ${project.id}`,
   ),

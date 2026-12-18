@@ -2,6 +2,7 @@ import { z } from "astro/zod";
 import type { ProjectCategory } from "@/types/catalog/projects";
 import type { Project } from "@/types/catalog/projects";
 import { contentBlocksSchema } from "@/validation/articles/contentBlocks";
+import { serviceArticleMetadataSchema } from "@/validation/articles/serviceArticles";
 import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 import { date, text, id, uniqueIds } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
@@ -10,15 +11,7 @@ import {
   getVisibleBlocks,
 } from "@/validation/policies/blockPublication";
 
-/** Public contract: metadata plus one ordered content block stream. */
-const approval = z
-  .object({
-    source: text,
-    approvedBy: text,
-    approvedAt: date,
-  })
-  .strict();
-
+/** Public contract: project metadata plus one resolved article. */
 const projectMetadataBaseSchema = z
   .object({
     id,
@@ -32,16 +25,6 @@ const projectMetadataBaseSchema = z
     client: text,
     date: date.optional(),
     description: text,
-    evidence: z
-      .object({
-        copy: approval.nullable(),
-        specifications: approval.nullable(),
-        timing: approval.nullable(),
-        outcome: approval.nullable(),
-        attribution: approval.nullable(),
-      })
-      .strict()
-      .optional(),
   })
   .strict();
 
@@ -71,28 +54,43 @@ export function createProjectSchemas(categorySlugs: ProjectCategory[]) {
     })
     .strict();
   const projectSchema = projectMetadataSchema
-    .extend({ content: contentBlocksSchema })
+    .extend({
+      article: serviceArticleMetadataSchema
+        .extend({
+          content: contentBlocksSchema,
+        })
+        .strict(),
+    })
     .strict()
     .superRefine((project, context) => {
-      getPublicationIssues(project.content, project.status).forEach(
+      for (const field of ["title", "description", "status"] as const) {
+        if (project.article[field] !== project[field]) {
+          context.addIssue({
+            code: "custom",
+            path: ["article", field],
+            message: "Article metadata must match its project",
+          });
+        }
+      }
+      getPublicationIssues(project.article.content, project.status).forEach(
         ({ block, message }) =>
           context.addIssue({
             code: "custom",
-            path: ["content", block],
+            path: ["article", "content", block],
             message,
           }),
       );
       if (
         project.status !== "draft" &&
-        !getVisibleBlocks(project.content).length
+        !getVisibleBlocks(project.article.content).length
       ) {
         context.addIssue({
           code: "custom",
-          path: ["content"],
+          path: ["article", "content"],
           message: "Visible projects need article content",
         });
       }
-      project.content.forEach((block, index) => {
+      project.article.content.forEach((block, index) => {
         if (block.type !== "order-form") {
           return;
         }
@@ -102,7 +100,7 @@ export function createProjectSchemas(categorySlugs: ProjectCategory[]) {
         ) {
           context.addIssue({
             code: "custom",
-            path: ["content", index],
+            path: ["article", "content", index],
             message: "Project form context/category must match its article",
           });
         }
