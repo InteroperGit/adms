@@ -6,7 +6,7 @@ test("article catalog reaches the last card on mobile", async ({
 }) => {
   test.skip(browserName !== "chromium", "CDP touch requires Chromium");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const viewport = page.locator("#e2e-catalog-cards .card-carousel-viewport");
   const cards = viewport.locator(".card-carousel-track > *");
   await expect(cards).toHaveCount(2);
@@ -58,7 +58,7 @@ test.describe("article catalog card heights", () => {
       page,
     }) => {
       await page.setViewportSize(viewport);
-      await page.goto("/projects/1/");
+      await page.goto("/projects/synthetic-project-1/");
 
       const cards = page.locator("#e2e-catalog-cards article.catalog-card");
       await expect(cards).toHaveCount(2);

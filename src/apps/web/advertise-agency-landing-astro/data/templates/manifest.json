@@ -2,9 +2,9 @@
   "schemaVersion": "1.0.0",
   "files": [
     {
-      "path": "articles/projects/1.mdx",
+      "path": "articles/projects/starter-project.mdx",
       "kind": "mdx",
-      "output": "articles/projects/1.mdx"
+      "output": "articles/projects/starter-project.mdx"
     },
     {
       "path": "articles/services/starter-service.mdx",

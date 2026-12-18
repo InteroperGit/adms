@@ -3,10 +3,10 @@ import { expect, it, vi } from "vitest";
 
 vi.mock("@/content/features/catalog/projects", () => ({
   projectRecords: [
-    { id: 1, article: { content: [] } },
-    { id: 2, status: "draft", article: { content: [] } },
+    { id: "synthetic-project-1", article: { content: [] } },
+    { id: "synthetic-project-2", status: "draft", article: { content: [] } },
   ],
-  projects: [{ id: 1 }],
+  projects: [{ id: "synthetic-project-1" }],
 }));
 vi.mock("@/content/features/catalog/services", () => ({
   services: { items: [{ id: "service", article: { content: [] } }] },
@@ -28,7 +28,7 @@ import {
 } from "@/content/features/catalog/catalogCards";
 
 it.each([
-  ["project", "1"],
+  ["project", "synthetic-project-1"],
   ["service", "service"],
   ["pricing", "price"],
   ["businessSolution", "solution"],
@@ -45,17 +45,27 @@ it.each([
 it("hides known drafts and reports unknown references with their source", () => {
   expect(
     resolveCatalogCard(
-      { type: "catalog-cards", catalog: "project", recordIds: ["2"] },
-      "2",
+      {
+        type: "catalog-cards",
+        catalog: "project",
+        recordIds: ["synthetic-project-2"],
+      },
+      "synthetic-project-2",
       "project 3",
     ),
   ).toBe(false);
   expect(() =>
     assertCatalogReferences(
-      [{ type: "catalog-cards", catalog: "project", recordIds: ["1", "99"] }],
+      [
+        {
+          type: "catalog-cards",
+          catalog: "project",
+          recordIds: ["synthetic-project-1", "synthetic-project-99"],
+        },
+      ],
       "project 3",
     ),
-  ).toThrow("project 3: project 99");
+  ).toThrow("project 3: project synthetic-project-99");
 });
 
 it("rejects demo cards in published articles", () => {
@@ -71,7 +81,13 @@ it("rejects demo cards in published articles", () => {
 it("does not reject development-only draft previews in published articles", () => {
   expect(() =>
     assertCatalogReferences(
-      [{ type: "catalog-cards", catalog: "project", recordIds: ["2"] }],
+      [
+        {
+          type: "catalog-cards",
+          catalog: "project",
+          recordIds: ["synthetic-project-2"],
+        },
+      ],
       "service service",
       true,
     ),

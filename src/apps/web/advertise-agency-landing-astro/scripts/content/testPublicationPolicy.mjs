@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL as loadModuleURL } from "./importTypescript.mjs";
-import { compileMdx } from "./compileMdx.mjs";
+import { compileMdxFixture } from "./compileMdxFixture.mjs";
 const fixtureRoot = "tests/fixtures/content";
 const moduleURL = (path) => loadModuleURL(path, fixtureRoot);
 
@@ -98,7 +98,9 @@ async function check(blocks, valid, status = "published") {
       return `<${components[block.type]} block='${json}' />`;
     })
     .join("\n\n");
-  const result = await compileMdx(`---\nprojectId: 1\n---\n\n${source}`);
+  const result = await compileMdxFixture(
+    `---\nprojectId: synthetic-project-1\n---\n\n${source}`,
+  );
   assert.equal(
     projectSchemas.projectSchema.safeParse({
       ...value,
@@ -253,9 +255,13 @@ assert.deepEqual(
 assert.deepEqual(
   projectPolicy.getPublishedProjectPaths([
     project,
-    { ...project, id: 2, article: { ...project.article, content: mixed } },
+    {
+      ...project,
+      id: "synthetic-project-2",
+      article: { ...project.article, content: mixed },
+    },
   ]),
-  ["/projects/1/"],
+  ["/projects/synthetic-project-1/"],
 );
 
 const catalogContent = JSON.parse(
@@ -306,7 +312,7 @@ const form = {
 assert.equal(
   getArticleFormRegistration(form, {
     kind: "project",
-    projectId: 1,
+    projectId: "synthetic-project-1",
     category: "led-letters",
     published: true,
   }),

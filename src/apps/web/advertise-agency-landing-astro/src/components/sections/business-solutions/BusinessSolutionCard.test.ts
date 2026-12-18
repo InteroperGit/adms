@@ -47,12 +47,17 @@ it("requires name and evidence for customer attribution", async () => {
       ...item.attribution,
       customerName: "Client",
       evidence: "Approved project evidence",
-      href: "/projects/1/",
+      href: "/projects/synthetic-project-1/",
     },
   };
   const completeBody = await render(Component, { item: withEvidence });
-  const attributionLink = completeBody.querySelector('a[href="/projects/1/"]');
+  const attributionLink = completeBody.querySelector(
+    'a[href="/projects/synthetic-project-1/"]',
+  );
 
   expect(completeBody).toHaveTextContent("Approved project evidence");
-  expect(attributionLink).toHaveAttribute("href", "/projects/1/");
+  expect(attributionLink).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-1/",
+  );
 });

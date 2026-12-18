@@ -1,7 +1,11 @@
 {
   "projects": {
-    "publishedIds": [1, 2, 3],
-    "nestedDemoId": 3,
+    "publishedIds": [
+      "synthetic-project-1",
+      "synthetic-project-2",
+      "synthetic-project-3"
+    ],
+    "nestedDemoId": "synthetic-project-3",
     "approval": {
       "source": "Synthetic E2E fixture",
       "rights": "Local test asset; synthetic fixture only",
@@ -220,7 +224,7 @@
       "type": "catalog-cards",
       "id": "e2e-catalog-cards",
       "catalog": "project",
-      "recordIds": ["1", "2"]
+      "recordIds": ["synthetic-project-1", "synthetic-project-2"]
     }
   ]
 }

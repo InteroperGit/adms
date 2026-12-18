@@ -16,7 +16,7 @@ function load(status: string, linked = false, mode = "development") {
   vi.doMock("@/content/features/catalog/projects", () => ({
     projects: [
       {
-        id: 1,
+        id: "synthetic-project-1",
         status,
         article: {
           title: "Synthetic project",
@@ -30,7 +30,7 @@ function load(status: string, linked = false, mode = "development") {
   const data = structuredClone(fixture);
   if (linked) {
     Object.assign(data[0], {
-      href: "/projects/1",
+      href: "/projects/synthetic-project-1",
       price: {
         ...data[0].price,
         context: "current",
@@ -67,7 +67,7 @@ it.each(["demo", "draft"])("rejects links to %s projects", async (status) => {
 
 it("accepts a link to a published project", async () => {
   const parsed = await load("published", true);
-  expect(parsed.pricingExamples[0].href).toBe("/projects/1");
+  expect(parsed.pricingExamples[0].href).toBe("/projects/synthetic-project-1");
 });
 
 it.each([

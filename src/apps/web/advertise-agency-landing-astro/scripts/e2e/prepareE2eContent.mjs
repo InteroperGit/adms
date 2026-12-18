@@ -3,9 +3,10 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { parseFrontmatter } from "@astrojs/markdown-remark";
 import {
+  fixtureOutputPath,
   fixtureSourcePath,
-  validateContentManifest,
-} from "../content/contentManifest.mjs";
+} from "../content/testFixtureContentPath.mjs";
+import { validateContentManifest } from "../content/validateTemplateManifest.mjs";
 import {
   getContentPaths,
   resolveContentPath,
@@ -24,7 +25,7 @@ const overrides = JSON.parse(
   await readFile("tests/fixtures/content/e2e/e2eOverrides.json", "utf8"),
 );
 for (const entry of validateContentManifest(templates)) {
-  const path = entry.output ?? entry.path;
+  const path = fixtureOutputPath(entry);
   if (entry.kind === "mdx") {
     const target = resolveContentPath(path, fixturePaths);
     await mkdir(dirname(target), { recursive: true });
@@ -90,7 +91,7 @@ for (const entry of validateContentManifest(templates)) {
         }
       }
     }
-    const project = value.find((item) => item.id === 1);
+    const project = value.find((item) => item.id === "synthetic-project-1");
     project.article.content.push(
       ...overrides.projectBlocks.map((block) => ({
         ...block,

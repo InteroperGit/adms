@@ -65,7 +65,9 @@ it("registers article collections with their metadata schemas", async () => {
     }).success,
   ).toBe(false);
   expect(
-    projectArticleMetadataSchema.safeParse({ projectId: 42 }).success,
+    projectArticleMetadataSchema.safeParse({
+      projectId: "synthetic-project-42",
+    }).success,
   ).toBe(true);
   expect(
     projectArticleMetadataSchema.safeParse({ projectId: -1 }).success,

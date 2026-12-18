@@ -38,36 +38,36 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("[data-catalog-controls]")).toBeHidden();
     await expect(page.locator("[data-catalog-search-empty]")).toBeHidden();
     await page.locator("[data-project-link]").first().click();
-    await expect(page).toHaveURL(/\/projects\/1\//);
+    await expect(page).toHaveURL(/\/projects\/synthetic-project-1\//);
     await expect(page.locator("main")).toBeVisible();
 
     await page.goto("/projects/page/2/");
     const secondProject = page.locator(
-      '[data-project-link][href="/projects/2/"]',
+      '[data-project-link][href="/projects/synthetic-project-2/"]',
     );
     await expect(secondProject).toBeVisible();
     await secondProject.click();
-    await expect(page).toHaveURL(/\/projects\/2\//);
+    await expect(page).toHaveURL(/\/projects\/synthetic-project-2\//);
     await expect(page.locator("main")).toBeVisible();
   });
 
   test("gallery and chart remain readable without JavaScript", async ({
     page,
   }) => {
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     const singleImage = page.locator("#single-image img");
     await expect(singleImage).toBeVisible();
     await singleImage.click();
-    await expect(page).toHaveURL(/\/projects\/1\/$/);
+    await expect(page).toHaveURL(/\/projects\/synthetic-project-1\/$/);
     await expect(page.locator("#single-image a")).toHaveCount(0);
 
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     const gallery = page.locator('[data-gallery-layout="tiles"]');
     await expect(gallery.locator("[data-gallery-dialog]")).toBeHidden();
     await gallery.locator('[data-gallery-open="1"]').click();
     await expect(page).toHaveURL(/\/favicon\.svg$/);
 
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     const article = page.locator("article.project-detail");
     const chart = page.locator('[data-chart-figure="chart-e2e-chart"]');
     await expect(article).toContainText("Synthetic copy");

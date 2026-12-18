@@ -12,7 +12,7 @@ afterEach(() => {
 
 function record(id: number, format: "json" | "mdx" = "json") {
   const { article, ...metadata } = buildProject({
-    id,
+    id: `synthetic-project-${id}`,
     status: "published",
     article: {
       content: [
@@ -34,7 +34,7 @@ function record(id: number, format: "json" | "mdx" = "json") {
     article:
       format === "json"
         ? { format, reason: "Synthetic fixture", content: article.content }
-        : { format, entry: String(id) },
+        : { format, entry: `synthetic-project-${id}` },
   };
 }
 
@@ -79,11 +79,18 @@ it("resolves article formats and hides draft categories", async () => {
       { ...record(2, "mdx"), category: null },
       draft,
     ],
-    [{ id: "2", data: { projectId: 2 } }],
+    [{ id: "synthetic-project-2", data: { projectId: "synthetic-project-2" } }],
   );
   const parsed = await result;
-  expect(parsed.projectRecords.map(({ id }) => id)).toEqual([1, 2, 3]);
-  expect(parsed.projects.map(({ id }) => id)).toEqual([1, 2]);
+  expect(parsed.projectRecords.map(({ id }) => id)).toEqual([
+    "synthetic-project-1",
+    "synthetic-project-2",
+    "synthetic-project-3",
+  ]);
+  expect(parsed.projects.map(({ id }) => id)).toEqual([
+    "synthetic-project-1",
+    "synthetic-project-2",
+  ]);
   for (const project of parsed.projectRecords) {
     expect(project.article).toMatchObject({
       title: project.title,
@@ -102,8 +109,11 @@ it("resolves article formats and hides draft categories", async () => {
 });
 
 it.each([
-  { mode: "development" as const, visible: [1, 2] },
-  { mode: "production" as const, visible: [1] },
+  {
+    mode: "development" as const,
+    visible: ["synthetic-project-1", "synthetic-project-2"],
+  },
+  { mode: "production" as const, visible: ["synthetic-project-1"] },
 ])(
   "applies $mode visibility to published and draft projects",
   async ({ mode, visible }) => {
@@ -113,7 +123,10 @@ it.each([
     draft.status = "draft";
     const { result } = load([published, draft], [], mode);
     const parsed = await result;
-    expect(parsed.projectRecords.map(({ id }) => id)).toEqual([1, 2]);
+    expect(parsed.projectRecords.map(({ id }) => id)).toEqual([
+      "synthetic-project-1",
+      "synthetic-project-2",
+    ]);
     expect(parsed.projects.map(({ id }) => id)).toEqual(visible);
   },
 );
@@ -136,7 +149,14 @@ it("loads named and anonymized client labels without attribution", async () => {
   }
 });
 
-it.each([{ entries: [] }, { entries: [{ id: "1", data: { projectId: 2 } }] }])(
+it.each([
+  { entries: [] },
+  {
+    entries: [
+      { id: "synthetic-project-1", data: { projectId: "synthetic-project-2" } },
+    ],
+  },
+])(
   "rejects absent or mismatched MDX without fallback %#",
   async ({ entries }) => {
     const { result, render } = load([record(1, "mdx")], entries);
@@ -147,9 +167,17 @@ it.each([{ entries: [] }, { entries: [{ id: "1", data: { projectId: 2 } }] }])(
 
 it("rejects a reference whose entry ID differs from its project", async () => {
   const source = record(1, "mdx");
-  source.article = { format: "mdx", entry: "2" };
+  source.article = { format: "mdx", entry: "synthetic-project-2" };
   await expect(
-    load([source], [{ id: "2", data: { projectId: 1 } }]).result,
+    load(
+      [source],
+      [
+        {
+          id: "synthetic-project-2",
+          data: { projectId: "synthetic-project-1" },
+        },
+      ],
+    ).result,
   ).rejects.toThrow("Missing/mismatched project article");
 });
 

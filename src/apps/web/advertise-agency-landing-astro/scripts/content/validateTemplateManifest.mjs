@@ -35,15 +35,15 @@
     "site/settings/site.json",
   ].map((path) => [path, path]),
 );
-const mdxPaths = new Set([
-  "articles/projects/1.mdx",
+// The manifest enumerates generic starter templates, not runtime articles.
+const starterMdxPaths = new Set([
+  "articles/projects/starter-project.mdx",
   "articles/services/starter-service.mdx",
 ]);
 const EXPECTED_JSON_COUNT = 33;
 const EXPECTED_MDX_COUNT = 2;
 const MANIFEST_SCHEMA_VERSION = "1.0.0";
 const JSON_FILENAME_PATTERN = /^[a-z][A-Za-z0-9]*\.json$/;
-const ARTICLES_PATH_PREFIX = "articles/";
 const JSON_KIND = "json";
 const MDX_KIND = "mdx";
 
@@ -96,7 +96,7 @@ export function validateContentManifest(manifest) {
       domain = pathDomain;
     } else if (isMdxEntry) {
       const usesApprovedMdxLayout =
-        mdxPaths.has(entry.path) && entry.path === entry.output;
+        starterMdxPaths.has(entry.path) && entry.path === entry.output;
       if (!usesApprovedMdxLayout) {
         fail(`files[${index}] uses an unknown MDX starter path`);
       }
@@ -137,12 +137,4 @@ export function validateContentManifest(manifest) {
     );
   }
   return manifest.files;
-}
-
-export function fixtureSourcePath(entry) {
-  const isArticlePath = entry.path.startsWith(ARTICLES_PATH_PREFIX);
-  if (isArticlePath) {
-    return `site/${entry.path}`;
-  }
-  return entry.path;
 }

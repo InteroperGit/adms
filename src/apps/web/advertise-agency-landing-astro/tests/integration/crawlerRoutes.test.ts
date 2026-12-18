@@ -120,14 +120,22 @@ describe("sitemap.xml", () => {
     ) as Project["article"]["content"];
     content.projects = [
       buildProject({
-        id: 10,
+        id: "synthetic-project-10",
         status: "published",
         article: { content: blocks },
       }),
-      buildProject({ id: 11, status: "draft", article: { content: blocks } }),
-      buildProject({ id: 12, status: "draft", article: { content: blocks } }),
       buildProject({
-        id: 13,
+        id: "synthetic-project-11",
+        status: "draft",
+        article: { content: blocks },
+      }),
+      buildProject({
+        id: "synthetic-project-12",
+        status: "draft",
+        article: { content: blocks },
+      }),
+      buildProject({
+        id: "synthetic-project-13",
         status: "published",
         article: {
           content: [
@@ -166,9 +174,11 @@ describe("sitemap.xml", () => {
     const response = await sitemap(new URL("https://agency.example/"));
     expect(await response.text()).toBe(
       xmlBody(
-        [...staticPaths, "/projects/10/", "/services/approved/"].map(
-          (path) => `https://agency.example${path}`,
-        ),
+        [
+          ...staticPaths,
+          "/projects/synthetic-project-10/",
+          "/services/approved/",
+        ].map((path) => `https://agency.example${path}`),
       ),
     );
   });

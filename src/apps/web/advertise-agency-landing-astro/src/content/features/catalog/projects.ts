@@ -43,7 +43,7 @@ const resolved = await Promise.all(
     if (
       !entry ||
       entry.data.projectId !== record.id ||
-      article.entry !== String(record.id)
+      article.entry !== record.id
     ) {
       throw new Error(`Missing/mismatched project article: ${record.id}`);
     }

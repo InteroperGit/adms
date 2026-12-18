@@ -39,8 +39,10 @@ it("parses metadata, resolved projects and article source exports", () => {
   expect(projectMetadataSchema.parse(metadata)).toEqual(metadata);
   expect(projectSchema.parse(projectFixture)).toEqual(projectFixture);
   expect(projectsSchema.parse([])).toEqual([]);
-  expect(projectArticleMetadataSchema.parse({ projectId: 1 })).toEqual({
-    projectId: 1,
+  expect(
+    projectArticleMetadataSchema.parse({ projectId: "synthetic-project-1" }),
+  ).toEqual({
+    projectId: "synthetic-project-1",
   });
   for (const article of [
     { format: "mdx", entry: "sample" },
@@ -194,4 +196,37 @@ it("requires a matching article and rejects top-level content", () => {
       ).toBe(true);
     }
   }
+});
+
+it("rejects invalid project identifiers in records, entries and frontmatter", () => {
+  const invalid = [
+    42,
+    "42",
+    "",
+    " ",
+    "UPPER",
+    "\u043a\u0438\u0440\u0438\u043b\u043b\u0438\u0446\u0430",
+    "a/b",
+    "a--b",
+    "-a",
+    "a-",
+    "page",
+    "a".repeat(101),
+  ];
+  for (const id of invalid) {
+    expect(projectMetadataSchema.safeParse({ ...metadata, id }).success).toBe(
+      false,
+    );
+    expect(
+      projectArticleMetadataSchema.safeParse({ projectId: id }).success,
+    ).toBe(false);
+    expect(
+      projectArticleSourceSchema.safeParse({ format: "mdx", entry: id })
+        .success,
+    ).toBe(false);
+  }
+  expect(
+    projectMetadataSchema.safeParse({ ...metadata, id: "a".repeat(100) })
+      .success,
+  ).toBe(true);
 });

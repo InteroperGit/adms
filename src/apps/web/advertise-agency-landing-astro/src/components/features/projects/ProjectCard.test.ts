@@ -14,7 +14,7 @@ const image: ImageBlock = {
   height: 600,
 };
 const project = (): Project => ({
-  id: 42,
+  id: "synthetic-project-42",
   status: "draft",
   title: "Sample project",
   client: "Sample client",
@@ -35,7 +35,7 @@ it("renders text-only copy, category and named detail action", async () => {
     "Sample project",
   );
   const link = getByRole(body, "link", { name: "Подробнее: Sample project" });
-  expect(link).toHaveAttribute("href", "/projects/42/");
+  expect(link).toHaveAttribute("href", "/projects/synthetic-project-42/");
   expect(link).toHaveAttribute("data-project-link");
   expect(link.querySelector("svg")).toBeNull();
   expect(body.querySelector(".catalog-category")).toHaveTextContent("Sample");
@@ -95,7 +95,7 @@ it("omits media when every supplied image is a draft", async () => {
   expect(body.querySelector("img, .responsive-image-frame")).toBeNull();
   expect(body.querySelector(".catalog-action")).toHaveAttribute(
     "href",
-    "/projects/42/",
+    "/projects/synthetic-project-42/",
   );
 });
 
@@ -111,6 +111,6 @@ it("escapes project copy while keeping the stable detail URL", async () => {
   expect(body).toHaveTextContent(item.description);
   expect(body.querySelector(".catalog-action")).toHaveAttribute(
     "href",
-    "/projects/42/",
+    "/projects/synthetic-project-42/",
   );
 });

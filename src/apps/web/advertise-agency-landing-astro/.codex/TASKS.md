@@ -1,11 +1,14 @@
 # Codex Task Handoff
 
-Updated: 2026-12-17
+Updated: 2026-12-18
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
 
 ## Active tasks
+
+- [427. Перевести Project.id на читаемые строки](../docs/codex/tasks/todo/427-readable-project-ids.md).
+  Todo. Миграция и проверки выполнены; до выпуска сверить историю URL и приёмник заявок.
 
 - [420. Исправить статическую пагинацию и runtime каталога проектов](../docs/codex/tasks/todo/420-projects-catalog-pagination.md).
   Todo. Осталось разрешить сохранение query/hash без JS для статических ссылок.

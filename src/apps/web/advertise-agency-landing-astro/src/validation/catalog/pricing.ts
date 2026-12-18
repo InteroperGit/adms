@@ -4,6 +4,7 @@ import { z } from "astro/zod";
 import type { PricingContent, PricingExample } from "@/types/catalog/pricing";
 import { date, text, uniqueValues } from "@/validation/core/shared";
 import { serviceImageSchema } from "@/validation/catalog/serviceImage";
+import { projectIdSchema } from "@/validation/catalog/projects";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 
 const priceContext = {
@@ -86,10 +87,10 @@ const example = z
     approval,
     image: serviceImageSchema.nullable(),
     href: text
-      .regex(
-        /^\/projects\/[1-9]\d*$/,
-        "Must be an existing /projects/id route without query or fragment",
-      )
+      .refine((value) => {
+        const match = /^\/projects\/([^/]+)$/.exec(value);
+        return Boolean(match && projectIdSchema.safeParse(match[1]).success);
+      }, "Must be an existing /projects/id route without query or fragment")
       .optional(),
   })
   .strict()

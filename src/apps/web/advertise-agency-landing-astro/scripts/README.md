@@ -42,6 +42,6 @@ scripts см. в `package.json`.
 
 ## Вспомогательные модули
 
-- `content/compileMdx.mjs` — компилирует MDX через production-процессор контента
-  для регрессионных проверок.
+- `content/compileMdxFixture.mjs` — компилирует MDX через production-процессор
+  контента для регрессионных проверок.
 - `content/importTypescript.mjs` — загружает TypeScript-контракты в Node-тестах.

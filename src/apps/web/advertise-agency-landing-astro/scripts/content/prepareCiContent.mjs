@@ -3,9 +3,10 @@ import { access, cp, mkdir, readdir, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  fixtureOutputPath,
   fixtureSourcePath,
-  validateContentManifest,
-} from "./contentManifest.mjs";
+} from "./testFixtureContentPath.mjs";
+import { validateContentManifest } from "./validateTemplateManifest.mjs";
 import {
   contentPaths,
   getContentPaths,
@@ -45,7 +46,10 @@ export async function prepareCiContent({
 
   for (const entry of files) {
     const source = resolve(fixtureRoot, fixtureSourcePath(entry));
-    const destination = resolveContentPath(entry.output, outputPaths);
+    const destination = resolveContentPath(
+      fixtureOutputPath(entry),
+      outputPaths,
+    );
     await mkdir(dirname(destination), { recursive: true });
     await cp(source, destination);
   }

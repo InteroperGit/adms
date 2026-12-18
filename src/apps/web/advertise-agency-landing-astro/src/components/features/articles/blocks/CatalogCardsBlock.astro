@@ -26,7 +26,7 @@ const ids = block.recordIds.filter((id) =>
   resolveCatalogCard(block, id, "article"),
 );
 const projectItems = ids.flatMap((id) => {
-  const project = projects.find((item) => String(item.id) === id);
+  const project = projects.find((item) => item.id === id);
   return project ? [{ project }] : [];
 });
 const serviceItems = ids.flatMap((id) => {

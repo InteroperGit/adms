@@ -7,7 +7,10 @@ import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import Component from "@/components/features/catalog/CatalogGrid.astro";
 
 it("renders the provided card and catalog metadata", async () => {
-  const project = buildProject({ id: 42, title: "Custom project card" });
+  const project = buildProject({
+    id: "synthetic-project-42",
+    title: "Custom project card",
+  });
   const body = await render(Component, {
     Item: ProjectCard,
     items: [
@@ -37,7 +40,7 @@ it("hides items outside the server-rendered page", async () => {
   const items = [1, 2, 3].map((id) => ({
     category: "",
     searchText: `Project ${id}`,
-    props: { project: buildProject({ id }) },
+    props: { project: buildProject({ id: `synthetic-project-${id}` }) },
   }));
   const body = await render(Component, {
     Item: ProjectCard,

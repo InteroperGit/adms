@@ -1,4 +1,5 @@
 import type { CarouselContent } from "@/types/media/imageCarousel";
+import type { Project } from "@/types/catalog/projects";
 import type { Action } from "@/types/common/action";
 
 /** Reusable solution copy and optional evidence for business types. */
@@ -14,7 +15,7 @@ export interface BusinessSolutionMedia {
 /** Project attribution is maintained separately from the reusable copy. */
 export interface BusinessSolutionAttribution {
   customerName: string | null;
-  projectId: string | null;
+  projectId: Project["id"] | null;
   href: string | null;
   evidence: string | null;
   media: BusinessSolutionMedia[];

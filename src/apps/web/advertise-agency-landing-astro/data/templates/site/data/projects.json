@@ -1,14 +1,14 @@
 [
   {
-    "id": 1,
+    "id": "starter-project",
     "category": "TEST_CATEGORY",
     "status": "draft",
     "title": "TEST_TITLE",
     "client": "TEST_CLIENT",
     "description": "TEST_DESCRIPTION",
     "article": {
-      "format": "json",
-      "entry": "TEST_ENTRY"
+      "format": "mdx",
+      "entry": "starter-project"
     }
   }
 ]

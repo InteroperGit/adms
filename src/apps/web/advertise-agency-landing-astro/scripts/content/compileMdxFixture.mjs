@@ -17,7 +17,7 @@ const renderer = await processor.createMdxRenderer(markdownConfigDefaults, {
   srcDir: pathToFileURL(resolve("src") + "/"),
 });
 
-export async function compileMdx(source, path = "fixture.mdx") {
+export async function compileMdxFixture(source, path = "fixture.mdx") {
   const { frontmatter, content } = parseFrontmatter(source);
   const metadata = structuredClone(frontmatter);
   const result = await renderer.process(content, resolve(path), frontmatter);
@@ -29,7 +29,11 @@ export async function compileMdx(source, path = "fixture.mdx") {
     `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
   );
   const component = () => null;
-  const context = { kind: "project", projectId: 1, published: false };
+  const context = {
+    kind: "project",
+    projectId: "synthetic-project-1",
+    published: false,
+  };
   // Inspect the generated component call to prove MDX passes normalized blocks
   // and page-owned context, rather than interpreting authored expressions.
   const rendered = generated.default({

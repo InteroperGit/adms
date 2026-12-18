@@ -4,17 +4,24 @@ import type { Project } from "@/types/catalog/projects";
 import { contentBlocksSchema } from "@/validation/articles/contentBlocks";
 import { serviceArticleMetadataSchema } from "@/validation/articles/serviceArticles";
 import { publicationStatusSchema } from "@/validation/core/publicationStatus";
-import { date, text, id, uniqueIds } from "@/validation/core/shared";
+import { date, text, uniqueValues } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import {
   getPublicationIssues,
   getVisibleBlocks,
 } from "@/validation/policies/blockPublication";
 
+/** Stable, URL-safe ID; page is reserved for catalog pagination. */
+export const projectIdSchema = z
+  .string()
+  .max(100)
+  .regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/)
+  .refine((value) => value !== "page", "Reserved project ID");
+
 /** Public contract: project metadata plus one resolved article. */
 const projectMetadataBaseSchema = z
   .object({
-    id,
+    id: projectIdSchema,
     category: z
       .string()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
@@ -30,12 +37,12 @@ const projectMetadataBaseSchema = z
 
 export const projectArticleMetadataSchema = z
   .object({
-    projectId: id,
+    projectId: projectIdSchema,
   })
   .strict();
 
 export const projectArticleSourceSchema = z.discriminatedUnion("format", [
-  z.object({ format: z.literal("mdx"), entry: text }).strict(),
+  z.object({ format: z.literal("mdx"), entry: projectIdSchema }).strict(),
   z
     .object({
       format: z.literal("json"),
@@ -109,14 +116,20 @@ export function createProjectSchemas(categorySlugs: ProjectCategory[]) {
   return {
     projectMetadataSchema,
     projectSchema,
-    projectsSchema: z.array(projectSchema).superRefine(uniqueIds),
+    projectsSchema: z
+      .array(projectSchema)
+      .superRefine((items, context) =>
+        uniqueValues(items, (item) => item.id, context, "id"),
+      ),
     projectRecordsSchema: z
       .array(
         projectMetadataSchema
           .extend({ article: projectArticleSourceSchema })
           .strict(),
       )
-      .superRefine(uniqueIds),
+      .superRefine((items, context) =>
+        uniqueValues(items, (item) => item.id, context, "id"),
+      ),
   };
 }
 

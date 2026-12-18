@@ -10,7 +10,7 @@ describe("project catalog return state", () => {
   beforeEach(() => {
     vi.resetModules();
     dom = new JSDOM(
-      `<a href="/projects/12/" data-project-link>
+      `<a href="/projects/synthetic-project-12/" data-project-link>
         <span>Open project</span>
       </a>
       <a href="/contact/">Contact</a>`,

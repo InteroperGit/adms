@@ -9,7 +9,7 @@ test.describe("touch gallery", () => {
   });
 
   test("image taps do not open the lightbox or navigate", async ({ page }) => {
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     const originalUrl = page.url();
     const gallery = page.locator('[data-gallery-layout="tiles"]').first();
     const tile = gallery.locator(".gallery-tile").first();
@@ -37,7 +37,7 @@ test("large gallery shows only tiles on mobile", async ({ page }) => {
     width: viewportWidths.mobileMax,
     height: viewportHeights.standard,
   });
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   const tiles = gallery.locator(".media-gallery-view-tiles");
   const carousel = gallery.locator(".media-gallery-view-carousel");
@@ -65,7 +65,7 @@ test("closes the lightbox when the viewport becomes mobile", async ({
     width: viewportWidths.tablet,
     height: viewportHeights.standard,
   });
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
   const dialog = gallery.locator("[data-gallery-dialog]");
@@ -81,7 +81,7 @@ test("closes the lightbox when the viewport becomes mobile", async ({
 test("gallery navigation wraps and returns focus to the first tile", async ({
   page,
 }) => {
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   const dialog = gallery.locator("[data-gallery-dialog]");
   const image = gallery.locator("[data-gallery-image]");
@@ -112,7 +112,7 @@ test("thumbnail panel fits its contents up to the maximum width", async ({
     width: viewportWidths.desktopSample,
     height: viewportHeights.standard,
   });
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
   const panel = gallery.locator("[data-gallery-dialog] .card-carousel");
@@ -132,7 +132,7 @@ test("thumbnail panel fits its contents up to the maximum width", async ({
 test("double-clicking image navigation does not select the image", async ({
   page,
 }) => {
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
   const dialog = gallery.locator("[data-gallery-dialog]");
@@ -156,7 +156,7 @@ test("rounds the visible image after resizing and navigation", async ({
     width: viewportWidths.desktopSample,
     height: viewportHeights.standard,
   });
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   await gallery.locator(".gallery-tile").first().click();
   const dialog = gallery.locator("[data-gallery-dialog]");
@@ -191,7 +191,7 @@ test("rounds the visible image after resizing and navigation", async ({
 });
 
 test("second gallery tile opens and restores its focus", async ({ page }) => {
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   const tile = gallery.locator('[data-gallery-open="1"]');
   const dialog = gallery.locator("[data-gallery-dialog]");
@@ -210,7 +210,7 @@ test("second gallery tile opens and restores its focus", async ({ page }) => {
 test("single article image does not zoom or open on interaction", async ({
   page,
 }) => {
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const originalUrl = page.url();
   const figure = page.locator("#single-image");
   const image = figure.locator("img");
@@ -226,7 +226,7 @@ test("single article image does not zoom or open on interaction", async ({
 test("nine-image article gallery opens every tile in the lightbox", async ({
   page,
 }) => {
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   const switcher = gallery.locator('[data-gallery-view-button="tiles"]');
   if (await switcher.isVisible()) {
@@ -264,7 +264,7 @@ test("nine-image article gallery opens every tile in the lightbox", async ({
 });
 
 test("gallery tiles highlight when hovered by a mouse", async ({ page }) => {
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery.locator('[data-gallery-view-button="tiles"]').click();
   const tile = gallery
@@ -287,7 +287,7 @@ for (const scenario of [
       width: scenario.width,
       height: viewportHeights.desktop,
     });
-    await page.goto("/projects/2/");
+    await page.goto("/projects/synthetic-project-2/");
     const gallery = page.locator('[data-gallery-layout="tiles"]').first();
     const switcher = gallery.locator('[data-gallery-view-button="tiles"]');
     if (await switcher.isVisible()) {
@@ -311,7 +311,7 @@ for (const scenario of [
 test("gallery keyboard controls keep focus inside the native dialog", async ({
   page,
 }) => {
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const gallery = page.locator('[data-gallery-layout="tiles"]');
   const dialog = gallery.locator("[data-gallery-dialog]");
   const image = gallery.locator("[data-gallery-image]");
@@ -365,7 +365,7 @@ for (const scenario of [
     if (scenario.name === "tablet reduced motion") {
       await page.emulateMedia({ reducedMotion: "reduce" });
     }
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     const gallery = page.locator('[data-gallery-layout="tiles"]');
     const dialog = gallery.locator("[data-gallery-dialog]");
 
@@ -389,7 +389,7 @@ test("lightbox carousel reveals and selects overflowing thumbnails", async ({
     width: viewportWidths.tablet,
     height: viewportHeights.phone,
   });
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery.locator('[data-gallery-view-button="tiles"]').click();
   await gallery
@@ -431,7 +431,7 @@ test("lightbox desktop thumbnails use the full carousel width", async ({
     width: viewportWidths.desktopSample,
     height: viewportHeights.standard,
   });
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery
     .locator(".media-gallery-view-carousel .gallery-tile")
@@ -460,7 +460,7 @@ test("lightbox controls remain reachable in a short tablet viewport", async ({
     width: viewportWidths.tablet,
     height: viewportHeights.short,
   });
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const gallery = page.locator('[data-gallery-layout="tiles"]').first();
   await gallery.locator('[data-gallery-view-button="tiles"]').click();
   await gallery

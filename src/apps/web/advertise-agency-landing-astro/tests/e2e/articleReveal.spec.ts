@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 import { viewportHeights, viewportWidths } from "./viewportSizes";
 
-const projectPath = "/projects/2/";
+const projectPath = "/projects/synthetic-project-2/";
 const projectBlock = "#fixture-copy";
 const pendingBlocks = '.content-block[data-reveal-state="pending"]';
 const shortViewport = {
@@ -208,7 +208,7 @@ test("enabling reduced motion reveals blocks without scrolling", async ({
 
   await page.emulateMedia({ reducedMotion: "reduce" });
 
-  await expect(page).toHaveURL(/\/projects\/2\/$/);
+  await expect(page).toHaveURL(/\/projects\/synthetic-project-2\/$/);
   await expect(block).not.toBeInViewport();
   await expect(page.locator(pendingBlocks)).toHaveCount(0);
   await expect(block).toHaveCSS("opacity", "1");
@@ -230,7 +230,7 @@ test.describe("history restoration", () => {
     await page.goto("/projects/");
     await page.goBack();
 
-    await expect(page).toHaveURL(/\/projects\/2\/$/);
+    await expect(page).toHaveURL(/\/projects\/synthetic-project-2\/$/);
     const root = page.locator("html");
     await expect(root).toHaveAttribute("data-pageshow-persisted", /true|false/);
     const persisted = await root.getAttribute("data-pageshow-persisted");

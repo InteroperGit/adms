@@ -64,7 +64,7 @@ beforeEach(() => {
 
 it("composes a caller card with controls, results and pagination", async () => {
   const project: Project = {
-    id: 1,
+    id: "synthetic-project-1",
     category: "sample",
     status: "published",
     title: "Fixture project",
@@ -127,7 +127,7 @@ it("composes a caller card with controls, results and pagination", async () => {
 function catalogProjects(count = 3): Project[] {
   return Array.from({ length: count }, (_, index) =>
     buildProject({
-      id: index + 1,
+      id: `synthetic-project-${index + 1}`,
       title: `Route project ${index + 1}`,
       status: index === 1 ? "draft" : "published",
       article: {
@@ -201,7 +201,11 @@ it.each(catalogRoutes)(
       [...document.querySelectorAll("[data-project-link]")].map((link) =>
         link.getAttribute("href"),
       ),
-    ).toEqual(["/projects/1/", "/projects/2/", "/projects/3/"]);
+    ).toEqual([
+      "/projects/synthetic-project-1/",
+      "/projects/synthetic-project-2/",
+      "/projects/synthetic-project-3/",
+    ]);
     expect(
       document.querySelector("[data-catalog-controls]"),
     ).toBeInTheDocument();
@@ -285,7 +289,7 @@ it.each(catalogRoutes)(
 it("aligns public project routes, cards, count and categories", async () => {
   const records = [
     buildProject({
-      id: 10,
+      id: "synthetic-project-10",
       status: "published",
       category: "sample",
       article: {
@@ -293,18 +297,22 @@ it("aligns public project routes, cards, count and categories", async () => {
       },
     }),
     buildProject({
-      id: 11,
+      id: "synthetic-project-11",
       status: "draft",
       category: "other",
       article: { content: [] },
     }),
     buildProject({
-      id: 12,
+      id: "synthetic-project-12",
       status: "published",
       category: undefined,
       article: { content: cloneFixture(demoBlocksFixture) as ContentBlock[] },
     }),
-    buildProject({ id: 13, status: "draft", category: "other" }),
+    buildProject({
+      id: "synthetic-project-13",
+      status: "draft",
+      category: "other",
+    }),
   ];
   const publicProjects = getVisibleProjects(records);
   overrides.projects = publicProjects;

@@ -4,7 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import manifest from "../../data/templates/manifest.json" with { type: "json" };
-import { validateContentManifest } from "../content/contentManifest.mjs";
+import { validateContentManifest } from "../content/validateTemplateManifest.mjs";
 import { resolveContentPath } from "../../src/content/loaders/contentPaths.mjs";
 const timeoutMs = 10_000;
 const textExtensions = new Set([

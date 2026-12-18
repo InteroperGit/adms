@@ -2,7 +2,7 @@
 import type * as Domain from "@/types/catalog/projects";
 
 export const value = {
-  id: 1,
+  id: "synthetic-project-1",
   category: "sample",
   status: "published",
   title: "Sample",
@@ -64,9 +64,15 @@ export const invalidContent = {
 
 // @ts-expect-error A project must have a resolved article.
 export const missingArticle: Domain.Project = {
-  id: 1,
+  id: "synthetic-project-1",
   status: "draft",
   title: "Sample",
   client: "Sample",
   description: "Synthetic project",
 };
+
+export const numericId = {
+  ...value,
+  // @ts-expect-error Project IDs must be strings.
+  id: 42,
+} satisfies Domain.Project;

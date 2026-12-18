@@ -10,7 +10,7 @@ import {
 
 const { items, ...source } = pricingFixture;
 const item = items[0];
-const schema = createPricingExamplesSchema(["/projects/1"]);
+const schema = createPricingExamplesSchema(["/projects/synthetic-project-1"]);
 const withItem = (change: object) => [{ ...item, ...change }];
 
 it("enforces the pricing root contract", () => {
@@ -74,7 +74,7 @@ it("accepts exact, range and empty catalogs", () => {
           asOf: "2024-02-29",
           conditions: "Estimate",
         },
-        href: "/projects/1",
+        href: "/projects/synthetic-project-1",
       }),
     ).success,
   ).toBe(true);
@@ -132,7 +132,7 @@ it("requires evidence and review dates for every approval flag", () => {
 
 it("rejects demo approvals and links independently", () => {
   for (const change of [
-    { href: "/projects/1" },
+    { href: "/projects/synthetic-project-1" },
     { image: { ...item.image, approved: true } },
     {
       approval: {
@@ -148,7 +148,10 @@ it("rejects demo approvals and links independently", () => {
 });
 
 it("requires local originals for visible demos", () => {
-  const setup = createPricingExamplesSchema(["/projects/1"], "development");
+  const setup = createPricingExamplesSchema(
+    ["/projects/synthetic-project-1"],
+    "development",
+  );
   for (const image of [null, item.image]) {
     expect(setup.safeParse(withItem({ image })).success).toBe(false);
     expect(schema.safeParse(withItem({ image })).success).toBe(true);
@@ -178,7 +181,13 @@ it("checks approval, uniqueness, project paths and image geometry", () => {
       expect.objectContaining({ path: [1, "id"] }),
     );
   }
-  for (const href of ["/projects/999", "/projects/0", "/projects/1?q=x"]) {
+  for (const href of [
+    "/projects/42",
+    "/projects/page",
+    "/projects/synthetic-project-999",
+    "/projects/synthetic-project-0",
+    "/projects/synthetic-project-1?q=x",
+  ]) {
     expect(
       schema.safeParse(
         withItem({

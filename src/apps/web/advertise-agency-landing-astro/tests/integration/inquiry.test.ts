@@ -110,7 +110,7 @@ it("ties registered project and service forms to their owners", async () => {
     block: { ...block, context: "project", category: "led-letters" },
     context: {
       kind: "project",
-      projectId: 82,
+      projectId: "synthetic-project-82",
       category: "led-letters",
       published: true,
     },
@@ -124,7 +124,9 @@ it("ties registered project and service forms to their owners", async () => {
   expect(
     rejected.querySelector("section#led-letters form[data-inquiry]"),
   ).toBeInTheDocument();
-  expect(project.querySelector('[name="projectId"]')).toHaveValue("82");
+  expect(project.querySelector('[name="projectId"]')).toHaveValue(
+    "synthetic-project-82",
+  );
   expect(project.querySelector("[data-led-letters]")).toBeInTheDocument();
 });
 

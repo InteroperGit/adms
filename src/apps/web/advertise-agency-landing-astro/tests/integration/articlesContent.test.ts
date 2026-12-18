@@ -95,7 +95,7 @@ it("composes content blocks with ownership and safe fallback", async () => {
     blocks: fixture as ContentBlock[],
     context: {
       kind: "project",
-      projectId: 1,
+      projectId: "synthetic-project-1",
       category: "sample",
       published: true,
     },
@@ -124,7 +124,7 @@ it("keeps empty article streams safe and renderable", async () => {
 function catalogProjects(count = 3): Project[] {
   return Array.from({ length: count }, (_, index) =>
     buildProject({
-      id: index + 1,
+      id: `synthetic-project-${index + 1}`,
       title: `Route project ${index + 1}`,
       status: index === 1 ? "draft" : "published",
       article: {
@@ -139,7 +139,7 @@ it("renders approved project content and catalog navigation", async () => {
   const document = await renderDocument(ProjectDetail, {
     props: { project },
     params: { id: "1" },
-    url: "https://request.test/projects/1/?tracking=1",
+    url: "https://request.test/projects/synthetic-project-1/?tracking=1",
     site: "https://production.test/",
   });
   expectPage(document);
@@ -148,7 +148,7 @@ it("renders approved project content and catalog navigation", async () => {
     `${site.logoText} | Route project 1`,
     project.description,
   );
-  expectCanonical(document, "/projects/1/");
+  expectCanonical(document, "/projects/synthetic-project-1/");
   expect(document.querySelector(".project-notice")).toBeNull();
   const article = document.querySelector("main article")!;
   expect(
@@ -390,7 +390,7 @@ it.each([
       blocks = cloneFixture(demoBlocksFixture) as ContentBlock[];
     }
     const project = buildProject({
-      id: 81,
+      id: "synthetic-project-81",
       status: state === "draft" || state === "demo" ? "draft" : "published",
       article: { content: blocks },
     });
@@ -414,7 +414,7 @@ it.each([
         ? []
         : [
             {
-              params: { id: "81" },
+              params: { id: "synthetic-project-81" },
               props: { project },
             },
           ],
@@ -429,10 +429,10 @@ it.each([
     if (state !== "draft" && state !== "demo") {
       const document = await renderDocument(ProjectDetail, {
         props: projectPaths[0].props,
-        url: "https://request.test/projects/81/?tracking=1",
+        url: "https://request.test/projects/synthetic-project-81/?tracking=1",
         site: "https://production.test/",
       });
-      expectCanonical(document, "/projects/81/");
+      expectCanonical(document, "/projects/synthetic-project-81/");
       expectMetadata(
         document,
         `${site.logoText} | ${project.title}`,
@@ -451,7 +451,7 @@ it.each([
         ).toBeInTheDocument();
       }
       if (projectIndex) {
-        expectedPaths.push("/projects/81/");
+        expectedPaths.push("/projects/synthetic-project-81/");
       }
     }
     const document = await renderDocument(ServicePage, {
@@ -494,7 +494,8 @@ it.each([
       .map((match) => new URL(match[1]).pathname)
       .filter(
         (path) =>
-          path.startsWith("/services/") || /^\/projects\/\d+\/$/.test(path),
+          path.startsWith("/services/") ||
+          /^\/projects\/synthetic-project-\d+\/$/.test(path),
       );
     expect(articleLocations).toEqual(expectedPaths);
   },
@@ -517,7 +518,7 @@ it.each(["project", "service"] as const)(
       document = await renderDocument(ProjectDetail, {
         props: {
           project: buildProject({
-            id: 82,
+            id: "synthetic-project-82",
             status: "published",
             category: "led-letters",
             article: { content: blocks },
@@ -553,7 +554,7 @@ it.each(["project", "service"] as const)(
     );
     const form = article.querySelector("#owner-form")!;
     expect(form.querySelector(`[name="${kind}Id"]`)).toHaveValue(
-      kind === "project" ? "82" : category,
+      kind === "project" ? "synthetic-project-82" : category,
     );
     expect(form.querySelector("[data-led-letters]")).toBeInTheDocument();
     expect(form).toHaveClass("inquiry-layout");

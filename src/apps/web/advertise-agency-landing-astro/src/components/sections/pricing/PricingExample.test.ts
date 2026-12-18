@@ -14,7 +14,7 @@ const labels = {
 
 it("renders specs, work lists, demo context and inquiry", async () => {
   const item = example();
-  item.href = "/projects/42/";
+  item.href = "/projects/synthetic-project-42/";
   const body = await render(PricingExample, { example: item, ...labels });
   const article = getByRole(body, "article", { name: item.title });
   expect(body.firstElementChild).toBe(article);

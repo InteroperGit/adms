@@ -1,4 +1,5 @@
 import { safeLink } from "@/validation/core/shared";
+import { projectIdSchema } from "@/validation/catalog/projects";
 import { z } from "astro/zod";
 import type {
   BusinessSolutionItem,
@@ -22,19 +23,18 @@ const media = z
   })
   .strict();
 
-const projectId = text.regex(/^[1-9][0-9]*$/);
 const projectHref = z
   .string()
-  .regex(
-    /^\/projects\/[1-9][0-9]*$/,
-    "Project links must target an internal project route",
-  )
+  .refine((value) => {
+    const match = /^\/projects\/([^/]+)\/?$/.exec(value);
+    return Boolean(match && projectIdSchema.safeParse(match[1]).success);
+  }, "Project links must target an internal project route")
   .nullable();
 
 const attribution = z
   .object({
     customerName: text.nullable(),
-    projectId: projectId.nullable(),
+    projectId: projectIdSchema.nullable(),
     href: projectHref,
     evidence: text.nullable(),
     media: z.array(media),

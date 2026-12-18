@@ -3,7 +3,12 @@ import { viewportWidths, viewportHeights } from "./viewportSizes";
 import { expect, test } from "./fixtures";
 import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 
-const routes = ["/", "/projects/", "/projects/1/", "/services/neon/"];
+const routes = [
+  "/",
+  "/projects/",
+  "/projects/synthetic-project-1/",
+  "/services/neon/",
+];
 const widths = [
   viewportWidths.narrow,
   viewportWidths.mobile,
@@ -125,7 +130,7 @@ for (const colorScheme of themes) {
       height: viewportHeights.standard,
     });
     await page.emulateMedia({ colorScheme });
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
@@ -255,12 +260,12 @@ test("article image frames respect the selected crop", async ({ page }) => {
   for (const width of [viewportWidths.mobile, viewportWidths.largeDesktop]) {
     await page.setViewportSize({ width, height: viewportHeights.standard });
     for (const [path, selector, expectedRatio] of [
-      ["/projects/1/", "#single-image", 2],
+      ["/projects/synthetic-project-1/", "#single-image", 2],
       ["/services/neon/", ".content-image", 4 / 3],
     ] as const) {
       await page.goto(path);
       const frame = page.locator(`${selector} .responsive-image-frame`).first();
-      if (path === "/projects/1/") {
+      if (path === "/projects/synthetic-project-1/") {
         const image = frame.locator("img");
         await expect(image).toHaveAttribute(
           "sizes",
@@ -314,7 +319,7 @@ test("article portraits fit desktop height and retain mobile width", async ({
 }) => {
   for (const width of [viewportWidths.mobile, viewportWidths.largeDesktop]) {
     await page.setViewportSize({ width, height: viewportHeights.standard });
-    await page.goto("/projects/1/");
+    await page.goto("/projects/synthetic-project-1/");
     const figure = page.locator("#single-image");
     const frame = figure.locator(".responsive-image-frame");
     // Model the ratio and reserved frame of an authored portrait image.

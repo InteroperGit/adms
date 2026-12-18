@@ -7,7 +7,7 @@ test("chart switches between canvas and mobile bars on resize", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
 
   const chart = page.locator('[data-chart-figure="chart-e2e-chart"]');
   await chart.scrollIntoViewIfNeeded();
@@ -57,7 +57,7 @@ test("chart data table remains available when runtime loading fails", async ({
     await route.abort();
   });
 
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const chart = page.locator('[data-chart-figure="chart-e2e-chart"]');
   await chart.scrollIntoViewIfNeeded();
   await expect.poll(() => interceptedUrls.length).toBe(1);
@@ -89,7 +89,7 @@ test("video exposes an error fallback when its source cannot load", async ({
     });
   });
 
-  await page.goto("/projects/1/");
+  await page.goto("/projects/synthetic-project-1/");
   const video = page.locator("[data-video-state]");
   await video.scrollIntoViewIfNeeded();
   if (test.info().project.name !== "webkit") {

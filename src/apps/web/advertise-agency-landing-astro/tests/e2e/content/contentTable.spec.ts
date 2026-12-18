@@ -13,7 +13,7 @@ for (const javaScriptEnabled of [true, false]) {
     ]) {
       test(`one readable representation at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: viewportHeights.desktop });
-        await page.goto("/projects/1/");
+        await page.goto("/projects/synthetic-project-1/");
         const block = page.locator("#e2e-table .content-table");
         const table = block.locator("table");
         const stack = block.locator(".table-stack");
@@ -78,7 +78,7 @@ for (const javaScriptEnabled of [true, false]) {
             width,
             height: viewportHeights.desktop,
           });
-          await page.goto("/projects/1/");
+          await page.goto("/projects/synthetic-project-1/");
           const tableIds =
             width < viewportWidths.tablet
               ? ["e2e-table-mobile"]

@@ -15,7 +15,10 @@ test("pagination links navigate, reload and select the current page", async ({
   await expect
     .poll(() => new URL(page.url()).pathname)
     .toBe("/projects/page/2/");
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect(
     pagination.getByRole("link", { name: "Страница 2" }),
   ).toHaveAttribute("aria-current", "page");
@@ -24,13 +27,19 @@ test("pagination links navigate, reload and select the current page", async ({
   await expect
     .poll(() => new URL(page.url()).pathname)
     .toBe("/projects/page/2/");
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
 
   await page.goto("/projects/page/3/");
   await expect
     .poll(() => new URL(page.url()).pathname)
     .toBe("/projects/page/3/");
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/3/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-3/",
+  );
   await expect(
     page
       .locator("[data-catalog-pagination]")
@@ -68,7 +77,7 @@ test("legacy page queries retain the first static page", async ({ page }) => {
   await page.goto("/projects/?page=3");
   await expect(
     page.locator("[data-catalog-item]:visible [data-project-link]"),
-  ).toHaveAttribute("href", "/projects/1/");
+  ).toHaveAttribute("href", "/projects/synthetic-project-1/");
   await expect(page.locator('[data-catalog-page="1"]')).toHaveAttribute(
     "aria-current",
     "page",
@@ -153,13 +162,19 @@ test.describe("static catalog pagination", () => {
       "[data-catalog-item]:visible [data-project-link]",
     );
     await expect(visible).toHaveCount(1);
-    await expect(visible).toHaveAttribute("href", "/projects/1/");
+    await expect(visible).toHaveAttribute(
+      "href",
+      "/projects/synthetic-project-1/",
+    );
     const previous = pagination.getByRole("link", { name: "Назад" });
     await expect(previous).not.toHaveAttribute("href");
     await pagination.getByRole("link", { name: "Вперёд" }).click();
     await expect(page).toHaveURL(/\/projects\/page\/2\//);
     await expect(visible).toHaveCount(1);
-    await expect(visible).toHaveAttribute("href", "/projects/2/");
+    await expect(visible).toHaveAttribute(
+      "href",
+      "/projects/synthetic-project-2/",
+    );
     await expect(pagination.locator('[aria-current="page"]')).toHaveText("2");
     await expect(pagination.locator("[data-catalog-page-count]")).toBeVisible();
     await expect(pagination.locator("[data-catalog-page-count]")).toHaveText(
@@ -167,15 +182,24 @@ test.describe("static catalog pagination", () => {
     );
     await previous.click();
     await expect(page).toHaveURL(/\/projects\/$/);
-    await expect(visible).toHaveAttribute("href", "/projects/1/");
+    await expect(visible).toHaveAttribute(
+      "href",
+      "/projects/synthetic-project-1/",
+    );
 
     await page.goto("/projects/page/3/");
     await expect(visible).toHaveCount(1);
-    await expect(visible).toHaveAttribute("href", "/projects/3/");
+    await expect(visible).toHaveAttribute(
+      "href",
+      "/projects/synthetic-project-3/",
+    );
     await expect(pagination.locator('[aria-current="page"]')).toHaveText("3");
     await previous.click();
     await expect(page).toHaveURL(/\/projects\/page\/2\//);
-    await expect(visible).toHaveAttribute("href", "/projects/2/");
+    await expect(visible).toHaveAttribute(
+      "href",
+      "/projects/synthetic-project-2/",
+    );
   });
 });
 
@@ -196,7 +220,10 @@ test("category pagination preserves state through history navigation", async ({
       return [url.pathname, url.searchParams.get("category")];
     })
     .toEqual(["/projects/page/2/", "sample"]);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
 
   await page.goBack();
   await expect
@@ -205,7 +232,10 @@ test("category pagination preserves state through history navigation", async ({
       return [url.pathname, url.searchParams.get("category")];
     })
     .toEqual(["/projects/", "sample"]);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/1/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-1/",
+  );
 
   await page.goForward();
   await expect
@@ -214,7 +244,10 @@ test("category pagination preserves state through history navigation", async ({
       return [url.pathname, url.searchParams.get("category")];
     })
     .toEqual(["/projects/page/2/", "sample"]);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
 });
 
 test("a one-result search resets the current pagination route", async ({
@@ -230,7 +263,10 @@ test("a one-result search resets the current pagination route", async ({
 
   await search.fill("Synthetic project 2");
   await expect(visibleLinks).toHaveCount(1);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect.poll(() => new URL(page.url()).pathname).toBe("/projects/");
   await expect
     .poll(() => new URL(page.url()).searchParams.get("q"))

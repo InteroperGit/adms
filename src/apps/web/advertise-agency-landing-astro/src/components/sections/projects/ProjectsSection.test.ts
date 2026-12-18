@@ -10,7 +10,7 @@ const mode = vi.hoisted(() => ({ value: "development" }));
 
 vi.mock("@/content/features/catalog/projects", () => {
   const projects = Array.from({ length: 4 }, (_, index) => ({
-    id: index + 1,
+    id: `synthetic-project-${index + 1}`,
     status: "published" as const,
     title: `Synthetic project ${index + 1}`,
     client: "Synthetic client",
@@ -52,7 +52,7 @@ it("shows the first three projects with their named detail links", async () => {
   expect(cards.length).toBeLessThanOrEqual(3);
   cards.forEach((card) => {
     expect(card.querySelector(".catalog-action")?.getAttribute("href")).toMatch(
-      /^\/projects\/\d+\/$/,
+      /^\/projects\/synthetic-project-\d+\/$/,
     );
   });
   expect(

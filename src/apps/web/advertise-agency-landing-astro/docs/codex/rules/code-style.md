@@ -13,12 +13,12 @@ case.
 Astro page filenames define public routes; preserve route-derived names such as
 `privacy-policy.astro`, `terms-of-use.astro`, dynamic `[id].astro` segments and
 the special sitemap endpoint. Preserve fixture paths that mirror template
-outputs or public content IDs, including the starter article and project `1`
-fixtures. Use kebab-case for article slugs, public assets, images and fonts;
-preserve established content paths referenced by runtime data. Structured JSON
-fixtures follow camelCase, while authored article filenames follow their public
-slug. Use kebab-case for Markdown documentation. These names can be data or
-route contracts, not local naming choices. Standard tool configuration files
+outputs or public content IDs, including the starter article and the synthetic
+project fixture. Use kebab-case for article slugs, public assets, images and
+fonts; preserve established content paths referenced by runtime data. Structured
+JSON fixtures follow camelCase, while authored article filenames follow their
+public slug. Use kebab-case for Markdown documentation. These names can be data
+or route contracts, not local naming choices. Standard tool configuration files
 also keep their conventional names. Generated files follow their generator.
 
 In `scripts/`, use action-first camelCase names such as `verifyContent.mjs` or

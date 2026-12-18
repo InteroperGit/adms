@@ -61,7 +61,7 @@ test("catalog search, filter, pagination and history share URL state", async ({
   await page.goto("/projects/page/2/");
   await expect(
     page.locator("[data-catalog-item]:visible [data-project-link]").first(),
-  ).toHaveAttribute("href", "/projects/2/");
+  ).toHaveAttribute("href", "/projects/synthetic-project-2/");
 });
 
 test("search and category filters show matching fixture projects", async ({
@@ -80,7 +80,10 @@ test("search and category filters show matching fixture projects", async ({
   await expect(controls).toBeVisible();
   await search.fill("Synthetic project 2");
   await expect(visibleLinks).toHaveCount(1);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect(count).toHaveText("1");
   await expect
     .poll(() => new URL(page.url()).searchParams.get("q"))
@@ -96,7 +99,10 @@ test("search and category filters show matching fixture projects", async ({
   await search.fill("");
   await category.selectOption("other");
   await expect(visibleLinks).toHaveCount(1);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/3/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-3/",
+  );
   await expect(count).toHaveText("1");
   await expect
     .poll(() => new URL(page.url()).searchParams.get("category"))
@@ -114,7 +120,10 @@ test("search and category filters show matching fixture projects", async ({
 
   await search.fill("Synthetic project 2");
   await expect(visibleLinks).toHaveCount(1);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect(count).toHaveText("1");
   await expect
     .poll(() => {
@@ -153,13 +162,19 @@ test("direct URLs, reload and history restore catalog results", async ({
   await expect(search).toHaveValue("Synthetic project 2");
   await expect(category).toHaveValue("sample");
   await expect(visibleLinks).toHaveCount(1);
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect(count).toHaveText("1");
 
   await page.reload();
   await expect(search).toHaveValue("Synthetic project 2");
   await expect(category).toHaveValue("sample");
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect(count).toHaveText("1");
 
   await category.selectOption("other");
@@ -178,7 +193,10 @@ test("direct URLs, reload and history restore catalog results", async ({
   await expect(search).toHaveValue("Synthetic project 2");
   await expect(category).toHaveValue("sample");
   await expect(empty).toBeHidden();
-  await expect(visibleLinks).toHaveAttribute("href", "/projects/2/");
+  await expect(visibleLinks).toHaveAttribute(
+    "href",
+    "/projects/synthetic-project-2/",
+  );
   await expect(count).toHaveText("1");
 
   await page.goForward();
@@ -225,7 +243,7 @@ test("query results stay hidden until the catalog script applies filters", async
   await expect(results).toHaveCSS("visibility", "visible");
   await expect(
     results.locator("[data-catalog-item]:visible [data-project-link]"),
-  ).toHaveAttribute("href", "/projects/2/");
+  ).toHaveAttribute("href", "/projects/synthetic-project-2/");
 });
 
 test("project article return restores filters and the catalog anchor", async ({
@@ -233,7 +251,7 @@ test("project article return restores filters and the catalog anchor", async ({
 }) => {
   await page.goto("/projects/?q=Synthetic%20project%202&category=sample");
   await page.locator("[data-catalog-item]:visible [data-project-link]").click();
-  await expect(page).toHaveURL(/\/projects\/2\//);
+  await expect(page).toHaveURL(/\/projects\/synthetic-project-2\//);
 
   await page.locator("[data-project-catalog-return]").click();
   await expect
@@ -257,5 +275,5 @@ test("project article return restores filters and the catalog anchor", async ({
   ).toHaveValue("Synthetic project 2");
   await expect(
     page.locator("[data-catalog-item]:visible [data-project-link]"),
-  ).toHaveAttribute("href", "/projects/2/");
+  ).toHaveAttribute("href", "/projects/synthetic-project-2/");
 });

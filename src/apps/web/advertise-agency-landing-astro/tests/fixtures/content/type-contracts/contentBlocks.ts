@@ -9,7 +9,7 @@ export const FaqBlock = {
 export const CatalogCardsBlock = {
   type: "catalog-cards",
   catalog: "project",
-  recordIds: ["2", "3"],
+  recordIds: ["synthetic-project-2", "synthetic-project-3"],
 } satisfies Domain.CatalogCardsBlock;
 
 export const HeadingBlock = {

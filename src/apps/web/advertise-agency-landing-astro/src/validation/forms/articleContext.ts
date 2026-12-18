@@ -1,11 +1,12 @@
 // Page-owned context is passed by composition, never read from authored MDX.
+import type { Project } from "@/types/catalog/projects";
 import type { OrderFormBlock } from "@/types/features/articles/contentBlocks";
 import { getOrderFormRegistration } from "@/validation/forms/orderFormRegistry";
 
 export type ArticleContext =
   | {
       kind: "project";
-      projectId: number;
+      projectId: Project["id"];
       category?: string | null;
       published: boolean;
     }

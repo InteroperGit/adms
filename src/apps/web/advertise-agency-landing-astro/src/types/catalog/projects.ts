@@ -15,7 +15,8 @@ export interface ProjectCategoryConfig {
  * Article material is available through `article.content`.
  */
 export interface Project {
-  id: number;
+  /** Stable explicit identifier, independent of mutable project details. */
+  id: string;
   category?: ProjectCategory | null;
   status: PublicationStatus;
   title: string;

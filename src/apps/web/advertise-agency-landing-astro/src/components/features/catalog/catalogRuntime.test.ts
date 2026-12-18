@@ -113,7 +113,7 @@ describe("catalog browser state", () => {
         card.dataset.search = record.searchText;
       }
       const link = document.createElement("a");
-      link.href = `/projects/${index + 1}/`;
+      link.href = `/projects/synthetic-project-${index + 1}/`;
       // Nested targets verify delegated clicks from card contents.
       link.innerHTML = "<span>Project</span>";
       card.append(link);

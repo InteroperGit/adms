@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import { getByRole } from "@testing-library/dom";
 vi.mock("@/content/features/catalog/projects", () => {
   const projects = [1, 2].map((id) => ({
-    id,
+    id: `synthetic-project-${id}`,
     status: "published",
     title: `Synthetic project ${id}`,
     client: "Synthetic client",
@@ -42,9 +42,15 @@ import { render } from "@tests/helpers/render";
 
 it("renders a catalog project using its native destination", async () => {
   const body = await render(CatalogCardsBlock, {
-    block: { type: "catalog-cards", catalog: "project", recordIds: ["1", "2"] },
+    block: {
+      type: "catalog-cards",
+      catalog: "project",
+      recordIds: ["synthetic-project-1", "synthetic-project-2"],
+    },
   });
-  expect(body.querySelector('a[href="/projects/1/"]')).not.toBeNull();
+  expect(
+    body.querySelector('a[href="/projects/synthetic-project-1/"]'),
+  ).not.toBeNull();
   expect(body).toHaveTextContent("Synthetic project 1");
   expect(body).toHaveTextContent("Synthetic project 2");
   expect(

@@ -12,7 +12,7 @@ for (const javaScriptEnabled of [true, false]) {
       }) => {
         await page.emulateMedia({ colorScheme: theme });
         await page.setViewportSize({ width: 390, height: 844 });
-        await page.goto("/projects/2/");
+        await page.goto("/projects/synthetic-project-2/");
 
         const headingText =
           "Detailed project contents and section navigation overview";
@@ -55,7 +55,7 @@ test("Enter on the contents link reveals the pending heading", async ({
     width: viewportWidths.tablet,
     height: viewportHeights.veryShort,
   });
-  await page.goto("/projects/2/");
+  await page.goto("/projects/synthetic-project-2/");
   const link = page.getByRole("link", { name: "Fixture details" });
   const heading = page.getByRole("heading", { name: "Fixture details" });
   const block = page.locator(".content-block").filter({ has: heading });

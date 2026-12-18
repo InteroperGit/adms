@@ -30,7 +30,7 @@ it("renders the registered form for a published project", async () => {
     },
     context: {
       kind: "project",
-      projectId: 42,
+      projectId: "synthetic-project-42",
       category: "led-letters",
       published: true,
     },
@@ -44,7 +44,9 @@ it("renders the registered form for a published project", async () => {
   expect(
     body.querySelector("form[data-led-letters] a[href='/privacy-policy']"),
   ).toBeInTheDocument();
-  expect(body.querySelector('input[name="projectId"]')).toHaveValue("42");
+  expect(body.querySelector('input[name="projectId"]')).toHaveValue(
+    "synthetic-project-42",
+  );
 });
 
 it("uses a custom block id without adding a legacy lettering anchor", async () => {
@@ -83,7 +85,7 @@ it("uses the general inquiry form when the specialized form is not approved", as
     },
     context: {
       kind: "project",
-      projectId: 42,
+      projectId: "synthetic-project-42",
       category: "led-letters",
       published: true,
     },
@@ -103,7 +105,7 @@ it("keeps a published form disabled when its block disables submission", async (
     },
     context: {
       kind: "project",
-      projectId: 42,
+      projectId: "synthetic-project-42",
       category: "led-letters",
       published: true,
     },

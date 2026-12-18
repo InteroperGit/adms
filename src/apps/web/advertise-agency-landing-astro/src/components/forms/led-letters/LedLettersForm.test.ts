@@ -5,14 +5,18 @@ import LedLettersForm from "@/components/forms/led-letters/LedLettersForm.astro"
 import { render } from "@tests/helpers/render";
 
 it("renders the lettering form with shared contact controls", async () => {
-  const body = await render(LedLettersForm, { projectId: 42 });
+  const body = await render(LedLettersForm, {
+    projectId: "synthetic-project-42",
+  });
   expect(body.querySelector("form[data-led-letters]")).toBeInTheDocument();
   expect(body.querySelector('input[name="name"]')).toBeRequired();
   expect(body.querySelector('button[type="submit"]')).toHaveClass(
     "site-button--cta",
   );
   expect(body.querySelector('input[name="phone"]')).toBeInTheDocument();
-  expect(body.querySelector('input[name="projectId"]')).toHaveValue("42");
+  expect(body.querySelector('input[name="projectId"]')).toHaveValue(
+    "synthetic-project-42",
+  );
 });
 
 it("uses the default service with accessible field groups", async () => {

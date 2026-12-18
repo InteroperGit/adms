@@ -44,7 +44,7 @@ it("maps manifest paths to their configured roots", () => {
   expect(resolveContentPath("site/settings/site.json", paths)).toMatch(
     /site-data[\\/]settings[\\/]site\.json$/,
   );
-  expect(resolveContentPath("articles/projects/1.mdx", paths)).toMatch(
-    /article-data[\\/]projects[\\/]1\.mdx$/,
-  );
+  expect(
+    resolveContentPath("articles/projects/starter-project.mdx", paths),
+  ).toMatch(/article-data[\\/]projects[\\/]starter-project\.mdx$/);
 });

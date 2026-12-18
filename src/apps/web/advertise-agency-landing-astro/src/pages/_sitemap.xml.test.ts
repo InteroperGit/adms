@@ -53,7 +53,7 @@ it("returns a valid empty sitemap when no site is configured", async () => {
 });
 
 it("resolves approved paths against the configured base origin", async () => {
-  published.projects = ["/projects/42/"];
+  published.projects = ["/projects/synthetic-project-42/"];
   published.services = ["/services/signs/"];
   const response = await request(
     await loadRoute(),
@@ -64,7 +64,7 @@ it("resolves approved paths against the configured base origin", async () => {
     "application/xml; charset=utf-8",
   );
   const body = await response.text();
-  expect(body).toContain("https://example.test/projects/42/");
+  expect(body).toContain("https://example.test/projects/synthetic-project-42/");
   expect(body).toContain("https://example.test/services/signs/");
   expect(body).toContain("https://example.test/");
 });

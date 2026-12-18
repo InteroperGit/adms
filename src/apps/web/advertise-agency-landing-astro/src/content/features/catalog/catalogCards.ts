@@ -32,13 +32,13 @@ export function resolveCatalogCard(
     pricing: visiblePricingExamples,
     businessSolution: businessSolutions,
   }[block.catalog];
-  const record = all.find((item) => String(item.id) === recordId);
+  const record = all.find((item) => item.id === recordId);
   if (!record) {
     throw new Error(
       `Unknown catalog reference in ${source}: ${block.catalog} ${recordId}`,
     );
   }
-  return visible.some((item) => String(item.id) === recordId);
+  return visible.some((item) => item.id === recordId);
 }
 
 export function assertCatalogReferences(
@@ -65,12 +65,12 @@ export function assertCatalogReferences(
       block.recordIds.forEach((recordId) => {
         resolveCatalogCard(block, recordId, source);
         const availableInProduction = productionVisible.some(
-          (item) => String(item.id) === recordId,
+          (item) => item.id === recordId,
         );
         if (
           published &&
           availableInProduction &&
-          !approved.some((item) => String(item.id) === recordId)
+          !approved.some((item) => item.id === recordId)
         ) {
           throw new Error(
             `Demo catalog reference in published ${source}: ${block.catalog} ${recordId}`,

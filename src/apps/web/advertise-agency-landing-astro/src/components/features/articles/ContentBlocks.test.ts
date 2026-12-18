@@ -99,7 +99,7 @@ it("does not render a project form on an unpublished page", async () => {
     ],
     context: {
       kind: "project",
-      projectId: 4,
+      projectId: "synthetic-project-4",
       category: "sample",
       published: false,
     },
@@ -188,7 +188,7 @@ it("uses general inquiry when article ownership is absent", async () => {
     blocks: [specialized],
     context: {
       kind: "project",
-      projectId: 42,
+      projectId: "synthetic-project-42",
       category: "other",
       published: true,
     },

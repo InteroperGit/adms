@@ -11,13 +11,13 @@ import {
 
 it("limits drafts to development and excludes nested demos from indexing", () => {
   const published = buildProject({
-    id: 1,
+    id: "synthetic-project-1",
     status: "published",
     article: { content: [] },
   });
-  const draft = buildProject({ id: 2, status: "draft" });
+  const draft = buildProject({ id: "synthetic-project-2", status: "draft" });
   const nestedDemo = buildProject({
-    id: 3,
+    id: "synthetic-project-3",
     status: "published",
     article: {
       content: [{ type: "paragraph", paragraphs: ["Demo"], status: "demo" }],
@@ -30,7 +30,9 @@ it("limits drafts to development and excludes nested demos from indexing", () =>
     nestedDemo,
   ]);
   expect(records.map(isProjectPublished)).toEqual([false, true, false]);
-  expect(getPublishedProjectPaths(records)).toEqual(["/projects/1/"]);
+  expect(getPublishedProjectPaths(records)).toEqual([
+    "/projects/synthetic-project-1/",
+  ]);
   expect(getVisibleProjects([], "development")).toEqual([]);
   expect(getPublishedProjectPaths([])).toEqual([]);
 });
@@ -43,7 +45,7 @@ it("keeps published owners with nested demo media out of indexable routes", () =
     approvedAt: "2026-10-19",
   };
   const nestedDemo = buildProject({
-    id: 4,
+    id: "synthetic-project-4",
     status: "published",
     article: {
       content: [

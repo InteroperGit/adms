@@ -1,12 +1,10 @@
+import { fixtureSourcePath } from "./testFixtureContentPath.mjs";
 // Verify deterministic generation and rejection of unsafe source packages.
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import {
-  fixtureSourcePath,
-  validateContentManifest,
-} from "./contentManifest.mjs";
+import { validateContentManifest } from "./validateTemplateManifest.mjs";
 import { generateContentCatalog } from "./generateContentCatalog.mjs";
 import { prepareCiContent } from "./prepareCiContent.mjs";
 
@@ -243,8 +241,14 @@ try {
     await readFile(join(fixtureRoot, "site/settings/site.json"), "utf8"),
   );
   assert.equal(
-    await readFile(join(ciOutput, "data/articles/projects/1.mdx"), "utf8"),
-    await readFile(join(fixtureRoot, "site/articles/projects/1.mdx"), "utf8"),
+    await readFile(
+      join(ciOutput, "data/articles/projects/synthetic-project-1.mdx"),
+      "utf8",
+    ),
+    await readFile(
+      join(fixtureRoot, "site/articles/projects/synthetic-project-1.mdx"),
+      "utf8",
+    ),
   );
   for (const file of ["obyomnye-konstruktsii.mdx", "vyveski.json"]) {
     const path = `articles/services/${file}`;
@@ -254,7 +258,12 @@ try {
     );
   }
   await expectAbsent(join(ciOutput, "site/settings/site.json"));
-  await expectAbsent(join(ciOutput, "articles/projects/1.mdx"));
+  await expectAbsent(
+    join(ciOutput, "data/articles/projects/starter-project.mdx"),
+  );
+  await expectAbsent(
+    join(ciOutput, "articles/projects/synthetic-project-1.mdx"),
+  );
   assert.equal(
     await readFile(join(ciOutput, "type-contracts/about.ts")).catch(() => null),
     null,

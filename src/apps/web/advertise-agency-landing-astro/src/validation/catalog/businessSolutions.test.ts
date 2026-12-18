@@ -94,3 +94,29 @@ it("rejects duplicate IDs, extra item fields, and the old combined section", () 
     }).success,
   ).toBe(false);
 });
+
+it("validates readable project attribution IDs and internal routes", () => {
+  const source = structuredClone(businessSolutionsFixture) as z.input<
+    typeof businessSolutionsSchema
+  >;
+  source[0].attribution.projectId = "sample-project";
+  for (const href of [
+    "/projects/sample-project",
+    "/projects/sample-project/",
+  ]) {
+    source[0].attribution.href = href;
+    expect(businessSolutionsSchema.safeParse(source).success).toBe(true);
+  }
+  for (const href of [
+    "/projects/42",
+    "/projects/page",
+    "/projects/a/../b",
+    "/projects/sample-project?q=x",
+  ]) {
+    source[0].attribution.href = href;
+    expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
+  }
+  source[0].attribution.href = null;
+  source[0].attribution.projectId = "42";
+  expect(businessSolutionsSchema.safeParse(source).success).toBe(false);
+});

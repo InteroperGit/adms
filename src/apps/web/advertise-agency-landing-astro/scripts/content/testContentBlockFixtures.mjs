@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { moduleURL } from "./importTypescript.mjs";
-import { compileMdx } from "./compileMdx.mjs";
+import { compileMdxFixture } from "./compileMdxFixture.mjs";
 
 const { contentBlocksSchema, contentBlockSchema } = await import(
   await moduleURL("src/validation/articles/contentBlocks.ts")
@@ -61,11 +61,14 @@ const mdxPaths = [
   ...["minimal", "project", "service"].map(
     (name) => `tests/fixtures/content/articles/mdx/${name}.mdx`,
   ),
-  "data/templates/articles/projects/1.mdx",
+  "data/templates/articles/projects/starter-project.mdx",
   "data/templates/articles/services/starter-service.mdx",
 ];
 for (const path of mdxPaths) {
-  const { content } = await compileMdx(await readFile(path, "utf8"), path);
+  const { content } = await compileMdxFixture(
+    await readFile(path, "utf8"),
+    path,
+  );
   contentBlocksSchema.parse(content);
 }
 const catalogMdxPath = "tests/fixtures/content/articles/mdx/catalog-cards.mdx";
@@ -75,13 +78,13 @@ const catalogJson = JSON.parse(
     "utf8",
   ),
 );
-const catalogMdx = await compileMdx(
+const catalogMdx = await compileMdxFixture(
   await readFile(catalogMdxPath, "utf8"),
   catalogMdxPath,
 );
 assert.deepEqual(contentBlocksSchema.parse(catalogMdx.content), [catalogJson]);
 const downloadMdxPath = "tests/fixtures/content/articles/mdx/download.mdx";
-const downloadMdx = await compileMdx(
+const downloadMdx = await compileMdxFixture(
   await readFile(downloadMdxPath, "utf8"),
   downloadMdxPath,
 );
@@ -92,13 +95,16 @@ assert.deepEqual(contentBlocksSchema.parse(downloadMdx.content), [
   downloadJson,
 ]);
 const faqMdxPath = "tests/fixtures/content/articles/mdx/faq.mdx";
-const faqMdx = await compileMdx(await readFile(faqMdxPath, "utf8"), faqMdxPath);
+const faqMdx = await compileMdxFixture(
+  await readFile(faqMdxPath, "utf8"),
+  faqMdxPath,
+);
 const faqJson = JSON.parse(
   await readFile("tests/fixtures/content/articles/mdx/faq.json", "utf8"),
 );
 assert.deepEqual(contentBlocksSchema.parse(faqMdx.content), [faqJson]);
 const linkMdxPath = "tests/fixtures/content/articles/mdx/link-card.mdx";
-const linkMdx = await compileMdx(
+const linkMdx = await compileMdxFixture(
   await readFile(linkMdxPath, "utf8"),
   linkMdxPath,
 );
@@ -136,7 +142,9 @@ for (const body of [
   '<ImageStackBlock block=\'{"type":"image-stack","images":[]}\' />',
   '<ImageBlock block=\'{"type":"quote","text":"Wrong"}\' />',
 ]) {
-  await assert.rejects(() => compileMdx(`---\ntitle: Test\n---\n\n${body}\n`));
+  await assert.rejects(() =>
+    compileMdxFixture(`---\ntitle: Test\n---\n\n${body}\n`),
+  );
 }
 const types = new Set(
   [...valid, catalogJson, downloadJson, faqJson, linkJson].map(

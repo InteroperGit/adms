@@ -7,7 +7,10 @@ import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import Component from "@/components/features/catalog/Catalog.astro";
 
 it("composes catalog blocks around a caller card", async () => {
-  const project = buildProject({ id: 8, title: "Composed project" });
+  const project = buildProject({
+    id: "synthetic-project-8",
+    title: "Composed project",
+  });
   const body = await render(Component, {
     Item: ProjectCard,
     basePath: "/projects/",

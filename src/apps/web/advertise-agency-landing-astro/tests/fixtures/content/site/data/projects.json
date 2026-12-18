@@ -1,6 +1,6 @@
 [
   {
-    "id": 1,
+    "id": "synthetic-project-1",
     "category": "sample",
     "status": "draft",
     "title": "Synthetic project 1",
@@ -45,7 +45,7 @@
     }
   },
   {
-    "id": 2,
+    "id": "synthetic-project-2",
     "category": "sample",
     "status": "draft",
     "title": "Synthetic project 2",
@@ -140,7 +140,7 @@
     }
   },
   {
-    "id": 3,
+    "id": "synthetic-project-3",
     "category": "other",
     "status": "draft",
     "title": "Synthetic project 3",
@@ -177,7 +177,7 @@
     }
   },
   {
-    "id": 4,
+    "id": "synthetic-project-4",
     "category": "sample",
     "status": "draft",
     "title": "Synthetic draft project",
