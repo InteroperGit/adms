@@ -17,7 +17,19 @@ async function productionFiles(path) {
   }
   return files;
 }
+async function productionMdxFiles(path) {
+  const files = [];
+  for (const entry of await readdir(path, { withFileTypes: true })) {
+    if (entry.isDirectory() && entry.name !== "fixtures") {
+      files.push(...(await productionMdxFiles(`${path}/${entry.name}`)));
+    } else if (entry.isFile() && entry.name.endsWith(".mdx")) {
+      files.push(`${path}/${entry.name}`);
+    }
+  }
+  return files;
+}
 const files = await productionFiles(directory);
+const mdxFiles = await productionMdxFiles(contentPaths.articles);
 const urlFields = new Set([
   "avatar",
   "endpoint",
@@ -88,6 +100,21 @@ function visit(value, path) {
 for (const file of files) {
   const data = JSON.parse(await readFile(file, "utf8"));
   visit(data, file);
+}
+
+// MDX blocks embed JSON props. Empty strings there pass the JSON invariant
+// scan but fail the block schemas later during catalog loading. Catch them at
+// the content boundary so `verify:content` reports the source and line.
+for (const file of mdxFiles) {
+  const source = await readFile(file, "utf8");
+  source.split("\n").forEach((line, index) => {
+    if (/"[^"\n]+"\s*:\s*"\s*"/.test(line)) {
+      errors.push(`${file}:${index + 1} contains a blank string value`);
+    }
+    if (/^\s*["']\s*["'],?\s*$/.test(line)) {
+      errors.push(`${file}:${index + 1} contains a blank list value`);
+    }
+  });
 }
 
 if (errors.length) {
