@@ -33,31 +33,13 @@ const servicePolicy = await import(
 const { getArticleFormRegistration } = await import(
   await moduleURL("src/validation/forms/articleContext.ts")
 );
-const fixture = JSON.parse(
-  await readFile(
-    "tests/fixtures/content/publication/blockApproval.json",
-    "utf8",
-  ),
-);
 const base = JSON.parse(
   await readFile(
     "tests/fixtures/content/articles/blocks/validBlocks.json",
     "utf8",
   ),
 );
-const approved = base.map((block) => ({
-  ...block,
-  status: "published",
-  provenance: fixture.approval,
-  ...(block.type === "image-gallery"
-    ? {
-        images: block.images.map((image) => ({
-          ...image,
-          provenance: fixture.approval,
-        })),
-      }
-    : {}),
-}));
+const approved = base.map((block) => ({ ...block, status: "published" }));
 const records = JSON.parse(
   await readFile(`${fixtureRoot}/site/data/projects.json`, "utf8"),
 );
@@ -73,7 +55,6 @@ const project = {
   },
 };
 projectSchemas.projectSchema.parse(project);
-assert.deepEqual(policy.getPublicationIssues(approved, "published"), []);
 assert.equal(projectPolicy.isProjectPublished(project), true);
 
 const components = {
@@ -118,125 +99,40 @@ const image = approved.find((block) => block.type === "image");
 const gallery = approved.find((block) => block.type === "image-gallery");
 await check([paragraph], true);
 await check([tableOfContents], true);
-await check([{ ...tableOfContents, status: "draft" }], false);
-await check([{ ...paragraph, provenance: undefined }], false);
+await check([{ ...tableOfContents, status: "draft" }], true);
+await check([{ ...paragraph, status: undefined }], false);
+await check([image], true);
+await check([{ ...image, status: "draft" }], true, "draft");
 await check(
-  [
-    {
-      ...paragraph,
-      status: undefined,
-      provenance: undefined,
-    },
-  ],
-  false,
-);
-await check([{ ...image, provenance: { source: "fixture" } }], false);
-await check(
-  [
-    {
-      ...image,
-      provenance: {
-        ...fixture.approval,
-        rights: undefined,
-      },
-    },
-  ],
-  true,
-);
-await check([{ ...image, status: undefined, provenance: undefined }], false);
-await check(
-  [{ ...image, status: "draft", provenance: undefined }],
-  true,
-  "draft",
-);
-await check(
-  [
-    {
-      ...gallery,
-      images: [
-        {
-          ...gallery.images[0],
-          provenance: undefined,
-        },
-      ],
-    },
-  ],
-  false,
-);
-await check(
-  [
-    {
-      ...gallery,
-      images: [
-        {
-          ...gallery.images[0],
-          status: "draft",
-        },
-      ],
-    },
-  ],
+  [{ ...gallery, images: [{ ...gallery.images[0], status: "draft" }] }],
   false,
 );
 await check([{ ...paragraph, status: "draft" }], true, "draft");
-await check([paragraph], true, "draft");
-await check(
-  [{ ...paragraph, status: "draft", provenance: undefined }],
-  true,
-  "draft",
-);
-assert.equal(
-  contentBlocksSchema.safeParse([
-    {
-      ...paragraph,
-      provenance: { source: "Fixture", approvedBy: "Reviewer" },
-    },
-  ]).success,
-  false,
-);
-assert.equal(
-  contentBlocksSchema.safeParse([
-    {
-      ...paragraph,
-      provenance: { source: "Fixture", approvedAt: "2026-10-13" },
-    },
-  ]).success,
-  false,
-);
-
-// Parent status cannot hide a nested media permission/approval requirement.
-assert.equal(
-  contentBlocksSchema.safeParse([
-    {
-      ...gallery,
-      status: "draft",
-      images: [
-        {
-          ...gallery.images[0],
-          status: "published",
-          provenance: undefined,
-        },
-      ],
-    },
-  ]).success,
-  false,
-);
+assert.equal(contentBlocksSchema.safeParse([paragraph]).success, true);
 const mixed = [
   { ...paragraph, status: "draft", id: "private" },
   {
     type: "footnote",
+    status: "published",
     id: "private-note",
     text: "Private note",
     targetId: "private",
   },
-  { type: "footnote", text: "Chained private note", targetId: "private-note" },
+  {
+    type: "footnote",
+    status: "published",
+    text: "Chained private note",
+    targetId: "private-note",
+  },
   {
     ...gallery,
     status: "published",
-    images: [{ ...gallery.images[0], status: "draft" }, gallery.images[0]],
+    images: [gallery.images[0], gallery.images[0]],
   },
 ];
 assert.equal(policy.getVisibleBlocks(mixed).length, 1);
-assert.equal(policy.getVisibleBlocks(mixed)[0].images.length, 1);
+assert.equal(policy.getVisibleBlocks(mixed)[0].images.length, 2);
+assert.equal(policy.getVisibleBlocks(mixed, "development").length, 4);
 assert.equal(policy.getVisibleBlocks(mixed).length > 0, true);
 assert.equal(
   projectPolicy.isProjectPublished({
@@ -297,7 +193,7 @@ assert.deepEqual(
 service.article.content[0] = { ...paragraph, status: "draft" };
 assert.equal(
   services.createServicesSchema(paths).safeParse(serviceCatalog).success,
-  false,
+  true,
 );
 const form = {
   type: "order-form",
@@ -312,7 +208,7 @@ assert.equal(
     projectId: "synthetic-project-1",
     category: "led-letters",
     published: true,
-  }),
-  undefined,
+  })?.formId,
+  "led-letters",
 );
 console.log("Production publication policy: JSON/MDX/owners/media pass.");

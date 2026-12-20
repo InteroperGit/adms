@@ -1,13 +1,13 @@
-// Authored form references cannot override page-owned publication or category.
 import { expect, it } from "vitest";
 import type { OrderFormBlock } from "@/types/features/articles/contentBlocks";
 import {
   type ArticleContext,
   getArticleFormRegistration,
-} from "@/validation/forms/articleContext";
+} from "./articleContext";
 
 const block: OrderFormBlock = {
   type: "order-form",
+  status: "published",
   context: "project",
   category: "led-letters",
   formId: "led-letters",
@@ -19,44 +19,25 @@ const owner: ArticleContext = {
   published: true,
 };
 
-it("resolves approved project and service ownership", () => {
-  expect(getArticleFormRegistration(block, owner)?.context).toBe("project");
+it("selects the registered form independently of publication status", () => {
+  expect(getArticleFormRegistration(block, owner)?.formId).toBe("led-letters");
   expect(
     getArticleFormRegistration(
-      {
-        ...block,
-        context: "service",
-        category: "svetovye-bukvy",
-        status: "published",
-      },
-      {
-        kind: "service",
-        serviceId: "svetovye-bukvy",
-        category: "svetovye-bukvy",
-        published: true,
-      },
-    )?.context,
-  ).toBe("service");
+      { ...block, status: "draft" },
+      { ...owner, published: false },
+    )?.formId,
+  ).toBe("led-letters");
 });
 
-it("rejects absent owners, unpublished pages and mismatched references", () => {
+it("rejects absent and mismatched owners and unregistered forms", () => {
   expect(getArticleFormRegistration(block)).toBeUndefined();
-  expect(
-    getArticleFormRegistration(block, { ...owner, published: false }),
-  ).toBeUndefined();
   for (const change of [
-    { status: "draft" as const },
-    { status: "draft" as const },
     { context: "service" as const },
-    { category: "unknown" },
+    { category: "other" },
     { formId: "unknown" },
-    { formId: "general-inquiry" },
   ]) {
     expect(
       getArticleFormRegistration({ ...block, ...change }, owner),
     ).toBeUndefined();
   }
-  expect(
-    getArticleFormRegistration(block, { ...owner, category: null }),
-  ).toBeUndefined();
 });

@@ -8,10 +8,6 @@ import {
   getAvailableProjectCategories,
   getVisibleProjects,
 } from "@/validation/policies/projectPublication";
-// prettier-ignore
-import {
-  assertPublicationPolicy,
-} from "@/validation/policies/blockPublication";
 
 const projectSchemas = createProjectSchemas(
   projectCategories.map(({ slug }) => slug),
@@ -58,13 +54,6 @@ export const projectRecords = parseContent(
   projectSchemas.projectsSchema,
   resolved,
   "data/content/data/site/data/projects.json",
-);
-projectRecords.forEach((project) =>
-  assertPublicationPolicy(
-    project.article.content,
-    project.status,
-    `project ${project.id}`,
-  ),
 );
 export const projects = getVisibleProjects(projectRecords, siteMode);
 export const availableProjectCategories = getAvailableProjectCategories(

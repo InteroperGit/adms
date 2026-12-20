@@ -3,15 +3,21 @@
 // Route params stay derived from stable service IDs, so new catalog entries
 // receive a page without a new Astro file.
 
-// prettier-ignore
-import ServiceArticle
-  from "@/components/features/services/ServiceArticle.astro";
+import Article from "@/components/features/articles/Article.astro";
+import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { services } from "@/content/features/catalog/services";
+import { getBreadcrumb } from "@/content/settings/site";
+import { siteMode } from "@/content/settings/siteMode";
 import type { Service } from "@/types/catalog/services";
+import { isServicePagePublished } from "@/validation/policies/servicePublication";
 
 export function getStaticPaths() {
   return services.items
-    .filter((service) => service.href)
+    .filter(
+      (service) =>
+        service.href &&
+        (siteMode === "development" || isServicePagePublished(service)),
+    )
     .map((service) => ({
       params: { id: service.id },
       props: { service },
@@ -19,7 +25,28 @@ export function getStaticPaths() {
 }
 
 const { service } = Astro.props as { service: Service };
+const { article } = service;
+const breadcrumbs = [getBreadcrumb("home"), getBreadcrumb("services")];
+const pagePublished = isServicePagePublished(service);
 ---
 
-{/* The shared article owns layout, metadata, publication and form context. */}
-<ServiceArticle serviceId={service.id} />
+<Article
+  title={service.name}
+  seoTitle={article.title}
+  description={article.description}
+  breadcrumbs={breadcrumbs}
+  current={service.name}
+  articleStatus={article.status}
+  articleClass="service-article"
+>
+  {/* The page supplies the service identity and publication to its blocks. */}
+  <ContentBlocks
+    blocks={article.content}
+    context={{
+      kind: "service",
+      serviceId: service.id,
+      category: service.id,
+      published: pagePublished,
+    }}
+  />
+</Article>

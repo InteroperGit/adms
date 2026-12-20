@@ -22,14 +22,10 @@ const { article, ...metadata } = projectFixture;
 const { content } = article;
 const form = {
   type: "order-form",
+  status: "published" as const,
   formId: "general-inquiry",
   context: "project",
 } as const;
-const approval = {
-  source: "Evidence",
-  approvedBy: "Reviewer",
-  approvedAt: "2026-10-16",
-};
 
 it("enforces the project-record root contract", () => {
   expectContentContract(projectsSchema, [projectFixture], ["category"]);
@@ -71,7 +67,11 @@ it("accepts optional metadata and approved published blocks", () => {
         ...article,
         status: "published",
         content: [
-          { type: "paragraph", paragraphs: ["Approved"], provenance: approval },
+          {
+            type: "paragraph",
+            status: "published" as const,
+            paragraphs: ["Approved"],
+          },
         ],
       },
     }).success,
@@ -104,7 +104,7 @@ it("rejects unknown categories, dates, metadata and malformed sources", () => {
     projectArticleMetadataSchema.safeParse({ projectId: -1 }).success,
   ).toBe(false);
   expect(
-    projectMetadataSchema.safeParse({ ...metadata, status: "draft" }).success,
+    projectMetadataSchema.safeParse({ ...metadata, status: "invalid" }).success,
   ).toBe(false);
 });
 
@@ -132,7 +132,7 @@ it("rejects duplicate record IDs and duplicate resolved IDs", () => {
   expect(projectRecordsSchema.safeParse([record, record]).success).toBe(false);
 });
 
-it("requires visible content and publication evidence outside drafts", () => {
+it("accepts empty content for draft and published projects", () => {
   expect(
     projectSchema.safeParse(buildProject({ article: { content: [] } })).success,
   ).toBe(true);
@@ -140,10 +140,10 @@ it("requires visible content and publication evidence outside drafts", () => {
     projectSchema.safeParse(
       buildProject({ status: "published", article: { content: [] } }),
     ).success,
-  ).toBe(false);
+  ).toBe(true);
   expect(
     projectSchema.safeParse(buildProject({ status: "published" })).success,
-  ).toBe(false);
+  ).toBe(true);
 });
 
 it("matches embedded form context and category to its owning article", () => {
@@ -181,7 +181,6 @@ it("requires a matching article and rejects top-level content", () => {
   for (const [field, value] of [
     ["title", "Different"],
     ["description", "Different"],
-    ["status", "published"],
   ] as const) {
     const result = projectSchema.safeParse({
       ...projectFixture,
@@ -196,6 +195,13 @@ it("requires a matching article and rejects top-level content", () => {
       ).toBe(true);
     }
   }
+  expect(
+    projectSchema.safeParse({
+      ...projectFixture,
+      status: "published",
+      article: { ...article, status: "draft" },
+    }).success,
+  ).toBe(false);
 });
 
 it("rejects invalid project identifiers in records, entries and frontmatter", () => {

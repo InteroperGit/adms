@@ -21,96 +21,17 @@ export const blockComponentTypes = Object.freeze({
   FootnoteBlock: "footnote",
 });
 
-/** Plain text preserves soft line breaks as spaces, without dropping markup. */
-function plainText(node) {
-  if (node.type === "text") {
-    return node.value.replace(/\s*\n\s*/g, " ");
-  }
-  if (node.type !== "paragraph" && node.type !== "heading") {
-    throw new Error(`Unsupported inline Markdown: ${node.type}`);
-  }
-  return node.children.map((child) => plainText(child)).join("");
-}
-
-function inlineFragments(node) {
-  if (node.type === "text") {
-    return [{ type: "text", text: node.value }];
-  }
-  const type = { strong: "strong", emphasis: "em" }[node.type];
-  if (type) {
-    return [
-      {
-        type,
-        text: node.children.map((child) => plainText(child)).join(""),
-      },
-    ];
-  }
-  if (node.type === "link") {
-    return [
-      {
-        type: "link",
-        text: node.children.map((child) => plainText(child)).join(""),
-        href: node.url,
-      },
-    ];
-  }
-  throw new Error(`Unsupported inline Markdown: ${node.type}`);
-}
-
-function paragraphValue(node) {
-  const fragments = node.children.flatMap(inlineFragments);
-  return fragments.every((fragment) => fragment.type === "text")
-    ? fragments.map((fragment) => fragment.text).join("")
-    : fragments;
-}
-
-/** Normalize Markdown and allowlisted JSON components in source order. */
+/** Normalize allowlisted JSON components in source order. */
 export function collectMdxBlocks(tree) {
   const blocks = [];
   for (const node of tree.children) {
     if (node.type === "yaml") {
       continue;
     }
-    if (node.type === "heading") {
-      if (blocks.at(-1)?.type === "heading") {
-        throw new Error("Headings must be followed by content");
-      }
-      blocks.push({
-        type: "heading",
-        level: node.depth,
-        text: plainText(node),
-      });
-      continue;
+    if (["heading", "paragraph", "list"].includes(node.type)) {
+      throw new Error("Use an explicit block with a publication status");
     }
-    if (node.type === "paragraph") {
-      const previous = blocks.at(-1);
-      if (previous?.type === "paragraph") {
-        previous.paragraphs.push(paragraphValue(node));
-      } else {
-        blocks.push({
-          type: "paragraph",
-          paragraphs: [paragraphValue(node)],
-        });
-      }
-    } else if (node.type === "list") {
-      // The block contract has no start field; reject numbering we cannot keep.
-      if (node.ordered && node.start !== 1) {
-        throw new Error("Ordered lists must start at one");
-      }
-      const items = node.children.map((item) => {
-        if (item.children.length !== 1 || item.checked != null) {
-          throw new Error("Nested lists and task lists need explicit blocks");
-        }
-        const child = item.children[0];
-        return child.type === "paragraph"
-          ? paragraphValue(child)
-          : plainText(child);
-      });
-      blocks.push({
-        type: node.ordered ? "ordered-list" : "unordered-list",
-        items,
-      });
-    } else if (node.type === "mdxJsxFlowElement") {
+    if (node.type === "mdxJsxFlowElement") {
       const type = blockComponentTypes[node.name];
       const attribute = node.attributes[0];
       if (

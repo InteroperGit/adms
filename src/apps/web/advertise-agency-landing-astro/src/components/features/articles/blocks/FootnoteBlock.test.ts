@@ -8,6 +8,7 @@ it("renders reference text and a backlink when a target exists", async () => {
   const body = await render(FootnoteBlock, {
     block: {
       type: "footnote",
+      status: "published" as const,
       reference: "1",
       text: "Source note",
       targetId: "intro",
@@ -24,6 +25,7 @@ it("omits optional reference and backlink fields when absent", async () => {
   const body = await render(FootnoteBlock, {
     block: {
       type: "footnote",
+      status: "published" as const,
       reference: "",
       text: "<b>Note</b>",
       targetId: "",

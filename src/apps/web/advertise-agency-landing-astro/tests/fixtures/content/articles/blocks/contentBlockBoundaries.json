@@ -3,23 +3,28 @@
     "type": "heading",
     "level": 2,
     "text": "Heading",
-    "id": "heading"
+    "id": "heading",
+    "status": "published"
   },
   {
     "type": "table-of-contents",
-    "title": "Contents"
+    "title": "Contents",
+    "status": "published"
   },
   {
     "type": "paragraph",
-    "paragraphs": ["Paragraph"]
+    "paragraphs": ["Paragraph"],
+    "status": "published"
   },
   {
     "type": "ordered-list",
-    "items": ["One"]
+    "items": ["One"],
+    "status": "published"
   },
   {
     "type": "unordered-list",
-    "items": ["One"]
+    "items": ["One"],
+    "status": "published"
   },
   {
     "type": "table",
@@ -33,7 +38,8 @@
       {
         "cells": ["Value"]
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "chart",
@@ -48,14 +54,16 @@
           }
         ]
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "image",
     "src": "/media/image.webp",
     "alt": "Image",
     "width": 800,
-    "height": 600
+    "height": 600,
+    "status": "published"
   },
   {
     "type": "image-gallery",
@@ -66,33 +74,39 @@
         "width": 800,
         "height": 600
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "video",
     "src": "/media/video.mp4",
     "alt": "Video",
     "width": 16,
-    "height": 9
+    "height": 9,
+    "status": "published"
   },
   {
     "type": "order-form",
     "formId": "general-inquiry",
-    "context": "project"
+    "context": "project",
+    "status": "published"
   },
   {
     "type": "quote",
-    "text": "Quote"
+    "text": "Quote",
+    "status": "published"
   },
   {
     "type": "footnote",
     "text": "Note",
-    "targetId": "heading"
+    "targetId": "heading",
+    "status": "published"
   },
   {
     "type": "callout",
     "id": "callout-example",
     "variant": "important",
-    "text": "A key thought."
+    "text": "A key thought.",
+    "status": "published"
   }
 ]

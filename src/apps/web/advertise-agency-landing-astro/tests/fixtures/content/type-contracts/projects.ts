@@ -12,7 +12,13 @@ export const value = {
     title: "Sample",
     description: "Synthetic project",
     status: "published",
-    content: [{ type: "paragraph", paragraphs: ["Synthetic copy"] }],
+    content: [
+      {
+        type: "paragraph",
+        status: "published" as const,
+        paragraphs: ["Synthetic copy"],
+      },
+    ],
   },
 } satisfies Domain.Project;
 

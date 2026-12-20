@@ -11,17 +11,13 @@ import { serviceArticleSchema } from "@/validation/articles/serviceArticles";
 import { parseContent } from "@/validation/core/parseContent";
 import {
   getVisibleServices,
-  isServicePublished,
+  isServicePagePublished,
 } from "@/validation/policies/servicePublication";
 import type {
   ServiceCardConfig,
   ServiceCatalogItem,
 } from "@/types/features/services/serviceCard";
 import { loadServiceArticleJson } from "@/content/loaders/serviceArticleJson";
-// prettier-ignore
-import {
-  assertPublicationPolicy,
-} from "@/validation/policies/blockPublication";
 
 // The dynamic route is backed by catalog IDs, so route validation can happen
 // without importing or scanning page modules and without a loader cycle.
@@ -74,21 +70,10 @@ export const services = parseContent(
   "data/content/data/site/data/services.json and " +
     "data/content/data/site/content/sections/services.json",
 );
-services.items.forEach((service) =>
-  assertPublicationPolicy(
-    service.article.content,
-    siteMode === "production" &&
-      isServicePublished(services, service) &&
-      service.article.status === "published"
-      ? "published"
-      : "draft",
-    `service ${service.id}`,
-  ),
-);
 
 /** Public cards require published services. */
 export const publishedServices = services.items.filter((item) =>
-  isServicePublished(services, item),
+  isServicePagePublished(item),
 );
 
 export const visibleServices = getVisibleServices(services, siteMode);

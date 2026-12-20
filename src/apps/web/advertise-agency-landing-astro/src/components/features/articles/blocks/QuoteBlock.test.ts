@@ -8,6 +8,7 @@ it("renders quotation attribution when supplied", async () => {
   const body = await render(QuoteBlock, {
     block: {
       type: "quote",
+      status: "published" as const,
       text: "A useful quote.",
       author: "Author",
       source: "Source",

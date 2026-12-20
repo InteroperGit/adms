@@ -3,8 +3,10 @@
 // Only the page supplies owner context; authors cannot enable production forms.
 import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 import { site } from "@/content/site";
+import { siteMode } from "@/content/settings/siteMode";
 import type { ArticleContext } from "@/validation/forms/articleContext";
 import { getVisibleBlocks } from "@/validation/policies/blockPublication";
+import { prepareContentBlocks, wrapperId } from "./prepareContentBlocks";
 import CalloutBlock from "./blocks/CalloutBlock.astro";
 import CatalogCardsBlock from "./blocks/CatalogCardsBlock.astro";
 import ChartBlock from "./blocks/ChartBlock.astro";
@@ -25,87 +27,19 @@ import VideoBlock from "./blocks/VideoBlock.astro";
 
 interface Props {
   blocks: ContentBlock[];
-  /** Omitted context uses general inquiry and full-image framing. */
+  /** Omitted context uses general inquiry. */
   context?: ArticleContext;
-  /** Service articles introduce their first block with larger text. */
-  serviceIntro?: boolean;
 }
-const { blocks, context, serviceIntro = false } = Astro.props as Props;
-// Filter before choosing eager media so hidden drafts never take its priority.
-const visibleBlocks = getVisibleBlocks(blocks);
-const used = new Set(
-  visibleBlocks.flatMap((block) => (block.id ? [block.id] : [])),
-);
-const anchors = new Map<ContentBlock, string>();
-const parents = new Map<ContentBlock, string | undefined>();
-let currentH2: string | undefined;
-for (const block of visibleBlocks) {
-  if (block.type !== "heading" || block.level < 2 || block.level > 3) {
-    continue;
-  }
-  const generated =
-    block.text
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "heading";
-  let anchor = block.id;
-  if (!anchor) {
-    anchor = generated;
-    let suffix = 2;
-    while (used.has(anchor)) {
-      anchor = `${generated}-${suffix++}`;
-    }
-    used.add(anchor);
-  }
-  anchors.set(block, anchor);
-  if (block.level === 2) {
-    currentH2 = anchor;
-  }
-  parents.set(block, block.level === 3 ? currentH2 : undefined);
-}
-type HeadingBlockWithTarget = Extract<ContentBlock, { type: "heading" }> & {
-  anchor: string;
-  parent?: string;
-};
-const tocHeadings = visibleBlocks
-  .filter(
-    (block) =>
-      block.type === "heading" && (block.level === 2 || block.level === 3),
-  )
-  .map((block) => ({
-    ...block,
-    anchor: anchors.get(block)!,
-    parent: parents.get(block),
-  })) as HeadingBlockWithTarget[];
-const firstMediaIndex = visibleBlocks.findIndex(
-  (block) => block.type === "image" || block.type === "image-gallery",
-);
-const footnoteForTable = (id?: string) => {
-  if (!id) {
-    return undefined;
-  }
-  const note = visibleBlocks.find(
-    (block) => block.type === "footnote" && block.targetId === id,
-  );
-  return note?.type === "footnote" && note.id && note.reference
-    ? { reference: note.reference, href: `#${note.id}` }
-    : undefined;
-};
-// Renderer-owned IDs already identify headings and media; reserving the
-// wrapper anchor for text-only blocks prevents duplicate fragment targets.
-const wrapperId = (block: ContentBlock) =>
-  ["heading", "chart", "image", "image-gallery", "order-form"].includes(
-    block.type,
-  )
-    ? undefined
-    : block.id;
+const { blocks, context } = Astro.props as Props;
+// Only published blocks are visible in production.
+const visibleBlocks = getVisibleBlocks(blocks, siteMode);
+const { anchors, tocHeadings, footnoteForTable } =
+  prepareContentBlocks(visibleBlocks);
 ---
 
 {/* Block IDs identify article targets, including standalone headings. */}
 <div
   class="content-blocks"
-  data-service-intro={serviceIntro ? "true" : undefined}
   data-article-reveal={site.articleReveal.effect}
   style={`--article-reveal-delay: ${site.articleReveal.delayMs}ms`}
 >
@@ -138,29 +72,14 @@ const wrapperId = (block: ContentBlock) =>
         />
       )}
       {block.type === "chart" && <ChartBlock block={block} />}
-      {block.type === "image" && (
-        <ImageBlock
-          block={block}
-          priority={index === firstMediaIndex}
-          crop={context?.kind === "service" ? "cover-4:3" : undefined}
-        />
-      )}
-      {block.type === "image-gallery" && (
-        <ImageGalleryBlock
-          block={block}
-          priority={index === firstMediaIndex}
-        />
-      )}
+      {block.type === "image" && <ImageBlock block={block} />}
+      {block.type === "image-gallery" && <ImageGalleryBlock block={block} />}
       {block.type === "video" && <VideoBlock block={block} />}
-      {block.type === "order-form" && (!context || context.published) && (
+      {block.type === "order-form" && (
         <OrderFormBlock
           block={block}
           index={index}
-          context={
-            block.status === "published" && context
-              ? { ...context, published: true }
-              : context
-          }
+          context={context}
         />
       )}
       {block.type === "quote" && <QuoteBlock block={block} />}
@@ -252,12 +171,6 @@ const wrapperId = (block: ContentBlock) =>
     line-height: 1.7;
   }
 
-  /* Service articles lead with the first block's introductory text. */
-  [data-service-intro="true"] .content-block:first-child :global(p) {
-    margin-top: 1.25rem;
-    font-size: 1.25rem;
-  }
-
   /* Separate consecutive paragraphs within an authored prose block. */
   .content-block:not([data-block-type="catalog-cards"]):not(
       [data-block-type="paragraph"]
@@ -270,11 +183,7 @@ const wrapperId = (block: ContentBlock) =>
   .content-block:not([data-block-type="catalog-cards"]):not(
       [data-block-type="unordered-list"]
     ):not([data-block-type="ordered-list"])
-    :global(ul),
-  .content-block:not([data-block-type="catalog-cards"]):not(
-      [data-block-type="unordered-list"]
-    ):not([data-block-type="ordered-list"])
-    :global(ol) {
+    :global(:is(ul, ol)) {
     padding-left: 1.5rem;
   }
 
@@ -301,10 +210,5 @@ const wrapperId = (block: ContentBlock) =>
     :global(figcaption) {
     margin-top: var(--content-block-caption-gap);
     color: var(--content-block-caption);
-  }
-
-  /* Keep the lightbox caption legible on its fixed dark backdrop. */
-  .content-block :global(.gallery-caption) {
-    color: white;
   }
 </style>

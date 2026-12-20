@@ -2,23 +2,27 @@
   {
     "type": "paragraph",
     "id": "fixture-paragraph",
-    "paragraphs": ["Fixture paragraph."]
+    "paragraphs": ["Fixture paragraph."],
+    "status": "published"
   },
   {
     "type": "heading",
     "id": "fixture-heading",
     "level": 2,
-    "text": "Fixture heading"
+    "text": "Fixture heading",
+    "status": "published"
   },
   {
     "type": "ordered-list",
     "id": "fixture-ordered-list",
-    "items": ["First item", "Second item"]
+    "items": ["First item", "Second item"],
+    "status": "published"
   },
   {
     "type": "unordered-list",
     "id": "fixture-unordered-list",
-    "items": ["One item", "Two item"]
+    "items": ["One item", "Two item"],
+    "status": "published"
   },
   {
     "type": "table",
@@ -42,7 +46,8 @@
       {
         "cells": ["Example", "42"]
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "chart",
@@ -64,7 +69,8 @@
           }
         ]
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "image",
@@ -72,7 +78,8 @@
     "src": "/src/assets/services/svetovye-bukvy-demo.png",
     "alt": "Fixture image",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "status": "published"
   },
   {
     "type": "image-gallery",
@@ -84,35 +91,41 @@
         "width": 1200,
         "height": 900
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "order-form",
     "id": "fixture-form",
     "formId": "general-inquiry",
-    "context": "project"
+    "context": "project",
+    "status": "published"
   },
   {
     "type": "quote",
     "id": "fixture-quote",
-    "text": "Fixture quote"
+    "text": "Fixture quote",
+    "status": "published"
   },
   {
     "type": "footnote",
     "id": "fixture-footnote",
     "text": "Fixture note",
-    "targetId": "fixture-paragraph"
+    "targetId": "fixture-paragraph",
+    "status": "published"
   },
   {
     "type": "table-of-contents",
     "id": "contents",
-    "title": "Contents"
+    "title": "Contents",
+    "status": "published"
   },
   {
     "type": "callout",
     "id": "callout-example",
     "variant": "important",
-    "text": "A key thought."
+    "text": "A key thought.",
+    "status": "published"
   },
   {
     "type": "video",
@@ -120,6 +133,7 @@
     "src": "/fixture.mp4",
     "alt": "Synthetic video",
     "width": 640,
-    "height": 360
+    "height": 360,
+    "status": "published"
   }
 ]

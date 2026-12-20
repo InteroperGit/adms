@@ -12,7 +12,7 @@ test("keeps published projects visible in both site modes", async ({
   ).toBeVisible();
   await page.goto("/projects/synthetic-project-1/");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  await expect(page.locator("article.project-detail")).toBeVisible();
+  await expect(page.locator("article:has(.project-detail)")).toBeVisible();
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).toContain(
@@ -35,8 +35,13 @@ test("shows draft projects only in development mode", async ({ page }) => {
       "content",
       /noindex/,
     );
-    await expect(page.locator("article.project-detail")).toBeVisible();
-    await expect(page.locator("article.project-detail form")).toHaveCount(0);
+    const article = page.locator("article:has(.project-detail)");
+    await expect(article).toBeVisible();
+    await expect(article.locator("form")).toBeVisible();
+    await expect(article.locator("form")).toHaveAttribute(
+      "data-enabled",
+      "false",
+    );
     const sitemap = await page.request.get("/sitemap.xml");
     expect(await sitemap.text()).not.toContain(
       "<loc>https://agency.example/projects/synthetic-project-4/</loc>",
@@ -48,17 +53,14 @@ test("shows draft projects only in development mode", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test("nested demo media keeps a published project noindex", async ({
+test("draft gallery does not remove a published project from indexing", async ({
   page,
 }) => {
   await page.goto("/projects/synthetic-project-3/");
-  await expect(page.locator("article.project-detail")).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-    "content",
-    /noindex/,
-  );
+  await expect(page.locator("article:has(.project-detail)")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   const sitemap = await page.request.get("/sitemap.xml");
-  expect(await sitemap.text()).not.toContain(
+  expect(await sitemap.text()).toContain(
     "<loc>https://agency.example/projects/synthetic-project-3/</loc>",
   );
 });

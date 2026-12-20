@@ -8,6 +8,7 @@ it("renders native video metadata and an optional transcript", async () => {
   const body = await render(VideoBlock, {
     block: {
       type: "video",
+      status: "published" as const,
       src: "/fixture.mp4",
       alt: "Fixture video",
       width: 16,
@@ -31,6 +32,7 @@ it("selects webm MIME metadata, poster and native fallback links", async () => {
   const body = await render(VideoBlock, {
     block: {
       type: "video",
+      status: "published" as const,
       src: "/fixture.webm?preview=1",
       poster: "/poster.webp",
       alt: "<b>Video</b>",
@@ -51,6 +53,7 @@ it("normalizes video extensions before selecting the MIME type", async () => {
   const body = await render(VideoBlock, {
     block: {
       type: "video",
+      status: "published" as const,
       src: "/fixture.WEBM?preview=1",
       alt: "Fixture video",
       width: 16,
@@ -65,6 +68,7 @@ it("optimizes bundled video posters through Astro assets", async () => {
   const body = await render(VideoBlock, {
     block: {
       type: "video",
+      status: "published" as const,
       src: "/fixture.mp4",
       poster: "/src/assets/services/neon-demo.png",
       alt: "Fixture video",

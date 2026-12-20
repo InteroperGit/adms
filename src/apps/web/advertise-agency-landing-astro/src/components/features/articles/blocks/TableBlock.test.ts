@@ -8,6 +8,7 @@ it("renders captioned columns and row values", async () => {
   const body = await render(TableBlock, {
     block: {
       type: "table",
+      status: "published" as const,
       caption: "Comparison",
       columns: [
         { key: "name", label: "Name" },
@@ -25,6 +26,7 @@ it("renders an optional source link beside table data", async () => {
   const body = await render(TableBlock, {
     block: {
       type: "table",
+      status: "published" as const,
       columns: [{ key: "value", label: "Value, units" }],
       rows: [{ cells: ["12"] }],
       source: { label: "Report", url: "https://example.com/report" },
@@ -40,6 +42,7 @@ it("keeps empty cells, numeric labels and escaped values", async () => {
   const body = await render(TableBlock, {
     block: {
       type: "table",
+      status: "published" as const,
       caption: "",
       columns: [
         { key: "name", label: "Name" },
@@ -65,6 +68,7 @@ it("renders row indicators, prices and one note per layout", async () => {
   const body = await render(TableBlock, {
     block: {
       type: "table",
+      status: "published" as const,
       columns: [
         { key: "name", label: "Name" },
         { key: "value", label: "Value" },
@@ -92,6 +96,7 @@ it("supports a table-only mobile layout and a footnote in the heading", async ()
   const body = await render(TableBlock, {
     block: {
       type: "table",
+      status: "published" as const,
       caption: "Pricing",
       mobileLayout: "table",
       columns: [

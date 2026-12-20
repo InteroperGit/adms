@@ -3,23 +3,28 @@
     "type": "heading",
     "id": "intro",
     "level": 2,
-    "text": "Fixture heading"
+    "text": "Fixture heading",
+    "status": "published"
   },
   {
     "type": "table-of-contents",
-    "title": "Contents"
+    "title": "Contents",
+    "status": "published"
   },
   {
     "type": "paragraph",
-    "paragraphs": ["Read https://example.test/guide and javascript:alert(1)."]
+    "paragraphs": ["Read https://example.test/guide and javascript:alert(1)."],
+    "status": "published"
   },
   {
     "type": "ordered-list",
-    "items": ["First", "Second"]
+    "items": ["First", "Second"],
+    "status": "published"
   },
   {
     "type": "unordered-list",
-    "items": ["Alpha", "Beta"]
+    "items": ["Alpha", "Beta"],
+    "status": "published"
   },
   {
     "type": "table",
@@ -41,7 +46,8 @@
       {
         "cells": ["B", "24"]
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "chart",
@@ -63,7 +69,8 @@
           }
         ]
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "image",
@@ -80,7 +87,8 @@
     "mobileFocalPoint": {
       "x": 40,
       "y": 50
-    }
+    },
+    "status": "published"
   },
   {
     "type": "image-gallery",
@@ -99,7 +107,8 @@
         "width": 400,
         "height": 300
       }
-    ]
+    ],
+    "status": "published"
   },
   {
     "type": "video",
@@ -109,31 +118,36 @@
     "width": 16,
     "height": 9,
     "caption": "Fixture video caption",
-    "transcript": "Fixture transcript"
+    "transcript": "Fixture transcript",
+    "status": "published"
   },
   {
     "type": "quote",
     "id": "quote",
     "text": "A fixture quote.",
     "author": "Author",
-    "source": "Source"
+    "source": "Source",
+    "status": "published"
   },
   {
     "type": "footnote",
     "id": "note",
     "text": "Fixture note.",
     "reference": "1",
-    "targetId": "intro"
+    "targetId": "intro",
+    "status": "published"
   },
   {
     "type": "order-form",
     "id": "form",
     "formId": "general-inquiry",
-    "context": "project"
+    "context": "project",
+    "status": "published"
   },
   {
     "type": "callout",
     "variant": "tip",
-    "text": "A useful tip."
+    "text": "A useful tip.",
+    "status": "published"
   }
 ]

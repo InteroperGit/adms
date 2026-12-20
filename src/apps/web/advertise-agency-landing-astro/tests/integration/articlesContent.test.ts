@@ -4,9 +4,6 @@ import { beforeEach, expect, it, vi } from "vitest";
 // prettier-ignore
 import ContentBlocks from
   "@/components/features/articles/ContentBlocks.astro";
-// prettier-ignore
-import ServiceArticle
-  from "@/components/features/services/ServiceArticle.astro";
 import fixture from "@site-data/articles/blocks/renderingBlocks.json";
 import download from "@site-data/articles/mdx/download.json";
 import type { ContentBlock } from "@/types/features/articles/contentBlocks";
@@ -81,12 +78,16 @@ beforeEach(() => {
 });
 
 it("composes service content and fallback actions", async () => {
-  const body = await render(ServiceArticle, { serviceId: "neon" });
+  const service = services.items.find((item) => item.id === "neon")!;
+  const body = await renderDocument(ServicePage, { props: { service } });
 
   expect(body.querySelector("article.service-article")).toBeInTheDocument();
   expect(body.querySelector("h1")).toBeInTheDocument();
   expect(body.querySelector(".content-blocks")).toBeInTheDocument();
-  expect(body.querySelector('meta[name="robots"]')).toBeNull();
+  expect(body.querySelector('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex, follow",
+  );
   expect(body.querySelector('a[href="/#order-inquiry"]')).toBeInTheDocument();
 });
 
@@ -151,6 +152,8 @@ it("renders approved project content and catalog navigation", async () => {
   expectCanonical(document, "/projects/synthetic-project-1/");
   expect(document.querySelector(".project-notice")).toBeNull();
   const article = document.querySelector("main article")!;
+  expect(article.querySelector("h1")).toHaveClass("text-article-title");
+  expect(article.querySelector(".article-draft")).toBeNull();
   expect(
     [...article.querySelectorAll("h1, h2, .content-blocks p")].map((node) =>
       node.textContent?.trim(),
@@ -188,7 +191,18 @@ it.each(["draft", "empty", "nested-draft"])(
     const content =
       kind === "empty"
         ? []
-        : (cloneFixture(validBlocksFixture) as ContentBlock[]);
+        : ([
+            {
+              type: "paragraph",
+              status: "published" as const,
+              paragraphs: ["Visible demo article copy"],
+            },
+            {
+              type: "paragraph",
+              paragraphs: ["Withheld draft article copy"],
+              status: "draft",
+            },
+          ] as ContentBlock[]);
     const project = buildProject({
       title: "Edge project",
       status: kind === "nested-draft" ? "published" : "draft",
@@ -205,9 +219,33 @@ it.each(["draft", "empty", "nested-draft"])(
       document,
       `${site.logoText} | Edge project`,
       project.description,
-      true,
+      kind !== "nested-draft",
     );
     expect(document.querySelector(".project-notice")).toBeNull();
+    expect(document.querySelector("main h1")).toHaveTextContent("Edge project");
+    if (kind === "nested-draft") {
+      expect(document.querySelector(".article-draft")).toBeNull();
+    } else {
+      expect(document.querySelector(".article-draft")).toHaveTextContent(
+        siteSettings.articleDraftNotice,
+      );
+    }
+    expect(
+      [
+        ...document.querySelectorAll(
+          "main article h1, main .article-draft, " +
+            "main .project-meta, main .content-blocks",
+        ),
+      ].map((element) =>
+        element.classList.contains("content-blocks")
+          ? "blocks"
+          : element.tagName,
+      ),
+    ).toEqual(
+      kind === "nested-draft"
+        ? ["H1", "DL", "blocks"]
+        : ["H1", "P", "DL", "blocks"],
+    );
     expect(document.querySelector(".project-meta")).toHaveTextContent(
       "Уточняется",
     );
@@ -238,7 +276,14 @@ const serviceRoutes = [
 it("generates service routes from catalog IDs and passes typed props", () => {
   const paths = getServiceStaticPaths();
   expect(paths.map(({ params }) => params.id)).toEqual(
-    services.items.map((service) => service.id),
+    services.items
+      .filter(
+        (service) =>
+          service.status === "published" &&
+          service.article.status === "published" &&
+          service.href,
+      )
+      .map((service) => service.id),
   );
   expect(paths.every(({ props }) => "service" in props)).toBe(true);
 });
@@ -281,7 +326,7 @@ it.each(serviceRoutes)(
     expect(document.querySelector("main h1")).toHaveTextContent(
       `Route service ${id}`,
     );
-    expect(document.querySelector(".service-draft")).toBeNull();
+    expect(document.querySelector(".article-draft")).toBeNull();
     expect(
       [
         ...document.querySelectorAll(
@@ -304,9 +349,18 @@ it.each(serviceRoutes)(
   async ({ component, id }) => {
     overrides.services = approvedServices();
     const service = overrides.services.items.find((item) => item.id === id)!;
-    service.article.content = cloneFixture(
-      validBlocksFixture,
-    ) as ContentBlock[];
+    service.article.content = [
+      {
+        type: "paragraph",
+        status: "published" as const,
+        paragraphs: ["Visible demo article copy"],
+      },
+      {
+        type: "paragraph",
+        paragraphs: ["Withheld draft article copy"],
+        status: "draft",
+      },
+    ];
     const document = await renderDocument(component, {
       props: {
         service: overrides.services.items.find((item) => item.id === id),
@@ -318,12 +372,10 @@ it.each(serviceRoutes)(
       document,
       `${site.logoText} | Article ${id}`,
       `Summary ${id}`,
-      true,
+      false,
     );
-    const notice = document.querySelector(".service-draft")!;
     const blocks = document.querySelector(".content-blocks")!;
-    expect(notice).toHaveTextContent(siteSettings.articleDraftNotice);
-    expect(notice.compareDocumentPosition(blocks) & 4).toBe(4);
+    expect(document.querySelector(".article-draft")).toBeNull();
     expect(blocks).toHaveTextContent("Visible demo article copy");
     expect(blocks).not.toHaveTextContent("Withheld draft article copy");
   },
@@ -344,7 +396,7 @@ it.each(serviceRoutes)(
       document,
       `${site.logoText} | Article ${id}`,
       `Summary ${id}`,
-      true,
+      service.article.status === "draft",
     );
     expect(document.querySelectorAll(".content-block")).toHaveLength(0);
     expect(
@@ -360,8 +412,8 @@ it.each([
   { state: "approved", projectIndex: true, serviceIndex: true },
   { state: "draft", projectIndex: false, serviceIndex: false },
   { state: "draft", projectIndex: false, serviceIndex: false },
-  { state: "nested-draft", projectIndex: false, serviceIndex: false },
-  { state: "empty", projectIndex: true, serviceIndex: false },
+  { state: "nested-draft", projectIndex: true, serviceIndex: true },
+  { state: "empty", projectIndex: true, serviceIndex: true },
 ])(
   "aligns $state static routes, metadata and sitemap publication",
   async ({ state, projectIndex, serviceIndex }) => {
@@ -371,20 +423,19 @@ it.each([
     } else if (state === "nested-draft") {
       blocks.push({
         type: "image-gallery",
+        status: "draft" as const,
         images: [
           {
             src: "/media/visible-demo.jpg",
             alt: "Visible nested demonstration",
             width: 400,
             height: 300,
-            status: "draft",
           },
           {
             src: "/media/withheld.jpg",
             alt: "Withheld nested draft",
             width: 400,
             height: 300,
-            status: "draft",
           },
         ],
       });
@@ -421,12 +472,17 @@ it.each([
             },
           ],
     );
-    expect(getServiceStaticPaths()).toEqual([
-      {
-        params: { id: service.id },
-        props: { service },
-      },
-    ]);
+    const servicePaths = getServiceStaticPaths();
+    expect(servicePaths).toEqual(
+      state === "draft"
+        ? []
+        : [
+            {
+              params: { id: service.id },
+              props: { service },
+            },
+          ],
+    );
     const expectedPaths = [];
     if (state !== "draft" && state !== "draft") {
       const document = await renderDocument(ProjectDetail, {
@@ -450,40 +506,40 @@ it.each([
       if (state === "nested-draft") {
         expect(
           document.querySelector('img[alt="Visible nested demonstration"]'),
-        ).toBeInTheDocument();
+        ).toBeNull();
       }
       if (projectIndex) {
         expectedPaths.push("/projects/synthetic-project-81/");
       }
     }
-    const document = await renderDocument(ServicePage, {
-      props: getServiceStaticPaths()[0].props,
-      url: `https://request.test/services/${service.id}/?tracking=1`,
-      site: "https://production.test/",
-    });
-    expectCanonical(document, `/services/${service.id}/`);
-    expectMetadata(
-      document,
-      `${site.logoText} | ${service.article.title}`,
-      service.article.description,
-      !serviceIndex,
-    );
-    expect(document.querySelector(".service-draft") !== null).toBe(
-      !serviceIndex,
-    );
-    expect(
-      document.querySelector('img[alt="Withheld nested draft"]'),
-    ).toBeNull();
-    expect(document.querySelector("main")).not.toHaveTextContent(
-      "Withheld draft article copy",
-    );
-    if (state === "nested-draft") {
+    if (state !== "draft") {
+      const document = await renderDocument(ServicePage, {
+        props: servicePaths[0].props,
+        url: `https://request.test/services/${service.id}/?tracking=1`,
+        site: "https://production.test/",
+      });
+      expectCanonical(document, `/services/${service.id}/`);
+      expectMetadata(
+        document,
+        `${site.logoText} | ${service.article.title}`,
+        service.article.description,
+        !serviceIndex,
+      );
+      expect(document.querySelector(".article-draft")).toBeNull();
       expect(
-        document.querySelector('img[alt="Visible nested demonstration"]'),
-      ).toBeInTheDocument();
-    }
-    if (serviceIndex) {
-      expectedPaths.push(service.href!);
+        document.querySelector('img[alt="Withheld nested draft"]'),
+      ).toBeNull();
+      expect(document.querySelector("main")).not.toHaveTextContent(
+        "Withheld draft article copy",
+      );
+      if (state === "nested-draft") {
+        expect(
+          document.querySelector('img[alt="Visible nested demonstration"]'),
+        ).toBeNull();
+      }
+      if (serviceIndex) {
+        expectedPaths.push(service.href!);
+      }
     }
     // The endpoint captures paths at build-time module evaluation.
     vi.resetModules();
@@ -510,6 +566,7 @@ it.each(["project", "service"] as const)(
     const blocks = cloneFixture(fixture) as ContentBlock[];
     blocks.push({
       type: "order-form",
+      status: "published" as const,
       id: "owner-form",
       formId: "led-letters",
       context: kind,

@@ -8,6 +8,7 @@ it("renders paragraphs and safe authored links", async () => {
   const body = await render(ParagraphBlock, {
     block: {
       type: "paragraph",
+      status: "published" as const,
       paragraphs: ["Read https://example.test/guide today."],
     },
   });
@@ -22,6 +23,7 @@ it("escapes unsafe URL text and preserves paragraph boundaries", async () => {
   const body = await render(ParagraphBlock, {
     block: {
       type: "paragraph",
+      status: "published" as const,
       paragraphs: [
         "<strong>unsafe</strong> javascript:alert(1)",
         "Second paragraph",
@@ -38,6 +40,7 @@ it("renders structured inline formatting", async () => {
   const body = await render(ParagraphBlock, {
     block: {
       type: "paragraph",
+      status: "published" as const,
       paragraphs: [
         [
           { type: "text", text: "Read " },

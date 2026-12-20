@@ -6,10 +6,6 @@ import { serviceArticleMetadataSchema } from "@/validation/articles/serviceArtic
 import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 import { date, text, uniqueValues } from "@/validation/core/shared";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
-import {
-  getPublicationIssues,
-  getVisibleBlocks,
-} from "@/validation/policies/blockPublication";
 
 /** Stable, URL-safe ID; page is reserved for catalog pagination. */
 export const projectIdSchema = z
@@ -70,7 +66,7 @@ export function createProjectSchemas(categorySlugs: ProjectCategory[]) {
     })
     .strict()
     .superRefine((project, context) => {
-      for (const field of ["title", "description", "status"] as const) {
+      for (const field of ["title", "description"] as const) {
         if (project.article[field] !== project[field]) {
           context.addIssue({
             code: "custom",
@@ -79,22 +75,14 @@ export function createProjectSchemas(categorySlugs: ProjectCategory[]) {
           });
         }
       }
-      getPublicationIssues(project.article.content, project.status).forEach(
-        ({ block, message }) =>
-          context.addIssue({
-            code: "custom",
-            path: ["article", "content", block],
-            message,
-          }),
-      );
       if (
-        project.status !== "draft" &&
-        !getVisibleBlocks(project.article.content).length
+        project.status === "published" &&
+        project.article.status !== "published"
       ) {
         context.addIssue({
           code: "custom",
-          path: ["article", "content"],
-          message: "Visible projects need article content",
+          path: ["article", "status"],
+          message: "Published projects require a published article",
         });
       }
       project.article.content.forEach((block, index) => {

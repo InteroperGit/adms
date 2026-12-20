@@ -1,39 +1,22 @@
-import type { SiteMode } from "@/types/site/site";
 import type { Service, ServicesContent } from "@/types/catalog/services";
-import { getVisibleBlocks } from "./blockPublication";
 
 /** Share the agency publication decision across cards and article metadata. */
-export function isServicePublished(
-  _content: ServicesContent,
-  service: Service,
-) {
+export function isServicePublished(service: Service) {
   return service.status === "published";
 }
 
-/** A published category alone does not authorize indexing its draft article. */
-export function isServiceArticlePublished(
-  content: ServicesContent,
-  service: Service,
-  mode: SiteMode,
-) {
-  return (
-    mode === "production" &&
-    isServicePublished(content, service) &&
-    service.article.status === "published" &&
-    getVisibleBlocks(service.article.content).length > 0
-  );
+export function isServiceArticlePublished(service: Service) {
+  return service.article.status === "published";
+}
+
+export function isServicePagePublished(service: Service): boolean {
+  return isServicePublished(service) && isServiceArticlePublished(service);
 }
 
 /** Advertise only existing, approved article routes to search engines. */
-export function getPublishedServicePaths(
-  content: ServicesContent,
-  mode: SiteMode,
-) {
+export function getPublishedServicePaths(content: ServicesContent) {
   return content.items
-    .filter(
-      (service) =>
-        service.href && isServiceArticlePublished(content, service, mode),
-    )
+    .filter((service) => service.href && isServicePagePublished(service))
     .map((service) => service.href!);
 }
 
@@ -41,5 +24,5 @@ export function getVisibleServices(content: ServicesContent, mode: SiteMode) {
   if (mode === "development") {
     return content.items;
   }
-  return content.items.filter((item) => isServicePublished(content, item));
+  return content.items.filter(isServicePagePublished);
 }

@@ -114,7 +114,7 @@ describe("sitemap.xml", () => {
     );
   });
 
-  it("includes approved articles and excludes drafts and demos", async () => {
+  it("includes published articles even when their blocks are drafts", async () => {
     const blocks = cloneFixture(
       publishedBlocksFixture,
     ) as Project["article"]["content"];
@@ -177,6 +177,7 @@ describe("sitemap.xml", () => {
         [
           ...staticPaths,
           "/projects/synthetic-project-10/",
+          "/projects/synthetic-project-13/",
           "/services/approved/",
         ].map((path) => `https://agency.example${path}`),
       ),

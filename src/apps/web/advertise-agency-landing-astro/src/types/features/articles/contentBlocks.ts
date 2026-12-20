@@ -1,21 +1,12 @@
-﻿/** Shared metadata recorded for authored content blocks. */
-export interface ContentBlockProvenance {
-  source: string;
-  rights?: string | null;
-  approvedBy?: string | null;
-  approvedAt?: string | null;
-}
-
-import type { PublicationStatus } from "@/types/common/publicationStatus";
+﻿import type { PublicationStatus } from "@/types/common/publicationStatus";
 
 export interface ContentBlockMeta {
   id?: string;
-  provenance?: ContentBlockProvenance;
-  /** Optional per-block publication state for editorial review. */
-  status?: PublicationStatus;
+  /** Per-block publication state. */
+  status: PublicationStatus;
 }
 
-export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type HeadingLevel = 2 | 3 | 4 | 5 | 6;
 
 export interface HeadingBlock extends ContentBlockMeta {
   type: "heading";
@@ -79,7 +70,8 @@ export interface ContentSource {
   url: string;
 }
 
-export interface ContentImage extends ContentBlockMeta {
+export interface ContentImage {
+  id?: string;
   src: string;
   alt: string;
   width: number;
@@ -90,7 +82,7 @@ export interface ContentImage extends ContentBlockMeta {
   mobileFocalPoint?: { x: number; y: number };
 }
 
-export interface ImageBlock extends ContentImage {
+export interface ImageBlock extends ContentImage, ContentBlockMeta {
   type: "image";
 }
 

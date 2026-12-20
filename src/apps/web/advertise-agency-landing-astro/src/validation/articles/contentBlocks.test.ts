@@ -19,7 +19,6 @@ import {
   orderFormBlock,
   orderedListBlock,
   paragraphBlock,
-  provenance,
   quoteBlock,
   tableBlock,
   tableOfContentsBlock,
@@ -30,8 +29,43 @@ import {
 const blocks = f as ContentBlock[];
 
 describe("content block contracts", () => {
+  it("reserves the first-level heading for the article page", () => {
+    const heading = {
+      type: "heading",
+      status: "published",
+      text: "Section",
+    };
+    expect(headingBlock.safeParse({ ...heading, level: 1 }).success).toBe(
+      false,
+    );
+    for (const level of [2, 3, 4, 5, 6]) {
+      expect(headingBlock.safeParse({ ...heading, level }).success).toBe(true);
+    }
+  });
+  it("requires block status and rejects status on gallery images", () => {
+    expect(
+      paragraphBlock.safeParse({ type: "paragraph", paragraphs: ["Text"] })
+        .success,
+    ).toBe(false);
+    const gallery = blocks.find((block) => block.type === "image-gallery")!;
+    if (gallery.type !== "image-gallery") {
+      throw new Error("Missing gallery fixture");
+    }
+    expect(imageGalleryBlock.safeParse(gallery).success).toBe(true);
+    expect(
+      imageGalleryBlock.safeParse({
+        ...gallery,
+        images: [{ ...gallery.images[0], status: "draft" }],
+      }).success,
+    ).toBe(false);
+  });
   it("accepts only safe local download paths", () => {
-    const block = { type: "download", title: "File", format: "PDF" };
+    const block = {
+      type: "download",
+      status: "published" as const,
+      title: "File",
+      format: "PDF",
+    };
     expect(
       downloadBlock.safeParse({ ...block, href: "/files/demo.pdf" }).success,
     ).toBe(true);
@@ -47,21 +81,29 @@ describe("content block contracts", () => {
   });
   it("requires complete, nonempty FAQ pairs", () => {
     const item = { question: "Question?", answer: "Answer." };
-    expect(faqBlock.safeParse({ type: "faq", items: [item] }).success).toBe(
-      true,
-    );
+    expect(
+      faqBlock.safeParse({
+        type: "faq",
+        status: "published" as const,
+        items: [item],
+      }).success,
+    ).toBe(true);
     for (const items of [
       [],
       [{ ...item, question: " " }],
       [{ ...item, answer: "" }],
     ]) {
-      expect(faqBlock.safeParse({ type: "faq", items }).success).toBe(false);
+      expect(
+        faqBlock.safeParse({ type: "faq", status: "published" as const, items })
+          .success,
+      ).toBe(false);
     }
   });
   it("validates catalog references as restricted data", () => {
     expect(
       catalogCardsBlock.safeParse({
         type: "catalog-cards",
+        status: "published" as const,
         catalog: "project",
         recordIds: ["1"],
       }).success,
@@ -69,6 +111,7 @@ describe("content block contracts", () => {
     expect(
       catalogCardsBlock.safeParse({
         type: "catalog-cards",
+        status: "published" as const,
         catalog: "other",
         recordIds: ["1"],
       }).success,
@@ -76,6 +119,7 @@ describe("content block contracts", () => {
     expect(
       catalogCardsBlock.safeParse({
         type: "catalog-cards",
+        status: "published" as const,
         catalog: "project",
         recordIds: [],
       }).success,
@@ -83,6 +127,7 @@ describe("content block contracts", () => {
     expect(
       catalogCardsBlock.safeParse({
         type: "catalog-cards",
+        status: "published" as const,
         catalog: "project",
         recordIds: ["1", "1"],
       }).success,
@@ -90,6 +135,7 @@ describe("content block contracts", () => {
     expect(
       catalogCardsBlock.safeParse({
         type: "catalog-cards",
+        status: "published" as const,
         catalog: "project",
         recordIds: [{ catalog: "service", id: "1" }],
       }).success,
@@ -129,31 +175,82 @@ describe("content block contracts", () => {
 
 describe("content block boundaries", () => {
   it.each([
-    { type: "heading", level: 0, text: "Heading" },
-    { type: "paragraph", paragraphs: [] },
-    { type: "ordered-list", items: [" "] },
-    { type: "unordered-list", items: [] },
-    { type: "table", columns: [], rows: [] },
-    { type: "chart", chartType: "bar", series: [] },
-    { type: "image", src: "/a.png", alt: " ", width: 1, height: 1 },
-    { type: "image-gallery", images: [] },
-    { type: "video", src: "/a.txt", alt: "Video", width: 1, height: 1 },
-    { type: "order-form", formId: "missing", context: "project" },
-    { type: "quote", text: "" },
-    { type: "callout", variant: "important", text: " " },
-    { type: "callout", variant: "unknown", text: "Text" },
-    { type: "footnote", text: "Note", targetId: "bad id" },
+    {
+      type: "heading",
+      status: "published" as const,
+      level: 0,
+      text: "Heading",
+    },
+    { type: "paragraph", status: "published" as const, paragraphs: [] },
+    { type: "ordered-list", status: "published" as const, items: [" "] },
+    { type: "unordered-list", status: "published" as const, items: [] },
+    { type: "table", status: "published" as const, columns: [], rows: [] },
+    {
+      type: "chart",
+      status: "published" as const,
+      chartType: "bar",
+      series: [],
+    },
+    {
+      type: "image",
+      status: "published" as const,
+      src: "/a.png",
+      alt: " ",
+      width: 1,
+      height: 1,
+    },
+    { type: "image-gallery", status: "published" as const, images: [] },
+    {
+      type: "video",
+      status: "published" as const,
+      src: "/a.txt",
+      alt: "Video",
+      width: 1,
+      height: 1,
+    },
+    {
+      type: "order-form",
+      status: "published" as const,
+      formId: "missing",
+      context: "project",
+    },
+    { type: "quote", status: "published" as const, text: "" },
+    {
+      type: "callout",
+      status: "published" as const,
+      variant: "important",
+      text: " ",
+    },
+    {
+      type: "callout",
+      status: "published" as const,
+      variant: "unknown",
+      text: "Text",
+    },
+    {
+      type: "footnote",
+      status: "published" as const,
+      text: "Note",
+      targetId: "bad id",
+    },
   ])("rejects an invalid block: $type", (block) => {
     expect(contentBlockSchema.safeParse(block).success).toBe(false);
   });
 
   it("validates optional table-of-contents titles and metadata", () => {
-    expect(tableOfContentsBlock.parse({ type: "table-of-contents" })).toEqual({
+    expect(
+      tableOfContentsBlock.parse({
+        type: "table-of-contents",
+        status: "published" as const,
+      }),
+    ).toEqual({
       type: "table-of-contents",
+      status: "published" as const,
     });
     expect(
       tableOfContentsBlock.parse({
         type: "table-of-contents",
+        status: "published" as const,
         title: "Contents",
         id: "contents",
       }),
@@ -162,6 +259,7 @@ describe("content block boundaries", () => {
       expect(
         tableOfContentsBlock.safeParse({
           type: "table-of-contents",
+          status: "published" as const,
           title,
         }).success,
       ).toBe(false);
@@ -169,6 +267,7 @@ describe("content block boundaries", () => {
     expect(
       tableOfContentsBlock.safeParse({
         type: "table-of-contents",
+        status: "published" as const,
         extra: true,
       }).success,
     ).toBe(false);
@@ -180,6 +279,7 @@ describe("content block boundaries", () => {
       expect(
         chartBlock.safeParse({
           type: "chart",
+          status: "published" as const,
           chartType: "bar",
           series: [{ name: "Series", points: [{ label: "A", value }] }],
         }).success,
@@ -191,6 +291,7 @@ describe("content block boundaries", () => {
     expect(
       contentBlockSchema.safeParse({
         type: "paragraph",
+        status: "published" as const,
         paragraphs: ["Copy"],
         extra: true,
       }).success,
@@ -205,46 +306,21 @@ describe("content block boundaries", () => {
     ).toBe(false);
   });
 
-  it("checks table widths and provenance approval pairs", () => {
+  it("checks table widths", () => {
     expect(
       tableBlock.safeParse({
         type: "table",
+        status: "published" as const,
         columns: [{ key: "one", label: "One" }],
         rows: [{ cells: ["One", "Two"] }],
       }).success,
     ).toBe(false);
-    expect(
-      provenance.safeParse({
-        source: "Source",
-        approvedBy: "Reviewer",
-      }).success,
-    ).toBe(false);
-    expect(
-      provenance.safeParse({
-        source: "Source",
-        approvedBy: "Reviewer",
-        approvedAt: "yesterday",
-      }).success,
-    ).toBe(false);
-    expect(
-      provenance.safeParse({
-        source: "Source",
-        approvedBy: "Reviewer",
-        approvedAt: "2025-02-29",
-      }).success,
-    ).toBe(false);
-    expect(
-      provenance.safeParse({
-        source: "Source",
-        approvedBy: "Reviewer",
-        approvedAt: "2024-02-29",
-      }).success,
-    ).toBe(true);
   });
 
   it("validates mobile layouts and row indicators", () => {
     const table = {
       type: "table",
+      status: "published" as const,
       columns: [
         { key: "name", label: "Name" },
         { key: "value", label: "Value" },
@@ -271,6 +347,7 @@ describe("content block boundaries", () => {
     expect(
       tableBlock.safeParse({
         type: "table",
+        status: "published" as const,
         source,
         columns: [{ key: "one", label: "One" }],
         rows: [{ cells: ["Value"] }],
@@ -279,6 +356,7 @@ describe("content block boundaries", () => {
     expect(
       chartBlock.safeParse({
         type: "chart",
+        status: "published" as const,
         source: { label: "Bad", url: "javascript:alert(1)" },
         chartType: "bar",
         series: [{ name: "Series", points: [{ label: "A", value: 1 }] }],
@@ -287,6 +365,7 @@ describe("content block boundaries", () => {
     expect(
       chartBlock.safeParse({
         type: "chart",
+        status: "published" as const,
         source: { label: "Bad", url: "https://user:pass@example.com" },
         chartType: "bar",
         series: [{ name: "Series", points: [{ label: "A", value: 1 }] }],
@@ -297,8 +376,18 @@ describe("content block boundaries", () => {
   it("rejects duplicate IDs and malformed media status", () => {
     expect(
       contentBlocksSchema.safeParse([
-        { type: "paragraph", id: "copy", paragraphs: ["One"] },
-        { type: "paragraph", id: "copy", paragraphs: ["Two"] },
+        {
+          type: "paragraph",
+          status: "published" as const,
+          id: "copy",
+          paragraphs: ["One"],
+        },
+        {
+          type: "paragraph",
+          status: "published" as const,
+          id: "copy",
+          paragraphs: ["Two"],
+        },
       ]).success,
     ).toBe(false);
     expect(
@@ -317,20 +406,31 @@ describe("content block boundaries", () => {
           status: "published",
         },
       ]).success,
-    ).toBe(false);
+    ).toBe(true);
   });
 
   it("checks duplicate IDs and missing footnote targets", () => {
     expect(
       contentBlocksSchema.safeParse([
-        { type: "paragraph", id: "copy", paragraphs: ["One"] },
-        { type: "paragraph", id: "copy", paragraphs: ["Two"] },
+        {
+          type: "paragraph",
+          status: "published" as const,
+          id: "copy",
+          paragraphs: ["One"],
+        },
+        {
+          type: "paragraph",
+          status: "published" as const,
+          id: "copy",
+          paragraphs: ["Two"],
+        },
       ]).success,
     ).toBe(false);
     expect(
       contentBlocksSchema.safeParse([
         {
           type: "footnote",
+          status: "published" as const,
           text: "Note",
           targetId: "missing",
         },
@@ -338,7 +438,7 @@ describe("content block boundaries", () => {
     ).toBe(false);
   });
 
-  it("reports publication issues during array validation", () => {
+  it("accepts published blocks without approval metadata", () => {
     const result = contentBlocksSchema.safeParse([
       {
         type: "paragraph",
@@ -346,10 +446,7 @@ describe("content block boundaries", () => {
         status: "published",
       },
     ]);
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues[0]?.message).toMatch(/approval/);
-    }
+    expect(result.success).toBe(true);
   });
 });
 
@@ -357,8 +454,12 @@ it.each(["important", "tip", "warning", "takeaway"])(
   "accepts callout variant %s",
   (variant) => {
     expect(
-      calloutBlock.safeParse({ type: "callout", variant, text: "Text" })
-        .success,
+      calloutBlock.safeParse({
+        type: "callout",
+        status: "published" as const,
+        variant,
+        text: "Text",
+      }).success,
     ).toBe(true);
   },
 );

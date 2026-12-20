@@ -8,6 +8,7 @@ it("renders ordered items with native list semantics", async () => {
   const body = await render(ListBlock, {
     block: {
       type: "ordered-list",
+      status: "published" as const,
       items: ["First", "Second"],
     },
   });
@@ -19,6 +20,7 @@ it("renders unordered items as escaped native list content", async () => {
   const body = await render(ListBlock, {
     block: {
       type: "unordered-list",
+      status: "published" as const,
       items: ["<b>First</b>", "Second"],
     },
   });

@@ -50,16 +50,21 @@ for (const entry of validateContentManifest(templates)) {
   }
   if (path === "site/data/services.json") {
     const itemOverride = overrides.services.item;
-    const service = value.items.find((item) => item.id === itemOverride.id);
-    if (!service) {
-      throw new Error(`E2E service not found: ${itemOverride.id}`);
+    const publishedServiceIds = overrides.services.publishedIds ?? [
+      itemOverride.id,
+    ];
+    for (const id of publishedServiceIds) {
+      const service = value.items.find((item) => item.id === id);
+      if (!service) {
+        throw new Error(`E2E service not found: ${id}`);
+      }
+      service.status = itemOverride.status;
+      service.article = {
+        format: "json",
+        entry: service.id,
+        reason: "Synthetic E2E publication fixture",
+      };
     }
-    service.status = itemOverride.status;
-    service.article = {
-      format: "json",
-      entry: service.id,
-      reason: "Synthetic E2E publication fixture",
-    };
   }
   if (path === "site/data/projects.json") {
     const publishedIds = new Set(overrides.projects.publishedIds);
@@ -71,25 +76,14 @@ for (const entry of validateContentManifest(templates)) {
       project.status = "published";
       for (const block of project.article.content) {
         block.status = "published";
-        block.provenance = {
-          ...overrides.projects.approval,
-          ...block.provenance,
-        };
         if (block.type !== "image-gallery") {
           continue;
-        }
-        for (const image of block.images) {
-          image.status = "published";
-          image.provenance = {
-            ...overrides.projects.approval,
-            ...image.provenance,
-          };
         }
         if (
           id === overrides.projects.nestedDraftId &&
           block.images.length > 0
         ) {
-          block.images[0].status = "draft";
+          block.status = "draft";
         }
       }
     }
@@ -98,12 +92,15 @@ for (const entry of validateContentManifest(templates)) {
       ...overrides.projectBlocks.map((block) => ({
         ...block,
         status: "published",
-        provenance: {
-          ...overrides.projects.approval,
-          ...block.provenance,
-        },
       })),
     );
+    const draft = value.find((item) => item.id === "synthetic-project-4");
+    draft.article.content.push({
+      type: "order-form",
+      status: "draft",
+      context: "project",
+      formId: "general-inquiry",
+    });
   }
   if (path === "site/data/productionAndGuarantees.json") {
     // Publish just two synthetic panels for browser interaction checks.
@@ -204,12 +201,29 @@ await cp(
 
 // Override only the isolated E2E article, leaving fixture sources unchanged.
 const serviceOverride = overrides.services.item;
-const fixtureArticle = await readFile(
-  resolve(fixturePaths.serviceArticles, `${serviceOverride.id}.mdx`),
-  "utf8",
-);
-const { frontmatter } = parseFrontmatter(fixtureArticle);
-await writeFile(
-  resolve(fixturePaths.serviceArticles, `${serviceOverride.id}.json`),
-  JSON.stringify({ ...frontmatter, ...serviceOverride.article }, null, 2),
-);
+const publishedServiceIds = overrides.services.publishedIds ?? [
+  serviceOverride.id,
+];
+for (const id of publishedServiceIds) {
+  const fixtureArticle = await readFile(
+    resolve(fixturePaths.serviceArticles, `${id}.mdx`),
+    "utf8",
+  );
+  const { frontmatter } = parseFrontmatter(fixtureArticle);
+  const article = {
+    ...frontmatter,
+    ...serviceOverride.article,
+    status: serviceOverride.article.status,
+  };
+  if (id !== serviceOverride.id && Array.isArray(article.content)) {
+    article.content = article.content.map((block) =>
+      block.type === "order-form"
+        ? { ...block, formId: "general-inquiry", category: id }
+        : block,
+    );
+  }
+  await writeFile(
+    resolve(fixturePaths.serviceArticles, `${id}.json`),
+    JSON.stringify(article, null, 2),
+  );
+}

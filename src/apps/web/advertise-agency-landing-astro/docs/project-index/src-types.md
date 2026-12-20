@@ -26,8 +26,7 @@
 - [`src/types/features/articles/article.ts`](../../src/types/features/articles/article.ts)
   — Defines contracts for `Article`.
 - [`src/types/features/articles/contentBlocks.ts`](../../src/types/features/articles/contentBlocks.ts)
-  — Defines contracts for `ContentBlockProvenance`, `ContentBlockMeta`,
-  `HeadingLevel`, `HeadingBlock`.
+  — Defines contracts for `ContentBlockMeta`, `HeadingLevel`, `HeadingBlock`.
 - [`src/types/features/services/serviceCard.ts`](../../src/types/features/services/serviceCard.ts)
   — Defines contracts for `CardTitleSize`, `CARD_VARIANTS`, `CardVariant`,
   `CardLayout`.

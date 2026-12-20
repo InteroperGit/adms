@@ -1,7 +1,14 @@
 {
   "type": "faq",
   "items": [
-    { "question": "First question?", "answer": "First answer." },
-    { "question": "Second question?", "answer": "Second answer." }
-  ]
+    {
+      "question": "First question?",
+      "answer": "First answer."
+    },
+    {
+      "question": "Second question?",
+      "answer": "Second answer."
+    }
+  ],
+  "status": "published"
 }

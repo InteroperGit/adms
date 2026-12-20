@@ -3,7 +3,6 @@ import {
   carouselItemSchema,
   carouselOptionsSchema,
 } from "@/validation/media/imageCarousel";
-import { provenance } from "@/validation/core/provenance";
 import { text, uniqueValues } from "@/validation/core/shared";
 import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 
@@ -12,7 +11,6 @@ export const mediaItemSchema = z
     ...carouselItemSchema.shape,
     id: text,
     status: publicationStatusSchema.optional(),
-    provenance: provenance.optional(),
   })
   .strict()
   .superRefine((item, context) => {

@@ -1,0 +1,73 @@
+---
+// Frame an article while the page supplies publication and ordered content.
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import { siteSettings } from "@/content/settings/site";
+import type { PublicationStatus } from "@/types/common/publicationStatus";
+
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  breadcrumbs: {
+    label: string;
+    href: string;
+    attributes?: Record<string, string | boolean | undefined>;
+  }[];
+  current: string;
+  articleStatus: PublicationStatus;
+  articleClass?: string;
+}
+
+const {
+  title,
+  seoTitle,
+  description,
+  breadcrumbs,
+  current,
+  articleStatus,
+  articleClass,
+} = Astro.props;
+---
+
+<Layout
+  title={seoTitle}
+  description={description}
+  noindex={articleStatus === "draft"}
+>
+  <article class:list={["site-container", "article", articleClass]}>
+    <Breadcrumbs
+      items={breadcrumbs}
+      current={current}
+    />
+    <header class="article-heading">
+      <h1 class="text-article-title">{title}</h1>
+      {articleStatus === "draft" && (
+        <p class="article-draft">{siteSettings.articleDraftNotice}</p>
+      )}
+    </header>
+    {/* The page controls the order and context of all remaining content. */}
+    <slot />
+  </article>
+</Layout>
+
+<style>
+  /* Align article content with shared gutters and wrap long copy. */
+  .article {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+
+  /* Separate a standalone heading from the article content. */
+  .article-heading {
+    margin-block: 1.5rem 2rem;
+  }
+
+  /* Identify unpublished copy without making it interactive. */
+  .article-draft {
+    margin-block: 1rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-primary);
+    color: var(--site-muted);
+  }
+</style>

@@ -9,17 +9,48 @@ import { render } from "@tests/helpers/render";
 
 const blocks = fixture as ContentBlock[];
 
+it("renders images identically in project and service articles", async () => {
+  const image: ContentBlock = {
+    type: "image",
+    status: "published",
+    src: "/fixture.webp",
+    alt: "Portrait",
+    width: 400,
+    height: 800,
+  };
+  const contexts = [
+    { kind: "project" as const, projectId: "sample", published: true },
+    {
+      kind: "service" as const,
+      serviceId: "sample",
+      category: "sample",
+      published: true,
+    },
+  ];
+  for (const context of contexts) {
+    const body = await render(ContentBlocks, { blocks: [image], context });
+    const frame = body.querySelector(".responsive-image-frame");
+    expect(frame).not.toHaveClass("responsive-image-cover-4-3");
+    expect(body.querySelector("figure")).toHaveStyle(
+      "--content-image-width-limit: calc(70vh * 0.5)",
+    );
+    expect(body.querySelector("img")).toHaveAttribute("loading", "lazy");
+  }
+});
+
 it("links a table marker to its matching footnote and back", async () => {
   const body = await render(ContentBlocks, {
     blocks: [
       {
         type: "table",
+        status: "published" as const,
         id: "dimensions",
         columns: [{ key: "size", label: "Size" }],
         rows: [{ cells: ["12"] }],
       },
       {
         type: "footnote",
+        status: "published" as const,
         id: "dimensions-note",
         reference: "1",
         text: "Measured from the project sketch.",
@@ -44,18 +75,21 @@ it("assigns distinct anchors and field IDs to multiple article forms", async () 
     blocks: [
       {
         type: "order-form",
+        status: "published" as const,
         formId: "led-letters",
         context: "service",
         category: "svetovye-bukvy",
       },
       {
         type: "order-form",
+        status: "published" as const,
         formId: "led-letters",
         context: "service",
         category: "svetovye-bukvy",
       },
       {
         type: "order-form",
+        status: "published" as const,
         formId: "general-inquiry",
         context: "service",
         category: "svetovye-bukvy",
@@ -86,7 +120,7 @@ it("assigns distinct anchors and field IDs to multiple article forms", async () 
   expect(body.querySelector("#led-letters")).toBeNull();
 });
 
-it("does not render a project form on an unpublished page", async () => {
+it("renders a disabled project form on an unpublished page", async () => {
   const body = await render(ContentBlocks, {
     blocks: [
       {
@@ -105,7 +139,99 @@ it("does not render a project form on an unpublished page", async () => {
     },
   });
 
-  expect(body.querySelector("form")).toBeNull();
+  expect(body.querySelector("form")).toHaveAttribute("data-enabled", "false");
+});
+
+it("keeps owner context, block order, and uniform lazy media", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      {
+        type: "image",
+        status: "published" as const,
+        src: "/fixture.webp",
+        alt: "Service image",
+        width: 400,
+        height: 300,
+      },
+      {
+        type: "order-form",
+        status: "published" as const,
+        formId: "led-letters",
+        context: "service",
+        category: "svetovye-bukvy",
+      },
+      {
+        type: "paragraph",
+        status: "draft" as const,
+        paragraphs: ["Draft copy"],
+      },
+    ],
+    context: {
+      kind: "service",
+      serviceId: "svetovye-bukvy",
+      category: "svetovye-bukvy",
+      published: false,
+    },
+  });
+
+  expect(
+    [...body.querySelectorAll(".content-block")].map((block) =>
+      block.getAttribute("data-block-type"),
+    ),
+  ).toEqual(["image", "order-form"]);
+  expect(body.querySelector(".content-block:first-child")).not.toHaveClass(
+    "service-intro",
+  );
+  expect(body.querySelector("img")).toHaveAttribute("loading", "lazy");
+  expect(body.querySelector('input[name="serviceId"]')).toHaveValue(
+    "svetovye-bukvy",
+  );
+  expect(body.querySelector("form")).toHaveAttribute("data-enabled", "false");
+});
+
+it("previews published project forms disabled with distinct fields", async () => {
+  const body = await render(ContentBlocks, {
+    blocks: [
+      {
+        type: "order-form",
+        id: "order-form",
+        formId: "led-letters",
+        context: "project",
+        category: "led-letters",
+        status: "published",
+      },
+      {
+        type: "order-form",
+        id: "general-inquiry",
+        formId: "general-inquiry",
+        context: "project",
+        status: "published",
+      },
+      {
+        type: "order-form",
+        id: "draft-form",
+        formId: "general-inquiry",
+        context: "project",
+        status: "draft",
+      },
+    ],
+    context: {
+      kind: "project",
+      projectId: "coffee-shop-led-letters",
+      category: "led-letters",
+      published: false,
+    },
+  });
+  const specialized = body.querySelector("form[data-led-letters]");
+  const general = body.querySelector("form[data-inquiry]");
+  expect(specialized).toHaveAttribute("data-enabled", "false");
+  expect(general).toHaveAttribute("data-enabled", "false");
+  expect(specialized?.querySelector('input[name="projectId"]')).toHaveValue(
+    "coffee-shop-led-letters",
+  );
+  expect(body.querySelector("#draft-form")).toBeNull();
+  const ids = [...body.querySelectorAll("[id]")].map((element) => element.id);
+  expect(new Set(ids).size).toBe(ids.length);
 });
 
 it("renders every block with semantic output and safe links", async () => {
@@ -156,14 +282,11 @@ it("keeps drafts out and discloses demo media in the stream", async () => {
     },
     {
       ...blocks.find((block) => block.type === "image")!,
-      status: "draft",
+      status: "published",
     },
     {
       ...gallery,
-      images: [
-        { ...gallery.images[0], status: "draft" },
-        { ...gallery.images[1], status: "draft" },
-      ],
+      images: gallery.images,
     },
   ];
   const body = await render(ContentBlocks, { blocks: draftBlocks });
@@ -172,7 +295,7 @@ it("keeps drafts out and discloses demo media in the stream", async () => {
   expect(body.querySelector('nav[aria-label="Hidden contents"]')).toBeNull();
   expect(body.querySelectorAll(".content-block")).toHaveLength(2);
   expect(body.querySelectorAll('img[alt="Two"]')).not.toHaveLength(0);
-  expect(queryByRole(body, "img", { name: "One" })).toBeNull();
+  expect(queryByRole(body, "img", { name: "One" })).toBeInTheDocument();
 });
 
 it("uses general inquiry when article ownership is absent", async () => {
@@ -201,10 +324,30 @@ it("uses general inquiry when article ownership is absent", async () => {
 it("renders a nested table of contents with stable heading anchors", async () => {
   const body = await render(ContentBlocks, {
     blocks: [
-      { type: "table-of-contents", title: "On this page" },
-      { type: "heading", level: 2, text: "Overview" },
-      { type: "heading", level: 3, text: "Details" },
-      { type: "heading", level: 2, id: "contact", text: "Contact" },
+      {
+        type: "table-of-contents",
+        status: "published" as const,
+        title: "On this page",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        text: "Overview",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 3,
+        text: "Details",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        id: "contact",
+        text: "Contact",
+      },
     ],
   });
   expect(
@@ -219,12 +362,38 @@ it("renders a nested table of contents with stable heading anchors", async () =>
 it("keeps TOC order, explicit IDs, and a unique generated target", async () => {
   const body = await render(ContentBlocks, {
     blocks: [
-      { type: "table-of-contents" },
-      { type: "heading", level: 3, text: "Opening detail" },
-      { type: "heading", level: 2, id: "overview", text: "Overview" },
-      { type: "heading", level: 3, text: "Overview" },
-      { type: "paragraph", id: "overview-2", paragraphs: ["Copy"] },
-      { type: "heading", level: 2, text: "Overview" },
+      { type: "table-of-contents", status: "published" as const },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 3,
+        text: "Opening detail",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        id: "overview",
+        text: "Overview",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 3,
+        text: "Overview",
+      },
+      {
+        type: "paragraph",
+        status: "published" as const,
+        id: "overview-2",
+        paragraphs: ["Copy"],
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        text: "Overview",
+      },
     ],
   });
   const links = Array.from(body.querySelectorAll("nav a"));
@@ -248,9 +417,13 @@ it("keeps TOC order, explicit IDs, and a unique generated target", async () => {
 it("omits the contents navigation without visible H2 or H3 headings", async () => {
   const body = await render(ContentBlocks, {
     blocks: [
-      { type: "table-of-contents" },
-      { type: "heading", level: 1, text: "Title" },
-      { type: "heading", level: 4, text: "Subsection" },
+      { type: "table-of-contents", status: "published" as const },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 4,
+        text: "Subsection",
+      },
       { type: "heading", level: 2, status: "draft", text: "Hidden" },
     ],
   });
@@ -261,10 +434,16 @@ it("renders labelled callouts without adding headings to the contents", async ()
   const variants = ["important", "tip", "warning", "takeaway"] as const;
   const body = await render(ContentBlocks, {
     blocks: [
-      { type: "table-of-contents" },
-      { type: "heading", level: 2, text: "Overview" },
+      { type: "table-of-contents", status: "published" as const },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        text: "Overview",
+      },
       ...variants.map((variant) => ({
         type: "callout" as const,
+        status: "published" as const,
         variant,
         text: "Thought",
       })),

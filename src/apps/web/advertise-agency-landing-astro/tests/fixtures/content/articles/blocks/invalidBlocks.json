@@ -5,18 +5,22 @@
   },
   {
     "type": "ordered-list",
-    "items": []
+    "items": [],
+    "status": "published"
   },
   {
     "type": "unordered-list",
-    "items": []
+    "items": [],
+    "status": "published"
   },
   {
     "type": "table-of-contents",
-    "title": " "
+    "title": " ",
+    "status": "published"
   },
   {
     "type": "table-of-contents",
-    "extra": true
+    "extra": true,
+    "status": "published"
   }
 ]

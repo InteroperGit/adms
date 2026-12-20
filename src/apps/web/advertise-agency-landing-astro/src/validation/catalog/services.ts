@@ -7,8 +7,6 @@ import {
   serviceArticleSourceSchema,
 } from "@/validation/articles/serviceArticles";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
-import { getPublicationIssues } from "@/validation/policies/blockPublication";
-import { isServicePublished } from "@/validation/policies/servicePublication";
 import { serviceCardConfigSchema } from "@/validation/features/services/serviceCard";
 import { publicationStatusSchema } from "@/validation/core/publicationStatus";
 
@@ -53,20 +51,6 @@ export function createServicesSchema(
             message: "Service href must match its stable catalog ID",
           });
         }
-        const status =
-          mode === "production" &&
-          isServicePublished(catalog, item) &&
-          item.article.status === "published"
-            ? "published"
-            : "draft";
-        getPublicationIssues(item.article.content, status).forEach(
-          ({ block, message }) =>
-            context.addIssue({
-              code: "custom",
-              path: ["items", itemIndex, "article", "content", block],
-              message,
-            }),
-        );
         item.article.content.forEach((block, blockIndex) => {
           if (block.type !== "order-form") {
             return;

@@ -5,7 +5,8 @@
   "content": [
     {
       "type": "paragraph",
-      "paragraphs": ["Synthetic external JSON article content"]
+      "paragraphs": ["Synthetic external JSON article content"],
+      "status": "published"
     }
   ]
 }

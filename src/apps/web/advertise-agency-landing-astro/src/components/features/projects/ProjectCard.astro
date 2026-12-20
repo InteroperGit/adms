@@ -4,6 +4,7 @@
 
 import CatalogCard from "@/components/features/catalog/CatalogCard.astro";
 import { getProjectCategory } from "@/content/features/catalog/projectCategories";
+import { siteMode } from "@/content/settings/siteMode";
 import { getVisibleBlocks } from "@/validation/policies/blockPublication";
 import type { Project } from "@/types/catalog/projects";
 
@@ -13,7 +14,7 @@ export interface Props {
 }
 
 const { project } = Astro.props;
-const photo = getVisibleBlocks(project.article.content).find(
+const photo = getVisibleBlocks(project.article.content, siteMode).find(
   (block) => block.type === "image" || block.type === "image-gallery",
 );
 const image = photo

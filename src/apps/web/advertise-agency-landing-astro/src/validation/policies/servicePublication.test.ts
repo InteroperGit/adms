@@ -18,6 +18,13 @@ function approvedContent() {
   service.status = "published";
 
   service.article.status = "published";
+  service.article.content = [
+    {
+      type: "paragraph",
+      status: "published" as const,
+      paragraphs: ["Approved copy"],
+    },
+  ];
   return content;
 }
 
@@ -25,53 +32,49 @@ it("uses the service status for catalog visibility and the article for routes", 
   const content = approvedContent();
   const service = content.items[0];
   service.status = "draft";
-  expect(isServicePublished(content, service)).toBe(false);
+  expect(isServicePublished(service)).toBe(false);
   expect(getVisibleServices(content, "production")).toEqual([]);
-  expect(getPublishedServicePaths(content, "production")).toEqual([]);
+  expect(getPublishedServicePaths(content)).toEqual([]);
   expect(getVisibleServices(content, "development")).toBe(content.items);
 
   service.status = "published";
   service.article.status = "draft";
-  expect(isServicePublished(content, service)).toBe(true);
-  expect(isServiceArticlePublished(content, service, "production")).toBe(false);
-  expect(getPublishedServicePaths(content, "production")).toEqual([]);
+  expect(isServicePublished(service)).toBe(true);
+  expect(isServiceArticlePublished(service)).toBe(false);
+  expect(getPublishedServicePaths(content)).toEqual([]);
 });
 
-it("requires approved article content and an existing route", () => {
+it("indexes published articles independently of individual block statuses", () => {
   const content = approvedContent();
   const service = content.items[0];
-  expect(isServicePublished(content, service)).toBe(true);
-  expect(isServiceArticlePublished(content, service, "production")).toBe(true);
+  expect(isServicePublished(service)).toBe(true);
+  expect(isServiceArticlePublished(service)).toBe(true);
   expect(getVisibleServices(content, "production")).toEqual([service]);
-  expect(getPublishedServicePaths(content, "production")).toEqual([
-    service.href,
-  ]);
+  expect(getPublishedServicePaths(content)).toEqual([service.href]);
   const snapshot = structuredClone(content);
   expect(getVisibleServices(content, "development")).toEqual([service]);
-  expect(getPublishedServicePaths(content, "development")).toEqual([]);
+  expect(getPublishedServicePaths(content)).toEqual([service.href]);
   expect(content).toEqual(snapshot);
   service.href = undefined;
   expect(getVisibleServices(content, "production")).toEqual([service]);
-  expect(getPublishedServicePaths(content, "production")).toEqual([]);
+  expect(getPublishedServicePaths(content)).toEqual([]);
   service.href = "/services/sample/";
   service.article.status = "draft";
-  expect(isServiceArticlePublished(content, service, "production")).toBe(false);
-  expect(getVisibleServices(content, "production")).toEqual([service]);
-  expect(getPublishedServicePaths(content, "production")).toEqual([]);
+  expect(isServiceArticlePublished(service)).toBe(false);
+  expect(getVisibleServices(content, "production")).toEqual([]);
+  expect(getPublishedServicePaths(content)).toEqual([]);
   service.article.status = "published";
   service.article.content = [];
-  expect(isServiceArticlePublished(content, service, "production")).toBe(false);
+  expect(isServiceArticlePublished(service)).toBe(true);
   service.article.content = [
     { type: "paragraph", paragraphs: ["Hidden"], status: "draft" },
   ];
-  expect(isServiceArticlePublished(content, service, "production")).toBe(false);
+  expect(isServiceArticlePublished(service)).toBe(true);
   service.article.content[0].status = "draft";
-  expect(isServiceArticlePublished(content, service, "production")).toBe(false);
+  expect(isServiceArticlePublished(service)).toBe(true);
   service.article.content[0].status = "published";
-  expect(isServiceArticlePublished(content, service, "development")).toBe(
-    false,
-  );
+  expect(isServiceArticlePublished(service)).toBe(true);
   content.items = [];
-  expect(getPublishedServicePaths(content, "production")).toEqual([]);
+  expect(getPublishedServicePaths(content)).toEqual([]);
   expect(getVisibleServices(content, "production")).toEqual([]);
 });

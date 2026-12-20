@@ -1,22 +1,19 @@
 ---
 // Generate static project pages from validated metadata and content blocks.
-import Layout from "@/layouts/Layout.astro";
-import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
-// prettier-ignore
-import ProjectDetailHeader from
-  '@/components/features/projects/ProjectDetailHeader.astro';
+import Article from "@/components/features/articles/Article.astro";
+import ProjectDetails from "@/components/features/projects/ProjectDetails.astro";
 import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { projects } from "@/content/features/catalog/projects";
 import { siteMode } from "@/content/settings/siteMode";
 import { getBreadcrumb } from "@/content/settings/site";
 import type { Project } from "@/types/catalog/projects";
-import { isProjectPublished } from "@/validation/policies/projectPublication";
+import {
+  getVisibleProjects,
+  isProjectPagePublished,
+} from "@/validation/policies/projectPublication";
 
 export function getStaticPaths() {
-  const visibleProjects =
-    siteMode === "development"
-      ? projects
-      : projects.filter((project) => project.status === "published");
+  const visibleProjects = getVisibleProjects(projects, siteMode);
   return visibleProjects.map((project) => ({
     params: { id: project.id },
     props: { project },
@@ -31,35 +28,29 @@ const breadcrumbsItems = [
     attributes: { "data-project-catalog-return": true },
   },
 ];
-const published = isProjectPublished(project);
+const pagePublished = isProjectPagePublished(project);
 ---
 
-<Layout
+<Article
   title={project.title}
+  seoTitle={project.title}
   description={project.description}
-  noindex={!published}
+  breadcrumbs={breadcrumbsItems}
+  current={project.title}
+  articleStatus={project.article.status}
 >
-  <article class="site-container project-detail">
-    <Breadcrumbs
-      items={breadcrumbsItems}
-      current={project.title}
-    />
-    <ProjectDetailHeader
-      project={project}
-      draft={!published}
-    />
-    {/* The page owns category/approval; blocks own reading order. */}
-    <ContentBlocks
-      blocks={project.article.content}
-      context={{
-        kind: "project",
-        projectId: project.id,
-        category: project.category,
-        published,
-      }}
-    />
-  </article>
-</Layout>
+  <ProjectDetails project={project} />
+  {/* The page owns category/approval; blocks own reading order. */}
+  <ContentBlocks
+    blocks={project.article.content}
+    context={{
+      kind: "project",
+      projectId: project.id,
+      category: project.category,
+      published: pagePublished,
+    }}
+  />
+</Article>
 
 <script>
   const PROJECT_CATALOG_PATH_PATTERN = /^\/projects\/(?:page\/[1-9]\d*\/)?$/;
@@ -82,17 +73,3 @@ const published = isProjectPublished(project);
     // Retain the static catalog link if storage or the saved URL is invalid.
   }
 </script>
-
-<style>
-  /* Align the case with shared gutters and wrap long approved copy. */
-  .project-detail {
-    padding-block: clamp(2rem, 5vw, 4rem);
-    overflow-wrap: anywhere;
-  }
-
-  /* Let project blocks use the full page area after the sidebar removal. */
-  .project-detail :global(.content-blocks) {
-    width: 100%;
-    max-width: none;
-  }
-</style>

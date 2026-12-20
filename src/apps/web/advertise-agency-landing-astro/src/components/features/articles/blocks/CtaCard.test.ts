@@ -7,6 +7,7 @@ it.each(["link", "cta"] as const)("renders one %s action", async (variant) => {
   const body = await render(CtaCard, {
     block: {
       type: "link-card",
+      status: "published" as const,
       title: "Discuss the project",
       heading: "Let's talk",
       description: "Contact the team",

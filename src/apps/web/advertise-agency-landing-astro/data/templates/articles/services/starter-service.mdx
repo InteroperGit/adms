@@ -4,7 +4,12 @@ description: TEST_SERVICE_DESCRIPTION
 approved: false
 ---
 
-<TableOfContentsBlock block='{"type":"table-of-contents"}' />
+<TableOfContentsBlock
+  block='{
+  "type": "table-of-contents",
+  "status": "published"
+}'
+/>
 
 <ParagraphBlock
   block='{
@@ -12,7 +17,8 @@ approved: false
   "id": "intro",
   "paragraphs": [
     "TEST_SERVICE_PARAGRAPH"
-  ]
+  ],
+  "status": "published"
 }'
 />
 
@@ -21,7 +27,8 @@ approved: false
   "type": "heading",
   "id": "steps-heading",
   "level": 2,
-  "text": "Этапы"
+  "text": "Этапы",
+  "status": "published"
 }'
 />
 
@@ -32,7 +39,8 @@ approved: false
   "items": [
     "Подготовка",
     "Производство"
-  ]
+  ],
+  "status": "published"
 }'
 />
 
@@ -43,7 +51,8 @@ approved: false
   "items": [
     "Акрил",
     "Металл"
-  ]
+  ],
+  "status": "published"
 }'
 />
 
@@ -63,7 +72,8 @@ approved: false
         "TEST_SERVICE_VALUE"
       ]
     }
-  ]
+  ],
+  "status": "published"
 }'
 />
 
@@ -82,7 +92,8 @@ approved: false
         }
       ]
     }
-  ]
+  ],
+  "status": "published"
 }'
 />
 
@@ -93,7 +104,8 @@ approved: false
   "src": "/src/assets/services/svetovye-bukvy-demo.png",
   "alt": "TEST_SERVICE_IMAGE",
   "width": 1200,
-  "height": 900
+  "height": 900,
+  "status": "published"
 }'
 />
 
@@ -116,7 +128,8 @@ approved: false
       "height": 900,
       "caption": "TEST_SERVICE_CAPTION_TWO"
     }
-  ]
+  ],
+  "status": "published"
 }'
 />
 
@@ -126,7 +139,8 @@ approved: false
   "id": "contact",
   "formId": "led-letters",
   "context": "service",
-  "category": "svetovye-bukvy"
+  "category": "svetovye-bukvy",
+  "status": "published"
 }'
 />
 
@@ -134,7 +148,8 @@ approved: false
   block='{
   "type": "quote",
   "id": "testimonial",
-  "text": "TEST_SERVICE_QUOTE"
+  "text": "TEST_SERVICE_QUOTE",
+  "status": "published"
 }'
 />
 
@@ -143,6 +158,7 @@ approved: false
   "type": "footnote",
   "id": "source-note",
   "text": "TEST_SERVICE_NOTE",
-  "targetId": "intro"
+  "targetId": "intro",
+  "status": "published"
 }'
 />

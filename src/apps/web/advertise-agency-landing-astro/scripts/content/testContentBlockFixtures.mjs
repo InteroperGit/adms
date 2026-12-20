@@ -14,6 +14,10 @@ const invalid = JSON.parse(await readFile(invalidPath, "utf8"));
 const paragraph = valid.find((block) => block.type === "paragraph");
 const validImage = valid.find((block) => block.type === "image");
 const validGallery = valid.find((block) => block.type === "image-gallery");
+await assert.rejects(
+  compileMdxFixture("A paragraph without status."),
+  /publication status/,
+);
 contentBlocksSchema.parse(valid);
 for (const block of invalid) {
   assert.equal(contentBlocksSchema.safeParse([block]).success, false);
@@ -24,7 +28,14 @@ for (const [blocks, path] of [
     [1, "id"],
   ],
   [
-    [{ type: "footnote", text: "Missing", targetId: "missing" }],
+    [
+      {
+        type: "footnote",
+        status: "published",
+        text: "Missing",
+        targetId: "missing",
+      },
+    ],
     [0, "targetId"],
   ],
   [[{ ...paragraph, legacy: true }], [0]],

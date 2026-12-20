@@ -86,7 +86,6 @@ it("ties registered project and service forms to their owners", async () => {
     context: "service",
     category: "svetovye-bukvy",
     status: "published",
-    provenance: { source: "integration fixture" },
   } as const;
   const published = await render(OrderFormBlock, {
     block,

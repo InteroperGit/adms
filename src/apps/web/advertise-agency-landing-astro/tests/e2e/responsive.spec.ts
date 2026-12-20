@@ -134,7 +134,7 @@ for (const colorScheme of themes) {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
-    await expect(page.locator("article.project-detail")).toBeVisible();
+    await expect(page.locator("article:has(.project-detail)")).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,

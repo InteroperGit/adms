@@ -8,10 +8,23 @@ import { render } from "@tests/helpers/render";
 it("renders an h2 title, nested links, and keyboard targets", async () => {
   const body = await render(TableOfContentsBlock, {
     headings: [
-      { type: "heading", level: 3, text: "Before", anchor: "before" },
-      { type: "heading", level: 2, text: "Section", anchor: "section" },
       {
         type: "heading",
+        status: "published" as const,
+        level: 3,
+        text: "Before",
+        anchor: "before",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        text: "Section",
+        anchor: "section",
+      },
+      {
+        type: "heading",
+        status: "published" as const,
         level: 3,
         text: "Detail",
         anchor: "detail",
@@ -34,7 +47,15 @@ it("renders an h2 title, nested links, and keyboard targets", async () => {
 it("uses a custom title and omits empty navigation", async () => {
   const titled = await render(TableOfContentsBlock, {
     title: "On this page",
-    headings: [{ type: "heading", level: 2, text: "Start", anchor: "start" }],
+    headings: [
+      {
+        type: "heading",
+        status: "published" as const,
+        level: 2,
+        text: "Start",
+        anchor: "start",
+      },
+    ],
   });
   expect(
     getByRole(titled, "heading", { level: 2, name: "On this page" }),

@@ -16,11 +16,6 @@ const withItem = (change: object) => ({
   ...source,
   items: [{ ...item, ...change }],
 });
-const approval = {
-  source: "Evidence",
-  approvedBy: "Reviewer",
-  approvedAt: "2026-10-16",
-};
 
 it("enforces the service root contract", () => {
   expectContentContract(schema, source);
@@ -116,7 +111,7 @@ it("rejects removed catalog fields", () => {
   }
 });
 
-it("requires a published article and approved blocks for published services", () => {
+it("requires a published article for published services", () => {
   const approved = {
     ...source,
     items: [
@@ -138,7 +133,7 @@ it("requires a published article and approved blocks for published services", ()
       ],
     }).success,
   ).toBe(false);
-  expect(schema.safeParse(approved).success).toBe(false);
+  expect(schema.safeParse(approved).success).toBe(true);
   const service = approved.items[0];
   expect(
     schema.safeParse({
@@ -151,8 +146,8 @@ it("requires a published article and approved blocks for published services", ()
             content: [
               {
                 type: "paragraph",
+                status: "published" as const,
                 paragraphs: ["Approved"],
-                provenance: approval,
               },
             ],
           },
@@ -175,6 +170,7 @@ it("rejects legacy service and section publication flags", () => {
 it("matches embedded forms to service context and category", () => {
   const form = {
     type: "order-form",
+    status: "published" as const,
     formId: "general-inquiry",
     context: "service",
     category: "sample",

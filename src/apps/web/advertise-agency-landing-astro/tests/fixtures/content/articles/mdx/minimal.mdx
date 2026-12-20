@@ -4,14 +4,78 @@ description: "Synthetic fixture for content validation."
 approved: false
 ---
 
-<TableOfContentsBlock block='{"type":"table-of-contents"}' />
+<TableOfContentsBlock
+  block='{
+  "type": "table-of-contents",
+  "status": "published"
+}'
+/>
 
-## Fixture section
+<HeadingBlock
+  block='{
+  "type": "heading",
+  "level": 2,
+  "text": "Fixture section",
+  "status": "published"
+}'
+/>
 
-Fixture paragraph for minimal.
+<ParagraphBlock
+  block='{
+  "type": "paragraph",
+  "paragraphs": [
+    "Fixture paragraph for minimal."
+  ],
+  "status": "published"
+}'
+/>
 
-<CalloutBlock block='{"type":"callout","variant":"tip","text":"A useful tip."}' />
+<CalloutBlock
+  block='{
+  "type": "callout",
+  "variant": "tip",
+  "text": "A useful tip.",
+  "status": "published"
+}'
+/>
 
-<TableBlock block='{"type":"table","id":"comparison","caption":"Comparison","columns":[{"key":"option","label":"Option"},{"key":"cost","label":"Cost, RUB"}],"rows":[{"cells":["A","100"]}],"source":{"label":"Fixture report","url":"https://example.com/report"}}' />
+<TableBlock
+  block='{
+  "type": "table",
+  "id": "comparison",
+  "caption": "Comparison",
+  "columns": [
+    {
+      "key": "option",
+      "label": "Option"
+    },
+    {
+      "key": "cost",
+      "label": "Cost, RUB"
+    }
+  ],
+  "rows": [
+    {
+      "cells": [
+        "A",
+        "100"
+      ]
+    }
+  ],
+  "source": {
+    "label": "Fixture report",
+    "url": "https://example.com/report"
+  },
+  "status": "published"
+}'
+/>
 
-<FootnoteBlock block='{"type":"footnote","text":"Source details.","reference":"1","targetId":"comparison"}' />
+<FootnoteBlock
+  block='{
+  "type": "footnote",
+  "text": "Source details.",
+  "reference": "1",
+  "targetId": "comparison",
+  "status": "published"
+}'
+/>

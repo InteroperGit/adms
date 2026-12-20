@@ -32,7 +32,14 @@ After finishing code edits and before running tests, run `pnpm format` once.
 Repeat it if later code edits require another test run. It checks changed text
 files and runtime content for encoding problems before formatting. Format
 runtime content separately with `pnpm format:content`. To check specific files,
-run `pnpm verify:encoding -- path/to/file`.
+run `pnpm verify:encoding -- path/to/file`. Both formatting commands also expand
+JSON string props in article MDX blocks; their matching `:check` commands verify
+that layout without writing files.
+
+The formatting sequence lives in `package.json`. Its `format:prettier` and
+`format:mdx` steps accept `content` to limit their scope and `--check` to check
+without writing. Run the main commands above for normal work; update their
+sequence in `package.json` when adding or changing formatting steps.
 
 While implementing, run only focused checks for the affected behavior. Run the
 applicable final gates in `verification.md` once after implementation and

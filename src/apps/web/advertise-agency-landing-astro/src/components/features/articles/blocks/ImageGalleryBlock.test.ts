@@ -8,6 +8,7 @@ it("renders the gallery surface and its image links", async () => {
   const body = await render(ImageGalleryBlock, {
     block: {
       type: "image-gallery",
+      status: "published" as const,
       images: [
         {
           src: "/one.webp",
@@ -21,6 +22,10 @@ it("renders the gallery surface and its image links", async () => {
   expect(body.querySelector(".image-gallery-block")).toBeInTheDocument();
   expect(body.querySelector(".gallery-grid")).toBeInTheDocument();
   expect(body.querySelector(".gallery-tile")).toBeInTheDocument();
+  expect(body.querySelector(".gallery-tile img")).toHaveAttribute(
+    "loading",
+    "lazy",
+  );
   expect(body.querySelector("[data-gallery-dialog]")).toBeInTheDocument();
 });
 
@@ -34,6 +39,7 @@ it("keeps every tile as a native link in a nine-image gallery", async () => {
   const body = await render(ImageGalleryBlock, {
     block: {
       type: "image-gallery",
+      status: "published" as const,
       images,
     },
   });
@@ -51,6 +57,7 @@ it("passes a gallery caption through to the interactive surface", async () => {
   const body = await render(ImageGalleryBlock, {
     block: {
       type: "image-gallery",
+      status: "published" as const,
       caption: "Project views",
       images: [
         {

@@ -7,7 +7,6 @@ import type {
   DownloadBlock,
   ChartBlock,
   ContentBlock,
-  ContentBlockProvenance,
   ContentImage,
   FootnoteBlock,
   FaqBlock,
@@ -25,22 +24,17 @@ import type {
 } from "@/types/features/articles/contentBlocks";
 import { safeCarouselUrl } from "@/validation/media/imageCarousel";
 import { mediaSource, text } from "@/validation/core/shared";
-import { provenance } from "@/validation/core/provenance";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 import { isValidOrderFormTuple } from "@/validation/forms/orderFormRegistry";
-import { getPublicationIssues } from "@/validation/policies/blockPublication";
 
 const blockId = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a stable kebab-case block id")
   .optional();
 
-export { provenance };
-
 const meta = {
   id: blockId,
-  provenance: provenance.optional(),
-  status: publicationStatusSchema.optional(),
+  status: publicationStatusSchema,
 };
 
 const FIRST_PRINTABLE_ASCII = 32;
@@ -80,7 +74,6 @@ export const headingBlock = z
     ...meta,
     type: z.literal("heading"),
     level: z.union([
-      z.literal(1),
       z.literal(2),
       z.literal(3),
       z.literal(4),
@@ -221,7 +214,7 @@ const focalPoint = z
 
 export const contentImage = z
   .object({
-    ...meta,
+    id: blockId,
     src: mediaSource,
     alt: text,
     width: z.number().int().positive(),
@@ -235,6 +228,7 @@ export const contentImage = z
 
 export const imageBlock = contentImage
   .extend({
+    status: publicationStatusSchema,
     type: z.literal("image"),
   })
   .strict();
@@ -399,10 +393,6 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
 export const contentBlocksSchema = z
   .array(contentBlockSchema)
   .superRefine((blocks, context) => {
-    // Explicit approvals apply to MDX and JSON even on a demo owner page.
-    getPublicationIssues(blocks, "draft").forEach(({ block, message }) => {
-      context.addIssue({ code: "custom", path: [block], message });
-    });
     const ids = new Set<string>();
     const knownIds = new Set<string>();
     blocks.forEach((block, index) => {
@@ -441,9 +431,6 @@ export type HeadingBlockContract = AssertContract<
 >;
 export type TableOfContentsBlockContract = AssertContract<
   SameContract<z.output<typeof tableOfContentsBlock>, TableOfContentsBlock>
->;
-export type ContentBlockProvenanceContract = AssertContract<
-  SameContract<z.output<typeof provenance>, ContentBlockProvenance>
 >;
 export type ParagraphBlockContract = AssertContract<
   SameContract<z.output<typeof paragraphBlock>, ParagraphBlock>

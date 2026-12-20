@@ -5,15 +5,10 @@
       "synthetic-project-2",
       "synthetic-project-3"
     ],
-    "nestedDraftId": "synthetic-project-3",
-    "approval": {
-      "source": "Synthetic E2E fixture",
-      "rights": "Local test asset; synthetic fixture only",
-      "approvedBy": "Synthetic E2E reviewer",
-      "approvedAt": "2026-10-19"
-    }
+    "nestedDraftId": "synthetic-project-3"
   },
   "services": {
+    "publishedIds": ["neon", "svetovye-bukvy"],
     "item": {
       "id": "svetovye-bukvy",
       "status": "published",
@@ -24,11 +19,7 @@
             "type": "paragraph",
             "id": "e2e-service-copy",
             "paragraphs": ["Synthetic E2E service"],
-            "provenance": {
-              "source": "Synthetic E2E fixture",
-              "approvedBy": "Synthetic E2E reviewer",
-              "approvedAt": "2026-10-19"
-            }
+            "status": "published"
           },
           {
             "type": "order-form",
@@ -36,11 +27,7 @@
             "formId": "led-letters",
             "context": "service",
             "category": "svetovye-bukvy",
-            "provenance": {
-              "source": "Synthetic E2E fixture",
-              "approvedBy": "Synthetic E2E reviewer",
-              "approvedAt": "2026-10-19"
-            }
+            "status": "published"
           }
         ]
       }
@@ -73,7 +60,8 @@
             }
           ]
         }
-      ]
+      ],
+      "status": "published"
     },
     {
       "type": "video",
@@ -84,10 +72,7 @@
       "width": 640,
       "height": 360,
       "transcript": "E2E transcript",
-      "provenance": {
-        "source": "Synthetic E2E fixture",
-        "rights": "Synthetic test source; no external media"
-      }
+      "status": "published"
     },
     {
       "type": "table",
@@ -152,7 +137,8 @@
             "Row two 8"
           ]
         }
-      ]
+      ],
+      "status": "published"
     },
     {
       "type": "table",
@@ -218,13 +204,15 @@
           ]
         }
       ],
-      "mobileLayout": "table"
+      "mobileLayout": "table",
+      "status": "published"
     },
     {
       "type": "catalog-cards",
       "id": "e2e-catalog-cards",
       "catalog": "project",
-      "recordIds": ["synthetic-project-1", "synthetic-project-2"]
+      "recordIds": ["synthetic-project-1", "synthetic-project-2"],
+      "status": "published"
     }
   ]
 }

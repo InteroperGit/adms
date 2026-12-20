@@ -20,6 +20,10 @@ interface Props {
 const { block, context, index = 0 } = Astro.props as Props;
 const registration = getArticleFormRegistration(block, context);
 const isLedLetters = registration?.formId === "led-letters" && context;
+const enabled =
+  block.status === "published" && (!context || context.published)
+    ? block.enabled
+    : false;
 const sectionId = block.id ?? `order-form-${index + 1}`;
 const idPrefix = `article-${sectionId}`;
 const projectId = context?.kind === "project" ? context.projectId : undefined;
@@ -37,13 +41,13 @@ const serviceId = context?.kind === "service" ? context.serviceId : undefined;
     <LedLettersForm
       projectId={projectId}
       serviceId={serviceId}
-      enabled={block.enabled}
+      enabled={enabled}
       idPrefix={idPrefix}
     />
   ) : (
     <OrderInquiryForm
       content={orderInquiry}
-      enabled={block.enabled}
+      enabled={enabled}
       idPrefix={idPrefix}
     />
   )}

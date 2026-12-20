@@ -6,10 +6,12 @@ import {
   getAvailableProjectCategories,
   getPublishedProjectPaths,
   getVisibleProjects,
+  isProjectArticlePublished,
+  isProjectPagePublished,
   isProjectPublished,
 } from "@/validation/policies/projectPublication";
 
-it("limits drafts to development and excludes nested demos from indexing", () => {
+it("limits draft projects to development and indexes published owners", () => {
   const published = buildProject({
     id: "synthetic-project-1",
     status: "published",
@@ -20,6 +22,7 @@ it("limits drafts to development and excludes nested demos from indexing", () =>
     id: "synthetic-project-3",
     status: "published",
     article: {
+      status: "published",
       content: [{ type: "paragraph", paragraphs: ["Demo"], status: "draft" }],
     },
   });
@@ -29,21 +32,17 @@ it("limits drafts to development and excludes nested demos from indexing", () =>
     published,
     nestedDraft,
   ]);
-  expect(records.map(isProjectPublished)).toEqual([false, true, false]);
+  expect(records.map(isProjectPublished)).toEqual([false, true, true]);
+  expect(records.map(isProjectArticlePublished)).toEqual([false, true, true]);
   expect(getPublishedProjectPaths(records)).toEqual([
     "/projects/synthetic-project-1/",
+    "/projects/synthetic-project-3/",
   ]);
   expect(getVisibleProjects([], "development")).toEqual([]);
   expect(getPublishedProjectPaths([])).toEqual([]);
 });
 
-it("keeps published owners with nested demo media out of indexable routes", () => {
-  const approval = {
-    source: "Synthetic fixture",
-    rights: "Local test asset",
-    approvedBy: "Fixture reviewer",
-    approvedAt: "2026-10-19",
-  };
+it("keeps published owners with a draft gallery indexable", () => {
   const nestedDraft = buildProject({
     id: "synthetic-project-4",
     status: "published",
@@ -51,16 +50,14 @@ it("keeps published owners with nested demo media out of indexable routes", () =
       content: [
         {
           type: "image-gallery",
-          status: "published",
-          provenance: approval,
+          status: "draft",
+
           images: [
             {
               src: "/favicon.svg",
               alt: "Synthetic demo media",
               width: 512,
               height: 512,
-              status: "draft",
-              provenance: approval,
             },
           ],
         },
@@ -73,8 +70,11 @@ it("keeps published owners with nested demo media out of indexable routes", () =
   expect(getVisibleProjects([nestedDraft], "production")).toEqual([
     nestedDraft,
   ]);
-  expect(isProjectPublished(nestedDraft)).toBe(false);
-  expect(getPublishedProjectPaths([nestedDraft])).toEqual([]);
+  expect(isProjectPublished(nestedDraft)).toBe(true);
+  expect(isProjectPagePublished(nestedDraft)).toBe(true);
+  expect(getPublishedProjectPaths([nestedDraft])).toEqual([
+    "/projects/synthetic-project-4/",
+  ]);
 });
 
 it("returns represented categories without assigning a fallback", () => {

@@ -5,7 +5,13 @@ export const article = {
   title: "Sample",
   description: "Synthetic article",
   status: "draft",
-  content: [{ type: "paragraph", paragraphs: ["Synthetic copy"] }],
+  content: [
+    {
+      type: "paragraph",
+      status: "published" as const,
+      paragraphs: ["Synthetic copy"],
+    },
+  ],
 } satisfies Article;
 
 export const published = { ...article, status: "published" } satisfies Article;

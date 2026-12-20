@@ -7,6 +7,7 @@ it("renders complete answers in order as initially closed disclosures", async ()
   const body = await render(FaqBlock, {
     block: {
       type: "faq",
+      status: "published" as const,
       items: [
         { question: "First?", answer: "One." },
         { question: "Second?", answer: "Two." },

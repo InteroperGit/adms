@@ -1,5 +1,6 @@
 {
   "type": "catalog-cards",
   "catalog": "project",
-  "recordIds": ["synthetic-project-2", "synthetic-project-3"]
+  "recordIds": ["synthetic-project-2", "synthetic-project-3"],
+  "status": "published"
 }

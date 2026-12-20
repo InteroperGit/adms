@@ -8,10 +8,9 @@ import { site } from "@/content/site";
 
 interface Props {
   block: GalleryBlock;
-  priority?: boolean;
 }
 
-const { block, priority = false } = Astro.props as Props;
+const { block } = Astro.props as Props;
 ---
 
 <div class="image-gallery-block">
@@ -19,7 +18,6 @@ const { block, priority = false } = Astro.props as Props;
     images={block.images}
     id={block.id}
     caption={block.caption}
-    priority={priority}
     layout="tiles"
     carouselThreshold={site.imageGallery.carouselThreshold}
   />

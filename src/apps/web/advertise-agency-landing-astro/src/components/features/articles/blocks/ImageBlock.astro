@@ -4,22 +4,14 @@
 import type { ImageBlock as ImageContent }
   from "@/types/features/articles/contentBlocks";
 import ResponsiveImage from "@/components/ui/media/ResponsiveImage.astro";
-import type { ImageCrop } from "@/components/ui/media/types";
 import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 
 interface Props {
   block: ImageContent;
-  priority?: boolean;
-  crop?: ImageCrop;
 }
-const { block, priority = false, crop } = Astro.props as Props;
-// Match the frame's crop so the height limit also works for portrait media.
-const ratio =
-  crop === "cover-4:3"
-    ? 4 / 3
-    : crop === "cover-3:2"
-      ? 3 / 2
-      : block.width / block.height;
+const { block } = Astro.props as Props;
+// Limit the frame height while preserving the image's intrinsic proportions.
+const ratio = block.width / block.height;
 const desktopWidthLimit = `calc(70vh * ${ratio})`;
 const sizes =
   `${viewportQueries.desktop} min(100vw, ${desktopWidthLimit}), ` + "100vw";
@@ -33,8 +25,6 @@ const sizes =
 >
   <ResponsiveImage
     {...block}
-    priority={priority}
-    crop={crop}
     sizes={sizes}
   />
   {block.caption && <figcaption>{block.caption}</figcaption>}

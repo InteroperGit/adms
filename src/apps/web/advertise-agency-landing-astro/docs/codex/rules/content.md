@@ -49,6 +49,10 @@ data: reject executable expressions, imports/exports, arbitrary HTML/JSX and
 unsupported markup. Do not strip unsupported content silently or let authored
 data choose executable components. Extend contracts, compiler, renderer,
 publication policy and fixtures together before accepting a new block type.
+Represent paragraphs, headings and lists as explicit block components with their
+own status; bare Markdown cannot express that status and is rejected. Article
+pages own the first-level heading; authored heading blocks use levels two
+through six.
 
 Article references and frontmatter must agree with their owning catalog record.
 Missing/mismatched entries fail the build. Normalize MDX and explicit JSON
@@ -57,7 +61,7 @@ requires an explicit format and recorded nonblank editorial reason; malformed or
 missing MDX must never select fallback automatically. Do not rerun migrations
 over later editorial changes or infer approval from a successful migration.
 
-## Publication and provenance
+## Publication and editorial review
 
 Approval requires a genuine editorial decision and traceable evidence. Record
 the responsible approver, source and date where the contract requires them;
@@ -68,20 +72,18 @@ Distinguish demonstrations and planned outcomes from completed work and measured
 results. Do not invent customer attribution, specifications, guarantees or
 rights.
 
-Use the existing owner and nested publication policies in
+Use the existing publication policies in
 [content helpers](../../../src/content/) rather than independent visibility
-checks. Owner approval cannot bypass block, image or other nested approval
-requirements. Omitted nested status inherits owner requirements; it does not
-mean unrestricted publication. Explicitly published content requires provenance
-even on an unapproved owner. Media rights are independent of copy approval, and
-gallery approval does not approve each image.
+checks. Each article block has an explicit status. Development shows draft and
+published blocks; production shows only published blocks. Images within a
+gallery inherit the gallery block's status. Published articles may contain
+drafts, which stay out of public output.
 
-Draft content stays out of public output. Approved owners containing drafts must
-fail validation rather than quietly publish an incomplete approved article.
-Visible demonstrations require disclosure and must retain existing indexing,
-sitemap and production-form restrictions. Compatibility for older unclassified
-demo media does not authorize production publication. Changing page status or
-disabling demo mode cannot manufacture missing approvals.
+Publication status does not establish factual approval or media rights. Visible
+demonstrations require disclosure and must retain existing indexing, sitemap and
+production-form restrictions. Compatibility for older unclassified demo media
+does not authorize production publication. Changing page status or disabling
+demo mode cannot manufacture missing approvals.
 
 Supply positive intrinsic media dimensions and meaningful alternative text
 (empty for decorative images). Verify actual media, subject association, rights

@@ -48,7 +48,6 @@
 - [`tests/fixtures/content/e2e/e2eOverrides.json`](../../tests/fixtures/content/e2e/e2eOverrides.json)
 - [`tests/fixtures/content/inquiries/inquiryPayload.json`](../../tests/fixtures/content/inquiries/inquiryPayload.json)
 - [`tests/fixtures/content/legal/legalDocument.json`](../../tests/fixtures/content/legal/legalDocument.json)
-- [`tests/fixtures/content/publication/blockApproval.json`](../../tests/fixtures/content/publication/blockApproval.json)
 - [`tests/fixtures/content/publication/publishedBlocks.json`](../../tests/fixtures/content/publication/publishedBlocks.json)
 - [`tests/fixtures/content/site/articles/projects/synthetic-project-1.mdx`](../../tests/fixtures/content/site/articles/projects/synthetic-project-1.mdx)
 - [`tests/fixtures/content/site/articles/services/montazh.mdx`](../../tests/fixtures/content/site/articles/services/montazh.mdx)

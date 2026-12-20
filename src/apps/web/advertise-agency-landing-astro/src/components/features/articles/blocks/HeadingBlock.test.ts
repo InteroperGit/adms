@@ -8,6 +8,7 @@ it("renders the requested heading level and id", async () => {
   const body = await render(HeadingBlock, {
     block: {
       type: "heading",
+      status: "published" as const,
       level: 3,
       id: "details",
       text: "Details",
@@ -20,6 +21,7 @@ it("uses a prepared target when the renderer supplies one", async () => {
   const body = await render(HeadingBlock, {
     block: {
       type: "heading",
+      status: "published" as const,
       level: 2,
       id: "authored",
       text: "Section",
@@ -33,6 +35,7 @@ it("escapes heading text and supports boundary levels", async () => {
   const body = await render(HeadingBlock, {
     block: {
       type: "heading",
+      status: "published" as const,
       level: 6,
       id: "safe",
       text: "<em>Details</em>",

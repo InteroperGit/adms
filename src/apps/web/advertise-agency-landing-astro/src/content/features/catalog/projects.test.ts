@@ -20,11 +20,6 @@ function record(id: number, format: "json" | "mdx" = "json") {
           type: "paragraph",
           paragraphs: ["Article"],
           status: "published",
-          provenance: {
-            source: "Synthetic test fixture",
-            approvedBy: "Fixture reviewer",
-            approvedAt: "2026-10-19",
-          },
         },
       ],
     },
@@ -51,7 +46,7 @@ function load(
         {
           type: "paragraph",
           paragraphs: ["Rendered MDX"],
-          status: "draft",
+          status: "published",
         },
       ],
     },
@@ -102,7 +97,7 @@ it("resolves article formats and hides draft categories", async () => {
   expect(parsed.projects[1].article.content[0]).toEqual({
     type: "paragraph",
     paragraphs: ["Rendered MDX"],
-    status: "draft",
+    status: "published",
   });
   expect(parsed.availableProjectCategories).toEqual([visibleCategory]);
   expect(render).toHaveBeenCalledOnce();

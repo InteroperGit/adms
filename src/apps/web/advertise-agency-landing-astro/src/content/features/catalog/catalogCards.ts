@@ -11,9 +11,8 @@ import type {
   CatalogCardsBlock,
   ContentBlock,
 } from "@/types/features/articles/contentBlocks";
-import { isProjectPublished } from "@/validation/policies/projectPublication";
-import { isServiceArticlePublished } from "@/validation/policies/servicePublication";
-import { siteMode } from "@/content/settings/siteMode";
+import { isProjectPagePublished } from "@/validation/policies/projectPublication";
+import { isServicePagePublished } from "@/validation/policies/servicePublication";
 
 export function resolveCatalogCard(
   block: CatalogCardsBlock,
@@ -49,15 +48,13 @@ export function assertCatalogReferences(
   blocks.forEach((block) => {
     if (block.type === "catalog-cards") {
       const approved = {
-        project: projectRecords.filter(isProjectPublished),
+        project: projectRecords.filter(isProjectPagePublished),
         service: publishedServices,
         pricing: publishedPricingExamples,
         businessSolution: businessSolutions,
       }[block.catalog];
       const productionVisible = {
-        project: projectRecords.filter(
-          (project) => project.status === "published",
-        ),
+        project: projectRecords.filter(isProjectPagePublished),
         service: visibleServices,
         pricing: visiblePricingExamples,
         businessSolution: businessSolutions,
@@ -85,13 +82,13 @@ projectRecords.forEach((project) =>
   assertCatalogReferences(
     project.article.content,
     `project ${project.id}`,
-    isProjectPublished(project),
+    isProjectPagePublished(project),
   ),
 );
 services.items.forEach((service) =>
   assertCatalogReferences(
     service.article.content,
     `service ${service.id}`,
-    isServiceArticlePublished(services, service, siteMode),
+    isServicePagePublished(service),
   ),
 );

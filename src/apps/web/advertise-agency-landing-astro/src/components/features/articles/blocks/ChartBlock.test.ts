@@ -8,6 +8,7 @@ it("renders chart legend, bars and an accessible data table", async () => {
   const body = await render(ChartBlock, {
     block: {
       type: "chart",
+      status: "published" as const,
       chartType: "bar",
       unit: "%",
       caption: "Reach",
@@ -28,6 +29,7 @@ it("renders an optional source as a native link", async () => {
   const body = await render(ChartBlock, {
     block: {
       type: "chart",
+      status: "published" as const,
       chartType: "bar",
       source: { label: "Report", url: "https://example.com/report" },
       series: [{ name: "Views", points: [{ label: "Jan", value: 24 }] }],
@@ -43,6 +45,7 @@ it("renders periods as rows and series as columns with missing values", async ()
   const body = await render(ChartBlock, {
     block: {
       type: "chart",
+      status: "published" as const,
       chartType: "line",
       unit: "units",
       caption: "Orders",
@@ -74,6 +77,7 @@ it("keeps the fallback structure usable when the series is empty", async () => {
   const body = await render(ChartBlock, {
     block: {
       type: "chart",
+      status: "published" as const,
       chartType: "pie",
       series: [],
     },
@@ -89,6 +93,7 @@ it("keeps unitless values and an authored chart id in fallback", async () => {
   const body = await render(ChartBlock, {
     block: {
       type: "chart",
+      status: "published" as const,
       id: "sales",
       chartType: "bar",
       series: [

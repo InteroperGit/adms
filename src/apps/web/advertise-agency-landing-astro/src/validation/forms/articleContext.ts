@@ -17,14 +17,13 @@ export type ArticleContext =
       published: boolean;
     };
 
-/** Require page publication and the exact owning category/context tuple. */
+/** Select the form by its trusted owner and registered category. */
 export function getArticleFormRegistration(
   block: OrderFormBlock,
   owner?: ArticleContext,
 ) {
   if (
-    !owner?.published ||
-    block.status === "draft" ||
+    !owner ||
     block.context !== owner.kind ||
     block.category !== owner.category
   ) {

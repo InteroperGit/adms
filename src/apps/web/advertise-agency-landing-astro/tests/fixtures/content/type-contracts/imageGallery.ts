@@ -17,6 +17,7 @@ export const galleryImage = {
 
 export const galleryBlock = {
   type: "image-gallery",
+  status: "published" as const,
   images: [galleryImage.image],
 } satisfies ImageGalleryBlock;
 

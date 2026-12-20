@@ -12,7 +12,8 @@
     "content": [
       {
         "type": "paragraph",
-        "paragraphs": ["Synthetic copy"]
+        "paragraphs": ["Synthetic copy"],
+        "status": "published"
       }
     ]
   }

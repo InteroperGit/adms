@@ -35,7 +35,12 @@ it.each([
 ] as const)("resolves visible %s references", (catalog, recordId) => {
   expect(
     resolveCatalogCard(
-      { type: "catalog-cards", catalog, recordIds: [recordId] },
+      {
+        type: "catalog-cards",
+        status: "published" as const,
+        catalog,
+        recordIds: [recordId],
+      },
       recordId,
       "test",
     ),
@@ -47,6 +52,7 @@ it("hides known drafts and reports unknown references with their source", () => 
     resolveCatalogCard(
       {
         type: "catalog-cards",
+        status: "published" as const,
         catalog: "project",
         recordIds: ["synthetic-project-2"],
       },
@@ -59,6 +65,7 @@ it("hides known drafts and reports unknown references with their source", () => 
       [
         {
           type: "catalog-cards",
+          status: "published" as const,
           catalog: "project",
           recordIds: ["synthetic-project-1", "synthetic-project-99"],
         },
@@ -71,7 +78,14 @@ it("hides known drafts and reports unknown references with their source", () => 
 it("rejects demo cards in published articles", () => {
   expect(() =>
     assertCatalogReferences(
-      [{ type: "catalog-cards", catalog: "pricing", recordIds: ["price"] }],
+      [
+        {
+          type: "catalog-cards",
+          status: "published" as const,
+          catalog: "pricing",
+          recordIds: ["price"],
+        },
+      ],
       "project 1",
       true,
     ),
@@ -84,6 +98,7 @@ it("does not reject development-only draft previews in published articles", () =
       [
         {
           type: "catalog-cards",
+          status: "published" as const,
           catalog: "project",
           recordIds: ["synthetic-project-2"],
         },

@@ -53,10 +53,6 @@
   — Checks `parseContent` and `returns the parsed output for valid content`.
 - [`src/validation/core/parseContent.ts`](../../src/validation/core/parseContent.ts)
   — Defines validation for `parseContent`.
-- [`src/validation/core/provenance.test.ts`](../../src/validation/core/provenance.test.ts)
-  — Checks `accepts valid provenance with real calendar dates`.
-- [`src/validation/core/provenance.ts`](../../src/validation/core/provenance.ts)
-  — Defines validation for `provenance`.
 - [`src/validation/core/publicationStatus.test.ts`](../../src/validation/core/publicationStatus.test.ts)
   — Checks `accepts the shared publication states for all owning content`.
 - [`src/validation/core/publicationStatus.ts`](../../src/validation/core/publicationStatus.ts)

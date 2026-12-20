@@ -12,7 +12,8 @@
       "content": [
         {
           "type": "paragraph",
-          "paragraphs": ["Synthetic copy"]
+          "paragraphs": ["Synthetic copy"],
+          "status": "published"
         },
         {
           "type": "image-gallery",
@@ -31,7 +32,8 @@
               "width": 400,
               "height": 300
             }
-          ]
+          ],
+          "status": "published"
         },
         {
           "type": "image",
@@ -39,7 +41,8 @@
           "src": "/src/assets/introduction/storefront-sign.webp",
           "alt": "Single image",
           "width": 1200,
-          "height": 900
+          "height": 900,
+          "status": "published"
         }
       ]
     }
@@ -57,23 +60,27 @@
       "content": [
         {
           "type": "table-of-contents",
-          "title": "Detailed project contents and section navigation overview"
+          "title": "Detailed project contents and section navigation overview",
+          "status": "published"
         },
         {
           "type": "heading",
           "id": "fixture-overview",
           "level": 2,
-          "text": "Fixture overview"
+          "text": "Fixture overview",
+          "status": "published"
         },
         {
           "type": "heading",
           "level": 3,
-          "text": "Fixture details"
+          "text": "Fixture details",
+          "status": "published"
         },
         {
           "type": "paragraph",
           "id": "fixture-copy",
-          "paragraphs": ["Synthetic copy", "https://example.invalid/details"]
+          "paragraphs": ["Synthetic copy", "https://example.invalid/details"],
+          "status": "published"
         },
         {
           "type": "image-gallery",
@@ -134,7 +141,8 @@
               "width": 400,
               "height": 300
             }
-          ]
+          ],
+          "status": "published"
         }
       ]
     }
@@ -152,7 +160,8 @@
       "content": [
         {
           "type": "paragraph",
-          "paragraphs": ["Synthetic copy"]
+          "paragraphs": ["Synthetic copy"],
+          "status": "published"
         },
         {
           "type": "image-gallery",
@@ -171,7 +180,8 @@
               "width": 400,
               "height": 300
             }
-          ]
+          ],
+          "status": "published"
         }
       ]
     }
@@ -189,7 +199,8 @@
       "content": [
         {
           "type": "paragraph",
-          "paragraphs": ["Development-only synthetic draft"]
+          "paragraphs": ["Development-only synthetic draft"],
+          "status": "published"
         }
       ]
     }

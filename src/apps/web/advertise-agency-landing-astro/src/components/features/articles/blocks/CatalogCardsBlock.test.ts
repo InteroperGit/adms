@@ -44,6 +44,7 @@ it("renders a catalog project using its native destination", async () => {
   const body = await render(CatalogCardsBlock, {
     block: {
       type: "catalog-cards",
+      status: "published" as const,
       catalog: "project",
       recordIds: ["synthetic-project-1", "synthetic-project-2"],
     },
@@ -64,7 +65,12 @@ it.each([
   ["businessSolution", "solution-0", "TEST_TITLE"],
 ] as const)("renders the existing %s card", async (catalog, recordId, text) => {
   const body = await render(CatalogCardsBlock, {
-    block: { type: "catalog-cards", catalog, recordIds: [recordId] },
+    block: {
+      type: "catalog-cards",
+      status: "published" as const,
+      catalog,
+      recordIds: [recordId],
+    },
   });
   expect(body).toHaveTextContent(text);
 });
@@ -73,6 +79,7 @@ it("renders service details and an action for linked records", async () => {
   const body = await render(CatalogCardsBlock, {
     block: {
       type: "catalog-cards",
+      status: "published" as const,
       catalog: "service",
       recordIds: ["montazh"],
     },
@@ -89,6 +96,7 @@ it("omits the action for a service without href", async () => {
   const body = await render(CatalogCardsBlock, {
     block: {
       type: "catalog-cards",
+      status: "published" as const,
       catalog: "service",
       recordIds: ["no-href"],
     },

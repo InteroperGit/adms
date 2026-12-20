@@ -8,11 +8,13 @@ import { render } from "@tests/helpers/render";
 
 const image: ImageBlock = {
   type: "image",
+  status: "published",
   src: "/test-project.webp",
   alt: "Installed sign",
   width: 800,
   height: 600,
 };
+const { type: _type, status: _status, ...galleryImage } = image;
 const project = (): Project => ({
   id: "synthetic-project-42",
   status: "draft",
@@ -52,8 +54,8 @@ it("selects a visible image after drafts and empty galleries", async () => {
   item.category = null;
   item.article.content = [
     { ...image, status: "draft", src: "/hidden.webp" },
-    { type: "image-gallery", images: [{ ...image, status: "draft" }] },
-    { type: "paragraph", paragraphs: ["Copy"] },
+    { type: "image-gallery", status: "draft", images: [galleryImage] },
+    { type: "paragraph", status: "published", paragraphs: ["Copy"] },
     image,
     { ...image, src: "/later.webp" },
   ];
@@ -72,15 +74,13 @@ it("selects a visible image after drafts and empty galleries", async () => {
   );
 });
 
-it("prefers nondraft gallery images over standalone images", async () => {
+it("uses the first image from a published gallery", async () => {
   const item = project();
   item.article.content = [
     {
       type: "image-gallery",
-      images: [
-        { ...image, status: "draft" },
-        { ...image, src: "/gallery.webp", status: "draft" },
-      ],
+      status: "published",
+      images: [{ ...galleryImage, src: "/gallery.webp" }, galleryImage],
     },
     image,
   ];

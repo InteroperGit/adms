@@ -2,5 +2,6 @@
   "type": "download",
   "href": "/files/example.pdf",
   "title": "Example document",
-  "format": "PDF"
+  "format": "PDF",
+  "status": "published"
 }

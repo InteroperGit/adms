@@ -13,7 +13,13 @@ vi.mock("astro:content", () => ({
   getCollection: async () => collection.entries,
   render: async () => ({
     remarkPluginFrontmatter: {
-      content: [{ type: "paragraph", paragraphs: ["Rendered MDX"] }],
+      content: [
+        {
+          type: "paragraph",
+          status: "published" as const,
+          paragraphs: ["Rendered MDX"],
+        },
+      ],
     },
   }),
 }));
@@ -120,7 +126,11 @@ it("normalizes external articles and gates unapproved cards", async () => {
     fixture.items.map(({ id }) => id),
   );
   expect(parsed.services.items[0].article.content).toEqual([
-    { type: "paragraph", paragraphs: ["Rendered MDX"] },
+    {
+      type: "paragraph",
+      status: "published" as const,
+      paragraphs: ["Rendered MDX"],
+    },
   ]);
   expect(parsed.publishedServices).toEqual([]);
   expect(parsed.visibleServices).toEqual([]);
@@ -138,6 +148,7 @@ it("renders MDX metadata and blocks", async () => {
   expect(parsed.services.items[0].article.title).toBe("MDX");
   expect(parsed.services.items[0].article.content[0]).toEqual({
     type: "paragraph",
+    status: "published" as const,
     paragraphs: ["Rendered MDX"],
   });
 });
@@ -150,7 +161,9 @@ it("rejects legacy inline articles before resolving sources", async () => {
     title: "Inline",
     description: "Inline article",
     status: "draft",
-    content: [{ type: "paragraph", paragraphs: ["Copy"] }],
+    content: [
+      { type: "paragraph", status: "published" as const, paragraphs: ["Copy"] },
+    ],
   };
   await expect(
     load({ ...data, items: [{ ...data.items[0], article }] }).result,
@@ -162,6 +175,7 @@ it("loads and validates an external JSON article", async () => {
   const article = parsed.services.items.find(({ id }) => id === "vyveski");
   expect(article?.article.content[0]).toEqual({
     type: "paragraph",
+    status: "published" as const,
     paragraphs: ["Synthetic external JSON article content"],
   });
   expect(parsed.visibleServices).not.toContain(article);

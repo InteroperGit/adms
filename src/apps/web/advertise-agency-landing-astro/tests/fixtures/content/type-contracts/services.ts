@@ -52,6 +52,7 @@ export const value = {
         content: [
           {
             type: "paragraph",
+            status: "published" as const,
             paragraphs: ["Synthetic copy"],
           },
         ],

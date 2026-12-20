@@ -11,7 +11,12 @@ it.each([
   ["takeaway", "Главная мысль", "lightbulb"],
 ] as const)("renders %s with its label", async (variant, label, icon) => {
   const body = await render(CalloutBlock, {
-    block: { type: "callout", variant, text: "Thought" },
+    block: {
+      type: "callout",
+      status: "published" as const,
+      variant,
+      text: "Thought",
+    },
   });
   expect(body.querySelector("aside")).toHaveTextContent(label);
   expect(body.querySelector("aside")).toHaveTextContent("Thought");
