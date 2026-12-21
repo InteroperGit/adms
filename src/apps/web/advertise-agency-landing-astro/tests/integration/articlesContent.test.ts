@@ -95,7 +95,7 @@ it("composes service content and fallback actions", async () => {
   const service = services.items.find((item) => item.id === "neon")!;
   const body = await renderDocument(ServicePage, { props: { service } });
 
-  expect(body.querySelector("article.service-article")).toBeInTheDocument();
+  expect(body.querySelector("main > article")).toBeInTheDocument();
   expect(body.querySelector("h1")).toBeInTheDocument();
   expect(body.querySelector(".content-blocks")).toBeInTheDocument();
   expect(body.querySelector('meta[name="robots"]')).toHaveAttribute(

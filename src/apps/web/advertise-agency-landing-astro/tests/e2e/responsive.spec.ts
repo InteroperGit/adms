@@ -361,12 +361,11 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
   await page.route("**/favicon.svg", (route) => route.abort());
   await page.goto("/services/neon/");
 
-  const image = page.locator('.service-article img[alt]:not([alt=""])').first();
+  const article = page.getByRole("article");
+  const image = article.locator('img[alt]:not([alt=""])').first();
   await expect(image).toHaveJSProperty("complete", true);
   await expect(image).toHaveJSProperty("naturalWidth", 0);
-  const failedFrame = page
-    .locator(".service-article .responsive-image-frame")
-    .first();
+  const failedFrame = article.locator(".responsive-image-frame").first();
   const failedBox = await failedFrame.boundingBox();
   if (!failedBox) {
     throw new Error("Failed image has no layout box");
@@ -386,9 +385,8 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
     reducedMotion: "reduce",
   });
   await cleanPage.goto("/services/neon/");
-  const cleanImage = cleanPage
-    .locator('.service-article img[alt]:not([alt=""])')
-    .first();
+  const cleanArticle = cleanPage.getByRole("article");
+  const cleanImage = cleanArticle.locator('img[alt]:not([alt=""])').first();
   await expect(cleanImage).toHaveJSProperty("complete", true);
   await expect
     .poll(() =>
@@ -397,9 +395,7 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
       ),
     )
     .toBeGreaterThan(0);
-  const cleanFrame = cleanPage
-    .locator(".service-article .responsive-image-frame")
-    .first();
+  const cleanFrame = cleanArticle.locator(".responsive-image-frame").first();
   const cleanBox = await cleanFrame.boundingBox();
   if (!cleanBox) {
     throw new Error("Loaded image has no layout box");
@@ -414,7 +410,8 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
 test("image state follows source failures and recovery", async ({ page }) => {
   await page.goto("/services/neon/");
   const frame = page
-    .locator(".service-article .responsive-image-frame")
+    .getByRole("article")
+    .locator(".responsive-image-frame")
     .first();
   const image = frame.locator("img");
   await expect(frame).toHaveAttribute("data-image-state", "loaded");
@@ -438,7 +435,8 @@ test.describe("responsive images without JavaScript", () => {
     );
     await page.goto("/services/neon/");
     const frame = page
-      .locator(".service-article .responsive-image-frame")
+      .getByRole("article")
+      .locator(".responsive-image-frame")
       .first();
     await frame.scrollIntoViewIfNeeded();
     await expect(frame).toHaveAttribute("data-image-state", "idle");

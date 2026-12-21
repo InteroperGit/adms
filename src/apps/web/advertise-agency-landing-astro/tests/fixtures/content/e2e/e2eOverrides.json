@@ -22,6 +22,14 @@
             "status": "published"
           },
           {
+            "type": "image",
+            "src": "/favicon.svg",
+            "alt": "Synthetic service media",
+            "width": 400,
+            "height": 300,
+            "status": "published"
+          },
+          {
             "type": "order-form",
             "id": "e2e-led-form",
             "formId": "led-letters",

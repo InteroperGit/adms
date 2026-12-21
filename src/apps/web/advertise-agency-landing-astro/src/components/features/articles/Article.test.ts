@@ -18,7 +18,6 @@ const props = {
     },
   ],
   current: "Current page",
-  articleClass: "example-article",
 };
 
 it.each(["published", "draft"] as const)(
@@ -34,7 +33,7 @@ it.each(["published", "draft"] as const)(
       props.description,
       articleStatus === "draft",
     );
-    const article = document.querySelector("article.example-article")!;
+    const article = document.querySelector("article")!;
     expect(article.querySelectorAll("h1")).toHaveLength(1);
     expect(article.querySelector("h1")).toHaveTextContent(props.title);
     expect(article.querySelector('[aria-current="page"]')).toHaveTextContent(

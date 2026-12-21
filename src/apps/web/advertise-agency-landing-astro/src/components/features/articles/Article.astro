@@ -14,7 +14,6 @@ interface Props {
   current: string;
   articleStatus: PublicationStatus;
   noindex?: boolean;
-  articleClass?: string;
 }
 
 const {
@@ -25,7 +24,6 @@ const {
   current,
   articleStatus,
   noindex = articleStatus === "draft",
-  articleClass,
 } = Astro.props;
 ---
 
@@ -34,7 +32,7 @@ const {
   description={description}
   noindex={noindex}
 >
-  <article class:list={["site-container", "article", articleClass]}>
+  <article class="site-container article">
     <Breadcrumbs
       items={breadcrumbs}
       current={current}
