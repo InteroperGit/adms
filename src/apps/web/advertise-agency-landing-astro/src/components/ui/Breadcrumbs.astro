@@ -3,17 +3,11 @@
 // Callers supply ordered items and current text; destinations stay native.
 // The current item exposes aria-current without becoming another link.
 import Link from "@/components/ui/Link.astro";
-
-interface Item {
-  label: string;
-  href: string;
-  /** Optional caller-owned attributes for progressive enhancement hooks. */
-  attributes?: Record<string, string | boolean | undefined>;
-}
+import type { BreadcrumbItem } from "@/types/common/breadcrumb";
 
 // Caller-supplied data and presentation options for this component.
 interface Props {
-  items: Item[];
+  items: BreadcrumbItem[];
   current: string;
 }
 

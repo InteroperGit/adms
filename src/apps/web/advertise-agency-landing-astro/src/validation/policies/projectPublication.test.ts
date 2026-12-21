@@ -42,6 +42,21 @@ it("limits draft projects to development and indexes published owners", () => {
   expect(getPublishedProjectPaths([])).toEqual([]);
 });
 
+it("keeps preview routes out of the sitemap for either draft status", () => {
+  const published = buildProject({ id: "published", status: "published" });
+  const draftOwner = buildProject({ id: "draft-owner", status: "draft" });
+  const draftArticle = buildProject({
+    id: "draft-article",
+    status: "published",
+    article: { status: "draft" },
+  });
+  const records = [published, draftOwner, draftArticle];
+
+  expect(getVisibleProjects(records, "development")).toEqual(records);
+  expect(getVisibleProjects(records, "production")).toEqual([published]);
+  expect(getPublishedProjectPaths(records)).toEqual(["/projects/published/"]);
+});
+
 it("keeps published owners with a draft gallery indexable", () => {
   const nestedDraft = buildProject({
     id: "synthetic-project-4",

@@ -26,8 +26,8 @@ const enabled =
     : false;
 const sectionId = block.id ?? `order-form-${index + 1}`;
 const idPrefix = `article-${sectionId}`;
-const projectId = context?.kind === "project" ? context.projectId : undefined;
-const serviceId = context?.kind === "service" ? context.serviceId : undefined;
+const projectId = block.context === "project" ? context?.id : undefined;
+const serviceId = block.context === "service" ? context?.id : undefined;
 ---
 
 <OrderLayout

@@ -13,8 +13,7 @@ const block: OrderFormBlock = {
   formId: "led-letters",
 };
 const owner: ArticleContext = {
-  kind: "project",
-  projectId: "synthetic-project-1",
+  id: "synthetic-project-1",
   category: "led-letters",
   published: true,
 };

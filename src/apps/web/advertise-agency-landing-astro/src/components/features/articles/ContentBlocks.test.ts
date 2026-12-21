@@ -19,10 +19,9 @@ it("renders images identically in project and service articles", async () => {
     height: 800,
   };
   const contexts = [
-    { kind: "project" as const, projectId: "sample", published: true },
+    { kind: "project" as const, id: "sample", published: true },
     {
-      kind: "service" as const,
-      serviceId: "sample",
+      id: "sample",
       category: "sample",
       published: true,
     },
@@ -96,8 +95,7 @@ it("assigns distinct anchors and field IDs to multiple article forms", async () 
       },
     ],
     context: {
-      kind: "service",
-      serviceId: "svetovye-bukvy",
+      id: "svetovye-bukvy",
       category: "svetovye-bukvy",
       published: true,
     },
@@ -132,8 +130,7 @@ it("renders a disabled project form on an unpublished page", async () => {
       },
     ],
     context: {
-      kind: "project",
-      projectId: "synthetic-project-4",
+      id: "synthetic-project-4",
       category: "sample",
       published: false,
     },
@@ -167,8 +164,7 @@ it("keeps owner context, block order, and uniform lazy media", async () => {
       },
     ],
     context: {
-      kind: "service",
-      serviceId: "svetovye-bukvy",
+      id: "svetovye-bukvy",
       category: "svetovye-bukvy",
       published: false,
     },
@@ -216,8 +212,7 @@ it("previews published project forms disabled with distinct fields", async () =>
       },
     ],
     context: {
-      kind: "project",
-      projectId: "coffee-shop-led-letters",
+      id: "coffee-shop-led-letters",
       category: "led-letters",
       published: false,
     },
@@ -310,8 +305,7 @@ it("uses general inquiry when article ownership is absent", async () => {
   const body = await render(ContentBlocks, {
     blocks: [specialized],
     context: {
-      kind: "project",
-      projectId: "synthetic-project-42",
+      id: "synthetic-project-42",
       category: "other",
       published: true,
     },

@@ -9,6 +9,7 @@ import download from "@site-data/articles/mdx/download.json";
 import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 import type { Project } from "@/types/catalog/projects";
 import type { ServicesContent } from "@/types/catalog/services";
+import type { SiteMode } from "@/types/site/site";
 import ProjectDetail, {
   getStaticPaths as getProjectStaticPaths,
 } from "@/pages/projects/[id].astro";
@@ -36,7 +37,19 @@ import {
 const overrides = vi.hoisted(() => ({
   services: undefined as ServicesContent | undefined,
   projects: undefined as Project[] | undefined,
+  mode: undefined as SiteMode | undefined,
 }));
+
+vi.mock("@/content/settings/siteMode", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/content/settings/siteMode")>();
+  return {
+    ...actual,
+    get siteMode() {
+      return overrides.mode ?? actual.siteMode;
+    },
+  };
+});
 
 vi.mock("@/content/features/catalog/projects", async (importOriginal) => {
   const actual =
@@ -75,6 +88,7 @@ vi.mock("@/content/features/catalog/services", async (importOriginal) => {
 beforeEach(() => {
   overrides.services = undefined;
   overrides.projects = undefined;
+  overrides.mode = undefined;
 });
 
 it("composes service content and fallback actions", async () => {
@@ -95,8 +109,7 @@ it("composes content blocks with ownership and safe fallback", async () => {
   const body = await render(ContentBlocks, {
     blocks: fixture as ContentBlock[],
     context: {
-      kind: "project",
-      projectId: "synthetic-project-1",
+      id: "synthetic-project-1",
       category: "sample",
       published: true,
     },
@@ -407,6 +420,39 @@ it.each(serviceRoutes)(
     ).toHaveTextContent(siteSettings.breadcrumbs.services.label);
   },
 );
+
+it("keeps development preview routes out of the sitemap", async () => {
+  overrides.mode = "development";
+  const project = buildProject({
+    id: "synthetic-project-83",
+    status: "published",
+    article: { status: "draft" },
+  });
+  overrides.projects = [project];
+  overrides.services = approvedServices();
+  const service = overrides.services.items[0];
+  service.article.status = "draft";
+  overrides.services.items = [
+    service,
+    { ...structuredClone(service), id: "without-route", href: undefined },
+  ];
+
+  expect(getProjectStaticPaths().map(({ params }) => params.id)).toEqual([
+    project.id,
+  ]);
+  expect(getServiceStaticPaths().map(({ params }) => params.id)).toEqual([
+    service.id,
+  ]);
+
+  vi.resetModules();
+  const { GET } = await import("@/pages/sitemap.xml");
+  const response = await GET({
+    site: new URL("https://production.test/"),
+  } as APIContext);
+  const xml = await response.text();
+  expect(xml).not.toContain(`/projects/${project.id}/`);
+  expect(xml).not.toContain(service.href);
+});
 
 it.each([
   { state: "approved", projectIndex: true, serviceIndex: true },

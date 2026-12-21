@@ -9,25 +9,20 @@ import { services } from "@/content/features/catalog/services";
 import { getBreadcrumb } from "@/content/settings/site";
 import { siteMode } from "@/content/settings/siteMode";
 import type { Service } from "@/types/catalog/services";
-import { isServicePagePublished } from "@/validation/policies/servicePublication";
+import { getVisibleServicePages } from "@/validation/policies/servicePublication";
+import { createServicePageViewModel } from "@/validation/policies/articlePageViewModel";
 
 export function getStaticPaths() {
-  return services.items
-    .filter(
-      (service) =>
-        service.href &&
-        (siteMode === "development" || isServicePagePublished(service)),
-    )
-    .map((service) => ({
-      params: { id: service.id },
-      props: { service },
-    }));
+  return getVisibleServicePages(services, siteMode).map((service) => ({
+    params: { id: service.id },
+    props: { service },
+  }));
 }
 
 const { service } = Astro.props as { service: Service };
 const { article } = service;
 const breadcrumbs = [getBreadcrumb("home"), getBreadcrumb("services")];
-const pagePublished = isServicePagePublished(service);
+const page = createServicePageViewModel(service);
 ---
 
 <Article
@@ -36,17 +31,13 @@ const pagePublished = isServicePagePublished(service);
   description={article.description}
   breadcrumbs={breadcrumbs}
   current={service.name}
-  articleStatus={article.status}
+  articleStatus={page.articleStatus}
+  noindex={page.noindex}
   articleClass="service-article"
 >
   {/* The page supplies the service identity and publication to its blocks. */}
   <ContentBlocks
     blocks={article.content}
-    context={{
-      kind: "service",
-      serviceId: service.id,
-      category: service.id,
-      published: pagePublished,
-    }}
+    context={page.context}
   />
 </Article>

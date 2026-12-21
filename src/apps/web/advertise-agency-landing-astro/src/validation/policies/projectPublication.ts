@@ -26,9 +26,9 @@ export function getVisibleProjects(
 
 /** Only indexable published projects enter the route map. */
 export function getPublishedProjectPaths(records: Project[]): string[] {
-  return records
-    .filter(isProjectPagePublished)
-    .map((project) => `/projects/${project.id}/`);
+  return getVisibleProjects(records, "production").map(
+    (project) => `/projects/${project.id}/`,
+  );
 }
 
 export function getAvailableProjectCategories(

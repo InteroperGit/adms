@@ -7,10 +7,8 @@ import { projects } from "@/content/features/catalog/projects";
 import { siteMode } from "@/content/settings/siteMode";
 import { getBreadcrumb } from "@/content/settings/site";
 import type { Project } from "@/types/catalog/projects";
-import {
-  getVisibleProjects,
-  isProjectPagePublished,
-} from "@/validation/policies/projectPublication";
+import { getVisibleProjects } from "@/validation/policies/projectPublication";
+import { createProjectPageViewModel } from "@/validation/policies/articlePageViewModel";
 
 export function getStaticPaths() {
   const visibleProjects = getVisibleProjects(projects, siteMode);
@@ -28,7 +26,7 @@ const breadcrumbsItems = [
     attributes: { "data-project-catalog-return": true },
   },
 ];
-const pagePublished = isProjectPagePublished(project);
+const page = createProjectPageViewModel(project);
 ---
 
 <Article
@@ -37,26 +35,35 @@ const pagePublished = isProjectPagePublished(project);
   description={project.description}
   breadcrumbs={breadcrumbsItems}
   current={project.title}
-  articleStatus={project.article.status}
+  articleStatus={page.articleStatus}
+  noindex={page.noindex}
 >
   <ProjectDetails project={project} />
   {/* The page owns category/approval; blocks own reading order. */}
   <ContentBlocks
     blocks={project.article.content}
-    context={{
-      kind: "project",
-      projectId: project.id,
-      category: project.category,
-      published: pagePublished,
-    }}
+    context={page.context}
   />
 </Article>
 
 <script>
   const PROJECT_CATALOG_PATH_PATTERN = /^\/projects\/(?:page\/[1-9]\d*\/)?$/;
-  const link = document.querySelector<HTMLAnchorElement>(
+  const links = document.querySelectorAll<HTMLAnchorElement>(
     "[data-project-catalog-return]",
   );
+  const link = links[0];
+  links.forEach((returnLink) => {
+    returnLink.addEventListener("click", (event) => {
+      try {
+        sessionStorage.setItem(
+          "project-catalog-return-focus",
+          event.detail === 0 ? "keyboard" : "pointer",
+        );
+      } catch {
+        // The catalog keeps its native fragment behavior when storage is blocked.
+      }
+    });
+  });
   try {
     const stored = sessionStorage.getItem("project-catalog-return");
     const target = stored ? new URL(stored, location.origin) : null;

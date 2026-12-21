@@ -5,6 +5,7 @@ import fixture from "@site-data/contracts/services.json";
 import { createServicesSchema } from "@/validation/catalog/services";
 import {
   getPublishedServicePaths,
+  getVisibleServicePages,
   getVisibleServices,
   isServiceArticlePublished,
   isServicePublished,
@@ -42,6 +43,30 @@ it("uses the service status for catalog visibility and the article for routes", 
   expect(isServicePublished(service)).toBe(true);
   expect(isServiceArticlePublished(service)).toBe(false);
   expect(getPublishedServicePaths(content)).toEqual([]);
+});
+
+it("limits preview routes to services with a destination", () => {
+  const content = approvedContent();
+  const published = content.items[0];
+  const draftOwner = {
+    ...structuredClone(published),
+    status: "draft" as const,
+  };
+  const draftArticle = structuredClone(published);
+  draftArticle.article.status = "draft";
+  const missingHref = { ...structuredClone(published), href: undefined };
+  const emptyHref = { ...structuredClone(published), href: "" };
+  content.items = [published, draftOwner, draftArticle, missingHref, emptyHref];
+  const snapshot = structuredClone(content);
+
+  expect(getVisibleServicePages(content, "development")).toEqual([
+    published,
+    draftOwner,
+    draftArticle,
+  ]);
+  expect(getVisibleServicePages(content, "production")).toEqual([published]);
+  expect(getPublishedServicePaths(content)).toEqual([published.href]);
+  expect(content).toEqual(snapshot);
 });
 
 it("indexes published articles independently of individual block statuses", () => {

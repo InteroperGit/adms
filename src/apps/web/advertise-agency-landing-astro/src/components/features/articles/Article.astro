@@ -3,19 +3,17 @@
 import Layout from "@/layouts/Layout.astro";
 import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
 import { siteSettings } from "@/content/settings/site";
+import type { BreadcrumbItem } from "@/types/common/breadcrumb";
 import type { PublicationStatus } from "@/types/common/publicationStatus";
 
 interface Props {
   title: string;
   seoTitle: string;
   description: string;
-  breadcrumbs: {
-    label: string;
-    href: string;
-    attributes?: Record<string, string | boolean | undefined>;
-  }[];
+  breadcrumbs: BreadcrumbItem[];
   current: string;
   articleStatus: PublicationStatus;
+  noindex?: boolean;
   articleClass?: string;
 }
 
@@ -26,6 +24,7 @@ const {
   breadcrumbs,
   current,
   articleStatus,
+  noindex = articleStatus === "draft",
   articleClass,
 } = Astro.props;
 ---
@@ -33,7 +32,7 @@ const {
 <Layout
   title={seoTitle}
   description={description}
-  noindex={articleStatus === "draft"}
+  noindex={noindex}
 >
   <article class:list={["site-container", "article", articleClass]}>
     <Breadcrumbs

@@ -23,6 +23,20 @@ it("renders the supplied client and valid date metadata", async () => {
   expect(body.querySelector("time")?.textContent).toBe("2025-04-18");
 });
 
+it("keeps each description-list entry as an explicit dt/dd pair", async () => {
+  const body = await render(Component, { project: buildProject() });
+  const list = body.querySelector("dl.project-meta");
+  const pairs = [
+    ...(list?.querySelectorAll(":scope > .project-meta__pair") ?? []),
+  ];
+
+  expect(pairs).toHaveLength(2);
+  for (const pair of pairs) {
+    expect(pair.querySelectorAll(":scope > dt")).toHaveLength(1);
+    expect(pair.querySelectorAll(":scope > dd")).toHaveLength(1);
+  }
+});
+
 it("renders an anonymized client label", async () => {
   const body = await render(Component, {
     project: buildProject({ client: "Client 4" }),

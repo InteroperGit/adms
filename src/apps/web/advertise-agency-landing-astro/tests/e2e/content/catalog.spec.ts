@@ -143,6 +143,27 @@ test("search and category filters show matching fixture projects", async ({
   await expect.poll(() => new URL(page.url()).search).toBe("");
 });
 
+test("catalog cards keep one height after filtering", async ({ page }) => {
+  for (const url of [
+    "/projects/?category=sample#catalog-results",
+    "/projects/#catalog-results",
+  ]) {
+    await page.goto(url);
+    const cards = page.locator("[data-catalog-item]:visible .catalog-card");
+    await expect(cards.first()).toBeVisible();
+
+    const dimensions = await cards.evaluateAll((elements) =>
+      elements.map((element) => ({
+        card: Math.round(element.getBoundingClientRect().height),
+        item: Math.round(
+          element.parentElement?.getBoundingClientRect().height ?? 0,
+        ),
+      })),
+    );
+    expect(dimensions.every(({ card, item }) => card === item)).toBe(true);
+  }
+});
+
 test("direct URLs, reload and history restore catalog results", async ({
   page,
 }) => {
@@ -253,7 +274,10 @@ test("project article return restores filters and the catalog anchor", async ({
   await page.locator("[data-catalog-item]:visible [data-project-link]").click();
   await expect(page).toHaveURL(/\/projects\/synthetic-project-2\//);
 
-  await page.locator("[data-project-catalog-return]").click();
+  const breadcrumbs = page.getByRole("navigation", {
+    name: "Хлебные крошки",
+  });
+  await breadcrumbs.locator("[data-project-catalog-return]").click();
   await expect
     .poll(() => {
       const url = new URL(page.url());
@@ -276,4 +300,20 @@ test("project article return restores filters and the catalog anchor", async ({
   await expect(
     page.locator("[data-catalog-item]:visible [data-project-link]"),
   ).toHaveAttribute("href", "/projects/synthetic-project-2/");
+  await expect(page.locator("#catalog-results")).not.toBeFocused();
+
+  await page.goto("/projects/?q=Synthetic%20project%202&category=sample");
+  await page.locator("[data-catalog-item]:visible [data-project-link]").click();
+  const keyboardBreadcrumb = page
+    .getByRole("navigation", {
+      name: "Хлебные крошки",
+    })
+    .locator("[data-project-catalog-return]");
+  await keyboardBreadcrumb.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#catalog-results")).toBeFocused();
+  await expect(page.locator("#catalog-results")).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
 });

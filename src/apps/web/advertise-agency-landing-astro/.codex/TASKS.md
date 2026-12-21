@@ -7,10 +7,12 @@ verification.
 
 ## Active tasks
 
+- [431. Review article refactor diff](../docs/codex/tasks/fixed/2026/12/21/431-review-article-refactor.md).
+
 
 ## Deferred tasks
 
-- [431. Review article refactor diff](../docs/codex/tasks/backlog/431-review-article-refactor.md).
+
 
 ## Recent completed work
 

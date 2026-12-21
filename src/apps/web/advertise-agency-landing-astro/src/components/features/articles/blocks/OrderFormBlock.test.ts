@@ -32,8 +32,7 @@ it("renders the registered form for a published project", async () => {
       category: "led-letters",
     },
     context: {
-      kind: "project",
-      projectId: "synthetic-project-42",
+      id: "synthetic-project-42",
       category: "led-letters",
       published: true,
     },
@@ -63,8 +62,7 @@ it("uses a custom block id without adding a legacy lettering anchor", async () =
       category: "svetovye-bukvy",
     },
     context: {
-      kind: "service",
-      serviceId: "svetovye-bukvy",
+      id: "svetovye-bukvy",
       category: "svetovye-bukvy",
       published: true,
     },
@@ -88,8 +86,7 @@ it("renders the specialized draft form with submission disabled", async () => {
       status: "draft",
     },
     context: {
-      kind: "project",
-      projectId: "synthetic-project-42",
+      id: "synthetic-project-42",
       category: "led-letters",
       published: true,
     },
@@ -111,8 +108,7 @@ it("keeps a published form disabled when its block disables submission", async (
       enabled: false,
     },
     context: {
-      kind: "project",
-      projectId: "synthetic-project-42",
+      id: "synthetic-project-42",
       category: "led-letters",
       published: true,
     },
@@ -135,8 +131,7 @@ it("allows only published forms on published pages when sending is enabled", asy
       formId: "led-letters",
     };
     const context = {
-      kind: "project" as const,
-      projectId: "synthetic-project-1",
+      id: "synthetic-project-1",
       category: "led-letters",
       published: true,
     };

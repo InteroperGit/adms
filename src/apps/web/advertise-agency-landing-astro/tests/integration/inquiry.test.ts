@@ -90,8 +90,7 @@ it("ties registered project and service forms to their owners", async () => {
   const published = await render(OrderFormBlock, {
     block,
     context: {
-      kind: "service",
-      serviceId: "svetovye-bukvy",
+      id: "svetovye-bukvy",
       category: "svetovye-bukvy",
       published: true,
     },
@@ -99,8 +98,7 @@ it("ties registered project and service forms to their owners", async () => {
   const rejected = await render(OrderFormBlock, {
     block,
     context: {
-      kind: "service",
-      serviceId: "neon",
+      id: "neon",
       category: "neon",
       published: true,
     },
@@ -108,8 +106,7 @@ it("ties registered project and service forms to their owners", async () => {
   const project = await render(OrderFormBlock, {
     block: { ...block, context: "project", category: "led-letters" },
     context: {
-      kind: "project",
-      projectId: "synthetic-project-82",
+      id: "synthetic-project-82",
       category: "led-letters",
       published: true,
     },
@@ -140,8 +137,7 @@ it("renders the general inquiry form for unregistered form IDs", async () => {
       status: "published",
     },
     context: {
-      kind: "service",
-      serviceId: "svetovye-bukvy",
+      id: "svetovye-bukvy",
       category: "svetovye-bukvy",
       published: true,
     },

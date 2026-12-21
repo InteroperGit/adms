@@ -3,6 +3,7 @@
 import { getPaginationItems } from "@/components/ui/pagination/pagination";
 
 const SEARCH_DELAY = 250;
+const CATALOG_RETURN_FOCUS_KEY = "project-catalog-return-focus";
 /** Normalize Russian text while preserving useful word boundaries. */
 export function normalizeSearch(value: string): string {
   return value
@@ -358,8 +359,32 @@ function initializeCatalog(): void {
   const actualPage = applyFilters(elements, state.page);
   delete elements.root.closest<HTMLElement>("[data-catalog-pending]")?.dataset
     .catalogPending;
+  restoreCatalogReturnFocus(elements);
   if (state.category !== elements.category.value || actualPage !== state.page) {
     writeState(elements, actualPage, "replace");
+  }
+}
+
+function restoreCatalogReturnFocus(elements: CatalogElements): void {
+  if (window.location.hash !== "#catalog-results") {
+    return;
+  }
+  try {
+    const mode = sessionStorage.getItem(CATALOG_RETURN_FOCUS_KEY);
+    sessionStorage.removeItem(CATALOG_RETURN_FOCUS_KEY);
+    const results = elements.root.querySelector<HTMLElement>(
+      "[data-catalog-results]",
+    );
+    if (mode === "pointer" && results) {
+      // Fragment navigation focuses the target after the page script runs.
+      window.setTimeout(() => {
+        if (document.activeElement === results) {
+          results.blur();
+        }
+      }, 0);
+    }
+  } catch {
+    // The browser's native fragment focus remains the accessible fallback.
   }
 }
 

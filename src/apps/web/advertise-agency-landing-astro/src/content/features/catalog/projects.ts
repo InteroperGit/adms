@@ -1,9 +1,11 @@
 import data from "@site-data/site/data/projects.json";
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
+import { render } from "astro:content";
 import { createProjectSchemas } from "@/validation/catalog/projects";
 import { projectCategories } from "./projectCategories";
 import { siteMode } from "@/content/settings/siteMode";
 import { parseContent } from "@/validation/core/parseContent";
+import { resolveAuthoredArticle } from "@/content/loaders/authoredArticle";
 import {
   getAvailableProjectCategories,
   getVisibleProjects,
@@ -29,24 +31,26 @@ const resolved = await Promise.all(
       description: metadata.description,
       status: metadata.status,
     };
-    if (article.format === "json") {
-      return {
-        ...metadata,
-        article: { ...articleMetadata, content: article.content },
-      };
-    }
-    const entry = articleById.get(article.entry);
-    if (
-      !entry ||
-      entry.data.projectId !== record.id ||
-      article.entry !== record.id
-    ) {
-      throw new Error(`Missing/mismatched project article: ${record.id}`);
-    }
-    const { remarkPluginFrontmatter } = await render(entry);
+    const content = await resolveAuthoredArticle({
+      ownerId: record.id,
+      source: article,
+      entries: articleById,
+      loadJson: async () => {
+        if (article.format !== "json") {
+          throw new Error(`Missing/mismatched project article: ${record.id}`);
+        }
+        return article.content;
+      },
+      isMatchingEntry: (entry) => entry.data.projectId === record.id,
+      mismatchMessage: (id) => `Missing/mismatched project article: ${id}`,
+      missingMessage: (id) => `Missing/mismatched project article: ${id}`,
+      loadMdxContent: async (entry) =>
+        (await render(entry)).remarkPluginFrontmatter.content,
+      parseMdx: async (_entry, content) => content,
+    });
     return {
       ...metadata,
-      article: { ...articleMetadata, content: remarkPluginFrontmatter.content },
+      article: { ...articleMetadata, content },
     };
   }),
 );

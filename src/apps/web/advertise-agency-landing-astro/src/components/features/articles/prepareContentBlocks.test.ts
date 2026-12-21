@@ -24,6 +24,42 @@ it("reserves IDs and associates subsections with their preceding section", () =>
   expect(anchors.has(blocks[3])).toBe(false);
 });
 
+it("transliterates Cyrillic headings and keeps generated anchors unique", () => {
+  const first = {
+    type: "heading",
+    status: "published",
+    level: 2,
+    text: "Наши услуги",
+  } as const;
+  const second = {
+    type: "heading",
+    status: "published",
+    level: 2,
+    text: "Наши услуги",
+  } as const;
+  const fallback = {
+    type: "heading",
+    status: "published",
+    level: 2,
+    text: "!!!",
+  } as const;
+
+  const { anchors, tocHeadings } = prepareContentBlocks([
+    first,
+    second,
+    fallback,
+  ]);
+
+  expect(anchors.get(first)).toBe("nashi-uslugi");
+  expect(anchors.get(second)).toBe("nashi-uslugi-2");
+  expect(anchors.get(fallback)).toBe("heading");
+  expect(tocHeadings.map(({ anchor }) => anchor)).toEqual([
+    "nashi-uslugi",
+    "nashi-uslugi-2",
+    "heading",
+  ]);
+});
+
 it("resolves the first matching footnote", () => {
   const blocks: ContentBlock[] = [
     { type: "paragraph", status: "published", paragraphs: [] },

@@ -49,7 +49,20 @@ const { Item, items, page, pageSize, resultsId, resultsLabel } = Astro.props;
     display: grid;
     min-width: 0;
     grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
     gap: 1.5rem;
+  }
+
+  /* Stretch each card to the full height assigned to its grid row. */
+  .catalog-grid [data-catalog-item] {
+    min-width: 0;
+    display: flex;
+  }
+
+  /* Keep the shared card surface equal to the stretched catalog item. */
+  .catalog-grid [data-catalog-item] :global(.catalog-card) {
+    width: 100%;
+    height: 100%;
   }
 
   /* Let filtered cards leave the grid without reserving empty space. */

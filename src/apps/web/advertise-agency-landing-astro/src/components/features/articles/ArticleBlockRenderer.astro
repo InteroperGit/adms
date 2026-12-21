@@ -1,0 +1,102 @@
+---
+// Select the component and typed props for each validated article block.
+import type { ContentBlock } from "@/types/features/articles/contentBlocks";
+import type { ArticleContext } from "@/validation/forms/articleContext";
+import type { prepareContentBlocks } from "./prepareContentBlocks";
+import CalloutBlock from "./blocks/CalloutBlock.astro";
+import CatalogCardsBlock from "./blocks/CatalogCardsBlock.astro";
+import ChartBlock from "./blocks/ChartBlock.astro";
+import CtaCard from "./blocks/CtaCard.astro";
+import DownloadBlock from "./blocks/DownloadBlock.astro";
+import FaqBlock from "./blocks/FaqBlock.astro";
+import FootnoteBlock from "./blocks/FootnoteBlock.astro";
+import HeadingBlock from "./blocks/HeadingBlock.astro";
+import ImageBlock from "./blocks/ImageBlock.astro";
+import ImageGalleryBlock from "./blocks/ImageGalleryBlock.astro";
+import ListBlock from "./blocks/ListBlock.astro";
+import OrderFormBlock from "./blocks/OrderFormBlock.astro";
+import ParagraphBlock from "./blocks/paragraph/ParagraphBlock.astro";
+import QuoteBlock from "./blocks/QuoteBlock.astro";
+import TableBlock from "./blocks/TableBlock.astro";
+import TableOfContentsBlock from "./blocks/TableOfContentsBlock.astro";
+import VideoBlock from "./blocks/VideoBlock.astro";
+
+interface Props {
+  block: ContentBlock;
+  index: number;
+  context?: ArticleContext;
+  prepared: ReturnType<typeof prepareContentBlocks>;
+}
+
+const { block, index, context, prepared } = Astro.props;
+
+// Astro checks a union of components as an intersection of their props. Bind
+// each pair first, then erase only the component's input type for rendering.
+function bindRenderer<C extends (props: never) => unknown>(
+  component: C,
+  props: NoInfer<Parameters<C>[0]>,
+) {
+  return {
+    Component: component as unknown as (props: object) => ReturnType<C>,
+    props,
+  };
+}
+
+// Each branch binds a narrowed block to the props of its renderer.
+function selectRenderer(block: ContentBlock) {
+  switch (block.type) {
+    case "heading":
+      return bindRenderer(HeadingBlock, {
+        block,
+        anchor: prepared.anchors.get(block),
+      });
+    case "table-of-contents":
+      return bindRenderer(TableOfContentsBlock, {
+        title: block.title,
+        headings: prepared.tocHeadings,
+      });
+    case "paragraph":
+      return bindRenderer(ParagraphBlock, { block });
+    case "ordered-list":
+    case "unordered-list":
+      return bindRenderer(ListBlock, { block });
+    case "table":
+      return bindRenderer(TableBlock, {
+        block,
+        footnote: prepared.footnoteForTable(block.id),
+      });
+    case "chart":
+      return bindRenderer(ChartBlock, { block });
+    case "image":
+      return bindRenderer(ImageBlock, { block });
+    case "image-gallery":
+      return bindRenderer(ImageGalleryBlock, { block });
+    case "video":
+      return bindRenderer(VideoBlock, { block });
+    case "order-form":
+      return bindRenderer(OrderFormBlock, { block, index, context });
+    case "quote":
+      return bindRenderer(QuoteBlock, { block });
+    case "callout":
+      return bindRenderer(CalloutBlock, { block });
+    case "faq":
+      return bindRenderer(FaqBlock, { block });
+    case "catalog-cards":
+      return bindRenderer(CatalogCardsBlock, { block });
+    case "download":
+      return bindRenderer(DownloadBlock, { block });
+    case "link-card":
+      return bindRenderer(CtaCard, { block });
+    case "footnote":
+      return bindRenderer(FootnoteBlock, { block });
+    default: {
+      const unhandled: never = block;
+      throw new Error(`Unhandled article block: ${JSON.stringify(unhandled)}`);
+    }
+  }
+}
+
+const { Component, props } = selectRenderer(block);
+---
+
+<Component {...props} />

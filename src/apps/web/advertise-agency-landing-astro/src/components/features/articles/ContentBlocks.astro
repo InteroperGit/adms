@@ -7,34 +7,17 @@ import { siteMode } from "@/content/settings/siteMode";
 import type { ArticleContext } from "@/validation/forms/articleContext";
 import { getVisibleBlocks } from "@/validation/policies/blockPublication";
 import { prepareContentBlocks, wrapperId } from "./prepareContentBlocks";
-import CalloutBlock from "./blocks/CalloutBlock.astro";
-import CatalogCardsBlock from "./blocks/CatalogCardsBlock.astro";
-import ChartBlock from "./blocks/ChartBlock.astro";
-import DownloadBlock from "./blocks/DownloadBlock.astro";
-import FootnoteBlock from "./blocks/FootnoteBlock.astro";
-import FaqBlock from "./blocks/FaqBlock.astro";
-import HeadingBlock from "./blocks/HeadingBlock.astro";
-import TableOfContentsBlock from "./blocks/TableOfContentsBlock.astro";
-import ImageBlock from "./blocks/ImageBlock.astro";
-import ImageGalleryBlock from "./blocks/ImageGalleryBlock.astro";
-import CtaCard from "./blocks/CtaCard.astro";
-import ListBlock from "./blocks/ListBlock.astro";
-import OrderFormBlock from "./blocks/OrderFormBlock.astro";
-import ParagraphBlock from "./blocks/paragraph/ParagraphBlock.astro";
-import QuoteBlock from "./blocks/QuoteBlock.astro";
-import TableBlock from "./blocks/TableBlock.astro";
-import VideoBlock from "./blocks/VideoBlock.astro";
+import ArticleBlockRenderer from "./ArticleBlockRenderer.astro";
 
 interface Props {
   blocks: ContentBlock[];
   /** Omitted context uses general inquiry. */
   context?: ArticleContext;
 }
-const { blocks, context } = Astro.props as Props;
+const { blocks, context } = Astro.props;
 // Only published blocks are visible in production.
 const visibleBlocks = getVisibleBlocks(blocks, siteMode);
-const { anchors, tocHeadings, footnoteForTable } =
-  prepareContentBlocks(visibleBlocks);
+const prepared = prepareContentBlocks(visibleBlocks);
 ---
 
 {/* Block IDs identify article targets, including standalone headings. */}
@@ -49,46 +32,12 @@ const { anchors, tocHeadings, footnoteForTable } =
       data-block-type={block.type}
       id={wrapperId(block)}
     >
-      {block.type === "heading" && (
-        <HeadingBlock
-          block={block}
-          anchor={anchors.get(block)}
-        />
-      )}
-      {block.type === "table-of-contents" && (
-        <TableOfContentsBlock
-          title={block.title}
-          headings={tocHeadings}
-        />
-      )}
-      {block.type === "paragraph" && <ParagraphBlock block={block} />}
-      {(block.type === "ordered-list" || block.type === "unordered-list") && (
-        <ListBlock block={block} />
-      )}
-      {block.type === "table" && (
-        <TableBlock
-          block={block}
-          footnote={footnoteForTable(block.id)}
-        />
-      )}
-      {block.type === "chart" && <ChartBlock block={block} />}
-      {block.type === "image" && <ImageBlock block={block} />}
-      {block.type === "image-gallery" && <ImageGalleryBlock block={block} />}
-      {block.type === "video" && <VideoBlock block={block} />}
-      {block.type === "order-form" && (
-        <OrderFormBlock
-          block={block}
-          index={index}
-          context={context}
-        />
-      )}
-      {block.type === "quote" && <QuoteBlock block={block} />}
-      {block.type === "callout" && <CalloutBlock block={block} />}
-      {block.type === "faq" && <FaqBlock block={block} />}
-      {block.type === "catalog-cards" && <CatalogCardsBlock block={block} />}
-      {block.type === "download" && <DownloadBlock block={block} />}
-      {block.type === "link-card" && <CtaCard block={block} />}
-      {block.type === "footnote" && <FootnoteBlock block={block} />}
+      <ArticleBlockRenderer
+        block={block}
+        index={index}
+        context={context}
+        prepared={prepared}
+      />
     </div>
   ))}
 </div>
@@ -137,13 +86,26 @@ const { anchors, tocHeadings, footnoteForTable } =
     transition-delay: var(--article-reveal-delay);
   }
 
-  /* Navigation and keyboard focus must expose targets immediately. */
+  /* Navigation and keyboard focus must expose direct targets immediately. */
   .content-block:focus-within,
-  .content-block:target,
-  .content-block:has(:target) {
+  .content-block:target {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  /*
+   * :has() is supported by current Chrome/Edge (105+), Safari (15.4+) and
+   * Firefox (121+). Keep it in a separate rule: older browsers must retain
+   * the valid :focus-within/:target fallback above instead of dropping an
+   * entire selector list that contains an unknown pseudo-class.
+   */
+  @supports selector(.content-block:has(:target)) {
+    .content-block:has(:target) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   /* Respect changes to motion preferences before JavaScript runs. */

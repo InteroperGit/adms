@@ -4,8 +4,41 @@ import type {
   HeadingBlock,
 } from "@/types/features/articles/contentBlocks";
 
-const NON_ANCHOR_CHARACTERS = /[^a-z0-9]+/g;
-const EDGE_HYPHENS = /^-|-$/g;
+const CYRILLIC_TRANSLITERATION: Record<string, string> = {
+  а: "a",
+  б: "b",
+  в: "v",
+  г: "g",
+  д: "d",
+  е: "e",
+  ё: "yo",
+  ж: "zh",
+  з: "z",
+  и: "i",
+  й: "y",
+  к: "k",
+  л: "l",
+  м: "m",
+  н: "n",
+  о: "o",
+  п: "p",
+  р: "r",
+  с: "s",
+  т: "t",
+  у: "u",
+  ф: "f",
+  х: "kh",
+  ц: "ts",
+  ч: "ch",
+  ш: "sh",
+  щ: "shch",
+  ъ: "",
+  ы: "y",
+  ь: "",
+  э: "e",
+  ю: "yu",
+  я: "ya",
+};
 const OWN_ANCHOR_TYPES = new Set([
   "heading",
   "chart",
@@ -20,12 +53,7 @@ function createHeadingAnchor(heading: HeadingBlock, usedIds: Set<string>) {
   if (heading.id) {
     return heading.id;
   }
-  const base =
-    heading.text
-      .toLowerCase()
-      .trim()
-      .replace(NON_ANCHOR_CHARACTERS, "-")
-      .replace(EDGE_HYPHENS, "") || "heading";
+  const base = transliterateHeading(heading.text) || "heading";
   let anchor = base;
   let suffix = 2;
   while (usedIds.has(anchor)) {
@@ -33,6 +61,42 @@ function createHeadingAnchor(heading: HeadingBlock, usedIds: Set<string>) {
   }
   usedIds.add(anchor);
   return anchor;
+}
+
+function transliterateHeading(text: string) {
+  const normalized = text.normalize("NFKD").toLowerCase();
+  let slug = "";
+  let needsSeparator = false;
+
+  for (const character of normalized) {
+    if (/\p{Mark}/u.test(character)) {
+      continue;
+    }
+    const transliterated = CYRILLIC_TRANSLITERATION[character] ?? character;
+    if (/^[a-z0-9]$/.test(transliterated)) {
+      if (needsSeparator && slug) {
+        slug += "-";
+      }
+      slug += transliterated;
+      needsSeparator = false;
+    } else if (transliterated) {
+      for (const part of transliterated) {
+        if (/^[a-z0-9]$/.test(part)) {
+          if (needsSeparator && slug) {
+            slug += "-";
+          }
+          slug += part;
+          needsSeparator = false;
+        } else {
+          needsSeparator = true;
+        }
+      }
+    } else {
+      needsSeparator = true;
+    }
+  }
+
+  return slug;
 }
 
 export function prepareContentBlocks(visibleBlocks: ContentBlock[]) {

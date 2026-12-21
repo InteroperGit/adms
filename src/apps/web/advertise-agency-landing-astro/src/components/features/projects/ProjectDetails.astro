@@ -11,11 +11,12 @@ const { project } = Astro.props;
 
 <div class="project-detail">
   <dl class="project-meta">
-    <div>
+    <!-- The HTML description-list grouping pattern keeps each dt/dd pair together. -->
+    <div class="project-meta__pair">
       <dt>Заказчик</dt>
       <dd>{project.client}</dd>
     </div>
-    <div>
+    <div class="project-meta__pair">
       <dt>Год</dt>
       <dd>
         {project.date ? (
@@ -46,7 +47,7 @@ const { project } = Astro.props;
   }
 
   /* Each label and value forms one outlined metadata tag. */
-  .project-meta > div {
+  .project-meta__pair {
     display: flex;
     min-width: 0;
     max-width: 100%;
