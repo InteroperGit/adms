@@ -22,12 +22,16 @@
           "y": 1
         }
       },
-      "image": "TEST_IMAGE",
-      "imageAlt": "TEST_IMAGEALT",
-      "imageWidth": 1,
-      "imageHeight": 1,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/test-destination"
+      "href": "/test-destination",
+      "image": {
+        "desktop": {
+          "href": "TEST_IMAGE",
+          "alt": "TEST_IMAGEALT",
+          "width": 1,
+          "height": 1
+        }
+      }
     }
   ],
   "labels": {

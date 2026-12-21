@@ -3,6 +3,7 @@ import type {
   CarouselFocalPoint,
   CarouselPresentation,
 } from "@/types/media/imageCarousel";
+import type { ImageResource } from "@/types/media/image";
 export type OfferFocalPoint = CarouselFocalPoint;
 export type OfferPresentation = CarouselPresentation;
 
@@ -11,27 +12,15 @@ interface OfferDetails {
   enabled: boolean;
   description: string;
   presentation: OfferPresentation;
-  image: string;
-  imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
+  image: {
+    desktop: ImageResource;
+    mobile?: ImageResource;
+  };
   linkLabel: string;
   href: string;
 }
 
-export type Offer = OfferDetails &
-  (
-    | {
-        mobileImage: string;
-        mobileImageWidth: number;
-        mobileImageHeight: number;
-      }
-    | {
-        mobileImage?: undefined;
-        mobileImageWidth?: undefined;
-        mobileImageHeight?: undefined;
-      }
-  );
+export type Offer = OfferDetails;
 
 export interface OfferCarouselLabels {
   label: string;

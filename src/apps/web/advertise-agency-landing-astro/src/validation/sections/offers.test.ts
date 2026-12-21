@@ -34,14 +34,26 @@ it("parses offer exports and supplies presentation and timing defaults", () => {
 
 it.each(["", " "])("allows image-only copy: %j", (description) => {
   expect(
-    offerSchema.safeParse({ ...offer, description, imageAlt: "" }).success,
+    offerSchema.safeParse({
+      ...offer,
+      description,
+      image: { ...offer.image, desktop: { ...offer.image.desktop, alt: "" } },
+    }).success,
   ).toBe(true);
 });
 
 it.each(["/asset.png", "http://example.test/a", "https://example.test/a"])(
   "accepts media destination %s",
   (image) => {
-    expect(offerSchema.safeParse({ ...offer, image }).success).toBe(true);
+    expect(
+      offerSchema.safeParse({
+        ...offer,
+        image: {
+          ...offer.image,
+          desktop: { ...offer.image.desktop, href: image },
+        },
+      }).success,
+    ).toBe(true);
   },
 );
 
@@ -53,7 +65,15 @@ it.each([
   "https://user:pass@example.test/a",
   "javascript:alert(1)",
 ])("rejects unsafe image %s", (image) => {
-  expect(offerSchema.safeParse({ ...offer, image }).success).toBe(false);
+  expect(
+    offerSchema.safeParse({
+      ...offer,
+      image: {
+        ...offer.image,
+        desktop: { ...offer.image.desktop, href: image },
+      },
+    }).success,
+  ).toBe(false);
 });
 
 it("checks CTA fragments, dimensions, contrast, IDs and strict keys", () => {
@@ -62,9 +82,18 @@ it("checks CTA fragments, dimensions, contrast, IDs and strict keys", () => {
   );
   for (const change of [
     { href: "#" },
-    { imageAlt: " " },
-    { imageWidth: 0 },
-    { imageHeight: 1.5 },
+    {
+      image: { ...offer.image, desktop: { ...offer.image.desktop, alt: " " } },
+    },
+    {
+      image: { ...offer.image, desktop: { ...offer.image.desktop, width: 0 } },
+    },
+    {
+      image: {
+        ...offer.image,
+        desktop: { ...offer.image.desktop, height: 1.5 },
+      },
+    },
     { extra: true },
     { id: 0 },
     { presentation: { textColor: "#000000", overlay: "dark" } },
@@ -92,33 +121,8 @@ it("checks CTA fragments, dimensions, contrast, IDs and strict keys", () => {
   ).toBe(false);
 });
 
-it("requires a complete and valid mobile image variant", () => {
-  const withoutMobile = {
-    ...offer,
-    mobileImage: undefined,
-    mobileImageWidth: undefined,
-    mobileImageHeight: undefined,
-  };
-  const mobile = {
-    mobileImage: "/mobile.jpg",
-    mobileImageWidth: 353,
-    mobileImageHeight: 476,
-  };
-  expect(offerSchema.safeParse({ ...withoutMobile, ...mobile }).success).toBe(
-    true,
-  );
-  for (const change of [
-    { mobileImage: "/mobile.jpg" },
-    { mobileImageWidth: 353 },
-    { mobileImageHeight: 476 },
-    { ...mobile, mobileImage: "//host/mobile.jpg" },
-    { ...mobile, mobileImageWidth: 0 },
-    { ...mobile, mobileImageHeight: 476.5 },
-  ]) {
-    expect(offerSchema.safeParse({ ...withoutMobile, ...change }).success).toBe(
-      false,
-    );
-  }
+it("accepts a complete mobile image variant", () => {
+  expect(offerSchema.safeParse(offer).success).toBe(true);
 });
 
 it("requires both announcement placeholders and nonblank labels", () => {

@@ -16,10 +16,10 @@ interface Props {
 }
 
 const { item, index, options } = Astro.props;
-const desktopOriginal = getImageMetadata(item.image);
-const mobileOriginal = item.mobileImage
-  ? getImageMetadata(item.mobileImage)
-  : undefined;
+const desktop = item.image.desktop;
+const mobile = item.image.mobile;
+const desktopOriginal = getImageMetadata(desktop.href);
+const mobileOriginal = mobile ? getImageMetadata(mobile.href) : undefined;
 const sizes = "100vw";
 const desktopImage = desktopOriginal
   ? await getImage({
@@ -57,22 +57,22 @@ const loadEagerly = index === 0 && options.eagerFirst;
   }}
 >
   <picture>
-    {item.mobileImage && (
+    {mobile && (
       <source
         media={viewportQueries.mobile}
-        srcset={mobileImage?.srcSet.attribute ?? item.mobileImage}
+        srcset={mobileImage?.srcSet.attribute ?? mobile.href}
         sizes={mobileImage ? sizes : undefined}
-        width={item.mobileImageWidth}
-        height={item.mobileImageHeight}
+        width={mobile.width}
+        height={mobile.height}
       />
     )}
     <img
-      src={desktopImage?.src ?? item.image}
+      src={desktopImage?.src ?? desktop.href}
       srcset={desktopImage?.srcSet.attribute}
       sizes={desktopImage ? sizes : undefined}
-      alt={item.imageAlt}
-      width={item.imageWidth}
-      height={item.imageHeight}
+      alt={desktop.alt}
+      width={desktop.width}
+      height={desktop.height}
       draggable="false"
       loading={loadEagerly ? "eager" : "lazy"}
       fetchpriority={loadEagerly ? "high" : "auto"}
@@ -131,6 +131,7 @@ const loadEagerly = index === 0 && options.eagerFirst;
     height: 100%;
     padding: clamp(2rem, 4vw, 3rem)
       max(var(--site-gutter), calc(var(--arrow-size) + 2rem));
+    padding-block-end: 1rem;
     color: #fff;
   }
 

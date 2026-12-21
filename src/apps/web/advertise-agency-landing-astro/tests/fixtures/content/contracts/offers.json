@@ -22,15 +22,22 @@
           "y": 1
         }
       },
-      "image": "/a.png",
-      "imageAlt": "TEST_IMAGEALT",
-      "imageWidth": 1,
-      "imageHeight": 1,
-      "mobileImage": "/mobile.png",
-      "mobileImageWidth": 1,
-      "mobileImageHeight": 1,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/a.png",
+          "alt": "TEST_IMAGEALT",
+          "width": 1,
+          "height": 1
+        },
+        "mobile": {
+          "href": "/mobile.png",
+          "alt": "TEST_IMAGEALT",
+          "width": 1,
+          "height": 1
+        }
+      }
     }
   ],
   "labels": {

@@ -9,10 +9,14 @@ import { render } from "@tests/helpers/render";
 
 const item: Offer = {
   id: 1,
-  image: "/images/offer.webp",
-  imageAlt: "Offer image",
-  imageWidth: 800,
-  imageHeight: 600,
+  image: {
+    desktop: {
+      href: "/images/offer.webp",
+      alt: "Offer image",
+      width: 800,
+      height: 600,
+    },
+  },
   enabled: true,
   description: "Offer caption",
   href: "/#contacts",
@@ -53,9 +57,15 @@ it("selects the mobile artwork below the tablet breakpoint", async () => {
   const body = await render(CarouselCard, {
     item: {
       ...item,
-      mobileImage: "/mobile.jpg",
-      mobileImageWidth: 353,
-      mobileImageHeight: 476,
+      image: {
+        ...item.image,
+        mobile: {
+          href: "/mobile.jpg",
+          alt: "Offer image",
+          width: 353,
+          height: 476,
+        },
+      },
     },
     index: 0,
     options,
@@ -70,7 +80,10 @@ it("selects the mobile artwork below the tablet breakpoint", async () => {
     "srcset",
     "/mobile.jpg",
   );
-  expect(picture?.querySelector("img")).toHaveAttribute("src", item.image);
+  expect(picture?.querySelector("img")).toHaveAttribute(
+    "src",
+    item.image.desktop.href,
+  );
 });
 
 it("keeps noninitial slide images lazy", async () => {
@@ -93,12 +106,20 @@ it("creates candidates for both art directions without upscaling", async () => {
   const body = await render(CarouselCard, {
     item: {
       ...item,
-      image: desktop,
-      imageWidth: desktopOriginal.width,
-      imageHeight: desktopOriginal.height,
-      mobileImage: mobile,
-      mobileImageWidth: mobileOriginal.width,
-      mobileImageHeight: mobileOriginal.height,
+      image: {
+        desktop: {
+          href: desktop,
+          alt: "Offer image",
+          width: desktopOriginal.width,
+          height: desktopOriginal.height,
+        },
+        mobile: {
+          href: mobile,
+          alt: "Offer image",
+          width: mobileOriginal.width,
+          height: mobileOriginal.height,
+        },
+      },
     },
     index: 0,
     options,

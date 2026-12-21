@@ -33,13 +33,20 @@ export const value = {
           y: 1,
         },
       },
-      image: "/a.png",
-      imageAlt: "TEST_IMAGEALT",
-      imageWidth: 1,
-      imageHeight: 1,
-      mobileImage: "/mobile.png",
-      mobileImageWidth: 1,
-      mobileImageHeight: 1,
+      image: {
+        desktop: {
+          href: "/a.png",
+          alt: "TEST_IMAGEALT",
+          width: 1,
+          height: 1,
+        },
+        mobile: {
+          href: "/mobile.png",
+          alt: "TEST_IMAGEALT",
+          width: 1,
+          height: 1,
+        },
+      },
       linkLabel: "TEST_LINKLABEL",
       href: "/#order-inquiry",
     },
@@ -57,8 +64,3 @@ export const invalid = {
   // @ts-expect-error intervalMs must retain its domain type.
   intervalMs: "7000",
 } satisfies Domain.Offers;
-
-const { mobileImageHeight, ...partialMobile } = Offer;
-export const suppliedHeight = mobileImageHeight satisfies number;
-// @ts-expect-error Mobile image fields must all be supplied together.
-export const incompleteMobile = partialMobile satisfies Domain.Offer;

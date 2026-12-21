@@ -14,10 +14,14 @@ const presentation = {
 };
 const items = Array.from({ length: 10 }, (_, index) => ({
   id: index + 1,
-  image: `/image-${index}.webp`,
-  imageAlt: `Slide ${index + 1}`,
-  imageWidth: 800,
-  imageHeight: 600,
+  image: {
+    desktop: {
+      href: `/image-${index}.webp`,
+      alt: `Slide ${index + 1}`,
+      width: 800,
+      height: 600,
+    },
+  },
   enabled: true,
   description: `Offer ${index + 1}`,
   href: "/#contacts",

@@ -19,6 +19,25 @@ export {
   carouselTextContrast as offerTextContrast,
 } from "@/validation/media/imageCarousel";
 
+const offerImageSchema = z
+  .object({
+    href: text.refine(
+      (value) => safeOfferUrl(value, false),
+      "Must be a root-relative asset path or an HTTP(S) URL without " +
+        "credentials, spaces or backslashes",
+    ),
+    alt: z
+      .string()
+      .refine(
+        (value) => value === "" || value.trim().length > 0,
+        "Use meaningful alternative text or an empty string for decorative " +
+          "artwork",
+      ),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  })
+  .strict();
+
 export const offerSchema = z
   .object({
     id,
@@ -28,30 +47,12 @@ export const offerSchema = z
     presentation: offerPresentationSchema.default(() =>
       offerPresentationSchema.parse({}),
     ),
-    image: text.refine(
-      (value) => safeOfferUrl(value, false),
-      "Must be a root-relative asset path or an HTTP(S) URL without " +
-        "credentials, spaces or backslashes",
-    ),
-    // Empty alternative text is decorative; whitespace-only text is invalid.
-    imageAlt: z
-      .string()
-      .refine(
-        (value) => value === "" || value.trim().length > 0,
-        "Use meaningful alternative text or an empty string " +
-          "for decorative artwork",
-      ),
-    imageWidth: z.number().int().positive(),
-    imageHeight: z.number().int().positive(),
-    mobileImage: text
-      .refine(
-        (value) => safeOfferUrl(value, false),
-        "Must be a root-relative asset path or an HTTP(S) URL without " +
-          "credentials, spaces or backslashes",
-      )
-      .optional(),
-    mobileImageWidth: z.number().int().positive().optional(),
-    mobileImageHeight: z.number().int().positive().optional(),
+    image: z
+      .object({
+        desktop: offerImageSchema,
+        mobile: offerImageSchema.optional(),
+      })
+      .strict(),
     linkLabel: text,
     href: text.refine(
       (value) => safeOfferUrl(value, true),
@@ -59,44 +60,7 @@ export const offerSchema = z
         "without credentials, spaces or backslashes",
     ),
   })
-  .strict()
-  .superRefine((offer, context) => {
-    const mobileFields = [
-      offer.mobileImage,
-      offer.mobileImageWidth,
-      offer.mobileImageHeight,
-    ];
-    const hasMobileFields = mobileFields.some((field) => field !== undefined);
-    const hasMissingMobileFields = mobileFields.some(
-      (field) => field === undefined,
-    );
-    if (hasMobileFields && hasMissingMobileFields) {
-      context.addIssue({
-        code: "custom",
-        path: ["mobileImage"],
-        message:
-          "Supply mobileImage, mobileImageWidth and mobileImageHeight " +
-          "together",
-      });
-    }
-  })
-  .transform((offer) => {
-    const { mobileImage, mobileImageWidth, mobileImageHeight, ..._details } =
-      offer;
-    if (
-      mobileImage !== undefined &&
-      mobileImageWidth !== undefined &&
-      mobileImageHeight !== undefined
-    ) {
-      return { ...offer, mobileImage, mobileImageWidth, mobileImageHeight };
-    }
-    // The refinement guarantees that all three fields are undefined here.
-    return offer as typeof _details & {
-      mobileImage?: undefined;
-      mobileImageWidth?: undefined;
-      mobileImageHeight?: undefined;
-    };
-  });
+  .strict();
 
 export const offersSchema = z
   .object({

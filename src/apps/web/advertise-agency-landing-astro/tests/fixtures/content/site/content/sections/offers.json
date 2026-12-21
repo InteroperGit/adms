@@ -22,15 +22,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=1",
-      "imageAlt": "Synthetic neon sign preview",
-      "imageWidth": 1100,
-      "imageHeight": 733,
-      "mobileImage": "/favicon.svg?mobile=1",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=1",
+          "alt": "Synthetic neon sign preview",
+          "width": 1100,
+          "height": 733
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=1",
+          "alt": "Synthetic neon sign preview",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 2,
@@ -51,15 +58,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=2",
-      "imageAlt": "Synthetic storefront preview",
-      "imageWidth": 1081,
-      "imageHeight": 646,
-      "mobileImage": "/favicon.svg?mobile=2",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=2",
+          "alt": "Synthetic storefront preview",
+          "width": 1081,
+          "height": 646
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=2",
+          "alt": "Synthetic storefront preview",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 3,
@@ -80,15 +94,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=3",
-      "imageAlt": "Synthetic signage preview",
-      "imageWidth": 1200,
-      "imageHeight": 900,
-      "mobileImage": "/favicon.svg?mobile=3",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=3",
+          "alt": "Synthetic signage preview",
+          "width": 1200,
+          "height": 900
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=3",
+          "alt": "Synthetic signage preview",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 4,
@@ -105,15 +126,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=4",
-      "imageAlt": "Synthetic offer artwork 4",
-      "imageWidth": 512,
-      "imageHeight": 512,
-      "mobileImage": "/favicon.svg?mobile=4",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=4",
+          "alt": "Synthetic offer artwork 4",
+          "width": 512,
+          "height": 512
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=4",
+          "alt": "Synthetic offer artwork 4",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 5,
@@ -130,15 +158,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=5",
-      "imageAlt": "Synthetic offer artwork 5",
-      "imageWidth": 512,
-      "imageHeight": 512,
-      "mobileImage": "/favicon.svg?mobile=5",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=5",
+          "alt": "Synthetic offer artwork 5",
+          "width": 512,
+          "height": 512
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=5",
+          "alt": "Synthetic offer artwork 5",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 6,
@@ -155,15 +190,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=6",
-      "imageAlt": "Synthetic offer artwork 6",
-      "imageWidth": 512,
-      "imageHeight": 512,
-      "mobileImage": "/favicon.svg?mobile=6",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=6",
+          "alt": "Synthetic offer artwork 6",
+          "width": 512,
+          "height": 512
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=6",
+          "alt": "Synthetic offer artwork 6",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 7,
@@ -180,15 +222,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=7",
-      "imageAlt": "Synthetic offer artwork 7",
-      "imageWidth": 512,
-      "imageHeight": 512,
-      "mobileImage": "/favicon.svg?mobile=7",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=7",
+          "alt": "Synthetic offer artwork 7",
+          "width": 512,
+          "height": 512
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=7",
+          "alt": "Synthetic offer artwork 7",
+          "width": 512,
+          "height": 512
+        }
+      }
     },
     {
       "id": 8,
@@ -205,15 +254,22 @@
           "y": 1
         }
       },
-      "image": "/favicon.svg?desktop=8",
-      "imageAlt": "Synthetic offer artwork 8",
-      "imageWidth": 512,
-      "imageHeight": 512,
-      "mobileImage": "/favicon.svg?mobile=8",
-      "mobileImageWidth": 512,
-      "mobileImageHeight": 512,
       "linkLabel": "TEST_LINKLABEL",
-      "href": "/#order-inquiry"
+      "href": "/#order-inquiry",
+      "image": {
+        "desktop": {
+          "href": "/favicon.svg?desktop=8",
+          "alt": "Synthetic offer artwork 8",
+          "width": 512,
+          "height": 512
+        },
+        "mobile": {
+          "href": "/favicon.svg?mobile=8",
+          "alt": "Synthetic offer artwork 8",
+          "width": 512,
+          "height": 512
+        }
+      }
     }
   ],
   "labels": {
