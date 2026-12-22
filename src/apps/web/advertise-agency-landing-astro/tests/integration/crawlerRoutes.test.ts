@@ -47,7 +47,13 @@ async function sitemap(site?: URL) {
   return request(GET, site);
 }
 
-const staticPaths = ["/", "/projects/", "/privacy-policy/", "/terms-of-use/"];
+const staticPaths = [
+  "/",
+  "/projects/",
+  "/about/",
+  "/privacy-policy/",
+  "/terms-of-use/",
+];
 
 function xmlBody(locations: string[]) {
   return [

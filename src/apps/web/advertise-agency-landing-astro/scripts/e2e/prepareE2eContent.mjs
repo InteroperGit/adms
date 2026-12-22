@@ -203,6 +203,11 @@ await cp(
   fixturePaths.serviceArticles,
   { recursive: true },
 );
+await cp(
+  resolve(sourcePaths.catalogFixtureRoot, "site/articles/pages"),
+  fixturePaths.pageArticles,
+  { recursive: true },
+);
 
 // Override only the isolated E2E article, leaving fixture sources unchanged.
 const serviceOverride = overrides.services.item;

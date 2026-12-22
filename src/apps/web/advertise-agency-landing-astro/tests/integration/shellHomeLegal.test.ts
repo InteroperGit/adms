@@ -609,6 +609,7 @@ it("keeps every Astro page in the route coverage inventory", () => {
   const expected = [
     "index",
     "404",
+    "about",
     "privacy-policy",
     "terms-of-use",
     "projects/index",

@@ -1,0 +1,20 @@
+---
+// Render the About page from its validated Article / ContentBlocks source.
+import Article from "@/components/features/articles/Article.astro";
+import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
+import { about } from "@/content/pages/about";
+import { getBreadcrumb } from "@/content/settings/site";
+
+const breadcrumbs = [getBreadcrumb("home")];
+---
+
+<Article
+  title={about.title}
+  seoTitle={about.title}
+  description={about.description}
+  breadcrumbs={breadcrumbs}
+  current={about.title}
+  articleStatus={about.status}
+>
+  <ContentBlocks blocks={about.content} />
+</Article>

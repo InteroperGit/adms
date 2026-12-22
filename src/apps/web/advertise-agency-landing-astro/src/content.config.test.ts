@@ -40,9 +40,13 @@ it("registers article collections with their metadata schemas", async () => {
     await import("@/validation/articles/serviceArticles");
   const names = Object.keys(collections);
 
-  expect(names).toHaveLength(2);
+  expect(names).toHaveLength(3);
   expect(names).toEqual(
-    expect.arrayContaining(["serviceArticles", "projectArticles"]),
+    expect.arrayContaining([
+      "serviceArticles",
+      "projectArticles",
+      "pageArticles",
+    ]),
   );
   expect(option(collections.serviceArticles, "schema")).toBe(
     serviceArticleMetadataSchema,

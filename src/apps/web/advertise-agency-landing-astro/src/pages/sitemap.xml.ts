@@ -15,6 +15,7 @@ import {
 const paths = [
   "/",
   "/projects/",
+  "/about/",
   "/privacy-policy/",
   "/terms-of-use/",
   ...getPublishedProjectPaths(projects),

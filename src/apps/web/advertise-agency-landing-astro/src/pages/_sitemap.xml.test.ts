@@ -67,6 +67,7 @@ it("resolves approved paths against the configured base origin", async () => {
   expect(body).toContain("https://example.test/projects/synthetic-project-42/");
   expect(body).toContain("https://example.test/services/signs/");
   expect(body).toContain("https://example.test/");
+  expect(body).toContain("https://example.test/about/");
 });
 
 it("escapes published route text as valid XML", async () => {

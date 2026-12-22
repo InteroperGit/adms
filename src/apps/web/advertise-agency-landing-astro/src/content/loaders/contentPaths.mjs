@@ -42,6 +42,7 @@ export function getContentPaths(environment = process.env, options = {}) {
     articles: articlesRoot,
     serviceArticles: join(articlesRoot, "services"),
     projectArticles: join(articlesRoot, "projects"),
+    pageArticles: join(articlesRoot, "pages"),
     media: mediaRoot,
     siteMedia: join(mediaRoot, "site"),
     articleMedia: join(mediaRoot, "articles"),

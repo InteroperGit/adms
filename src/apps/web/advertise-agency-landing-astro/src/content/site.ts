@@ -42,3 +42,5 @@ export const site: SiteConfig = {
     },
   },
 };
+
+export const companyStats = companyDataSchema.parse(company).stats;
