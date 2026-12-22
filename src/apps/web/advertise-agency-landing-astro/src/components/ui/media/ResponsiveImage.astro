@@ -3,6 +3,7 @@ import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 // Render optimized responsive media from caller-provided display data.
 import { Image } from "astro:assets";
 import ImageSkeleton from "./ImageSkeleton.astro";
+import { resolvePublicImageUrl } from "./resolvePublicImageUrl";
 import type { MediaImage, ImageCrop } from "./types";
 import {
   getImageMetadata,
@@ -59,8 +60,12 @@ const attributes = {
   fetchpriority: priority ? ("high" as const) : ("auto" as const),
   decoding: "async" as const,
   class: "responsive-image",
-  ...(themeLightSrc ? { "data-theme-light-src": themeLightSrc } : {}),
-  ...(themeDarkSrc ? { "data-theme-dark-src": themeDarkSrc } : {}),
+  ...(themeLightSrc
+    ? { "data-theme-light-src": resolvePublicImageUrl(themeLightSrc) }
+    : {}),
+  ...(themeDarkSrc
+    ? { "data-theme-dark-src": resolvePublicImageUrl(themeDarkSrc) }
+    : {}),
 };
 const optimizedAttributes = { ...attributes, sizes };
 ---
@@ -91,7 +96,7 @@ const optimizedAttributes = { ...attributes, sizes };
     />
   ) : (
     <img
-      src={vectorSource ?? src}
+      src={vectorSource ?? resolvePublicImageUrl(src)}
       {...attributes}
     />
   )}
@@ -207,8 +212,10 @@ const optimizedAttributes = { ...attributes, sizes };
       { once: true },
     );
     if (image.complete) {
-      const isSvg =
-        image.currentSrc.endsWith(".svg") || image.src.endsWith(".svg");
+      const isSvg = new URL(
+        image.currentSrc || image.src,
+        document.baseURI,
+      ).pathname.endsWith(".svg");
       frame.dataset.imageState =
         image.naturalWidth > 0 || isSvg ? "loaded" : "error";
     } else {

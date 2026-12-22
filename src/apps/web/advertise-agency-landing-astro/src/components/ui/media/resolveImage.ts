@@ -1,6 +1,8 @@
 // Resolve bundled media to emitted URLs without depending on content schemas.
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { getImageFingerprint, withFingerprint } from "./imageFingerprint";
+import { resolvePublicImageUrl } from "./resolvePublicImageUrl";
 import type { MediaImage } from "./types";
 
 const originals = import.meta.glob<ImageMetadata>(
@@ -30,23 +32,38 @@ export function getResponsiveWidths(sourceWidth: number) {
 export function getImageMetadata(src: string) {
   const original = originals[resolveAssetPath(src)];
   if (isLocalAsset(src) && !original) {
-    if (src.endsWith(".svg")) {
+    if (getPathname(src).endsWith(".svg")) {
       return undefined;
     }
     throw new Error(`Image asset not found: ${src}`);
   }
-  return original;
+  if (!original || !import.meta.env.DEV) {
+    return original;
+  }
+  const fingerprint = getImageFingerprint(resolveAssetPath(src));
+  return {
+    ...original,
+    src: withFingerprint(original.src, fingerprint),
+  };
 }
 
 export function resolveAssetPath(src: string) {
-  if (isRuntimeMedia(src)) {
-    return `/src/assets/generated${src}`;
+  if (!src.startsWith("/") || src.startsWith("//")) {
+    return src;
   }
-  return src;
+  const pathname = getPathname(src);
+  if (isRuntimeMedia(pathname)) {
+    return `/src/assets/generated${pathname}`;
+  }
+  return pathname;
 }
 
 function isLocalAsset(src: string) {
-  return src.startsWith("/src/assets/") || isRuntimeMedia(src);
+  if (!src.startsWith("/") || src.startsWith("//")) {
+    return false;
+  }
+  const pathname = getPathname(src);
+  return pathname.startsWith("/src/assets/") || isRuntimeMedia(pathname);
 }
 
 function isRuntimeMedia(src: string) {
@@ -56,16 +73,35 @@ function isRuntimeMedia(src: string) {
 /** Resolve bundled SVGs as emitted URLs without sending them to Sharp. */
 export function getVectorImageUrl(src: string) {
   const source = vectorSources[resolveAssetPath(src)];
-  if (isLocalAsset(src) && src.endsWith(".svg") && !source) {
+  if (isLocalAsset(src) && getPathname(src).endsWith(".svg") && !source) {
     throw new Error(`Image asset not found: ${src}`);
   }
-  return source;
+  if (!source || !import.meta.env.DEV) {
+    return source;
+  }
+  // Vite may inline a small SVG; serve the prepared file directly in dev.
+  return getDevVectorUrl(src, getImageFingerprint(resolveAssetPath(src)));
 }
 
-/** Remote and public images retain their URL; missing bundled media fails. */
+/** Map authored media paths to served files without losing URL metadata. */
+export function getDevVectorUrl(src: string, fingerprint: string) {
+  const url = new URL(src, "http://astro.local");
+  url.pathname = resolveAssetPath(src);
+  return withFingerprint(
+    `${url.pathname}${url.search}${url.hash}`,
+    fingerprint,
+  );
+}
+
+function getPathname(src: string) {
+  return new URL(src, "http://astro.local").pathname;
+}
+
+/** Resolve prepared public images; missing bundled media fails. */
 export async function resolveImage(image: MediaImage) {
   if (!isLocalAsset(image.src)) {
-    return image;
+    const src = resolvePublicImageUrl(image.src);
+    return src === image.src ? image : { ...image, src };
   }
   const original = getImageMetadata(image.src);
   if (!original) {

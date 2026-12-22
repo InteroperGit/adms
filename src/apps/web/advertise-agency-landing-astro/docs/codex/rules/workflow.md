@@ -19,6 +19,13 @@ report material findings, changes and the next step. Do not leave work
 unexplained in the development log. Ordinary progress commentary does not need
 an audible notification.
 
+After completing each task checklist item, automatically compact the working
+context before starting the next item. Preserve the task goal, decisions,
+constraints, changed files, verification commands and results, unresolved risks,
+and the next actionable step in the compacted context. Treat this as a
+continuation of the same task; do not restart completed work or discard its
+evidence.
+
 Prefer the smallest complete change using existing conventions and installed
 capabilities. Do not add abstractions, dependencies or configuration without a
 current need. Before making changes beyond the task's requirements, describe

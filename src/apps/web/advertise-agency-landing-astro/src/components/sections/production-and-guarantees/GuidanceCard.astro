@@ -1,6 +1,7 @@
 ---
 // Describe one guarantee with a decorative icon.
 import Card from "@/components/ui/Card.astro";
+import { resolvePublicImageUrl } from "@/components/ui/media/resolvePublicImageUrl";
 import type { ProductionGuidanceIcon } from "@/types/sections/productionAndGuarantees";
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 
 const { icon, title, description, number } = Astro.props;
 const NUMBERED_SVG_COUNT = 6;
+const numberIcon = `/icons/production-and-guarantees/step-${String(number).padStart(2, "0")}.svg`;
 ---
 
 <Card
@@ -27,7 +29,7 @@ const NUMBERED_SVG_COUNT = 6;
       <span
         class="production-card-number"
         style={{
-          "--production-number": `url(/icons/production-and-guarantees/step-${String(number).padStart(2, "0")}.svg)`,
+          "--production-number": `url(${JSON.stringify(resolvePublicImageUrl(numberIcon))})`,
         }}
       />
     ) : (
@@ -36,7 +38,9 @@ const NUMBERED_SVG_COUNT = 6;
     <span class="production-card-icon-background">
       <span
         class="production-card-icon"
-        style={{ "--production-icon": `url(${icon})` }}
+        style={{
+          "--production-icon": `url(${JSON.stringify(resolvePublicImageUrl(icon))})`,
+        }}
       ></span>
     </span>
   </div>

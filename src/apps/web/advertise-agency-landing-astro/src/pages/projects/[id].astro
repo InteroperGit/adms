@@ -53,11 +53,18 @@ const page = createProjectPageViewModel(project);
   );
   const link = links[0];
   links.forEach((returnLink) => {
+    let keyboardActivation = false;
+    returnLink.addEventListener("keydown", (event) => {
+      keyboardActivation = event.key === "Enter";
+    });
+    returnLink.addEventListener("pointerdown", () => {
+      keyboardActivation = false;
+    });
     returnLink.addEventListener("click", (event) => {
       try {
         sessionStorage.setItem(
           "project-catalog-return-focus",
-          event.detail === 0 ? "keyboard" : "pointer",
+          keyboardActivation || event.detail === 0 ? "keyboard" : "pointer",
         );
       } catch {
         // The catalog keeps its native fragment behavior when storage is blocked.

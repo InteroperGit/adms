@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { preview } from "astro";
+import { prepareE2eImages } from "./prepareE2eImages.mjs";
 
 import "./prepareE2eContent.mjs";
 
@@ -14,6 +15,7 @@ const env = {
   PUBLIC_SITE_URL: "https://agency.example",
   PUBLIC_YANDEX_SMARTCAPTCHA_SITE_KEY: "e2e-public-key",
 };
+await prepareE2eImages("preview");
 const astro = resolve("node_modules/astro/bin/astro.mjs");
 const configFile = "scripts/e2e/e2eConfig.mjs";
 let child;
@@ -67,6 +69,7 @@ try {
   }
 }
 // The API avoids the CLI daemon and leaves existing preview servers alone.
+Object.assign(process.env, env);
 const server = await preview({
   configFile: configFile,
   server: { host: "127.0.0.1", port: 4327 },

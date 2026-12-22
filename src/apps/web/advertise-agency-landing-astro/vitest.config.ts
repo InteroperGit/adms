@@ -4,6 +4,19 @@ import { getViteConfig } from "astro/config";
 import { fileURLToPath } from "node:url";
 
 export default getViteConfig({
+  plugins: [
+    {
+      name: "exclude-generated-public-from-unit-tests",
+      enforce: "pre",
+      transform(source, id) {
+        if (!id.replaceAll("\\", "/").endsWith("/resolvePublicImageUrl.ts")) {
+          return;
+        }
+        // Unit tests must not depend on prepared copies of runtime files.
+        return source.replace(/import\.meta\.glob<string>\([\s\S]*?\);/, "{};");
+      },
+    },
+  ],
   resolve: {
     alias: {
       "@tests": fileURLToPath(new URL("./tests", import.meta.url)),

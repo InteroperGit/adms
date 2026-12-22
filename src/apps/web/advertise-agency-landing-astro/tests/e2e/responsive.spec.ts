@@ -16,6 +16,7 @@ const widths = [
 ];
 const themes = ["light", "dark"] as const;
 const CENTER_ALIGNMENT_TOLERANCE_PX = 1;
+const VERSIONED_FAVICON_PATH = /\/favicon\.[a-f0-9]{16}(?:\.[^/]+)?\.svg$/;
 
 for (const [width, mode, columns] of [
   [viewportWidths.legacyTablet, "mobile", 1],
@@ -256,12 +257,12 @@ test("homepage keeps configured surfaces and shared action spacing", async ({
   );
 });
 
-test("article image frames respect the selected crop", async ({ page }) => {
+test("article image frames preserve the authored ratio", async ({ page }) => {
   for (const width of [viewportWidths.mobile, viewportWidths.largeDesktop]) {
     await page.setViewportSize({ width, height: viewportHeights.standard });
     for (const [path, selector, expectedRatio] of [
       ["/projects/synthetic-project-1/", "#single-image", 2],
-      ["/services/neon/", ".content-image", 4 / 3],
+      ["/services/neon/", ".content-image", 2],
     ] as const) {
       await page.goto(path);
       const frame = page.locator(`${selector} .responsive-image-frame`).first();
@@ -358,8 +359,18 @@ test("failed service image preserves loaded geometry", async ({ page }) => {
     colorScheme: "light",
     reducedMotion: "reduce",
   });
-  await page.route("**/favicon.svg", (route) => route.abort());
+  let abortedFaviconPath: string | undefined;
+  await page.route("**/*", async (route) => {
+    const pathname = new URL(route.request().url()).pathname;
+    if (!VERSIONED_FAVICON_PATH.test(pathname)) {
+      await route.continue();
+      return;
+    }
+    abortedFaviconPath = pathname;
+    await route.abort();
+  });
   await page.goto("/services/neon/");
+  expect(abortedFaviconPath).toMatch(VERSIONED_FAVICON_PATH);
 
   const article = page.getByRole("article");
   const image = article.locator('img[alt]:not([alt=""])').first();
@@ -431,7 +442,7 @@ test.describe("responsive images without JavaScript", () => {
 
   test("lazy images remain visible", async ({ page }) => {
     const imageResponse = page.waitForResponse((response) =>
-      response.url().endsWith("/favicon.svg"),
+      VERSIONED_FAVICON_PATH.test(new URL(response.url()).pathname),
     );
     await page.goto("/services/neon/");
     const frame = page

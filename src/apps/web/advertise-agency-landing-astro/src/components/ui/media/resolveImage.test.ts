@@ -2,11 +2,13 @@
 // Astro performs encoding; this boundary owns lookup, limits and metadata.
 import { beforeEach, expect, it, vi } from "vitest";
 import { getImage } from "astro:assets";
+import { withFingerprint } from "@/components/ui/media/imageFingerprint";
 import {
   getImageMetadata,
   getResponsiveWidths,
   resolveAssetPath,
   getVectorImageUrl,
+  getDevVectorUrl,
   resolveImage,
 } from "@/components/ui/media/resolveImage";
 
@@ -43,6 +45,9 @@ it(
       "/image.png",
       "https://images.unsplash.com/photo-example",
       "https://example.test/a.png",
+      "https://example.test/src/assets/services/vyveski-demo.png",
+      "//example.test/media/site/missing.png",
+      "data:image/svg+xml,test",
     ]) {
       const image = { src, alt: "Fixture", width: 100, height: 50 };
       expect(await resolveImage(image)).toBe(image);
@@ -96,14 +101,32 @@ it("resolves bundled SVG URLs without raster optimization", async () => {
   const image = { src, alt: "Fixture", width: 640, height: 480 };
   const vectorUrl = getVectorImageUrl(src);
 
-  expect(
-    vectorUrl.startsWith("data:image/svg+xml") || vectorUrl.endsWith(".svg"),
-  ).toBe(true);
+  expect(new URL(vectorUrl, "http://astro.local").pathname).toMatch(/\.svg$/);
   expect(getImageMetadata(src)).toBeUndefined();
   expect(await resolveImage(image)).toEqual({ ...image, src: vectorUrl });
   expect(getImage).not.toHaveBeenCalled();
   expect(() => getVectorImageUrl("/src/assets/missing.svg")).toThrow(
     "Image asset not found",
+  );
+});
+
+it("versions local SVG URLs in dev without dropping query or fragment", () => {
+  const source = getVectorImageUrl(
+    "/src/assets/services/vyveski-demo.svg?mode=dark#preview",
+  )!;
+  const url = new URL(source, "http://astro.local");
+
+  expect(url.pathname).toContain("vyveski-demo.svg");
+  expect(url.searchParams.get("mode")).toBe("dark");
+  expect(url.searchParams.get("v")).toMatch(/^[a-f0-9]{16}$/);
+  expect(url.hash).toBe("#preview");
+});
+
+it("serves runtime SVG copies in dev while preserving URL metadata", () => {
+  const source = "/media/site/reviews/placeholder.svg?mode=dark#preview";
+  expect(getDevVectorUrl(source, "0123456789abcdef")).toBe(
+    "/src/assets/generated/media/site/reviews/placeholder.svg" +
+      "?mode=dark&v=0123456789abcdef#preview",
   );
 });
 
@@ -146,8 +169,22 @@ it("returns stable bundled metadata from the Astro asset pipeline", () => {
     format: "webp",
   });
   expect(metadata.src).toEqual(expect.any(String));
-  expect(getImageMetadata(src)).toBe(metadata);
+  expect(getImageMetadata(src)).toEqual(metadata);
+  expect(
+    new URL(metadata.src, "http://astro.local").searchParams.get("v"),
+  ).toMatch(/^[a-f0-9]{16}$/);
   expect(getImage).not.toHaveBeenCalled();
+});
+
+it("adds a fingerprint without dropping Astro metadata or URL fragments", () => {
+  expect(
+    withFingerprint(
+      "/@fs/source/image.png?origWidth=1200&origHeight=900&origFormat=png#crop",
+      "0123456789abcdef",
+    ),
+  ).toBe(
+    "/@fs/source/image.png?origWidth=1200&origHeight=900&origFormat=png&v=0123456789abcdef#crop",
+  );
 });
 
 it("caps a large bundled image at 1440px", async () => {

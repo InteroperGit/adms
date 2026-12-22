@@ -12,8 +12,13 @@ import {
   resolveContentPath,
 } from "../../src/content/loaders/contentPaths.mjs";
 
-const root = resolve("output/playwright/content");
-const sourcePaths = getContentPaths();
+const root = resolve(
+  process.env.E2E_CONTENT_ROOT ?? "output/playwright/content",
+);
+const sourcePaths = getContentPaths({
+  ...process.env,
+  E2E_CONTENT_ROOT: undefined,
+});
 const fixturePaths = getContentPaths(
   { ...process.env, E2E_CONTENT_ROOT: root },
   { contentRoot: root },

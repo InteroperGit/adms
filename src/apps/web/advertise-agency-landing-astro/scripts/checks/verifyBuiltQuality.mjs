@@ -192,7 +192,7 @@ async function checkImages({ html, route, root, errors }) {
 
 function checkPageSafety({ file, html, route, errors }) {
   if (detailRoutePattern.test(file) && !hasValidLeadImage(html)) {
-    errors.push(`${route}: expected one high-priority eager lead image`);
+    errors.push(`${route}: invalid detail-page image loading policy`);
   }
   if (positiveTabindexPattern.test(html)) {
     errors.push(`${route}: positive tabindex harms keyboard order`);

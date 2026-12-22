@@ -64,15 +64,25 @@ test.describe("without JavaScript", () => {
     await page.goto("/projects/synthetic-project-1/");
     const gallery = page.locator('[data-gallery-layout="tiles"]');
     await expect(gallery.locator("[data-gallery-dialog]")).toBeHidden();
-    await gallery.locator('[data-gallery-open="1"]').click();
-    await expect(page).toHaveURL(/\/favicon\.svg$/);
+    const galleryLink = gallery.locator('[data-gallery-open="1"]');
+    const href = await galleryLink.getAttribute("href");
+    expect(href).toMatch(/^\/_astro\/favicon\.[\w.-]+\.svg$/);
+    const responsePromise = page.waitForResponse((response) =>
+      response.request().isNavigationRequest(),
+    );
+    await galleryLink.click();
+    const response = await responsePromise;
+    await expect(page).toHaveURL(new URL(href!, page.url()).href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/svg+xml");
+    expect(await response.text()).toContain("<svg");
 
     await page.goto("/projects/synthetic-project-1/");
     const article = page.locator("article:has(.project-detail)");
     const chart = page.locator('[data-chart-figure="chart-e2e-chart"]');
     await expect(article).toContainText("Synthetic copy");
     await expect(
-      article.locator('a[href="/favicon.svg"]').first(),
+      article.locator('a[href^="/_astro/favicon."][href$=".svg"]').first(),
     ).toBeVisible();
     await expect(chart.locator("canvas")).toHaveCount(0);
     await chart.locator("summary").click();

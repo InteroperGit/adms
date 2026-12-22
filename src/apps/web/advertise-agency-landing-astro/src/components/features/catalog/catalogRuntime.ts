@@ -375,6 +375,10 @@ function restoreCatalogReturnFocus(elements: CatalogElements): void {
     const results = elements.root.querySelector<HTMLElement>(
       "[data-catalog-results]",
     );
+    if (mode === "keyboard" && results) {
+      // Fragment focus differs across browsers; keep the native anchor scroll.
+      results.focus({ preventScroll: true });
+    }
     if (mode === "pointer" && results) {
       // Fragment navigation focuses the target after the page script runs.
       window.setTimeout(() => {

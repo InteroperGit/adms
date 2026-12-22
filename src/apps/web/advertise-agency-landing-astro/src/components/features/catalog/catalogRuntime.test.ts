@@ -142,6 +142,14 @@ describe("catalog browser state", () => {
     return elements;
   }
 
+  it("restores results focus for keyboard returns", async () => {
+    vi.stubGlobal("sessionStorage", dom.window.sessionStorage);
+    sessionStorage.setItem("project-catalog-return-focus", "keyboard");
+    const elements = await start("/projects/#catalog-results");
+    expect(document.activeElement).toBe(elements.results);
+    expect(sessionStorage.getItem("project-catalog-return-focus")).toBeNull();
+  });
+
   function visible(cards: HTMLElement[]) {
     return cards.flatMap((card, index) => (card.hidden ? [] : [index]));
   }

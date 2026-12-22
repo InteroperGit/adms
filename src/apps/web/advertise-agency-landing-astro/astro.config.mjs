@@ -12,6 +12,7 @@ import {
   viewportMediaPlugin,
   viewportQueries,
 } from "./src/styles/viewportBreakpoints.mjs";
+import { createImageVersionPlugin } from "./scripts/build-tools/imageVersionPlugin.mjs";
 
 const productionUrl = process.env.PUBLIC_SITE_URL?.trim();
 const siteSettings = JSON.parse(
@@ -66,6 +67,7 @@ export default defineConfig({
       ],
     },
     plugins: [
+      createImageVersionPlugin(),
       {
         // Tailwind resolves imports before PostCSS can expand viewport aliases.
         name: "tailwind-viewport-alias",

@@ -6,17 +6,15 @@ test("introduction cards keep their composition and readable content", async ({
 }) => {
   await page.goto("/");
   const cards = page.locator("#introduction .catalog-item");
-  // Production fixtures publish one card; clone it to exercise a full grid.
-  await expect(cards).toHaveCount(1);
+  // Clone one of the two published fixture cards to exercise a full grid.
+  await expect(cards).toHaveCount(2);
   await expect(cards.first().getByRole("link")).toHaveAccessibleName(
     "TEST_INTRO_ARIA_svetovye-bukvy",
   );
   await cards.first().evaluate((first) => {
-    for (let index = 0; index < 2; index++) {
-      const card = first.cloneNode(true) as HTMLElement;
-      card.style.setProperty("--catalog-height", "1");
-      first.parentElement!.append(card);
-    }
+    const card = first.cloneNode(true) as HTMLElement;
+    card.style.setProperty("--catalog-height", "1");
+    first.parentElement!.append(card);
   });
   await expect(cards).toHaveCount(3);
 
@@ -85,14 +83,14 @@ test("services retain named actions and adapt their card grid", async ({
   const grid = section.locator(".catalog-grid");
   const cards = grid.locator(".catalog-item article");
   await expect(section.locator("h2#services-heading")).toBeVisible();
-  await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText("TEST_NAME_SVETOVYE_BUKVY");
-  await expect(cards.first()).toContainText("TEST_DESCRIPTION_SVETOVYE_BUKVY");
-  await expect(cards.first().getByRole("link")).toHaveAttribute(
+  await expect(cards).toHaveCount(2);
+  const letters = cards.filter({ hasText: "TEST_NAME_SVETOVYE_BUKVY" });
+  await expect(letters).toContainText("TEST_DESCRIPTION_SVETOVYE_BUKVY");
+  await expect(letters.getByRole("link")).toHaveAttribute(
     "href",
     "/services/svetovye-bukvy/",
   );
-  await expect(cards.first().getByRole("link")).toHaveAccessibleName(
+  await expect(letters.getByRole("link")).toHaveAccessibleName(
     "TEST_SECTION_ARIA_svetovye-bukvy",
   );
   expect(
@@ -126,8 +124,9 @@ test("catalog adapts and links to an existing service article", async ({
   await expect(main.locator("h1")).toHaveClass(/\btext-page-title\b/);
   await expect(main).toContainText("TEST_CATALOG_SUBTITLE");
   await expect(main).toContainText("TEST_CATALOG_INTRODUCTION");
-  await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText("TEST_NAME_SVETOVYE_BUKVY");
+  await expect(cards).toHaveCount(2);
+  const letters = cards.filter({ hasText: "TEST_NAME_SVETOVYE_BUKVY" });
+  await expect(letters).toBeVisible();
 
   for (const width of [390, 900, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -143,7 +142,7 @@ test("catalog adapts and links to an existing service article", async ({
     ).toBeLessThanOrEqual(width);
   }
 
-  const link = cards.first().getByRole("link");
+  const link = letters.getByRole("link");
   await expect(link).toHaveAccessibleName("TEST_PAGE_ARIA_svetovye-bukvy");
   await link.click();
   await expect(page).toHaveURL(/\/services\/svetovye-bukvy\/$/);

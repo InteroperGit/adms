@@ -4,6 +4,7 @@
 // A fixed portrait frame avoids shifting the attribution during loading.
 
 import Card from "@/components/ui/Card.astro";
+import { resolvePublicImageUrl } from "@/components/ui/media/resolvePublicImageUrl";
 import type { Review } from "@/types/sections/review";
 
 // Caller-supplied data and presentation options for this component.
@@ -25,7 +26,7 @@ const { review } = Astro.props;
   {/* Attribute the quotation with supplied portrait and names. */}
   <figcaption>
     <img
-      src={review.avatar}
+      src={resolvePublicImageUrl(review.avatar)}
       alt={review.avatarAlt}
       width={review.avatarWidth}
       height={review.avatarHeight}

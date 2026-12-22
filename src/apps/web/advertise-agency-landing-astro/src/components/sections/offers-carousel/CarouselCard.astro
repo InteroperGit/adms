@@ -1,6 +1,8 @@
 ---
 import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
 import Button from "@/components/ui/Button.astro";
+import { resolvePublicImageUrl } from "@/components/ui/media/resolvePublicImageUrl";
+
 import { getImage } from "astro:assets";
 import type { CarouselOptions } from "@/types/media/imageCarousel";
 import type { Offer } from "@/types/sections/offer";
@@ -60,14 +62,16 @@ const loadEagerly = index === 0 && options.eagerFirst;
     {mobile && (
       <source
         media={viewportQueries.mobile}
-        srcset={mobileImage?.srcSet.attribute ?? mobile.href}
+        srcset={
+          mobileImage?.srcSet.attribute ?? resolvePublicImageUrl(mobile.href)
+        }
         sizes={mobileImage ? sizes : undefined}
         width={mobile.width}
         height={mobile.height}
       />
     )}
     <img
-      src={desktopImage?.src ?? desktop.href}
+      src={desktopImage?.src ?? resolvePublicImageUrl(desktop.href)}
       srcset={desktopImage?.srcSet.attribute}
       sizes={desktopImage ? sizes : undefined}
       alt={desktop.alt}
@@ -109,6 +113,7 @@ const loadEagerly = index === 0 && options.eagerFirst;
     background: var(--color-base-100);
   }
 
+  /* Fill the card without distorting the selected artwork. */
   .offers-track-card img {
     position: absolute;
     inset: 0;

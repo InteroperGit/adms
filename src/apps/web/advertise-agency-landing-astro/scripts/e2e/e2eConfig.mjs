@@ -3,10 +3,18 @@ import { mergeConfig } from "astro/config";
 import { resolve } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
 import config from "../../astro.config.mjs";
+import { createImageVersionPlugin } from "../build-tools/imageVersionPlugin.mjs";
 
-export default mergeConfig(config, {
+const variant = process.env.E2E_IMAGE_VARIANT ?? "preview";
+if (!["preview", "dev"].includes(variant)) {
+  throw new Error("Unknown E2E image variant");
+}
+const generated = `/src/assets/e2e-generated/${variant}`;
+
+const e2eConfig = mergeConfig(config, {
   outDir: "./output/playwright/site",
   cacheDir: "./output/playwright/cache",
+  publicDir: `./output/playwright/image-fixtures/${variant}/public`,
   integrations: [
     {
       name: "e2e-review-fixture",
@@ -53,14 +61,16 @@ export default mergeConfig(config, {
         name: "exclude-runtime-media-from-e2e",
         enforce: "pre",
         transform(source) {
-          if (!source.includes("/src/assets/**/*")) {
-            return;
-          }
-          // Keep private runtime assets out of the fixture build without
-          // deleting inputs used by a running development server.
-          return source.replaceAll(
+          // Match the keys used by media resolvers to the isolated fixture set.
+          const redirected = source.replaceAll(
+            "/src/assets/generated",
+            generated,
+          );
+          return redirected.replaceAll(
             /"(\/src\/assets\/\*\*\/\*\.[^"\n]+)"/g,
-            '["$1", "!/src/assets/generated/**"]',
+            `["$1", "!/src/assets/generated/**", ` +
+              `"!/src/assets/e2e-generated/!(${variant})", ` +
+              `"!/src/assets/e2e-generated/!(${variant})/**"]`,
           );
         },
       },
@@ -69,13 +79,27 @@ export default mergeConfig(config, {
       alias: [
         {
           find: "@site-data/site",
-          replacement: resolve("output/playwright/content/data/site"),
+          replacement: resolve(
+            process.env.E2E_CONTENT_ROOT ?? "output/playwright/content",
+            "data/site",
+          ),
         },
         {
           find: "@site-data",
-          replacement: resolve("output/playwright/content"),
+          replacement: resolve(
+            process.env.E2E_CONTENT_ROOT ?? "output/playwright/content",
+          ),
         },
       ],
     },
   },
 });
+
+// Watch the fixture manifest rather than the provisioned public asset map.
+e2eConfig.vite.plugins = e2eConfig.vite.plugins.map((plugin) =>
+  plugin.name === "image-content-fingerprint"
+    ? createImageVersionPlugin({ generatedRoot: resolve(`.${generated}`) })
+    : plugin,
+);
+
+export default e2eConfig;

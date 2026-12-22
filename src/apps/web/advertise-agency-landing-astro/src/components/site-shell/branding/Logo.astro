@@ -3,6 +3,8 @@
 // Size defaults to header; footer uses the larger existing dimensions.
 // Empty alt and aria-hidden prevent repeating the adjacent brand text.
 
+import { resolvePublicImageUrl } from "@/components/ui/media/resolvePublicImageUrl";
+
 // Caller-supplied data and presentation options for this component.
 interface Props {
   size?: "header" | "footer";
@@ -13,7 +15,7 @@ const { size = "header" } = Astro.props;
 {/* Empty alt and aria-hidden prevent repeating the adjacent brand text. */}
 <img
   class:list={["brand-logo", size]}
-  src="/icons/branding/butterfly-logo.svg"
+  src={resolvePublicImageUrl("/icons/branding/butterfly-logo.svg")}
   alt=""
   width="64"
   height="64"

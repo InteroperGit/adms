@@ -1,6 +1,7 @@
 # build output
 dist/
 src/assets/generated/
+src/assets/e2e-generated/
 
 # generated types
 .astro/

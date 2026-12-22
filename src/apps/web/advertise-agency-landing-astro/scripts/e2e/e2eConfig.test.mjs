@@ -10,5 +10,13 @@ test("excludes generated media from asset glob imports", () => {
   const source = 'import.meta.glob("/src/assets/**/*.jpg")';
 
   assert.match(plugin.transform(source), /!\/src\/assets\/generated\/\*\*/);
-  assert.equal(plugin.transform("const value = 1"), undefined);
+  assert.match(
+    plugin.transform(source),
+    /!\/src\/assets\/e2e-generated\/!\(preview\)\/\*\*/,
+  );
+  assert.match(
+    plugin.transform('import.meta.glob("/src/assets/generated/public/**/*")'),
+    /\/src\/assets\/e2e-generated\/preview\/public\/\*\*\/\*/,
+  );
+  assert.equal(plugin.transform("const value = 1"), "const value = 1");
 });

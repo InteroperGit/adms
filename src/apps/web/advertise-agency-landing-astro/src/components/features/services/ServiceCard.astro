@@ -3,6 +3,7 @@
 // Destinations and decorative image URLs are supplied by validated content.
 import type { ServiceCardProps } from "@/types/features/services/serviceCard";
 import Card from "@/components/ui/Card.astro";
+import { resolvePublicImageUrl } from "@/components/ui/media/resolvePublicImageUrl";
 
 export type Props = ServiceCardProps;
 
@@ -25,7 +26,7 @@ const {
   {image && (
     <img
       class="decoration"
-      src={image}
+      src={resolvePublicImageUrl(image)}
       alt=""
       aria-hidden="true"
       width="180"

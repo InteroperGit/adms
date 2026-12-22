@@ -1,6 +1,7 @@
 ---
 // Render a focusable step and its responsibilities.
 import Card from "@/components/ui/Card.astro";
+import { resolvePublicImageUrl } from "@/components/ui/media/resolvePublicImageUrl";
 import type { OrderingProcessStep as StepData } from "@/types/sections/orderingProcess";
 import OrderingResponsibilities from "./OrderingResponsibilities.astro";
 
@@ -24,12 +25,16 @@ const headingId = `${step.id}-heading`;
   >
     <span
       class="ordering-step-number"
-      style={{ "--ordering-number": `url(${step.numberIcon})` }}
+      style={{
+        "--ordering-number": `url(${JSON.stringify(resolvePublicImageUrl(step.numberIcon))})`,
+      }}
     ></span>
     <span class="ordering-icon-background">
       <span
         class="ordering-icon"
-        style={{ "--ordering-icon": `url(${step.icon})` }}
+        style={{
+          "--ordering-icon": `url(${JSON.stringify(resolvePublicImageUrl(step.icon))})`,
+        }}
       ></span>
     </span>
   </div>

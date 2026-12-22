@@ -60,7 +60,7 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
   const mediaRequests = new Set<string>();
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.pathname === "/favicon.svg" && url.search) {
+    if (/^\/_astro\/favicon\.[\w.-]+\.svg$/.test(url.pathname)) {
       mediaRequests.add(url.pathname + url.search);
     }
   });
@@ -94,8 +94,14 @@ test("selects and decodes artwork at each breakpoint", async ({ page }) => {
             )?.currentSrc ?? "",
         ),
       )
-      .toContain(`/favicon.svg?${variant}=1`);
-    expect(mediaRequests.has(`/favicon.svg?${variant}=1`)).toBe(true);
+      .toContain(`?${variant}=1`);
+    const selectedUrl = new URL(
+      await image.evaluate((img) => (img as HTMLImageElement).currentSrc),
+    );
+    expect(selectedUrl.pathname).toMatch(/^\/_astro\/favicon\.[\w.-]+\.svg$/);
+    expect(mediaRequests.has(selectedUrl.pathname + selectedUrl.search)).toBe(
+      true,
+    );
     const decoded = await page.evaluate(async () => {
       const img = document.querySelector<HTMLImageElement>(
         "#offers [data-cylinder-slide] img",
