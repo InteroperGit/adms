@@ -1,0 +1,32 @@
+---
+// Provide a shared page container with consistent vertical spacing.
+interface Props {
+  tag?: "div" | "article" | "section";
+  class?: string;
+  container?: boolean;
+  id?: string;
+  "aria-labelledby"?: string;
+}
+
+const {
+  tag = "div",
+  class: className,
+  container = true,
+  ...attributes
+} = Astro.props;
+const Tag = tag;
+---
+
+<Tag
+  class:list={["page", className, { "site-container": container }]}
+  {...attributes}
+>
+  <slot />
+</Tag>
+
+<style>
+  /* Keep every inner page clear of the header and shared footer. */
+  .page {
+    padding-block: var(--site-page-space);
+  }
+</style>

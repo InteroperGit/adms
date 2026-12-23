@@ -116,6 +116,27 @@ it("validates breadcrumb labels and destinations", () => {
   }
 });
 
+it("validates the sitemap page size and defaults older settings", () => {
+  expect(
+    siteSettingsSchema.parse({ ...settings, sitemap: undefined }).sitemap,
+  ).toEqual({ itemsPerGroup: 10 });
+  expect(
+    siteSettingsSchema.parse({
+      ...settings,
+      sitemap: { itemsPerGroup: 24 },
+    }).sitemap.itemsPerGroup,
+  ).toBe(24);
+
+  for (const itemsPerGroup of [0, -1, 1.5]) {
+    expect(
+      siteSettingsSchema.safeParse({
+        ...settings,
+        sitemap: { itemsPerGroup },
+      }).success,
+    ).toBe(false);
+  }
+});
+
 it("validates homepage transition and surface settings", () => {
   const section = physical.sections.sections[0];
   for (const transition of ["crest", "wave", "diagonal", "none"]) {

@@ -1,0 +1,30 @@
+---
+// Render a shared page heading with optional supporting content.
+interface Props {
+  title: string;
+  subtitle?: string;
+  id?: string;
+}
+
+const { title, subtitle, id } = Astro.props;
+---
+
+<header class="page-heading">
+  <h1
+    id={id}
+    class="text-page-title"
+  >
+    {title}
+  </h1>
+  {subtitle && <p class="page-subtitle text-subtitle-large">{subtitle}</p>}
+  <slot />
+</header>
+
+<style>
+  /* Keep page introductions readable and separate from following content. */
+  .page-heading {
+    max-width: 65ch;
+    margin-bottom: 3rem;
+    overflow-wrap: anywhere;
+  }
+</style>

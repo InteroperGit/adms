@@ -1,7 +1,7 @@
 ---
 // Render the project catalog with static routes and progressive enhancement.
 import Layout from "@/layouts/Layout.astro";
-import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import ContentPage from "@/components/ui/ContentPage.astro";
 import Catalog from "@/components/features/catalog/Catalog.astro";
 import ProjectCard from "@/components/features/projects/ProjectCard.astro";
 import { getProjectCategory } from "@/content/features/catalog/projectCategories";
@@ -47,7 +47,13 @@ const pageHref = (page: number) =>
   titleSuffix={currentPage > 1 ? ` — страница ${currentPage}` : undefined}
   description={projectCatalogPage.description}
 >
-  <div class="page-header catalog-page">
+  <ContentPage
+    class="catalog-page"
+    breadcrumbs={breadcrumbsItems}
+    current={projectCatalogPage.title}
+    title={projectCatalogPage.title}
+    subtitle={projectCatalogPage.subtitle}
+  >
     <script is:inline>
       // Hide stale static results until a query has been applied.
       if (new URLSearchParams(location.search).has("q")) {
@@ -60,35 +66,23 @@ const pageHref = (page: number) =>
         }, FALLBACK_DELAY_MS);
       }
     </script>
-    <div class="site-container">
-      <Breadcrumbs
-        items={breadcrumbsItems}
-        current={projectCatalogPage.title}
-      />
-      <header class="catalog-intro">
-        <h1 class="text-page-title">{projectCatalogPage.title}</h1>
-        <p class="page-subtitle text-subtitle-large">
-          {projectCatalogPage.subtitle}
-        </p>
-      </header>
-      <Catalog
-        Item={ProjectCard}
-        basePath={basePath}
-        categories={availableProjectCategories.map(({ slug, label }) => ({
-          value: slug,
-          label,
-        }))}
-        currentPage={currentPage}
-        id="project-catalog"
-        items={items}
-        labels={projectCatalogPage.labels}
-        pageCount={pageCount}
-        pageHref={pageHref}
-        pageSize={pageSize}
-        resultsId="catalog-results"
-      />
-    </div>
-  </div>
+    <Catalog
+      Item={ProjectCard}
+      basePath={basePath}
+      categories={availableProjectCategories.map(({ slug, label }) => ({
+        value: slug,
+        label,
+      }))}
+      currentPage={currentPage}
+      id="project-catalog"
+      items={items}
+      labels={projectCatalogPage.labels}
+      pageCount={pageCount}
+      pageHref={pageHref}
+      pageSize={pageSize}
+      resultsId="catalog-results"
+    />
+  </ContentPage>
 </Layout>
 
 <script>
@@ -100,17 +94,5 @@ const pageHref = (page: number) =>
   /* Avoid displaying unfiltered cards while the search initializes. */
   .catalog-page[data-catalog-pending] :global([data-catalog-results]) {
     visibility: hidden;
-  }
-
-  /* Leave page-level space between the catalog and the shared footer. */
-  .catalog-page {
-    padding-bottom: var(--site-page-space);
-  }
-
-  /* Keep the catalog heading and subtitle readable at narrow widths. */
-  .catalog-intro {
-    max-width: 65ch;
-    margin-bottom: 3rem;
-    overflow-wrap: break-word;
   }
 </style>

@@ -53,6 +53,10 @@ for (const entry of validateContentManifest(templates)) {
       value.yandexReviews.enabled = true;
     }
   }
+  if (path === "site/settings/site.json") {
+    // Keep the fixture small while exercising multiple sitemap project pages.
+    value.sitemap.itemsPerGroup = 1;
+  }
   if (path === "site/data/services.json") {
     const itemOverride = overrides.services.item;
     const publishedServiceIds = overrides.services.publishedIds ?? [

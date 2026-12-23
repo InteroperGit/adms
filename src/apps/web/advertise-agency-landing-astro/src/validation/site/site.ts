@@ -68,6 +68,12 @@ export const siteSettingsSchema = z
     imageGallery: z
       .object({ carouselThreshold: z.number().int().positive() })
       .strict(),
+    sitemap: z
+      .object({
+        itemsPerGroup: z.number().int().positive().default(10),
+      })
+      .strict()
+      .default({ itemsPerGroup: 10 }),
     footer: z
       .object({
         description: z.string(),

@@ -6,6 +6,7 @@ import Page from "@/pages/reviews.astro";
 it("renders reviews before the shared project inquiry form", async () => {
   const document = await renderDocument(Page);
   const main = document.querySelector("main");
+  const page = main?.querySelector(".page");
   const heading = main?.querySelector("h1");
   const reviews = main?.querySelector("#reviews");
   const inquiry = main?.querySelector("#order-inquiry");
@@ -21,7 +22,7 @@ it("renders reviews before the shared project inquiry form", async () => {
     "Отзывы на Яндекс Картах",
   );
   expect(inquiry).not.toBeNull();
-  const children = [...main!.children];
+  const children = [...page!.children];
   expect(children.indexOf(reviews!)).toBeLessThan(children.indexOf(inquiry!));
   expect(reviews?.querySelector("iframe, img")).not.toBeNull();
   expect(reviews?.querySelector(".site-section-action a")).toHaveTextContent(

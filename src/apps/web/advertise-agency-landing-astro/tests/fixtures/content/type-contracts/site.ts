@@ -12,6 +12,9 @@ export const value = {
   imageGallery: {
     carouselThreshold: 6,
   },
+  sitemap: {
+    itemsPerGroup: 10,
+  },
   title: "TEST_TITLE",
   description: "TEST_DESCRIPTION",
   articleDraftNotice: "TEST_ARTICLEDRAFTNOTICE",

@@ -4,6 +4,7 @@
 import Button from "@/components/ui/Button.astro";
 import Link from "@/components/ui/Link.astro";
 import Layout from "@/layouts/Layout.astro";
+import Page from "@/components/ui/Page.astro";
 import { notFound } from "@/content/pages/notFound";
 import { visibleServices } from "@/content/features/catalog/services";
 ---
@@ -14,8 +15,10 @@ import { visibleServices } from "@/content/features/catalog/services";
   noindex
 >
   {/* Give the error page one named region for assistive technology. */}
-  <section
+  <Page
     class="not-found-page"
+    container={false}
+    tag="section"
     aria-labelledby="not-found-title"
   >
     <div class="site-container not-found-page__container">
@@ -65,7 +68,7 @@ import { visibleServices } from "@/content/features/catalog/services";
         </ul>
       </nav>
     </div>
-  </section>
+  </Page>
 </Layout>
 
 <style>
@@ -74,7 +77,6 @@ import { visibleServices } from "@/content/features/catalog/services";
     min-height: clamp(28rem, 62vh, 44rem);
     display: grid;
     place-items: center;
-    padding-block: clamp(3rem, 10vw, 7rem);
     background:
       radial-gradient(
         circle at 50% 28%,

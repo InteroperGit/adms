@@ -73,7 +73,7 @@ it("renders the configured footer content", async () => {
   expect(
     footer?.querySelector("[data-cookie-settings-trigger]"),
   ).toHaveTextContent("Настройки cookie");
-  expect(footer?.querySelector('a[href="/sitemap.xml"]')).toHaveTextContent(
+  expect(footer?.querySelector('a[href="/sitemap/"]')).toHaveTextContent(
     "Карта сайта",
   );
   const disclosures = [

@@ -58,6 +58,10 @@ export interface ImageGalleryConfig {
   carouselThreshold: number;
 }
 
+export interface SitemapConfig {
+  itemsPerGroup: number;
+}
+
 export interface IntegrationsConfig {
   yandexMap: YandexMapConfig;
   yandexReviews: YandexReviewsConfig;
@@ -84,6 +88,7 @@ export interface SiteConfig {
   titleTemplate: string;
   actionRails: ActionRailConfig;
   imageGallery: ImageGalleryConfig;
+  sitemap: SitemapConfig;
   title: string;
   description: string;
   articleDraftNotice: string;

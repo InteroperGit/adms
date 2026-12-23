@@ -8,6 +8,7 @@ verification.
 ## Active tasks
 
 - [431. Review article refactor diff](../docs/codex/tasks/fixed/2026/12/21/431-review-article-refactor.md).
+- [435. Shared page shell and sitemap](../docs/codex/tasks/todo/435-page-shell-and-sitemap.md) - implementation and checks in progress.
 
 
 ## Deferred tasks

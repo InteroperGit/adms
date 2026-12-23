@@ -5,6 +5,8 @@
 
 import Layout from "@/layouts/Layout.astro";
 import Link from "@/components/ui/Link.astro";
+import ContentPage from "@/components/ui/ContentPage.astro";
+import { getBreadcrumb } from "@/content/settings/site";
 import type { LegalDocument } from "@/types/site/legal";
 
 // Caller-supplied data and presentation options for this component.
@@ -16,6 +18,7 @@ export interface Props {
 }
 
 const { document, title, showMobileBackLink = false } = Astro.props;
+const breadcrumbs = [getBreadcrumb("home")];
 ---
 
 {/* Document sections retain their supplied order, dates and list content. */}
@@ -23,10 +26,16 @@ const { document, title, showMobileBackLink = false } = Astro.props;
   title={title || document.title}
   description={document.description}
 >
-  <div class="site-container legal-layout">
-    <article class="legal-document">
-      {/* The native home fallback also works without browser scripts. */}
-      {showMobileBackLink && (
+  <ContentPage
+    class="legal-document"
+    contentTag="article"
+    breadcrumbs={breadcrumbs}
+    current={document.title}
+    title={document.title}
+  >
+    {/* The native home fallback also works without browser scripts. */}
+    {showMobileBackLink && (
+      <Fragment slot="before-heading">
         <Link
           class="legal-back"
           href="/"
@@ -47,32 +56,31 @@ const { document, title, showMobileBackLink = false } = Astro.props;
           </svg>
           Назад
         </Link>
-      )}
-      <h1 class="text-page-title">{document.title}</h1>
-      {document.effectiveDate && (
-        <p class="legal-date">
-          <strong>Дата вступления в силу:</strong> {document.effectiveDate}
-        </p>
-      )}
+      </Fragment>
+    )}
+    {document.effectiveDate && (
+      <p class="legal-date">
+        <strong>Дата вступления в силу:</strong> {document.effectiveDate}
+      </p>
+    )}
 
-      {/* Keep supplied legal topics and optional lists in document order. */}
-      {document.sections.map((section) => {
-        return (
-          <section>
-            <h2>{section.heading}</h2>
-            {section.content && <p>{section.content}</p>}
-            {section.list && (
-              <ul>
-                {section.list.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-        );
-      })}
-    </article>
-  </div>
+    {/* Keep supplied legal topics and optional lists in document order. */}
+    {document.sections.map((section) => {
+      return (
+        <section>
+          <h2>{section.heading}</h2>
+          {section.content && <p>{section.content}</p>}
+          {section.list && (
+            <ul>
+              {section.list.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      );
+    })}
+  </ContentPage>
 </Layout>
 
 <script>
@@ -108,12 +116,6 @@ const { document, title, showMobileBackLink = false } = Astro.props;
 </script>
 
 <style>
-  /* Keep legal documents aligned with the site's section spacing. */
-  .legal-layout {
-    padding-block: var(--site-section-space);
-    scroll-margin-top: var(--site-header-clearance, 5rem);
-  }
-
   /* Wide navigation already provides a home route without an extra link. */
   .legal-back {
     display: none;

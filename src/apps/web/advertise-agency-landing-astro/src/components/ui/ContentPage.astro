@@ -1,0 +1,43 @@
+---
+// Compose a page container, breadcrumb trail, heading and page content.
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import Page from "@/components/ui/Page.astro";
+import PageHeading from "@/components/ui/PageHeading.astro";
+import type { BreadcrumbItem } from "@/types/common/breadcrumb";
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  current: string;
+  title: string;
+  subtitle?: string;
+  contentTag?: "div" | "article" | "section";
+  class?: string;
+}
+
+const {
+  breadcrumbs,
+  current,
+  title,
+  subtitle,
+  contentTag = "div",
+  class: className,
+} = Astro.props;
+---
+
+<Page
+  tag={contentTag}
+  class={className}
+>
+  <Breadcrumbs
+    items={breadcrumbs}
+    current={current}
+  />
+  <slot name="before-heading" />
+  <PageHeading
+    title={title}
+    subtitle={subtitle}
+  >
+    <slot name="heading" />
+  </PageHeading>
+  <slot />
+</Page>

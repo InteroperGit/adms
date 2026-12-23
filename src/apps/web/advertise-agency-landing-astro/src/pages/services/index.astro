@@ -1,8 +1,7 @@
 ---
 // Compose the service catalog from validated content and publication policy.
 import Layout from "@/layouts/Layout.astro";
-import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
-import Section from "@/components/ui/Section.astro";
+import ContentPage from "@/components/ui/ContentPage.astro";
 import ServicesCatalog from "@/components/features/services/ServicesCatalog.astro";
 import {
   servicesPage,
@@ -19,41 +18,24 @@ const CATALOG_ROW_HEIGHT_REM = 9;
   title={servicesPage.heading}
   noindex={servicesPage.status === "draft"}
 >
-  <Section
-    id="services-index"
-    aria-labelledby="services-index-heading"
+  <ContentPage
+    class="services-index"
+    breadcrumbs={breadcrumbsItems}
+    current={servicesPage.heading}
+    title={servicesPage.heading}
+    subtitle={servicesPage.subtitle}
   >
-    <Breadcrumbs
-      items={breadcrumbsItems}
-      current={servicesPage.heading}
-    />
-    <header class="catalog-intro">
-      <h1
-        id="services-index-heading"
-        class="text-page-title"
-      >
-        {servicesPage.heading}
-      </h1>
-      <p class="page-subtitle text-subtitle-large">{servicesPage.subtitle}</p>
-      <p class="catalog-description">{servicesPage.introduction}</p>
-    </header>
+    <p class="catalog-description">{servicesPage.introduction}</p>
     <ServicesCatalog
       items={visiblePageCatalogItems}
       empty={servicesPage.empty}
       columns={CATALOG_COLUMNS}
       rowHeight={CATALOG_ROW_HEIGHT_REM}
     />
-  </Section>
+  </ContentPage>
 </Layout>
 
 <style>
-  /* Separate the page introduction from the catalog. */
-  .catalog-intro {
-    max-width: 65ch;
-    margin-bottom: 3rem;
-    overflow-wrap: anywhere;
-  }
-
   /* Limit the measure of the introduction. */
   .catalog-description {
     margin: 1.5rem 0 0;

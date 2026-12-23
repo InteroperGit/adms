@@ -165,7 +165,7 @@ it.each(catalogRoutes)(
     const heading = document.querySelector("main h1")!;
     expect(heading).toHaveClass("text-page-title");
     expect(heading).toHaveTextContent(projectCatalogPage.title);
-    const subtitle = document.querySelector("main .catalog-subtitle")!;
+    const subtitle = document.querySelector("main .page-subtitle")!;
     expect(subtitle).toHaveClass("text-subtitle-large");
     expect(subtitle).toHaveTextContent(projectCatalogPage.subtitle);
     expect(

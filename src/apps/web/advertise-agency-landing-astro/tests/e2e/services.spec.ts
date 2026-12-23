@@ -159,7 +159,7 @@ test("page title remains readable with long text and enlarged type", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/services/");
-  const title = page.locator("#services-index-heading");
+  const title = page.locator("main h1");
   const subtitle = page.locator(".catalog-subtitle");
   await title.evaluate((element) => {
     element.textContent = "VeryLongUnbrokenPageTitleForResponsiveTesting";

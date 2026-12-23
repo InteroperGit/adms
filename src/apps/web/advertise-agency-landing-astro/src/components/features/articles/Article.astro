@@ -1,7 +1,7 @@
 ---
 // Frame an article while the page supplies publication and ordered content.
 import Layout from "@/layouts/Layout.astro";
-import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import ContentPage from "@/components/ui/ContentPage.astro";
 import { siteSettings } from "@/content/settings/site";
 import type { BreadcrumbItem } from "@/types/common/breadcrumb";
 import type { PublicationStatus } from "@/types/common/publicationStatus";
@@ -34,36 +34,39 @@ const {
   description={description}
   noindex={noindex}
 >
-  <article class="site-container article">
-    <Breadcrumbs
-      items={breadcrumbs}
-      current={current}
-    />
-    <header class="article-heading">
-      <h1 class="text-page-title">{title}</h1>
-      {subtitle && <p class="page-subtitle text-subtitle-large">{subtitle}</p>}
-      {articleStatus === "draft" && (
-        <p class="article-draft">{siteSettings.articleDraftNotice}</p>
-      )}
-    </header>
+  <ContentPage
+    contentTag="article"
+    class="article"
+    breadcrumbs={breadcrumbs}
+    current={current}
+    title={title}
+    subtitle={subtitle}
+  >
+    {articleStatus === "draft" && (
+      <p
+        slot="heading"
+        class="article-draft"
+      >
+        {siteSettings.articleDraftNotice}
+      </p>
+    )}
     {/* The page controls the order and context of all remaining content. */}
     <slot />
-  </article>
+  </ContentPage>
 </Layout>
 
 <style>
-  /* Align article content with shared gutters and wrap long copy. */
+  /* Keep article copy wrapping within the shared page container. */
   .article {
-    padding-block: clamp(2rem, 5vw, 4rem);
     overflow-wrap: anywhere;
   }
 
-  /* Separate a standalone heading from the article content. */
-  .article-heading {
+  /* Keep article headings closer to the article body than catalog headings. */
+  .article :global(.page-heading) {
     margin-block: 1.5rem 2rem;
   }
 
-  /* Identify unpublished copy without making it interactive. */
+  /* Identify unpublished copy without reducing its readability. */
   .article-draft {
     margin-block: 1rem 0;
     padding-left: 1rem;

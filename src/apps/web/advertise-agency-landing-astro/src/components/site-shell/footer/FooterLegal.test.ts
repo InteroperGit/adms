@@ -8,7 +8,7 @@ import Component from "@/components/site-shell/footer/FooterLegal.astro";
 it("renders legal links, sitemap and cookie settings", async () => {
   const body = await render(Component);
   expect(body.querySelectorAll("nav a")).toHaveLength(site.legal.length + 1);
-  expect(body.querySelector('a[href="/sitemap.xml"]')).not.toBeNull();
+  expect(body.querySelector('a[href="/sitemap/"]')).not.toBeNull();
   expect(body.querySelector("[data-cookie-settings-trigger]")).not.toBeNull();
   expect(body.textContent).toContain(site.footer.copyright);
 });

@@ -131,7 +131,7 @@ function expectPage(document: Document) {
       ...(footer?.querySelectorAll('nav[aria-label="Правовая информация"] a') ??
         []),
     ].map((link) => link.getAttribute("href")),
-  ).toEqual([...site.legal.map((item) => item.href), "/sitemap.xml"]);
+  ).toEqual([...site.legal.map((item) => item.href), "/sitemap/"]);
   expect(
     footer?.querySelector("[data-cookie-settings-trigger]"),
   ).toHaveTextContent("Настройки cookie");
@@ -221,7 +221,7 @@ it("composes homepage sections in editorial order", async () => {
   );
 });
 
-it("keeps the services anchor when optional homepage content is empty", async () => {
+it("keeps the configured services destination when optional homepage content is empty", async () => {
   overrides.hideOffers = true;
   overrides.services = { ...services, items: [] };
   const document = await renderDocument(Homepage, {
@@ -231,7 +231,9 @@ it("keeps the services anchor when optional homepage content is empty", async ()
   expectPage(document);
   expectHomeFragmentsResolve(document);
   expect(
-    document.querySelector('.mobile-bottom-nav a[href="/#services"]'),
+    document.querySelector(
+      `.mobile-bottom-nav a[href="${site.bottomMenu[0].href}"]`,
+    ),
   ).toBeInTheDocument();
   const sections = [...document.querySelectorAll("main section[id]")].map(
     (section) => section.id,
@@ -330,7 +332,9 @@ it("renders legal layout dates, lists and ordered sections", async () => {
     [...document.querySelectorAll("main h2")].map((node) => node.textContent),
   ).toEqual(["First legal topic", "Second legal topic"]);
   expect(
-    [...document.querySelectorAll("main li")].map((node) => node.textContent),
+    [...document.querySelectorAll("main article section li")].map(
+      (node) => node.textContent,
+    ),
   ).toEqual(["First condition", "Second condition"]);
   expect(
     [...document.querySelectorAll("main section > p")].map(
@@ -549,7 +553,7 @@ it("renders the services index route", async () => {
     breadcrumbs.compareDocumentPosition(document.querySelector("main h1")!) &
       document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBe(document.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
-  expect(document.querySelector(".catalog-intro")).not.toHaveTextContent(
+  expect(document.querySelector(".page-heading")).not.toHaveTextContent(
     "TEST_DEMONOTICE",
   );
 });
@@ -617,6 +621,8 @@ it("keeps every Astro page in the route coverage inventory", () => {
     "projects/page/[page]",
     "services/[id]",
     "services/index",
+    "reviews",
+    "sitemap",
   ].map((path) => `/src/pages/${path}.astro`);
   expect(Object.keys(pages).sort()).toEqual(expected.sort());
 });

@@ -1,0 +1,249 @@
+---
+// Render the visitor-facing route map with project-only paginated enhancement.
+import Layout from "@/layouts/Layout.astro";
+import ContentPage from "@/components/ui/ContentPage.astro";
+import Link from "@/components/ui/Link.astro";
+import { projectRecords } from "@/content/features/catalog/projects";
+import { services } from "@/content/features/catalog/services";
+import { site } from "@/content/site";
+import { getBreadcrumb } from "@/content/settings/site";
+import { getVisibleProjects } from "@/validation/policies/projectPublication";
+import { getVisibleServicePages } from "@/validation/policies/servicePublication";
+
+const breadcrumbsItems = [getBreadcrumb("home")];
+const publishedProjects = getVisibleProjects(projectRecords, "production");
+const publishedServices = getVisibleServicePages(services, "production");
+const pageSize = site.sitemap.itemsPerGroup;
+const projectPageCount = Math.ceil(publishedProjects.length / pageSize);
+const firstProjectPage = publishedProjects.slice(0, pageSize);
+const primaryLinks = [
+  { label: "Главная", href: "/" },
+  ...site.menu.map((item) => ({
+    ...item,
+    href: item.href === "/#contacts" ? "/contacts" : item.href,
+  })),
+];
+---
+
+<Layout
+  title={site.footer.sitemapLabel}
+  description={site.description}
+>
+  <ContentPage
+    class="sitemap-page"
+    breadcrumbs={breadcrumbsItems}
+    current={site.footer.sitemapLabel}
+    title={site.footer.sitemapLabel}
+  >
+    <div class="sitemap-groups">
+      <section aria-labelledby="sitemap-primary-heading">
+        <h2 id="sitemap-primary-heading">Основные страницы</h2>
+        <ul>
+          {primaryLinks.map((item) => (
+            <li>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="sitemap-services-heading">
+        <h2 id="sitemap-services-heading">Услуги</h2>
+        <ul>
+          {publishedServices.map((service) => (
+            <li>
+              <Link href={service.href}>{service.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section
+        aria-labelledby="sitemap-projects-heading"
+        data-project-pagination
+        data-page-size={pageSize}
+        data-page-count={projectPageCount}
+      >
+        <h2 id="sitemap-projects-heading">Проекты</h2>
+        <ul data-project-links>
+          {firstProjectPage.map((project) => (
+            <li>
+              <Link href={`/projects/${project.id}/`}>{project.title}</Link>
+            </li>
+          ))}
+        </ul>
+        <p
+          class="sitemap-pagination-status"
+          data-project-pagination-status
+          role="status"
+          aria-live="polite"
+        ></p>
+        {projectPageCount > 1 && (
+          <nav
+            class="sitemap-pagination"
+            aria-label="Страницы проектов в карте сайта"
+            data-project-pagination-nav
+          >
+            <Link
+              href="/sitemap/"
+              data-project-previous
+              hidden
+            >
+              Назад
+            </Link>
+            <Link
+              href="/sitemap/?projects=2"
+              data-project-next
+            >
+              Еще
+            </Link>
+          </nav>
+        )}
+      </section>
+      <section aria-labelledby="sitemap-legal-heading">
+        <h2 id="sitemap-legal-heading">Правовая информация</h2>
+        <ul>
+          {site.legal.map((item) => (
+            <li>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </ContentPage>
+</Layout>
+
+<script>
+  // Fetch only the requested project page and keep the URL in sync.
+  const pagination = document.querySelector<HTMLElement>(
+    "[data-project-pagination]",
+  );
+
+  if (pagination) {
+    const list = pagination.querySelector<HTMLUListElement>(
+      "[data-project-links]",
+    );
+    const previous = pagination.querySelector<HTMLAnchorElement>(
+      "[data-project-previous]",
+    );
+    const next = pagination.querySelector<HTMLAnchorElement>(
+      "[data-project-next]",
+    );
+    const status = pagination.querySelector<HTMLElement>(
+      "[data-project-pagination-status]",
+    );
+    const pageCount = Number(pagination.dataset.pageCount);
+    const pageSize = Number(pagination.dataset.pageSize);
+
+    function pageUrl(page: number) {
+      const url = new URL(window.location.href);
+      if (page <= 1) {
+        url.searchParams.delete("projects");
+      } else {
+        url.searchParams.set("projects", String(page));
+      }
+      return `${url.pathname}${url.search}${url.hash}`;
+    }
+
+    function requestedPage() {
+      const raw = new URLSearchParams(window.location.search).get("projects");
+      if (!raw || !/^\d+$/.test(raw)) {
+        return 1;
+      }
+      const page = Number(raw);
+      return Number.isSafeInteger(page) ? Math.min(page, pageCount) : 1;
+    }
+
+    function updateControls(page: number) {
+      if (previous) {
+        previous.hidden = page <= 1;
+        previous.href = pageUrl(page - 1);
+      }
+      if (next) {
+        next.hidden = page >= pageCount;
+        next.href = pageUrl(page + 1);
+      }
+    }
+
+    async function showPage(page: number) {
+      if (!list || page <= 1) {
+        updateControls(1);
+        return;
+      }
+
+      if (status) {
+        status.textContent = "Загружаем проекты…";
+      }
+      try {
+        const response = await fetch(`/sitemap-data/projects/${page}.json`);
+        if (!response.ok) {
+          throw new Error("Project page is unavailable");
+        }
+        const data = (await response.json()) as {
+          items: { label: string; href: string }[];
+          page: number;
+        };
+        const fragment = document.createDocumentFragment();
+        for (const item of data.items) {
+          const listItem = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = item.href;
+          link.textContent = item.label;
+          listItem.append(link);
+          fragment.append(listItem);
+        }
+        list.replaceChildren(fragment);
+        updateControls(data.page);
+        if (status) {
+          status.textContent = `Проекты ${
+            (data.page - 1) * pageSize + 1
+          }–${(data.page - 1) * pageSize + data.items.length}`;
+        }
+      } catch {
+        if (status) {
+          status.textContent =
+            "Не удалось загрузить эту часть списка проектов.";
+        }
+        updateControls(1);
+      }
+    }
+
+    const page = requestedPage();
+    if (page > 1) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("projects", String(page));
+      if (url.search !== window.location.search) {
+        window.history.replaceState(null, "", pageUrl(page));
+      }
+    }
+    void showPage(page);
+  }
+</script>
+
+<style>
+  /* Keep route groups easy to scan in a single vertical reading order. */
+  .sitemap-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  /* Separate group titles from their compact link lists. */
+  .sitemap-groups ul {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  /* Keep pagination controls together below the project links. */
+  .sitemap-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* Reserve status space only when a page transition reports progress. */
+  .sitemap-pagination-status:empty {
+    display: none;
+  }
+</style>
