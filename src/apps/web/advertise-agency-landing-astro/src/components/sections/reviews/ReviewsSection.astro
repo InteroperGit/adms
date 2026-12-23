@@ -11,11 +11,11 @@ import { reviewsSection } from "@/content/sections/reviews";
 {/* Section copy and Yandex settings come from site configuration. */}
 <Section
   id="reviews"
-  title={reviewsSection.title}
-  subtitle={reviewsSection.subtitle}
+  title={reviewsSection.section.title}
+  subtitle={reviewsSection.section.subtitle}
   background="default"
   action={{
-    ...reviewsSection.action,
+    ...reviewsSection.section.action,
     target: "_blank",
     newTabNotice: "(откроется в новой вкладке)",
   }}

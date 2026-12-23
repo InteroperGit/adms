@@ -1,4 +1,5 @@
-import type { OrderInquiryContent } from "@/types/orderInquiry";
+﻿import type { OrderInquiryContent } from "@/types/orderInquiry";
+import { getPhoneValidationError } from "@/validation/inquiry/phone";
 import {
   initializeSmartCaptcha,
   type SmartCaptchaControls,
@@ -7,8 +8,7 @@ import {
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 const CONTROL_SELECTOR = 'input:not([type="hidden"]), textarea, select';
-const PHONE_ALLOWED_PATTERN = /^\+?[\d\s().-]+$/;
-const PHONE_DIGITS_PATTERN = /^\d{7,15}$/;
+const WHITESPACE_PATTERN = /\s+/g;
 
 const initializedForms = new WeakSet<HTMLFormElement>();
 
@@ -59,7 +59,10 @@ export function initializeOrderForm(form: HTMLFormElement): void {
   const contactErrorId = contactError?.id;
   for (const control of contactControls) {
     const descriptions = control.getAttribute("aria-describedby") ?? "";
-    if (contactErrorId && !descriptions.split(/\s+/).includes(contactErrorId)) {
+    if (
+      contactErrorId &&
+      !descriptions.split(WHITESPACE_PATTERN).includes(contactErrorId)
+    ) {
       control.setAttribute(
         "aria-describedby",
         `${descriptions} ${contactErrorId}`.trim(),
@@ -144,9 +147,11 @@ export function initializeOrderForm(form: HTMLFormElement): void {
           ? feedback.email
           : control.validationMessage;
     } else if (hasInvalidPhoneFormat) {
-      message = "Укажите корректный номер телефона.";
+      message =
+        "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430.";
     } else if (hasInvalidPhoneLength) {
-      message = "Укажите номер телефона: от 7 до 15 цифр.";
+      message =
+        "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043d\u043e\u043c\u0435\u0440 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430: \u043e\u0442 7 \u0434\u043e 15 \u0446\u0438\u0444\u0440.";
     } else if (isInvalidNativeValue) {
       // Numeric ranges, steps and other native constraints remain enforced.
       message = control.validationMessage;
@@ -166,7 +171,7 @@ export function initializeOrderForm(form: HTMLFormElement): void {
       control instanceof HTMLInputElement &&
       control.type === "tel" &&
       Boolean(control.value.trim()) &&
-      !PHONE_ALLOWED_PATTERN.test(control.value.trim())
+      getPhoneValidationError(control.value) === "format"
     );
   }
 
@@ -175,7 +180,7 @@ export function initializeOrderForm(form: HTMLFormElement): void {
       control instanceof HTMLInputElement &&
       control.type === "tel" &&
       Boolean(control.value.trim()) &&
-      !PHONE_DIGITS_PATTERN.test(control.value.replace(/\D/g, ""))
+      getPhoneValidationError(control.value) === "length"
     );
   }
 

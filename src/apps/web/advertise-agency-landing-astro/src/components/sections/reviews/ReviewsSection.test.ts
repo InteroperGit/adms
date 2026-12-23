@@ -44,7 +44,7 @@ it("renders the configured provider and section heading", async () => {
     "_blank",
   );
   expect(body.querySelector(".site-section-action a")).toHaveTextContent(
-    reviewsSection.action.label,
+    reviewsSection.section.action.label,
   );
 });
 
@@ -59,7 +59,7 @@ it("uses the configured provider when enabled", async () => {
   expect(body.querySelector(".yandex-reviews-placeholder-link")).toBeNull();
   expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "href",
-    reviewsSection.action.href,
+    reviewsSection.section.action.href,
   );
   expect(body.querySelector(".site-section-action a")).toHaveAttribute(
     "rel",

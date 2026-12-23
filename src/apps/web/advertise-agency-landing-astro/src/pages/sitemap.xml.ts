@@ -16,6 +16,7 @@ const paths = [
   "/",
   "/projects/",
   "/about/",
+  "/reviews/",
   "/privacy-policy/",
   "/terms-of-use/",
   ...getPublishedProjectPaths(projects),

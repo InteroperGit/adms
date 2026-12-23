@@ -5,6 +5,7 @@ import { getAllByRole, getByRole } from "@testing-library/dom";
 import Component from "@/components/site-shell/navigation/NavLinks.astro";
 import MobileNavLinks from "@/components/site-shell/navigation/MobileNavLinks.astro";
 import { render } from "@tests/helpers/render";
+import { renderDocument } from "@tests/helpers/render";
 
 const items = [
   { label: "Услуги", href: "/#services" },
@@ -42,4 +43,19 @@ it("leaves mobile contacts to the drawer and escapes item labels", async () => {
   expect(body).toHaveTextContent("<script>alert(1)</script>");
   expect(body.querySelectorAll('a[href="https://max.ru/"]')).toHaveLength(0);
   expect(body.querySelector(`a[href="${phoneHref}"]`)).toBeNull();
+});
+
+it("marks the current destination in the desktop navigation", async () => {
+  const document = await renderDocument(Component, {
+    props: { items },
+    url: "https://request.test/projects/",
+  });
+
+  expect(document.querySelector('a[href="/projects/"]')).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  expect(document.querySelector('a[href="/#services"]')).not.toHaveAttribute(
+    "aria-current",
+  );
 });

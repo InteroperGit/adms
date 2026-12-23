@@ -47,7 +47,7 @@ const pageHref = (page: number) =>
   titleSuffix={currentPage > 1 ? ` — страница ${currentPage}` : undefined}
   description={projectCatalogPage.description}
 >
-  <div class="catalog-page">
+  <div class="page-header catalog-page">
     <script is:inline>
       // Hide stale static results until a query has been applied.
       if (new URLSearchParams(location.search).has("q")) {
@@ -67,7 +67,7 @@ const pageHref = (page: number) =>
       />
       <header class="catalog-intro">
         <h1 class="text-page-title">{projectCatalogPage.title}</h1>
-        <p class="catalog-subtitle text-subtitle-large">
+        <p class="page-subtitle text-subtitle-large">
           {projectCatalogPage.subtitle}
         </p>
       </header>
@@ -97,14 +97,14 @@ const pageHref = (page: number) =>
 </script>
 
 <style>
-  /* Keep the catalog content aligned with the shared page container. */
-  .catalog-page {
-    padding-block: clamp(2rem, 5vw, 4rem);
-  }
-
   /* Avoid displaying unfiltered cards while the search initializes. */
   .catalog-page[data-catalog-pending] :global([data-catalog-results]) {
     visibility: hidden;
+  }
+
+  /* Leave page-level space between the catalog and the shared footer. */
+  .catalog-page {
+    padding-bottom: var(--site-page-space);
   }
 
   /* Keep the catalog heading and subtitle readable at narrow widths. */
@@ -112,11 +112,5 @@ const pageHref = (page: number) =>
     max-width: 65ch;
     margin-bottom: 3rem;
     overflow-wrap: break-word;
-  }
-
-  /* Subdue supporting catalog copy. */
-  .catalog-subtitle {
-    margin: 0;
-    color: var(--site-muted);
   }
 </style>

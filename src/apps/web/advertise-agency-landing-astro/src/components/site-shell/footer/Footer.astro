@@ -5,16 +5,19 @@
 
 import { site } from "@/content/site";
 import { services } from "@/content/features/catalog/services";
+import { getVisibleServicePages } from "@/validation/policies/servicePublication";
 import ContactInfo from "@/components/features/contacts/ContactInfo.astro";
 import FooterBrand from "./FooterBrand.astro";
 import FooterNavigationGroup from "./FooterNavigationGroup.astro";
 import FooterLegal from "./FooterLegal.astro";
 
-const agencyLinks = site.menu.filter((item) => item.href !== "/#services");
-const serviceLinks = services.items.map(({ name, href }) => ({
-  label: name,
-  href,
-}));
+const agencyLinks = site.menu;
+const serviceLinks = getVisibleServicePages(services, site.mode).map(
+  ({ name, href }) => ({
+    label: name,
+    href,
+  }),
+);
 ---
 
 {/* Content and destinations come from the validated site configuration. */}

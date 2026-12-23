@@ -1,4 +1,4 @@
----
+﻿---
 // Provide the shared document, metadata, theme setup and page landmarks.
 // Optional metadata overrides site defaults; noindex defaults to false.
 // The default slot belongs inside main; ThemeInit must stay in the head.
@@ -17,6 +17,7 @@ import "/src/styles/global.css";
 // Caller-supplied data and presentation options for this component.
 export interface Props {
   title?: string;
+  seoTitle?: string;
   titleSuffix?: string;
   description?: string;
   noindex?: boolean;
@@ -24,16 +25,18 @@ export interface Props {
 
 const {
   title,
+  seoTitle,
   titleSuffix = "",
   description = site.description,
   noindex = false,
 } = Astro.props;
+const metadataTitle = seoTitle ?? title;
 const pageTitle =
-  title && title !== site.logoText
+  metadataTitle && metadataTitle !== site.logoText
     ? site.titleTemplate
         .replaceAll("{siteName}", site.logoText)
-        .replaceAll("{pageTitle}", title)
-    : (title ?? site.title);
+        .replaceAll("{pageTitle}", metadataTitle)
+    : (metadataTitle ?? site.title);
 const finalPageTitle = `${pageTitle}${titleSuffix}`;
 // Astro.site is undefined until a verified production URL is configured.
 const canonicalURL = Astro.site

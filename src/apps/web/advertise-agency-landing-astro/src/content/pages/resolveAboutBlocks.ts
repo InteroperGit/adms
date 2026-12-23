@@ -1,4 +1,4 @@
-// Resolve About blocks against catalogue and publication policy.
+﻿// Resolve About blocks against catalogue and publication policy.
 import type { ContentBlock } from "@/types/features/articles/contentBlocks";
 
 type Options = {
@@ -34,7 +34,7 @@ export function resolveAboutBlocks(
     }
   }
 
-  const blocks = content.flatMap((block) => {
+  const blocks = content.flatMap((block): ContentBlock[] => {
     if (block.id === "project-count" && !options.projectCount) {
       return [];
     }
@@ -47,12 +47,18 @@ export function resolveAboutBlocks(
     return recordIds.length > 0 ? [{ ...block, recordIds }] : [];
   });
 
-  const countBlock = blocks.find((block) => block.id === "project-count");
-  if (options.projectCount && countBlock?.type === "paragraph") {
-    countBlock.paragraphs = [
-      `${options.projectCount.value} ${options.projectCount.label}`,
-    ];
+  if (!options.projectCount) {
+    return blocks;
   }
 
-  return blocks;
+  const projectCount = options.projectCount;
+  return blocks.map((block) => {
+    if (block.id !== "project-count" || block.type !== "paragraph") {
+      return block;
+    }
+    return {
+      ...block,
+      paragraphs: [`${projectCount.value} ${projectCount.label}`],
+    };
+  });
 }

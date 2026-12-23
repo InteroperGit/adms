@@ -3,6 +3,10 @@
     {
       "label": "TEST_LABEL",
       "href": "/test-destination"
+    },
+    {
+      "label": "TEST_LABEL",
+      "href": "/test-reviews/"
     }
   ],
   "legal": [
@@ -14,17 +18,17 @@
   "bottomMenu": [
     {
       "label": "TEST_LABEL",
-      "href": "/test-services",
+      "href": "/test-services/",
       "icon": "tools"
     },
     {
       "label": "TEST_LABEL",
-      "href": "/test-projects",
+      "href": "/test-projects/",
       "icon": "projects"
     },
     {
       "label": "TEST_LABEL",
-      "href": "/test-reviews",
+      "href": "/test-reviews/",
       "icon": "star"
     },
     {

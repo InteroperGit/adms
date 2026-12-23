@@ -1,6 +1,6 @@
 # Codex Task Handoff
 
-Updated: 2026-12-21
+Updated: 2026-12-23
 
 `.codex/TASKS.md` summarizes current state; task files hold detailed scope and
 verification.
@@ -12,6 +12,7 @@ verification.
 
 ## Deferred tasks
 
+- [434. Страница «Отзывы»](../docs/codex/tasks/backlog/434-reviews-page.md).
 
 
 ## Recent completed work

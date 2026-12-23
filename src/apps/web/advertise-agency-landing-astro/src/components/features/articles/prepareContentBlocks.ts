@@ -39,6 +39,9 @@ const CYRILLIC_TRANSLITERATION: Record<string, string> = {
   ю: "yu",
   я: "ya",
 };
+const MARK_PATTERN = /\p{Mark}/u;
+const ASCII_ALPHANUMERIC_PATTERN = /^[a-z0-9]$/;
+
 const OWN_ANCHOR_TYPES = new Set([
   "heading",
   "chart",
@@ -69,11 +72,11 @@ function transliterateHeading(text: string) {
   let needsSeparator = false;
 
   for (const character of normalized) {
-    if (/\p{Mark}/u.test(character)) {
+    if (MARK_PATTERN.test(character)) {
       continue;
     }
     const transliterated = CYRILLIC_TRANSLITERATION[character] ?? character;
-    if (/^[a-z0-9]$/.test(transliterated)) {
+    if (ASCII_ALPHANUMERIC_PATTERN.test(transliterated)) {
       if (needsSeparator && slug) {
         slug += "-";
       }
@@ -81,7 +84,7 @@ function transliterateHeading(text: string) {
       needsSeparator = false;
     } else if (transliterated) {
       for (const part of transliterated) {
-        if (/^[a-z0-9]$/.test(part)) {
+        if (ASCII_ALPHANUMERIC_PATTERN.test(part)) {
           if (needsSeparator && slug) {
             slug += "-";
           }

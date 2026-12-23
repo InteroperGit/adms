@@ -22,9 +22,21 @@ export const reviewsSchema = z.array(reviewSchema).superRefine(uniqueIds);
 
 export const reviewsContentSchema = z
   .object({
-    title: z.string(),
-    subtitle: z.string(),
-    action: z.object({ label: text, href: safeLink }).strict(),
+    section: z
+      .object({
+        title: text,
+        subtitle: text,
+        action: z.object({ label: text, href: safeLink }).strict(),
+      })
+      .strict(),
+    page: z
+      .object({
+        title: text,
+        subtitle: text,
+        description: text,
+      })
+      .strict(),
+    pageLinkLabel: text,
     placeholder: z
       .object({
         src: z.object({ light: mediaSource, dark: mediaSource }).strict(),

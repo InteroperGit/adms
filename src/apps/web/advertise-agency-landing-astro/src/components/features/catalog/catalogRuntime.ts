@@ -2,14 +2,19 @@
 
 import { getPaginationItems } from "@/components/ui/pagination/pagination";
 
+const CYRILLIC_YO_PATTERN = /\u0451/g;
+const WHITESPACE_PATTERN = /\s+/g;
+const PAGE_SUFFIX_PATTERN = /^(\d+)\/?$/;
+const INTEGER_PATTERN = /^\d+$/;
+
 const SEARCH_DELAY = 250;
 const CATALOG_RETURN_FOCUS_KEY = "project-catalog-return-focus";
 /** Normalize Russian text while preserving useful word boundaries. */
 export function normalizeSearch(value: string): string {
   return value
     .toLocaleLowerCase("ru-RU")
-    .replace(/ё/g, "е")
-    .replace(/\s+/g, " ")
+    .replace(CYRILLIC_YO_PATTERN, "е")
+    .replace(WHITESPACE_PATTERN, " ")
     .trim();
 }
 
@@ -146,9 +151,9 @@ function readState(basePath: string): {
   const routeSuffix = window.location.pathname.startsWith(pagePrefix)
     ? window.location.pathname.slice(pagePrefix.length)
     : "";
-  const routePage = routeSuffix.match(/^(\d+)\/?$/)?.[1];
+  const routePage = routeSuffix.match(PAGE_SUFFIX_PATTERN)?.[1];
   const rawPage = routePage ?? "";
-  const parsedPage = /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
+  const parsedPage = INTEGER_PATTERN.test(rawPage) ? Number(rawPage) : 1;
   return {
     query: params.get("q") ?? "",
     category: params.get("category") ?? "",

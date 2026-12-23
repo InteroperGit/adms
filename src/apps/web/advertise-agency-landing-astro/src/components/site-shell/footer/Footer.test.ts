@@ -3,6 +3,7 @@
 import { expect, it, vi } from "vitest";
 import { site } from "@/content/site";
 import { services } from "@/content/features/catalog/services";
+import { getVisibleServicePages } from "@/validation/policies/servicePublication";
 import { render } from "@tests/helpers/render";
 import Component from "@/components/site-shell/footer/Footer.astro";
 
@@ -51,13 +52,13 @@ it("renders the configured footer content", async () => {
       `/icons/social/${key}.svg`,
     ]),
   ]);
-  const servicesLink = footer?.querySelector('a[href="/#services"]');
-  expect(servicesLink).toBeNull();
   expect(
     [...footer!.querySelectorAll('nav[aria-label="Услуги"] a')].map((link) =>
       link.getAttribute("href"),
     ),
-  ).toEqual(services.items.map((service) => service.href));
+  ).toEqual(
+    getVisibleServicePages(services, site.mode).map((service) => service.href),
+  );
   expect(
     [...footer!.querySelectorAll("h2")].map((heading) => heading.textContent),
   ).toEqual(["Услуги", "Агентство", "Контакты"]);
@@ -65,11 +66,7 @@ it("renders the configured footer content", async () => {
     [...footer!.querySelectorAll('nav[aria-label="Агентство"] a')].map((link) =>
       link.getAttribute("href"),
     ),
-  ).toEqual(
-    site.menu
-      .filter((item) => item.href !== "/#services")
-      .map((item) => item.href),
-  );
+  ).toEqual(site.menu.map((item) => item.href));
   expect(
     footer?.querySelectorAll('nav[aria-label="Правовая информация"] a'),
   ).toHaveLength(site.legal.length + 1);

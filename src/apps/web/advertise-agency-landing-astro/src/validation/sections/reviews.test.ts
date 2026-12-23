@@ -14,7 +14,28 @@ it("validates the review action and rejects unsafe destinations", () => {
   expect(
     reviewsContentSchema.safeParse({
       ...sectionFixture,
-      action: { ...sectionFixture.action, href: "javascript:alert(1)" },
+      section: {
+        ...sectionFixture.section,
+        action: {
+          ...sectionFixture.section.action,
+          href: "javascript:alert(1)",
+        },
+      },
+    }).success,
+  ).toBe(false);
+});
+
+it("requires nonblank page and navigation copy", () => {
+  expect(
+    reviewsContentSchema.safeParse({
+      ...sectionFixture,
+      page: { ...sectionFixture.page, title: " " },
+    }).success,
+  ).toBe(false);
+  expect(
+    reviewsContentSchema.safeParse({
+      ...sectionFixture,
+      pageLinkLabel: " ",
     }).success,
   ).toBe(false);
 });

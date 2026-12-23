@@ -1,4 +1,4 @@
-﻿{
+{
   "menu": [
     {
       "label": "О нас",
@@ -16,22 +16,26 @@
     {
       "label": "Contacts",
       "href": "/#contacts"
+    },
+    {
+      "label": "Reviews",
+      "href": "/reviews/"
     }
   ],
   "bottomMenu": [
     {
       "label": "Services",
-      "href": "/#services",
+      "href": "/services/",
       "icon": "tools"
     },
     {
       "label": "Projects",
-      "href": "/#projects",
+      "href": "/projects/",
       "icon": "projects"
     },
     {
       "label": "Reviews",
-      "href": "/#reviews",
+      "href": "/reviews/",
       "icon": "star"
     },
     {

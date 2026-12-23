@@ -12,9 +12,17 @@ export interface Review {
   avatarHeight: number;
 }
 export interface ReviewsContent {
-  title: string;
-  subtitle: string;
-  action: Action;
+  section: {
+    title: string;
+    subtitle: string;
+    action: Action;
+  };
+  page: {
+    title: string;
+    subtitle: string;
+    description: string;
+  };
+  pageLinkLabel: string;
   placeholder: {
     src: { light: string; dark: string };
     alt: string;

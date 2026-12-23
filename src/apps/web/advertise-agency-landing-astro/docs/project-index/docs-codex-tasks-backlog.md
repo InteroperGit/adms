@@ -10,5 +10,3 @@
 - [`docs/codex/tasks/backlog/310-article-external-video.md`](../codex/tasks/backlog/310-article-external-video.md)
 - [`docs/codex/tasks/backlog/312-article-editor-examples.md`](../codex/tasks/backlog/312-article-editor-examples.md)
 - [`docs/codex/tasks/fixed/2026/12/23/433-about-article-page.md`](../codex/tasks/fixed/2026/12/23/433-about-article-page.md)
-
-

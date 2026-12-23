@@ -1,5 +1,6 @@
-// Validate the existing browser payload before any queue or delivery action.
+﻿// Validate the existing browser payload before any queue or delivery action.
 // This pure module does not authorize consent, accept delivery or log data.
+import { isValidPhone } from "@/validation/inquiry/phone";
 export type InquiryKind = "homepage" | "lettering";
 
 export type InquiryValidation =
@@ -46,10 +47,17 @@ const email = new RegExp(
   ].join(""),
   "i",
 );
+const CALENDAR_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+// Payload text must reject ASCII control characters at the delivery boundary.
+/* eslint-disable no-control-regex */
+const CONTROL_CHARACTER_PATTERN =
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+/* eslint-enable no-control-regex */
+const NUMERIC_VALUE_PATTERN = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 
 // Reject invalid dates instead of Date's normalization of e.g. 30 February.
 function calendarDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) {
+  if (!CALENDAR_DATE_PATTERN.test(value) || value.startsWith("0000")) {
     return false;
   }
   const date = new Date(`${value}T00:00:00Z`);
@@ -105,8 +113,7 @@ export function validateInquiryPayload(
     // Reject control characters from all visitor-supplied field values.
     if (
       value.length > allowed[field as keyof typeof allowed] ||
-      // eslint-disable-next-line no-control-regex
-      /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)
+      CONTROL_CHARACTER_PATTERN.test(value)
     ) {
       errors.add(field);
     }
@@ -130,11 +137,7 @@ export function validateInquiryPayload(
   if (fields.email && !email.test(fields.email)) {
     errors.add("email");
   }
-  if (
-    fields.phone &&
-    (!/^\+?[\d\s().-]+$/.test(fields.phone) ||
-      !/^\d{7,15}$/.test(fields.phone.replace(/\D/g, "")))
-  ) {
+  if (fields.phone && !isValidPhone(fields.phone)) {
     errors.add("phone");
   }
   if (kind === "lettering") {
@@ -160,7 +163,7 @@ export function validateInquiryPayload(
       // HTML number controls allow exponent notation and fractional values.
       if (
         value &&
-        (!/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) ||
+        (!NUMERIC_VALUE_PATTERN.test(value) ||
           !Number.isFinite(Number(value)) ||
           Number(value) < 1)
       ) {

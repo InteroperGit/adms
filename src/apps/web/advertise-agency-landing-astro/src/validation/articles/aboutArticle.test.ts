@@ -6,6 +6,7 @@ import {
 
 const metadata = {
   title: "О нас",
+  subtitle: "Команда и подход",
   description: "Комплексное оформление бизнеса.",
   status: "published",
 };

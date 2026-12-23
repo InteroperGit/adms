@@ -10,6 +10,7 @@ interface Props {
   title: string;
   seoTitle: string;
   description: string;
+  subtitle?: string;
   breadcrumbs: BreadcrumbItem[];
   current: string;
   articleStatus: PublicationStatus;
@@ -20,6 +21,7 @@ const {
   title,
   seoTitle,
   description,
+  subtitle,
   breadcrumbs,
   current,
   articleStatus,
@@ -39,6 +41,7 @@ const {
     />
     <header class="article-heading">
       <h1 class="text-article-title">{title}</h1>
+      {subtitle && <p class="page-subtitle text-subtitle-large">{subtitle}</p>}
       {articleStatus === "draft" && (
         <p class="article-draft">{siteSettings.articleDraftNotice}</p>
       )}

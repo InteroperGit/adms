@@ -48,7 +48,7 @@ describe("resolveAboutBlocks", () => {
         ...options,
         visibleProjectIds: [],
       }),
-    ).toEqual([blocks[0], blocks[2]]);
+    ).toEqual([{ ...blocks[0], paragraphs: ["350+ проектов"] }, blocks[2]]);
   });
 
   it("omits the project count when the company has no matching statistic", () => {

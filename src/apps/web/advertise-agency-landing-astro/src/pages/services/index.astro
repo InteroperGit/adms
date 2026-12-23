@@ -34,9 +34,7 @@ const CATALOG_ROW_HEIGHT_REM = 9;
       >
         {servicesPage.heading}
       </h1>
-      <p class="catalog-subtitle text-subtitle-large">
-        {servicesPage.subtitle}
-      </p>
+      <p class="page-subtitle text-subtitle-large">{servicesPage.subtitle}</p>
       <p class="catalog-description">{servicesPage.introduction}</p>
     </header>
     <ServicesCatalog
@@ -54,12 +52,6 @@ const CATALOG_ROW_HEIGHT_REM = 9;
     max-width: 65ch;
     margin-bottom: 3rem;
     overflow-wrap: anywhere;
-  }
-
-  /* Keep the subtitle and supporting copy distinct. */
-  .catalog-subtitle {
-    margin: 0;
-    color: var(--site-muted);
   }
 
   /* Limit the measure of the introduction. */

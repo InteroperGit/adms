@@ -7,6 +7,10 @@ import { serviceImageSchema } from "@/validation/catalog/serviceImage";
 import { projectIdSchema } from "@/validation/catalog/projects";
 import type { AssertContract, SameContract } from "@/validation/core/shared";
 
+const PRICING_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PROJECT_ROUTE_PATTERN = /^\/projects\/([^/]+)$/;
+const TRAILING_SLASH_PATTERN = /\/$/;
+
 const priceContext = {
   currency: z.literal("RUB"),
   context: z.enum(["demo", "current", "historical"]),
@@ -75,7 +79,7 @@ const approval = z
 
 const example = z
   .object({
-    id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a stable slug"),
+    id: text.regex(PRICING_ID_PATTERN, "Use a stable slug"),
     title: text,
     description: text,
     dimensions: text,
@@ -88,7 +92,7 @@ const example = z
     image: serviceImageSchema.nullable(),
     href: text
       .refine((value) => {
-        const match = /^\/projects\/([^/]+)$/.exec(value);
+        const match = PROJECT_ROUTE_PATTERN.exec(value);
         return Boolean(match && projectIdSchema.safeParse(match[1]).success);
       }, "Must be an existing /projects/id route without query or fragment")
       .optional(),
@@ -162,8 +166,10 @@ export function createPricingExamplesSchema(
           path: [index, field],
           message,
         });
-      const normalizedHref = item.href?.replace(/\/$/, "");
-      const validPaths = projectPaths.map((path) => path.replace(/\/$/, ""));
+      const normalizedHref = item.href?.replace(TRAILING_SLASH_PATTERN, "");
+      const validPaths = projectPaths.map((path) =>
+        path.replace(TRAILING_SLASH_PATTERN, ""),
+      );
       if (normalizedHref && !validPaths.includes(normalizedHref)) {
         report("href", "Requires a generated approved agency project route");
       }

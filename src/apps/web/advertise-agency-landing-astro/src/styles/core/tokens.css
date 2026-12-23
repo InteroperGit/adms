@@ -1,7 +1,8 @@
-/* Shared geometry and content tokens remain unlayered. */
+﻿/* Shared geometry and content tokens remain unlayered. */
 :root {
   --site-container: 75rem;
   --site-gutter: clamp(1rem, 3vw, 2rem);
+  --site-page-space: clamp(3rem, 6vw, 5rem);
   --site-section-space: clamp(3rem, 6vw, 5rem);
   --site-section-action-space: 2rem;
   --site-reading-width: 68ch;

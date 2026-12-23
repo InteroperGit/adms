@@ -7,6 +7,15 @@ interface Props {
 }
 
 const { items } = Astro.props;
+const currentPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+const isCurrent = (href: string) => {
+  const path = href.split(/[?#]/, 1)[0] || "/";
+  const normalizedPath = path.endsWith("/") ? path : `${path}/`;
+  return normalizedPath === currentPath;
+};
 ---
 
 <nav aria-label="Основная навигация">
@@ -17,6 +26,7 @@ const { items } = Astro.props;
           href={item.href}
           class="text-menu"
           tabindex={0}
+          aria-current={isCurrent(item.href) ? "page" : undefined}
         >
           {item.label}
         </Link>
@@ -52,5 +62,10 @@ const { items } = Astro.props;
   .nav-item > :global(a:focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: -2px;
+  }
+
+  .nav-item > :global(a[aria-current="page"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 </style>

@@ -1,5 +1,5 @@
----
-// Render the About page from its validated Article / ContentBlocks source.
+﻿---
+// Render the About article through the shared article shell.
 import Article from "@/components/features/articles/Article.astro";
 import ContentBlocks from "@/components/features/articles/ContentBlocks.astro";
 import { about } from "@/content/pages/about";
@@ -12,9 +12,11 @@ const breadcrumbs = [getBreadcrumb("home")];
   title={about.title}
   seoTitle={about.title}
   description={about.description}
+  subtitle={about.subtitle}
   breadcrumbs={breadcrumbs}
   current={about.title}
   articleStatus={about.status}
+  noindex={about.status === "draft"}
 >
   <ContentBlocks blocks={about.content} />
 </Article>

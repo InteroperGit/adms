@@ -44,6 +44,19 @@ it("renders the local placeholder when the widget is disabled", async () => {
   );
 });
 
+it("can show a non-clickable placeholder on the reviews page", async () => {
+  const body = await render(YandexReviews, {
+    ...props,
+    enabled: false,
+    linkPlaceholder: false,
+  });
+  expect(body.querySelector(".yandex-reviews-placeholder img")).toHaveAttribute(
+    "alt",
+    "Recent customer reviews",
+  );
+  expect(body.querySelector(".yandex-reviews-placeholder-link")).toBeNull();
+});
+
 it("resolves bundled SVG placeholders with dev fingerprints", async () => {
   const source = "/src/assets/services/vyveski-demo.svg";
   const body = await render(YandexReviews, {

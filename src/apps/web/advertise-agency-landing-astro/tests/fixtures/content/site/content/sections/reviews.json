@@ -1,10 +1,10 @@
 {
-  "subtitle": "Что говорят о нас наши партнёры и клиенты",
-  "title": "Отзывы клиентов",
-  "action": {
-    "label": "Еще отзывы",
-    "href": "https://yandex.ru/maps/org/1/reviews/"
+  "page": {
+    "title": "TEST_TITLE",
+    "subtitle": "TEST_PAGE_SUBTITLE",
+    "description": "TEST_DESCRIPTION"
   },
+  "pageLinkLabel": "TEST_LABEL",
   "placeholder": {
     "src": {
       "light": "/favicon.svg",
@@ -13,5 +13,13 @@
     "alt": "Synthetic review placeholder",
     "width": 760,
     "height": 700
+  },
+  "section": {
+    "title": "Отзывы на Яндекс Картах",
+    "subtitle": "Читайте отзывы клиентов и оставляйте свои на Яндекс Картах",
+    "action": {
+      "label": "Все отзывы",
+      "href": "https://yandex.ru/maps/org/1/reviews/"
+    }
   }
 }

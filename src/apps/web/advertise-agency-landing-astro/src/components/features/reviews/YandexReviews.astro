@@ -15,9 +15,16 @@ interface Props {
     width: number;
     height: number;
   };
+  linkPlaceholder?: boolean;
 }
 
-const { enabled, organizationId, companyName, placeholder } = Astro.props;
+const {
+  enabled,
+  organizationId,
+  companyName,
+  placeholder,
+  linkPlaceholder = true,
+} = Astro.props;
 
 const resolvedLightPlaceholder = await resolveImage({
   src: placeholder.src.light,
@@ -52,7 +59,7 @@ const widgetSrc =
       height="700"
       loading="lazy"
     ></iframe>
-  ) : (
+  ) : linkPlaceholder ? (
     <a
       class="yandex-reviews-placeholder-link"
       href={`https://yandex.ru/maps/org/${organizationId}/reviews/`}
@@ -63,6 +70,14 @@ const widgetSrc =
         themeDarkSrc={resolvedDarkPlaceholder.src}
       />
     </a>
+  ) : (
+    <div class="yandex-reviews-placeholder">
+      <ResponsiveImage
+        {...resolvedLightPlaceholder}
+        themeLightSrc={resolvedLightPlaceholder.src}
+        themeDarkSrc={resolvedDarkPlaceholder.src}
+      />
+    </div>
   )}
 </div>
 
@@ -91,12 +106,14 @@ const widgetSrc =
   }
 
   /* Keep the disabled preview clickable without changing its geometry. */
-  .yandex-reviews-placeholder-link {
+  .yandex-reviews-placeholder-link,
+  .yandex-reviews-placeholder {
     display: block;
   }
 
   /* Keep development builds local and make the disabled state obvious. */
-  .yandex-reviews-placeholder-link :global(.responsive-image-frame) {
+  .yandex-reviews-placeholder-link :global(.responsive-image-frame),
+  .yandex-reviews-placeholder :global(.responsive-image-frame) {
     display: block;
     width: 100%;
     border-radius: var(--radius-panel);
