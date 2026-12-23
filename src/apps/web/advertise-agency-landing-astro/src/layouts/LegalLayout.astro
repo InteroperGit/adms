@@ -48,7 +48,7 @@ const { document, title, showMobileBackLink = false } = Astro.props;
           Назад
         </Link>
       )}
-      <h1>{document.title}</h1>
+      <h1 class="text-page-title">{document.title}</h1>
       {document.effectiveDate && (
         <p class="legal-date">
           <strong>Дата вступления в силу:</strong> {document.effectiveDate}

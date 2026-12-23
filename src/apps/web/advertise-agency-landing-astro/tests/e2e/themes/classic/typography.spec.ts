@@ -49,7 +49,7 @@ test("Classic exposes shared roles with its own styles", async ({ page }) => {
       );
       const expected =
         role === "page-title"
-          ? Math.max(28, Math.min(width * 0.028, 40)) * 1.2
+          ? Math.max(28, Math.min(width * 0.028, 40)) * 0.84
           : role === "section-title" || role === "tile-title"
             ? Math.max(28, Math.min(width * 0.028, 40))
             : role === "subtitle" || role === "subtitle-large"

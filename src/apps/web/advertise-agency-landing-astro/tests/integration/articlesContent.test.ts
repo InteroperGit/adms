@@ -165,7 +165,7 @@ it("renders approved project content and catalog navigation", async () => {
   expectCanonical(document, "/projects/synthetic-project-1/");
   expect(document.querySelector(".project-notice")).toBeNull();
   const article = document.querySelector("main article")!;
-  expect(article.querySelector("h1")).toHaveClass("text-article-title");
+  expect(article.querySelector("h1")).toHaveClass("text-page-title");
   expect(article.querySelector(".article-draft")).toBeNull();
   expect(
     [...article.querySelectorAll("h1, h2, .content-blocks p")].map((node) =>

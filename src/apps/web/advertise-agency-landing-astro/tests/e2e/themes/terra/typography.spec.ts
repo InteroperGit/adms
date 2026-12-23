@@ -84,7 +84,7 @@ for (const width of [390, 900, 1440]) {
       const pageTitleSize = await page
         .locator('[data-role="page-title"]')
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
-      expect(pageTitleSize).toBeCloseTo(width < 835 ? 62.4 : 100.8, 1);
+      expect(pageTitleSize).toBeCloseTo(width < 835 ? 43.68 : 70.56, 1);
       for (const [role, [family, weight, transform, leading]] of Object.entries(
         roleStyles,
       )) {

@@ -51,7 +51,7 @@
   --site-heading-size: clamp(1.75rem, 2.8vw, 2.5rem);
   --content-block-heading-size: clamp(1.25rem, 2vw, 1.5rem);
   --site-section-heading-color: var(--site-h2-color);
-  --site-page-heading-color: var(--site-section-heading-color);
+  --site-page-heading-color: var(--site-display-accent);
   --site-article-heading-color: var(--site-page-heading-color);
   --site-section-title-weight: 700;
   --site-section-subtitle-size: 1.125rem;
@@ -100,7 +100,7 @@
   --typography-note-medium-line-height: inherit;
   --typography-page-title-font-family: var(--font-family-heading);
   --typography-page-title-text-transform: inherit;
-  --typography-page-title-font-size: clamp(2.1rem, 3.36vw, 3rem);
+  --typography-page-title-font-size: clamp(1.47rem, 2.352vw, 2.1rem);
   --typography-page-title-font-weight: var(--site-section-title-weight);
   --typography-page-title-line-height: var(--site-heading-leading);
   --typography-section-title-font-family: var(--font-family-heading);

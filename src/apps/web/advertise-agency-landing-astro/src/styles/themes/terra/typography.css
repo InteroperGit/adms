@@ -49,7 +49,7 @@
   --site-h5-leading: 1.3;
   --site-h6-leading: 1.3;
   --site-section-heading-color: var(--site-display-accent);
-  --site-page-heading-color: var(--site-section-heading-color);
+  --site-page-heading-color: var(--site-display-accent);
   --site-article-heading-color: var(--site-page-heading-color);
 }
 
@@ -102,7 +102,7 @@
   --typography-note-medium-line-height: 1.4;
   --typography-page-title-font-family: var(--font-family-heading);
   --typography-page-title-text-transform: uppercase;
-  --typography-page-title-font-size: 6.3rem;
+  --typography-page-title-font-size: 4.41rem;
   --typography-page-title-font-weight: 700;
   --typography-page-title-line-height: 0.95;
   --typography-section-title-font-family: var(--font-family-heading);
@@ -152,7 +152,7 @@
     --typography-button-font-size: 1rem;
     --typography-note-font-size: 0.8125rem;
     --typography-note-medium-font-size: 0.8125rem;
-    --typography-page-title-font-size: 3.9rem;
+    --typography-page-title-font-size: 2.73rem;
     --typography-section-title-font-size: 3.25rem;
     --typography-tile-title-font-size: 2.125rem;
     --typography-card-title-small: 1.5rem;
