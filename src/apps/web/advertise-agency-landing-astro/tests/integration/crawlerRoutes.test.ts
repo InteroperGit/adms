@@ -52,6 +52,7 @@ const staticPaths = [
   "/projects/",
   "/about/",
   "/reviews/",
+  "/contacts/",
   "/privacy-policy/",
   "/terms-of-use/",
 ];

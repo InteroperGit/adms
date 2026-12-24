@@ -15,7 +15,7 @@
     },
     {
       "label": "Contacts",
-      "href": "/#contacts"
+      "href": "/contacts/"
     },
     {
       "label": "Reviews",
@@ -40,7 +40,7 @@
     },
     {
       "label": "Contacts",
-      "href": "/#contacts",
+      "href": "/contacts/",
       "icon": "location"
     }
   ],

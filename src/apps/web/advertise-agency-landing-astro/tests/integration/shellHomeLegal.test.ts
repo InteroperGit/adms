@@ -622,6 +622,7 @@ it("keeps every Astro page in the route coverage inventory", () => {
     "services/[id]",
     "services/index",
     "reviews",
+    "contacts",
     "sitemap",
   ].map((path) => `/src/pages/${path}.astro`);
   expect(Object.keys(pages).sort()).toEqual(expected.sort());

@@ -162,7 +162,8 @@ test("mobile menu shows themed links and contact actions", async ({ page }) => {
   await expect(menu.locator('a[href^="tel:"]')).toHaveCount(2);
   await expect(menu.locator('a[href="/projects/"]')).toHaveCount(1);
   await expect(menu.locator('a[href="/#order-inquiry"]')).toHaveCount(1);
-  await expect(menu.locator('a[href="/#contacts"]')).toHaveCount(3);
+  await expect(menu.locator('a[href="/contacts/"]')).toHaveCount(1);
+  await expect(menu.locator('a[href="/#contacts"]')).toHaveCount(2);
 
   await page.locator("html").evaluate((element) => {
     element.setAttribute("data-theme", "dark");

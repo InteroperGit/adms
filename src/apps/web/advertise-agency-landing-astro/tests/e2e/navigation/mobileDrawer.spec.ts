@@ -52,14 +52,14 @@ test("mobile opener toggles the drawer and desktop resize closes it", async ({
   await expect(menu).toBeVisible();
 });
 
-test("same-page menu hash links close and focus their sections", async ({
+test("the drawer address link closes and focuses the home contacts", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
   await page.locator('[data-cookie-choice="declined"]').click();
   await page.locator("#mobile-menu-open").click();
-  await page.locator('#mobile-menu a[href="/#contacts"]').first().click();
+  await page.locator("#mobile-menu .header-address-value").click();
   await expect(page).toHaveURL(/\/#contacts$/);
   await expect(page.locator("#mobile-menu")).toBeHidden();
   const contacts = page.locator("#contacts");

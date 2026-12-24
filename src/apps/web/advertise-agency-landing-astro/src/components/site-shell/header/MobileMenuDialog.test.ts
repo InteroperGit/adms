@@ -20,6 +20,7 @@ const props = {
   items: [
     { label: "Services", href: "/#services" },
     { label: "Projects", href: "/projects/" },
+    { label: "Contacts", href: "/contacts/" },
   ],
 };
 
@@ -70,6 +71,9 @@ it("renders navigation and shared contact links", async () => {
   expect(menu).toHaveAttribute("id", "mobile-menu");
   expect(menu).not.toHaveAttribute("open");
   expect(menu.querySelectorAll("nav a")).toHaveLength(props.items.length);
+  expect(menu.querySelector('nav a[href="/contacts/"]')).toHaveTextContent(
+    "Contacts",
+  );
   expect(menu.querySelectorAll('[href="/#contacts"]')).toHaveLength(2);
   expect(menu.querySelectorAll('[href="tel:+7123456"]')).toHaveLength(2);
 });

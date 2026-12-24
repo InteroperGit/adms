@@ -1,0 +1,23 @@
+---
+// Present contact details and the shared project inquiry form.
+import Layout from "@/layouts/Layout.astro";
+import ContentPage from "@/components/ui/ContentPage.astro";
+import ContactsSection from "@/components/sections/contacts/ContactsSection.astro";
+import OrderInquirySection from "@/components/sections/order-inquiry/OrderInquirySection.astro";
+import { getBreadcrumb } from "@/content/settings/site";
+import { site } from "@/content/site";
+
+const title = site.footer.contactsTitle;
+const breadcrumbs = [getBreadcrumb("home")];
+---
+
+<Layout title={title}>
+  <ContentPage
+    breadcrumbs={breadcrumbs}
+    current={title}
+    title={title}
+  >
+    <ContactsSection />
+    <OrderInquirySection />
+  </ContentPage>
+</Layout>
