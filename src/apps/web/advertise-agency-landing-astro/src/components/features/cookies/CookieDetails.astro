@@ -1,0 +1,93 @@
+---
+import CookieEntry from "./CookieEntry.astro";
+import Link from "@/components/ui/Link.astro";
+import type { CookieEntry as CookieEntryData } from "@/types/site/cookies";
+
+interface Props {
+  cookies: CookieEntryData[];
+}
+
+const { cookies } = Astro.props;
+---
+
+<details
+  id="cookie-details"
+  class="cookie-details"
+>
+  <summary class="text-label">
+    <Link
+      href="#cookie-details"
+      class="cookie-details-trigger"
+    >
+      Что входит во <strong class="text-emphasis">Все куки</strong>?
+    </Link>
+  </summary>
+  <ul class="cookie-list">
+    {cookies.map((cookie, index) => (
+      <CookieEntry
+        cookie={cookie}
+        index={index}
+      />
+    ))}
+  </ul>
+</details>
+
+<style>
+  .cookie-details {
+    border-top: 1px solid var(--site-cookie-site-border);
+    padding-top: 0.75rem;
+  }
+  .cookie-details summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-primary);
+    font-family: var(--typography-label-font-family);
+    font-size: var(--typography-label-font-size);
+    font-weight: 600;
+    cursor: default;
+  }
+  .cookie-details-trigger {
+    cursor: pointer;
+  }
+  .cookie-details-trigger strong {
+    margin-left: 0.25rem;
+  }
+  @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
+    .cookie-details-trigger:hover {
+      text-decoration: underline;
+      text-underline-offset: calc(0.25em + 1px);
+      text-decoration-skip-ink: auto;
+    }
+  }
+  .cookie-details summary:focus-visible {
+    outline: var(--site-focus-ring);
+    outline-offset: 2px;
+  }
+  .cookie-details summary:focus-visible .cookie-details-trigger {
+    text-decoration: underline;
+    text-underline-offset: calc(0.25em + 1px);
+    text-decoration-skip-ink: auto;
+  }
+  .cookie-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
+
+<script>
+  document
+    .querySelectorAll<HTMLDetailsElement>(".cookie-details")
+    .forEach((details) => {
+      const trigger = details.querySelector<HTMLAnchorElement>(
+        ".cookie-details-trigger",
+      );
+      trigger?.addEventListener("click", (event) => {
+        event.preventDefault();
+        details.open = !details.open;
+      });
+    });
+</script>

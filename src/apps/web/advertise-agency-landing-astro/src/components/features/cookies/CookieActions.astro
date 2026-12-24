@@ -1,0 +1,83 @@
+<div class="cookie-actions">
+  <button
+    type="button"
+    data-cookie-choice="accepted"
+    class="cookie-choice--accepted text-button"
+  >
+    Все куки
+  </button>
+  <button
+    type="button"
+    data-cookie-choice="site"
+    class="cookie-choice--site text-button"
+  >
+    Только куки сайта
+  </button>
+  <button
+    type="button"
+    data-cookie-choice="declined"
+    class="cookie-choice--declined text-button"
+  >
+    Отказаться
+  </button>
+</div>
+
+<style>
+  .cookie-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .cookie-actions button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--site-button-radius);
+    font-weight: 600;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .cookie-actions button:focus-visible {
+    outline: var(--site-focus-ring);
+    outline-offset: 2px;
+  }
+  @media (--viewport-tablet-up) and (hover: hover) and (pointer: fine) {
+    .cookie-actions button:hover {
+      filter: brightness(1.15);
+    }
+  }
+  .cookie-choice--accepted {
+    border-color: #287a3d;
+    background: #287a3d;
+    color: #fff;
+  }
+  .cookie-choice--site {
+    border-color: var(--site-control-border);
+    background: var(--color-base-200);
+    color: var(--color-base-content);
+  }
+  .cookie-choice--declined {
+    border-color: #b3261e;
+    background: #b3261e;
+    color: #fff;
+  }
+  :global(:root[data-theme="dark"]) .cookie-choice--accepted {
+    border-color: #4ade80;
+    background: #4ade80;
+    color: #18222d;
+  }
+  :global(:root[data-theme="dark"]) .cookie-choice--declined {
+    border-color: #ff8a80;
+    background: #ff8a80;
+    color: #292421;
+  }
+  @media (--viewport-mobile) {
+    .cookie-actions {
+      grid-template-columns: 1fr;
+    }
+    .cookie-actions button {
+      width: 100%;
+    }
+  }
+</style>

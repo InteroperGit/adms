@@ -107,3 +107,4 @@
 - [`docs/codex/tasks/fixed/2026/12/17/425-project-publication-status.md`](../codex/tasks/fixed/2026/12/17/425-project-publication-status.md)
 - [`docs/codex/tasks/fixed/2026/12/18/426-project-content-to-article.md`](../codex/tasks/fixed/2026/12/18/426-project-content-to-article.md)
 - [`docs/codex/tasks/fixed/2026/12/18/427-readable-project-ids.md`](../codex/tasks/fixed/2026/12/18/427-readable-project-ids.md)
+- [`docs/codex/tasks/fixed/2026/12/24/437-cookie-settings-dialog.md`](../codex/tasks/fixed/2026/12/24/437-cookie-settings-dialog.md)

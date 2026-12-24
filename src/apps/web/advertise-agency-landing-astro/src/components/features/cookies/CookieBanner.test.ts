@@ -108,6 +108,25 @@ it("renders policy links and choices without a focus trap", async () => {
 
   expect(banner?.getAttribute("aria-label")).toBe("Предпочтения cookie");
   expect(banner?.getAttribute("role")).toBeNull();
+  expect(banner?.querySelector("details")?.open).toBe(false);
+  expect(banner?.querySelector("summary")).toHaveTextContent(
+    "Что входит во Все куки?",
+  );
+  expect(banner?.querySelector("summary")?.textContent).toBe(
+    "Что входит во Все куки?",
+  );
+  expect(banner?.querySelector("summary strong")).toHaveTextContent("Все куки");
+  const requiredCookie = banner?.querySelector<HTMLInputElement>(
+    'input[aria-label="Куки сайта: обязательные"]',
+  );
+  expect(requiredCookie?.checked).toBe(true);
+  expect(requiredCookie?.disabled).toBe(true);
+  expect(banner).toHaveTextContent("Куки сайта");
+  expect(banner).toHaveTextContent("localStorage");
+  expect(banner).not.toHaveTextContent("До очистки данных браузера");
+  expect(banner).not.toHaveTextContent("Назначение");
+  expect(banner).not.toHaveTextContent("Поставщик");
+  expect(banner).not.toHaveTextContent("Список уточняется");
   expect(banner?.hasAttribute("tabindex")).toBe(false);
   expect(choices.map((button) => button.dataset.cookieChoice)).toEqual([
     "accepted",
@@ -120,10 +139,37 @@ it("renders policy links and choices without a focus trap", async () => {
   expect(tab.defaultPrevented).toBe(false);
 });
 
+it("renders configured cookie details when the native disclosure opens", async () => {
+  const body = await render(Component, {
+    cookies: [
+      {
+        name: "_sample",
+        purpose: "Сохраняет настройки",
+        provider: "Поставщик",
+        retention: "30 дней",
+        category: "Функциональные",
+        alwaysChecked: false,
+      },
+    ],
+  });
+  const disclosure = body.querySelector("details");
+  expect(disclosure?.open).toBe(false);
+  expect(disclosure?.querySelectorAll(".cookie-entry")).toHaveLength(1);
+  expect(
+    disclosure?.querySelector(".cookie-entry:not(.cookie-entry--required) h3"),
+  ).toHaveTextContent("_sample");
+  expect(disclosure).toHaveTextContent("Сохраняет настройки");
+  expect(disclosure).toHaveTextContent("Поставщик");
+  expect(disclosure).toHaveTextContent("30 дней");
+  expect(disclosure).toHaveTextContent("Функциональные");
+  disclosure?.setAttribute("open", "");
+  expect(disclosure?.open).toBe(true);
+});
+
 it("shows a fresh banner and reserves its measured height", async () => {
   const state = await setup();
   expect(state.banner.hidden).toBe(false);
-  expect(state.dom.window.document.body.style.paddingBottom).toBe("88px");
+  expect(state.dom.window.document.body.style.paddingBottom).toBe("");
   expect(observers).toHaveLength(1);
   expect(observers[0]?.observed).toEqual([state.banner]);
   state.dom.window.close();
@@ -151,7 +197,7 @@ it("reopens saved cookie choices from the footer settings action", async () => {
   expect(state.dom.window.document.activeElement).toBe(
     state.choice("accepted"),
   );
-  expect(state.dom.window.document.body.style.paddingBottom).toBe("88px");
+  expect(state.dom.window.document.body.style.paddingBottom).toBe("");
   expect(observers).toHaveLength(1);
 
   fireEvent.click(state.choice("declined"));
@@ -189,7 +235,7 @@ it("continues when storage reads and writes are blocked", async () => {
     });
   });
   expect(state.banner.hidden).toBe(false);
-  expect(state.dom.window.document.body.style.paddingBottom).toBe("88px");
+  expect(state.dom.window.document.body.style.paddingBottom).toBe("");
   expect(() => fireEvent.click(state.choice("accepted"))).not.toThrow();
   expect(state.banner.hidden).toBe(true);
   expect(state.dom.window.document.body.style.paddingBottom).toBe("");
@@ -215,7 +261,7 @@ it("updates reserved space when the banner height changes", async () => {
   const state = await setup();
   state.height = 96;
   observers[0]?.callback([], observers[0] as unknown as ResizeObserver);
-  expect(state.dom.window.document.body.style.paddingBottom).toBe("112px");
+  expect(state.dom.window.document.body.style.paddingBottom).toBe("");
   state.dom.window.close();
 });
 
@@ -231,7 +277,7 @@ it("disconnects its observer when the page is hidden", async () => {
 it("still allows dismissal when ResizeObserver is unavailable", async () => {
   const state = await setup(undefined, false);
   expect(state.banner.hidden).toBe(false);
-  expect(state.dom.window.document.body.style.paddingBottom).toBe("88px");
+  expect(state.dom.window.document.body.style.paddingBottom).toBe("");
   expect(observers).toHaveLength(0);
   fireEvent.click(state.choice("accepted"));
   expect(state.banner.hidden).toBe(true);

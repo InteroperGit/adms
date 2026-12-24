@@ -2,6 +2,16 @@
 // Offer three cookie choices and remember the selection when storage permits.
 // Reopen the same panel from footer settings to let visitors change it.
 import Link from "@/components/ui/Link.astro";
+import { cookieInventory } from "@/content/settings/cookies";
+import CookieDetails from "./CookieDetails.astro";
+import CookieActions from "./CookieActions.astro";
+import type { CookieEntry } from "@/types/site/cookies";
+
+interface Props {
+  cookies?: CookieEntry[];
+}
+
+const { cookies = cookieInventory.entries } = Astro.props;
 ---
 
 {/* Policy links remain available beside the three cookie choices. */}
@@ -11,12 +21,12 @@ import Link from "@/components/ui/Link.astro";
   hidden
   class:list={[
     "cookie-banner fixed z-30",
-    "bg-base-100 border border-control-border",
+    "border border-control-border",
     "shadow-elevated",
   ]}
 >
   <div class="cookie-layout">
-    <p class="text-sm">
+    <p class="text-body">
       Мы используем файлы cookie. Продолжая, вы соглашаетесь с{" "}
       <br class="cookie-mobile-break" />
       <Link
@@ -35,124 +45,51 @@ import Link from "@/components/ui/Link.astro";
       .
     </p>
     {/* Each choice dismisses locally; persistence is best effort. */}
-    <div class="cookie-actions">
-      <button
-        type="button"
-        data-cookie-choice="accepted"
-        class="cookie-choice--accepted"
-      >
-        Все куки
-      </button>
-      <button
-        type="button"
-        data-cookie-choice="site"
-        class="cookie-choice--site"
-      >
-        Только куки сайта
-      </button>
-      <button
-        type="button"
-        data-cookie-choice="declined"
-        class="cookie-choice--declined"
-      >
-        Отказаться
-      </button>
-    </div>
+    <CookieActions />
+    <CookieDetails cookies={cookies} />
   </div>
 </aside>
 
 <style>
-  /* Keep the confirmation panel near the lower-right screen corner. */
   .cookie-banner {
-    --cookie-choice-content: var(--color-base-content);
+    position: fixed;
     right: 1rem;
     bottom: 1rem;
     left: auto;
+    z-index: 30;
     box-sizing: border-box;
     width: min(36rem, calc(100vw - 2rem));
-    padding-block: 1rem;
-    padding-inline: 1rem;
     max-height: 50dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
+    padding: 1rem;
+    border: 1px solid var(--site-control-border);
     border-radius: var(--site-radius);
+    background: var(--site-card-surface);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-elevated);
+    font-family: var(--typography-body-font-family);
+    font-size: var(--typography-body-font-size);
+    line-height: var(--typography-body-line-height, 1.5);
   }
-
-  /* Keep copy above the choices in a compact, readable panel. */
   .cookie-layout {
     display: grid;
     gap: 1rem;
   }
-
-  /* Wrap long policy text within the banner container. */
   .cookie-layout p {
     min-width: 0;
+    color: var(--color-base-content);
     overflow-wrap: anywhere;
   }
-
-  /* Keep all three consent choices aligned inside the panel. */
-  .cookie-actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  /* Keep all consent labels readable within their touch targets. */
-  .cookie-actions button {
-    min-height: 44px;
-    height: auto;
-    white-space: normal;
-    padding: 0.5rem 1rem;
-    border: 1px solid transparent;
-    border-radius: var(--site-button-radius);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  /* Keep the site-only choice on a theme-matched neutral surface. */
-  .cookie-choice--site {
-    border: 1px solid var(--site-cookie-site-border);
-    background: var(--site-cookie-site-background);
-    color: var(--color-base-content);
-  }
-
-  /* Keep the action colors distinct against both theme surfaces. */
-  .cookie-choice--accepted,
-  .cookie-choice--declined {
-    border-color: transparent;
-    color: var(--cookie-choice-content);
-  }
-
-  /* Preserve the green success meaning while following the active theme. */
-  .cookie-choice--accepted {
-    background: var(--site-cookie-accepted);
-  }
-
-  /* Preserve the red refusal meaning while following the active theme. */
-  .cookie-choice--declined {
-    background: var(--site-cookie-declined);
-  }
-
   .cookie-mobile-break {
     display: none;
   }
-
   @media (--viewport-mobile) {
     .cookie-banner {
       right: 0.5rem;
       bottom: var(--cookie-bottom-offset, 0.5rem);
       width: calc(100vw - 1rem);
-      border-radius: var(--site-radius);
     }
-
-    .cookie-actions {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .cookie-actions button {
-      width: 100%;
-    }
-
     .cookie-mobile-break {
       display: block;
     }
@@ -197,14 +134,11 @@ import Link from "@/components/ui/Link.astro";
       banner.style.setProperty("--cookie-bottom-offset", `${bottomOffset}px`);
     };
 
-    // Reserve its actual bounded height so the final footer actions can scroll
-    // above the fixed banner on desktop. Mobile placement stays within footer.
+    // Recalculate the fixed panel position without changing document height.
+    // The footer must remain the final content edge with no synthetic space.
     const reserveSpace = () => {
       updatePosition();
-      const bounds = banner.getBoundingClientRect();
-      const reservedHeight = bounds.height + window.innerHeight - bounds.bottom;
-      document.body.style.paddingBottom =
-        banner.hidden || isMobile() ? "" : `${Math.ceil(reservedHeight)}px`;
+      document.body.style.removeProperty("padding-bottom");
     };
     reserveSpace();
     window.addEventListener("scroll", updatePosition, { passive: true });

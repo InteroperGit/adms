@@ -1,0 +1,28 @@
+---
+import type { CookieEntry } from "@/types/site/cookies";
+
+interface Props {
+  cookie: CookieEntry;
+}
+
+const { cookie } = Astro.props;
+---
+
+<dl>
+  <div>
+    <dt class="text-label">Назначение</dt>
+    <dd>{cookie.purpose}</dd>
+  </div>
+  <div>
+    <dt class="text-label">Поставщик</dt>
+    <dd>{cookie.provider}</dd>
+  </div>
+  <div>
+    <dt class="text-label">Срок хранения</dt>
+    <dd>{cookie.retention}</dd>
+  </div>
+  <div>
+    <dt class="text-label">Категория</dt>
+    <dd>{cookie.category}</dd>
+  </div>
+</dl>

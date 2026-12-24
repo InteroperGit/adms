@@ -6,7 +6,7 @@
   --site-cta: var(--site-primary);
   --site-cta-hover: color-mix(in srgb, var(--site-primary) 85%, #000);
   --site-cta-content: var(--site-primary-content);
-  --site-error: var(--color-error);
+  --site-error: #b3261e;
   --site-description: var(--site-muted);
   --site-pagination-border: var(--site-control-border);
   --site-placeholder: var(--site-base-200);
@@ -80,6 +80,7 @@
 /* The theme script resolves stored and system preferences. */
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --site-error: #ff8a80;
   --site-primary: #ffa04d;
   --site-primary-content: #18222d;
   --site-secondary: #bdc8d4;

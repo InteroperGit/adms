@@ -6,6 +6,18 @@ import {
   expectThemeStyles,
 } from "@tests/e2e/support/themeStyles";
 
+test("cookie details use a native disclosure", async ({ page }) => {
+  await page.goto("/");
+  const banner = page.locator("#cookie-banner");
+  const disclosure = banner.locator("details");
+  await expect(disclosure).toBeVisible();
+  await expect(disclosure).not.toHaveAttribute("open", "");
+  await disclosure.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(disclosure).toHaveAttribute("open", "");
+  await expect(disclosure).toContainText("_example_session");
+  await expect(disclosure).toContainText("Поставщик");
+});
 test("accepted cookie consent persists across reload and navigation", async ({
   page,
 }) => {

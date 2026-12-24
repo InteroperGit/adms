@@ -1,4 +1,4 @@
-﻿const jsonPaths = new Map(
+const jsonPaths = new Map(
   [
     "site/data/aboutMedia.json",
     "site/content/sections/about.json",
@@ -27,6 +27,7 @@
     "site/settings/icons.json",
     "site/settings/home.json",
     "site/settings/about.json",
+    "site/settings/cookies.json",
     "site/settings/navigation.json",
     "site/settings/integrations.json",
     "site/content/sections/projects.json",
@@ -40,7 +41,7 @@ const starterMdxPaths = new Set([
   "articles/projects/starter-project.mdx",
   "articles/services/starter-service.mdx",
 ]);
-const EXPECTED_JSON_COUNT = 33;
+const EXPECTED_JSON_COUNT = 34;
 const EXPECTED_MDX_COUNT = 2;
 const MANIFEST_SCHEMA_VERSION = "1.0.0";
 const JSON_FILENAME_PATTERN = /^[a-z][A-Za-z0-9]*\.json$/;
