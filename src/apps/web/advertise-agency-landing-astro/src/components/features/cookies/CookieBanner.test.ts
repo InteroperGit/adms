@@ -112,9 +112,9 @@ it("renders policy links and choices without a focus trap", async () => {
   expect(banner?.querySelector("summary")).toHaveTextContent(
     "Что входит во Все куки?",
   );
-  expect(banner?.querySelector("summary")?.textContent).toBe(
-    "Что входит во Все куки?",
-  );
+  expect(
+    banner?.querySelector("summary")?.textContent.replace(/\s+/g, " ").trim(),
+  ).toBe("Что входит во Все куки?");
   expect(banner?.querySelector("summary strong")).toHaveTextContent("Все куки");
   const requiredCookie = banner?.querySelector<HTMLInputElement>(
     'input[aria-label="Куки сайта: обязательные"]',

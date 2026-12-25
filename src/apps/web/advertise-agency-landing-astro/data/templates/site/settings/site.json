@@ -23,7 +23,8 @@
   "outputCatalog": "output",
   "titleTemplate": "{siteName} | {pageTitle}",
   "actionRails": {
-    "callReminderInterval": 30
+    "callReminderInterval": 30,
+    "buttons": {}
   },
   "imageGallery": {
     "carouselThreshold": 6

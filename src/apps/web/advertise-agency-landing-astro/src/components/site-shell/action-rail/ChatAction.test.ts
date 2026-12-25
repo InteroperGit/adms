@@ -5,7 +5,9 @@ import { render } from "@tests/helpers/render";
 import ChatAction from "@/components/site-shell/action-rail/ChatAction.astro";
 
 it("renders an independent labeled chat control", async () => {
-  const body = await render(ChatAction);
+  const body = await render(ChatAction, {
+    config: { enabled: true, visibleOn: "desktop" },
+  });
   const chat = getByRole(body, "button", { name: "Чат" });
   expect(chat).toHaveAttribute("data-action-rail-chat");
   expect(chat.closest("nav")).toBeNull();
@@ -16,4 +18,11 @@ it("renders an independent labeled chat control", async () => {
   expect(chat.querySelectorAll(".action-rail-chat-typing span")).toHaveLength(
     3,
   );
+});
+
+it("omits disabled chat", async () => {
+  const body = await render(ChatAction, {
+    config: { enabled: false, visibleOn: "desktop" },
+  });
+  expect(body.querySelector("[data-action-rail-chat]")).toBeNull();
 });

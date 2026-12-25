@@ -1,0 +1,262 @@
+/* Shared styles for the action rail and its contact controls. */
+/* Stretch the rail between safe screen insets for separated action groups. */
+.action-rail-host {
+  position: fixed;
+  z-index: 40;
+  top: calc(
+    var(--action-rail-header-offset, var(--site-header-clearance, 5rem)) +
+      max(0.75rem, env(safe-area-inset-top))
+  );
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  right: max(0.75rem, env(safe-area-inset-right));
+  width: 3.25rem;
+  visibility: hidden;
+  pointer-events: none;
+  transition: top 180ms ease;
+}
+
+/* Keep the rail visible after its header or page top leaves view. */
+.action-rail-host[data-header-hidden="true"],
+.action-rail-host[data-at-top="false"] {
+  visibility: visible;
+}
+
+/* Hide the rail only when the document is at its initial scroll position. */
+.action-rail-host[data-at-top="true"] {
+  visibility: hidden;
+}
+
+/* Keep lower navigation actions in one stack so hidden chat leaves no gap. */
+.action-rail-lower-stack {
+  position: fixed;
+  z-index: 40;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+/* Hide contact actions while leaving return-to-top in its fixed position. */
+.action-rail-host[data-collapsed="true"] .action-rail-group {
+  visibility: hidden;
+}
+
+/* Let page controls receive clicks in the empty rail track. */
+.action-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  width: 3.25rem;
+  pointer-events: none;
+}
+
+/* Stack contact actions with consistent button dimensions. */
+.action-rail-group {
+  display: grid;
+  gap: 0.5rem;
+  transition: visibility 180ms ease;
+}
+
+/* Center each independently configured action in the rail. */
+.action-rail-item {
+  display: grid;
+}
+
+/* Hide actions and panel controls outside their configured mobile mode. */
+@media (--viewport-mobile) {
+  .action-rail-group:not([data-visible-on~="mobile"]),
+  .action-rail-item:not([data-visible-on~="mobile"]),
+  .action-rail-restore-wrapper:not([data-visible-on~="mobile"]) {
+    display: none;
+  }
+}
+
+/* Apply the tablet visibility setting to the upper group. */
+@media (--viewport-tablet) {
+  .action-rail-group:not([data-visible-on~="tablet"]),
+  .action-rail-item:not([data-visible-on~="tablet"]),
+  .action-rail-restore-wrapper:not([data-visible-on~="tablet"]) {
+    display: none;
+  }
+}
+
+/* Apply the desktop visibility setting to the upper group. */
+@media (--viewport-desktop) {
+  .action-rail-group:not([data-visible-on~="desktop"]),
+  .action-rail-item:not([data-visible-on~="desktop"]),
+  .action-rail-restore-wrapper:not([data-visible-on~="desktop"]) {
+    display: none;
+  }
+}
+
+/* Make every icon control a stable, generously sized target. */
+.action-rail-button {
+  --action-color: var(--color-base-content);
+  --action-content: var(--color-base-100);
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--action-color);
+  border-radius: var(--radius-field);
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: none;
+  box-shadow: var(--shadow-panel);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+/* Give the collapse action its shared edge and hover colors. */
+.action-rail-button-collapse {
+  --action-color: var(--site-action-collapse);
+  --action-content: var(--site-action-collapse-content);
+  color: var(--site-action-collapse-edge);
+  border-color: var(--site-action-collapse-edge);
+}
+
+/* Keep the return-to-top icon colored before hover. */
+.action-rail-button-top {
+  --action-color: var(--site-action-top);
+  --action-content: var(--site-action-top-content);
+  color: var(--action-color);
+}
+
+/* Keep return-to-top above the fixed mobile section navigation. */
+@media (--viewport-mobile) {
+  .action-rail-lower-stack {
+    bottom: calc(
+      var(--site-mobile-bottom-nav-clearance, 4rem) +
+        max(0.75rem, env(safe-area-inset-bottom))
+    );
+  }
+}
+
+/* Apply the assigned action color only while the pointer hovers. */
+.action-rail-button:hover {
+  border-color: var(--action-color);
+  background: var(--action-color);
+  color: var(--action-content);
+}
+
+/* Keep the edges of collapse controls visible during hover. */
+.action-rail-button-collapse:hover,
+.action-rail-restore:hover {
+  border-color: var(--site-action-collapse-edge);
+}
+
+/* Keep each button's label hidden until pointer or keyboard interaction. */
+.action-rail-button[data-tooltip]::after {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100vw - 5rem);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-field);
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  content: attr(data-tooltip);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: right;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  visibility: hidden;
+}
+
+/* Show the action name beside its hovered or keyboard-focused control. */
+.action-rail-button[data-tooltip]:hover::after,
+.action-rail-button[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Keep hover and focus labels off compact mobile and tablet screens. */
+@media (--viewport-below-desktop) {
+  /* Avoid sticky touch hover states and extra labels on narrow screens. */
+  .action-rail-button[data-tooltip]::after {
+    display: none;
+  }
+}
+
+/* Match the caption to its assigned button color during hover. */
+.action-rail-button[data-tooltip]:hover::after {
+  border-color: var(--action-color);
+  background: var(--action-color);
+  color: var(--action-content);
+}
+
+/* Keep a clear focus ring visible beyond each compact control. */
+.action-rail-button:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Place the reopen target beside the rail only while it is collapsed. */
+.action-rail-restore {
+  position: absolute;
+  top: 0;
+  right: 0.375rem;
+  --action-color: var(--site-action-collapse);
+  --action-content: var(--site-action-collapse-content);
+  border: 1px solid var(--site-action-collapse-edge);
+  background: var(--color-base-100);
+  color: var(--site-action-restore-icon);
+  box-shadow: var(--shadow-panel);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Keep the reopen control reachable after the main rail leaves the screen. */
+.action-rail-host[data-collapsed="true"] .action-rail-restore {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Keep all controls inside narrow viewports with smaller edge spacing. */
+@media (max-width: 30rem) {
+  /* Keep the tall rail inside compact and notched screen edges. */
+  .action-rail-host {
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .action-rail-lower-stack {
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Remove rail motion when visitors request reduced animation. */
+@media (prefers-reduced-motion: reduce) {
+  /* Make collapse and restore immediate under reduced-motion settings. */
+  .action-rail-restore,
+  .action-rail-button[data-tooltip]::after,
+  .action-rail-button {
+    transition: none;
+    animation: none;
+  }
+
+  /* Keep rail movement immediate when reduced motion is requested. */
+  .action-rail-host {
+    transition: none;
+  }
+}

@@ -1,25 +1,45 @@
----
+﻿---
 // Keep direct contact and page navigation available during long visits.
 // Email and phone destinations come from the validated site configuration.
 
+import "./actionRail.css";
 import { site } from "@/content/site";
-import type { ActionRailConfig } from "@/types/site/actionRail";
+import type { ActionRailConfig, ActionRailItem } from "@/types/site/actionRail";
 import CallAction from "./CallAction.astro";
+import ChatAction from "./ChatAction.astro";
 import CollapseAction from "./CollapseAction.astro";
 import RestoreAction from "./RestoreAction.astro";
 import ScrollTopAction from "./ScrollTopAction.astro";
+import { getActionRailModes } from "./actionRailModes";
 
 interface Props {
   actionRail: ActionRailConfig;
 }
 
 const { actionRail } = Astro.props;
+// Declare upper actions here; the panel treats all entries alike.
+const upperActions: ActionRailItem<{
+  phone: string;
+  reminderInterval: number;
+}>[] = [
+  {
+    component: CallAction,
+    config: actionRail.buttons.call,
+    props: {
+      phone: site.company.contacts.phone,
+      reminderInterval: actionRail.callReminderInterval,
+    },
+  },
+].filter((action) => action.config?.enabled);
+const visibleOn = getActionRailModes(
+  upperActions.map((action) => action.config),
+);
 ---
 
 {/* Keep persistent actions in a named navigation landmark. */}
 <nav
   class="action-rail-host"
-  aria-label="Быстрые действия"
+  aria-label="Р‘С‹СЃС‚СЂС‹Рµ РґРµР№СЃС‚РІРёСЏ"
   data-action-rail-host
 >
   {/* Group contact controls above the separated return-to-top action. */}
@@ -28,322 +48,40 @@ const { actionRail } = Astro.props;
     class="action-rail"
     data-action-rail
   >
-    <div class="action-rail-group">
+    <div
+      class="action-rail-group"
+      data-visible-on={visibleOn}
+    >
       {/* Collapse actions without moving keyboard focus to hidden controls. */}
-      <CollapseAction class="action-rail-button action-rail-button-collapse" />
-      {/* Let visitors start a callback by calling the configured phone. */}
-      <CallAction
-        phone={site.company.contacts.phone}
-        reminderInterval={actionRail.callReminderInterval}
-      />
-    </div>
-    {/* Separate page navigation from direct contact actions. */}
-    <div class="action-rail-bottom">
-      <ScrollTopAction class="action-rail-button action-rail-button-top" />
+      {upperActions.length > 0 && (
+        <CollapseAction class="action-rail-button action-rail-button-collapse" />
+      )}
+      {/* Each action owns its rendering and viewport availability. */}
+      {upperActions.map(({ component: Action, config, props }) => (
+        <div
+          class="action-rail-item"
+          data-visible-on={config?.visibleOn.replaceAll(",", " ")}
+        >
+          <Action {...props} />
+        </div>
+      ))}
     </div>
   </div>
   {/* Keep a separate, reachable control when the main rail is collapsed. */}
-  <RestoreAction class="action-rail-button action-rail-restore" />
+  {upperActions.length > 0 && (
+    <div
+      class="action-rail-restore-wrapper"
+      data-visible-on={visibleOn}
+    >
+      <RestoreAction class="action-rail-button action-rail-restore" />
+    </div>
+  )}
 </nav>
-<script>
-  import { viewportQueries } from "@/styles/viewportBreakpoints.mjs";
-  const host = document.querySelector<HTMLElement>("[data-action-rail-host]");
-  const header = document.querySelector<HTMLElement>("[data-auto-hide-header]");
-  const mobileViewport = window.matchMedia(viewportQueries.mobile);
-  const actionGroup = document.querySelector<HTMLElement>(
-    "[data-action-rail] .action-rail-group",
-  );
-  const collapse = document.querySelector<HTMLButtonElement>(
-    "[data-action-rail-collapse]",
-  );
-  const restore = document.querySelector<HTMLButtonElement>(
-    "[data-action-rail-restore]",
-  );
-  const scrollTop = document.querySelector<HTMLButtonElement>(
-    "[data-action-rail-top]",
-  );
-
-  if (host && actionGroup && collapse && restore && scrollTop) {
-    const updatePosition = () => {
-      const atTop = window.scrollY === 0;
-      const headerHidden = header
-        ? mobileViewport.matches
-          ? header.dataset.hidden === "true"
-          : window.scrollY >= header.offsetHeight
-        : true;
-      host.dataset.atTop = String(atTop);
-      host.dataset.headerHidden = String(headerHidden);
-      host.inert = atTop;
-      host.style.setProperty(
-        "--action-rail-header-offset",
-        headerHidden ? "0px" : "var(--site-header-clearance, 5rem)",
-      );
-    };
-
-    const setCollapsed = (collapsed: boolean) => {
-      host.dataset.collapsed = String(collapsed);
-      actionGroup.inert = collapsed;
-      collapse.setAttribute("aria-expanded", String(!collapsed));
-      restore.setAttribute("aria-expanded", String(collapsed));
-    };
-
-    collapse.addEventListener("click", () => {
-      setCollapsed(true);
-      restore.focus();
-    });
-    restore.addEventListener("click", () => {
-      setCollapsed(false);
-      collapse.focus();
-    });
-    scrollTop.addEventListener("click", () => {
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      window.scrollTo({
-        top: 0,
-        behavior: reducedMotion ? "instant" : "smooth",
-      });
-    });
-
-    header?.addEventListener("transitionend", updatePosition);
-    window.addEventListener("scroll", updatePosition, { passive: true });
-    mobileViewport.addEventListener("change", updatePosition);
-    if (header) {
-      new MutationObserver(updatePosition).observe(header, {
-        attributes: true,
-        attributeFilter: ["data-hidden"],
-      });
-    }
-    updatePosition();
-  }
-</script>
-
-<style>
-  /* Stretch the rail between safe screen insets for separated action groups. */
-  .action-rail-host {
-    position: fixed;
-    z-index: 40;
-    top: calc(
-      var(--action-rail-header-offset, var(--site-header-clearance, 5rem)) +
-        max(0.75rem, env(safe-area-inset-top))
-    );
-    bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
-    right: max(0.75rem, env(safe-area-inset-right));
-    width: 3.25rem;
-    visibility: hidden;
-    pointer-events: none;
-    transition: top 180ms ease;
-  }
-
-  /* Show actions after the header leaves the viewport. */
-  .action-rail-host[data-header-hidden="true"] {
-    visibility: visible;
-  }
-
-  /* Keep return-to-top available while the page is scrolled. */
-  .action-rail-host[data-at-top="false"] {
-    visibility: visible;
-  }
-
-  /* Hide the rail only when the document is at its initial scroll position. */
-  .action-rail-host[data-at-top="true"] {
-    visibility: hidden;
-  }
-
-  /* Hide contact actions while leaving return-to-top in its fixed position. */
-  .action-rail-host[data-collapsed="true"] .action-rail-group {
-    visibility: hidden;
-  }
-
-  /* Let page controls receive clicks in the empty rail track. */
-  .action-rail {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    width: 3.25rem;
-    pointer-events: none;
-  }
-
-  /* Keep the chat control above the persistent mobile section navigation. */
-  @media (--viewport-mobile) {
-    .action-rail-host {
-      bottom: calc(
-        var(--site-mobile-bottom-nav-clearance, 4rem) +
-          max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem
-      );
-    }
-  }
-
-  /* Stack contact actions with consistent button dimensions. */
-  .action-rail-group {
-    display: grid;
-    gap: 0.5rem;
-    transition: visibility 180ms ease;
-  }
-
-  /* Anchor return-to-top separately at the lower edge of the viewport. */
-  .action-rail-bottom {
-    display: grid;
-  }
-
-  /* Make every icon control a stable, generously sized target. */
-  .action-rail-button {
-    --action-color: var(--color-base-content);
-    --action-content: var(--color-base-100);
-    position: relative;
-    display: grid;
-    place-items: center;
-    justify-self: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 1px solid var(--action-color);
-    border-radius: var(--radius-field);
-    background: var(--color-base-100);
-    color: var(--color-base-content);
-    cursor: pointer;
-    pointer-events: auto;
-    text-decoration: none;
-    box-shadow: var(--shadow-panel);
-    transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      color 180ms ease,
-      transform 180ms ease;
-  }
-
-  /* Set the collapse action’s hover colors. */
-  .action-rail-button-collapse {
-    --action-color: var(--site-action-collapse);
-    --action-content: var(--site-action-collapse-content);
-  }
-
-  /* Give return-to-top its own action colors. */
-  .action-rail-button-top {
-    --action-color: var(--site-action-top);
-    --action-content: var(--site-action-top-content);
-  }
-
-  /* Match the return-to-top icon to its hover fill before interaction. */
-  .action-rail-button-top {
-    color: var(--action-color);
-  }
-
-  /* Keep the collapse icon and border legible against the page. */
-  .action-rail-button-collapse {
-    color: var(--site-action-collapse-edge);
-    border-color: var(--site-action-collapse-edge);
-  }
-
-  /* Apply the assigned action color only while the pointer hovers. */
-  .action-rail-button:hover {
-    border-color: var(--action-color);
-    background: var(--action-color);
-    color: var(--action-content);
-  }
-
-  /* Keep the edges of collapse controls visible during hover. */
-  .action-rail-button-collapse:hover,
-  .action-rail-restore:hover {
-    border-color: var(--site-action-collapse-edge);
-  }
-
-  /* Keep each button's label hidden until pointer or keyboard interaction. */
-  .action-rail-button[data-tooltip]::after {
-    position: absolute;
-    top: 50%;
-    right: calc(100% + 0.5rem);
-    z-index: 2;
-    width: max-content;
-    max-width: calc(100vw - 5rem);
-    padding: 0.375rem 0.625rem;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-field);
-    background: var(--color-base-100);
-    color: var(--color-base-content);
-    content: attr(data-tooltip);
-    font-size: 0.75rem;
-    line-height: 1.3;
-    text-align: right;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-50%);
-    visibility: hidden;
-  }
-
-  /* Show the action name beside its hovered or keyboard-focused control. */
-  .action-rail-button[data-tooltip]:hover::after,
-  .action-rail-button[data-tooltip]:focus-visible::after {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  /* Keep hover and focus labels off compact mobile and tablet screens. */
-  @media (--viewport-below-desktop) {
-    /* Avoid sticky touch hover states and extra labels on narrow screens. */
-    .action-rail-button[data-tooltip]::after {
-      display: none;
-    }
-  }
-
-  /* Match the caption to its assigned button color during hover. */
-  .action-rail-button[data-tooltip]:hover::after {
-    border-color: var(--action-color);
-    background: var(--action-color);
-    color: var(--action-content);
-  }
-
-  /* Keep a clear focus ring visible beyond each compact control. */
-  .action-rail-button:focus-visible {
-    z-index: 1;
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-
-  /* Place the reopen target beside the rail only while it is collapsed. */
-  .action-rail-restore {
-    position: absolute;
-    top: 0;
-    right: 0.375rem;
-    --action-color: var(--site-action-collapse);
-    --action-content: var(--site-action-collapse-content);
-    border: 1px solid var(--site-action-collapse-edge);
-    background: var(--color-base-100);
-    color: var(--site-action-restore-icon);
-    box-shadow: var(--shadow-panel);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* Keep the reopen control reachable after the main rail leaves the screen. */
-  .action-rail-host[data-collapsed="true"] .action-rail-restore {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  /* Keep all controls inside narrow viewports with smaller edge spacing. */
-  @media (max-width: 30rem) {
-    /* Keep the tall rail inside compact and notched screen edges. */
-    .action-rail-host {
-      right: max(0.5rem, env(safe-area-inset-right));
-    }
-  }
-
-  /* Remove rail motion when visitors request reduced animation. */
-  @media (prefers-reduced-motion: reduce) {
-    /* Make collapse and restore immediate under reduced-motion settings. */
-    .action-rail-restore,
-    .action-rail-button[data-tooltip]::after,
-    .action-rail-button {
-      transition: none;
-      animation: none;
-    }
-
-    /* Keep rail movement immediate when reduced motion is requested. */
-    .action-rail-host {
-      transition: none;
-    }
-  }
-</style>
+{/* Keep chat fixed and independent from the upper rail's visibility state. */}
+{/* Stack the secondary navigation above the primary chat action at the viewport edge. */}
+<div class="action-rail-lower-stack">
+  {/* Keep return-to-top above chat while allowing it to occupy the corner alone. */}
+  <ScrollTopAction class="action-rail-button action-rail-button-top" />
+  <ChatAction config={actionRail.buttons.chat} />
+</div>
+<script src="./actionRail.ts"></script>

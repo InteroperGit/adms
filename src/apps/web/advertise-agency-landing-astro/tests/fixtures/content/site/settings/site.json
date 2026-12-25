@@ -23,7 +23,11 @@
   "outputCatalog": "output",
   "titleTemplate": "{siteName} | {pageTitle}",
   "actionRails": {
-    "callReminderInterval": 30
+    "callReminderInterval": 30,
+    "buttons": {
+      "call": { "enabled": true, "visibleOn": "mobile, tablet, desktop" },
+      "chat": { "enabled": true, "visibleOn": "mobile, tablet, desktop" }
+    }
   },
   "imageGallery": {
     "carouselThreshold": 6

@@ -10,14 +10,21 @@ import { site } from "@/content/site";
 import { render } from "@tests/helpers/render";
 import ActionRail from "@/components/site-shell/action-rail/ActionRail.astro";
 
-const source = readFileSync(
-  new URL("./ActionRail.astro", import.meta.url),
+const script = readFileSync(
+  new URL("./actionRail.ts", import.meta.url),
   "utf8",
 );
-const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 
 it("renders labeled phone, collapse, and return actions", async () => {
-  const body = await render(ActionRail, { actionRail: site.actionRails });
+  const body = await render(ActionRail, {
+    actionRail: {
+      ...site.actionRails,
+      buttons: {
+        call: { enabled: true, visibleOn: "mobile, tablet, desktop" },
+        chat: { enabled: true, visibleOn: "mobile, tablet, desktop" },
+      },
+    },
+  });
   const rail = body.querySelector<HTMLElement>("#quick-actions");
 
   expect(rail).not.toBeNull();
@@ -38,14 +45,45 @@ it("renders labeled phone, collapse, and return actions", async () => {
   expect(getByRole(body, "button", { name: "Вернуться наверх" })).toHaveClass(
     "action-rail-button-top",
   );
-  expect(body.querySelectorAll('i[aria-hidden="true"]')).toHaveLength(4);
+  expect(body.querySelectorAll('i[aria-hidden="true"]')).toHaveLength(3);
+  expect(body.querySelector("[data-action-rail-top] svg")).toBeInTheDocument();
+  const lowerStack = body.querySelector(".action-rail-lower-stack");
+  expect(lowerStack).not.toBeNull();
+  expect(lowerStack?.children[0]).toHaveAttribute("data-action-rail-top");
+  expect(lowerStack?.children[1]).toHaveClass("action-rail-chat-fixed");
+});
+
+it("renders chat outside the rail host from its button configuration", async () => {
+  const body = await render(ActionRail, {
+    actionRail: {
+      ...site.actionRails,
+      buttons: {
+        call: { enabled: true, visibleOn: "desktop" },
+        chat: { enabled: true, visibleOn: "mobile,desktop" },
+      },
+    },
+  });
+  const chat = body.querySelector<HTMLElement>("[data-action-rail-chat]");
+
+  expect(chat).not.toBeNull();
+  expect(chat?.closest("[data-action-rail-host]")).toBeNull();
+  expect(chat?.closest(".action-rail-lower-stack")).not.toBeNull();
+  expect(chat).toHaveAttribute("data-visible-on", "mobile desktop");
+  expect(body.querySelector("[data-action-rail-collapse]")).not.toBeNull();
 });
 
 it("keeps rail visible across collapse and focus", async () => {
   if (!script) {
     throw new Error("Action rail script was not found");
   }
-  const body = await render(ActionRail, { actionRail: site.actionRails });
+  const body = await render(ActionRail, {
+    actionRail: {
+      ...site.actionRails,
+      buttons: {
+        call: { enabled: true, visibleOn: "mobile, tablet, desktop" },
+      },
+    },
+  });
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
     runScripts: "outside-only",
@@ -112,7 +150,7 @@ it("keeps rail visible across collapse and focus", async () => {
   header.dispatchEvent(new dom.window.Event("transitionend"));
   expect(host.inert).toBe(false);
   expect(host.dataset.headerHidden).toBe("false");
-  expect(host.querySelector("[data-action-rail-top]")).not.toHaveAttribute(
+  expect(document.querySelector("[data-action-rail-top]")).not.toHaveAttribute(
     "inert",
   );
   expect(host.style.getPropertyValue("--action-rail-header-offset")).toBe(
@@ -150,7 +188,14 @@ it("shows the rail when a desktop header scrolls out of view", async () => {
   if (!script) {
     throw new Error("Action rail script was not found");
   }
-  const body = await render(ActionRail, { actionRail: site.actionRails });
+  const body = await render(ActionRail, {
+    actionRail: {
+      ...site.actionRails,
+      buttons: {
+        call: { enabled: true, visibleOn: "mobile, tablet, desktop" },
+      },
+    },
+  });
   const dom = new JSDOM(body.innerHTML, {
     url: "https://site.example/",
     runScripts: "outside-only",
@@ -198,4 +243,41 @@ it("shows the rail when a desktop header scrolls out of view", async () => {
   expect(host.inert).toBe(true);
   expect(host.dataset.headerHidden).toBe("false");
   dom.window.close();
+});
+
+it("omits disabled controls from markup, Tab order, and accessibility tree", async () => {
+  const body = await render(ActionRail, {
+    actionRail: {
+      ...site.actionRails,
+      buttons: {
+        call: { enabled: false, visibleOn: "desktop" },
+        chat: { enabled: false, visibleOn: "desktop" },
+      },
+    },
+  });
+  expect(body.querySelector(".action-rail-button-call")).toBeNull();
+  expect(body.querySelector("[data-action-rail-collapse]")).toBeNull();
+  expect(body.querySelector("[data-action-rail-restore]")).toBeNull();
+  expect(body.querySelector("[data-action-rail-top]")).not.toBeNull();
+  expect(body.querySelector("[data-action-rail-chat]")).toBeNull();
+  expect(body.querySelectorAll("a, button")).toHaveLength(1);
+  expect(body.querySelector(".action-rail-lower-stack")?.children).toHaveLength(
+    1,
+  );
+});
+
+it("does not show collapse controls for a chat-only rail", async () => {
+  const body = await render(ActionRail, {
+    actionRail: {
+      ...site.actionRails,
+      buttons: {
+        call: { enabled: false, visibleOn: "desktop" },
+        chat: { enabled: true, visibleOn: "desktop" },
+      },
+    },
+  });
+
+  expect(body.querySelector("[data-action-rail-chat]")).not.toBeNull();
+  expect(body.querySelector("[data-action-rail-collapse]")).toBeNull();
+  expect(body.querySelector("[data-action-rail-restore]")).toBeNull();
 });

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { unscopedAstroSelectors } from "./verifyAstroStyles.mjs";
+import {
+  unnamespacedCssSelectors,
+  unscopedAstroSelectors,
+} from "./verifyAstroStyles.mjs";
 
 const filename = "src/Example.astro";
 const check = (css) =>
@@ -31,5 +34,28 @@ test("permits local targets and descendants inside media queries", () => {
     }
   `),
     [],
+  );
+});
+
+test("requires imported component styles to use their class namespace", () => {
+  assert.deepEqual(
+    unnamespacedCssSelectors(
+      "src/actionRail.css",
+      `.action-rail-host { display: grid }
+       @media (width > 600px) {
+         .action-rail-button:hover { color: red }
+       }`,
+      "action-rail",
+    ),
+    [],
+  );
+  assert.deepEqual(
+    unnamespacedCssSelectors(
+      "src/actionRail.css",
+      `.action-rail-host { display: grid }
+       .unrelated { color: red }`,
+      "action-rail",
+    ),
+    ["src/actionRail.css: .unrelated"],
   );
 });

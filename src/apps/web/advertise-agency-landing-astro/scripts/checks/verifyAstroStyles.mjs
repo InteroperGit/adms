@@ -1,6 +1,6 @@
 // Fail verification when a component can style targets outside its markup.
 import { readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "@astrojs/compiler-rs";
 import postcss from "postcss";
@@ -53,13 +53,45 @@ export function unscopedAstroSelectors(filename, source) {
   return violations;
 }
 
+export function unnamespacedCssSelectors(filename, source, prefix) {
+  const violations = [];
+  postcss.parse(source, { from: filename }).walkRules((rule) => {
+    if (rule.parent.name?.endsWith("keyframes")) {
+      return;
+    }
+    for (const branch of selectorParser().astSync(rule.selector).nodes) {
+      const first = branch.nodes.find((node) => node.type !== "comment");
+      if (first?.type !== "class" || !first.value.startsWith(prefix)) {
+        violations.push(`${filename}: ${branch.toString().trim()}`);
+      }
+    }
+  });
+  return violations;
+}
+
+function importedCssViolations(filename, source) {
+  const imports = source.matchAll(/import\s+["'](\.[^"']+\.css)["'];?/g);
+  return [...imports].flatMap(([, relativePath]) => {
+    const stylesheetPath = resolve(dirname(filename), relativePath);
+    return unnamespacedCssSelectors(
+      stylesheetPath,
+      readFileSync(stylesheetPath, "utf8"),
+      "action-rail",
+    );
+  });
+}
+
 if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   const violations = readdirSync("src", { recursive: true })
     .filter((entry) => entry.endsWith(".astro"))
     .sort()
     .flatMap((entry) => {
       const filename = join("src", entry);
-      return unscopedAstroSelectors(filename, readFileSync(filename, "utf8"));
+      const source = readFileSync(filename, "utf8");
+      return [
+        ...unscopedAstroSelectors(filename, source),
+        ...importedCssViolations(filename, source),
+      ];
     });
 
   if (violations.length > 0) {

@@ -1,5 +1,6 @@
 ---
 // Render the scrolltop control for the action rail.
+import { ArrowUp } from "@lucide/astro";
 interface Props {
   class?: string;
 }
@@ -12,8 +13,9 @@ interface Props {
   data-tooltip="Вернуться наверх"
   data-action-rail-top
 >
-  <i
-    class="fas fa-arrow-up"
+  <ArrowUp
+    size={20}
+    stroke-width={2.5}
     aria-hidden="true"
-  ></i>
+  />
 </button>

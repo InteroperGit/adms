@@ -8,6 +8,7 @@ export const value = {
   titleTemplate: "{siteName} | {pageTitle}",
   actionRails: {
     callReminderInterval: 30,
+    buttons: {},
   },
   imageGallery: {
     carouselThreshold: 6,

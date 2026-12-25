@@ -9,4 +9,5 @@ it("renders an accessible control", async () => {
   expect(
     getByRole(body, "button", { name: "Вернуться наверх" }),
   ).toHaveAttribute("type", "button");
+  expect(body.querySelector("[data-action-rail-top] svg")).toBeInTheDocument();
 });
