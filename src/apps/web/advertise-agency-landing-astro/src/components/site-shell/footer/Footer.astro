@@ -167,10 +167,10 @@ const serviceLinks = getVisibleServicePages(services, site.mode).map(
   @media (--viewport-mobile) {
     /* Match the heading and list spacing of the navigation disclosures. */
     .footer-contacts {
-      gap: 0;
+      gap: var(--footer-heading-gap);
     }
 
-    /* Center the title in the same height as the navigation summary. */
+    /* Match the navigation summary's title-to-list spacing. */
     .footer-contacts-title {
       display: flex;
       align-items: center;
