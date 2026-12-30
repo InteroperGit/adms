@@ -1,48 +1,28 @@
-# build output
-dist/
+# Генерируемые файлы и типы Astro
 src/assets/generated/
 src/assets/e2e-generated/
-
-# generated types
 .astro/
 
-# dependencies
-node_modules/
-
-# logs
+# Логи пакетных менеджеров
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
-.DS_Store
-
-# jetbrains setting folder
-.idea/
-
-# Local browser verification artifacts
+# Результаты локальных проверок
 .playwright-cli/
-output/playwright/
 output/
 coverage/
 
-# Runtime content is supplied separately and must not return to commits.
+# Внешние данные и статические ресурсы
 data/content/
 data/content-staging/
 data/content-runtime/
+public/*
 
-# Local secrets and release exports.
+# Переменные окружения, секреты и экспорты
 .env.*
 !.env.example
 .secrets/
 release-export/
 .codex/config.toml
-
-# Static assets are supplied externally and kept out of Git.
-public/*
-
